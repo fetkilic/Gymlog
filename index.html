@@ -33,15 +33,24 @@ html,body{height:100%;overflow-x:hidden;background:var(--bg);color:var(--tx);fon
 #app{width:100%;max-width:430px;margin:0 auto;position:relative}
 #scroll{height:100vh;height:100dvh;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding-bottom:80px}
 /* NAV - fixed at bottom, always visible */
-#nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;display:flex;justify-content:space-around;align-items:flex-start;padding-top:8px;padding-bottom:env(safe-area-inset-bottom);background:rgba(9,9,11,.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--b1);min-height:64px;z-index:999}
+#nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;display:flex;justify-content:space-around;align-items:flex-start;padding-top:8px;padding-bottom:env(safe-area-inset-bottom);background:rgba(9,9,11,.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--b1);min-height:64px;z-index:999;transition:min-height .25s cubic-bezier(.4,0,.2,1),padding-top .25s cubic-bezier(.4,0,.2,1)}
+/* Adaptive tab bar: shrinks while scrolling down (more room for content),
+   springs back on scrolling up or stopping near the top - the same
+   scroll-reactive behavior Apple's own Liquid Glass tab bars use. Driven
+   by the scroll listener attached in attachNavScrollCollapse() below. The
+   icon grows slightly as the label fades out, so the bar still reads as
+   a deliberate compact state rather than an abrupt label pop. */
+#nav.nav-collapsed{min-height:40px;padding-top:4px}
+#nav.nav-collapsed .nb span{opacity:0;max-height:0}
+#nav.nav-collapsed .nb svg{width:22px;height:22px}
 .nb{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;border:none;background:none;color:var(--mu);cursor:pointer;padding:0 2px;transition:color .15s}
-.nb span{white-space:nowrap}
-.nb svg{width:20px;height:20px}
+.nb span{white-space:nowrap;transition:opacity .15s,max-height .15s;overflow:hidden}
+.nb svg{width:20px;height:20px;transition:width .2s,height .2s}
 .nb span{font-size:8px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
 .nb.on{color:var(--ac)}
 .nb.on svg{filter:drop-shadow(0 0 6px rgba(99,102,241,.6))}
 /* HEADER */
-#hdr{padding:48px 16px 0}
+#hdr{padding:calc(14px + env(safe-area-inset-top)) 16px 0}
 .logo{font-family:'Barlow Condensed',sans-serif;font-size:30px;font-weight:900;font-style:italic;line-height:1}
 .logo em{color:var(--ac);font-style:normal}
 #dash-strip{display:flex;gap:6px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
@@ -113,50 +122,11 @@ html,body{height:100%;overflow-x:hidden;background:var(--bg);color:var(--tx);fon
 /* SESSION BODY */
 .sc-body{padding:8px 10px 4px}
 
-/* ── Passport exercise list: hidden by default (phone shows .ex-stack) ──
-     History of this format's exercise picker, briefly: horizontal
-     filmstrip -> vertical tile list -> chip-wrap -> card-stack with
-     prev/next navigation and peek cards. All four were replaced on
-     request in favor of the simplest option: every exercise, fully
-     expanded, stacked one under the next — no navigation, no single-
-     "active" exercise, no peek cards. Reuses .ex-bl (the same block
-     class the phone accordion uses) inside its own .ex-stack-simple
-     wrapper, but unlike the phone accordion, every exercise's detail
-     renders unconditionally rather than only the active one's. ── */
-.ex-passport{display:none}
-.ex-stack-simple .ex-bl{margin-bottom:8px}
-.ex-stack-simple .ex-bl.pr-glow{border-color:rgba(251,191,36,.5);box-shadow:0 4px 20px rgba(251,191,36,.14)}
-.focus-empty{padding:24px;text-align:center;color:var(--mu);font-size:12px;background:var(--bg);border:1px dashed var(--b2);border-radius:2px}
-/* ── Drag handle reorder, passport format only. Replaces an earlier
-     "clearly visible Omhoog/Omlaag button row" version — that solved
-     visibility but introduced its own problems: a full extra row on
-     EVERY card whether or not you ever reorder, up to N-1 taps to move
-     something far, and no direct manipulation feel.
-
-     This is a small grip icon (⠿, six dots) in the header — tap-and-hold
-     then drag vertically to reorder in one motion. Deliberately narrow
-     in scope compared to earlier sleep-gesture attempts in this app
-     (a horizontal filmstrip swipe, then a whole-card swipe-up) that were
-     each rejected: those made an ENTIRE card or a whole screen area
-     implicitly draggable, which repeatedly created accidental-trigger
-     problems. This drag starts ONLY from a small, explicit handle — nothing
-     else on the card responds to a vertical drag — so accidentally
-     triggering a reorder while trying to type a weight or tap a button
-     elsewhere in the card is not a live concern the way whole-card or
-     whole-screen dragging was. ── */
-.ex-grip{display:flex;align-items:center;justify-content:center;flex-shrink:0;width:28px;height:28px;color:var(--mu);cursor:grab;touch-action:none}
-.ex-grip:active{cursor:grabbing;color:var(--sub)}
-.ex-grip svg{width:16px;height:16px}
-.ex-bl.dragging{opacity:.4}
-.ex-bl.drag-ghost{position:fixed;z-index:500;pointer-events:none;box-shadow:0 12px 32px rgba(0,0,0,.5);border-color:var(--ac)}
-.ex-drop-line{height:3px;background:var(--ac);border-radius:2px;margin:0 12px 8px;opacity:0;transition:opacity .1s}
-.ex-drop-line.show{opacity:1}
 /* EXERCISE BLOCK */
 .ex-bl{background:var(--bg);border:1px solid var(--b1);border-radius:2px;margin-bottom:7px;overflow:hidden;transition:border-color .15s}
 .ex-bl.active{border-color:rgba(99,102,241,.4)}
 .ex-hd{padding:10px 11px;display:flex;justify-content:space-between;align-items:center;gap:6px;cursor:pointer}
-.ex-collapse-chevron{flex-shrink:0;width:18px;height:18px;display:flex;align-items:center;justify-content:center;color:var(--mu);font-size:14px;transition:transform .18s;transform:rotate(0deg)}
-.ex-collapse-chevron.open{transform:rotate(90deg);color:var(--ac2)}
+.focus-empty{padding:24px;text-align:center;color:var(--mu);font-size:12px;background:var(--bg);border:1px dashed var(--b2);border-radius:2px}
 .ex-nm{font-weight:800;font-size:13px;line-height:1.2}
 .ex-mt{font-size:10px;color:var(--mu);margin-top:2px}
 .ex-ct{display:flex;align-items:center;gap:3px;flex-shrink:0}
@@ -525,7 +495,23 @@ body.glass.lt{
   background-attachment:fixed;
 }
 
-/* Cards become frosted glass */
+/* Cards become frosted glass.
+   v2: the first version of this used a flat diagonal linear-gradient
+   ::before across the whole card as a "specular highlight". Rendered
+   against real content it reads as a cheap plastic sticker glued onto a
+   flat color, not as a translucent material - because real glass never
+   shows one uniform diagonal band; light only catches a thin line right
+   at the edge, and the surface itself has faint grain rather than being
+   perfectly smooth. This version replaces that band with three separate,
+   much more restrained layers: (1) a soft multi-stop box-shadow for
+   directional depth - brighter hairline at the very top where light would
+   catch a real lip of glass, darker falloff at the bottom for occlusion,
+   (2) a thin, center-weighted ::before line exactly on the top edge
+   instead of a triangle covering the card, and (3) a very faint animated-
+   feeling grain via ::after using an SVG feTurbulence filter (grainF,
+   defined once near the top of <body>) blended with mix-blend-mode so the
+   surface doesn't look perfectly flat/digital. All three keep
+   pointer-events:none so they never block taps on real content. */
 body.glass .card,
 body.glass .sc,
 body.glass .stats-hero,
@@ -539,13 +525,56 @@ body.glass .rec-card,
 body.glass .wt-stat,
 body.glass .wl-item,
 body.glass .dc{
-  background:rgba(255,255,255,.06);
-  backdrop-filter:blur(20px) saturate(180%);
-  -webkit-backdrop-filter:blur(20px) saturate(180%);
-  border:1px solid rgba(255,255,255,.12);
+  position:relative;
+  background:rgba(255,255,255,.05);
+  backdrop-filter:blur(22px) saturate(170%);
+  -webkit-backdrop-filter:blur(22px) saturate(170%);
+  border:1px solid rgba(255,255,255,.09);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.08),
-    0 8px 32px rgba(0,0,0,.18);
+    inset 0 .5px 0 rgba(255,255,255,.3),
+    inset 0 -10px 18px -14px rgba(0,0,0,.35),
+    0 10px 28px -10px rgba(0,0,0,.32);
+  overflow:hidden;
+}
+body.glass .card::before,
+body.glass .sc::before,
+body.glass .stats-hero::before,
+body.glass .ex-bl::before,
+body.glass .kpi-c::before,
+body.glass .ach-c::before,
+body.glass .ch-c::before,
+body.glass .tc-card::before,
+body.glass .vt-card::before,
+body.glass .rec-card::before,
+body.glass .wt-stat::before,
+body.glass .wl-item::before,
+body.glass .dc::before{
+  content:'';
+  position:absolute;
+  top:0; left:10%; right:10%; height:1px;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,.55) 50%, transparent);
+  pointer-events:none;
+}
+body.glass .card::after,
+body.glass .sc::after,
+body.glass .stats-hero::after,
+body.glass .ex-bl::after,
+body.glass .kpi-c::after,
+body.glass .ach-c::after,
+body.glass .ch-c::after,
+body.glass .tc-card::after,
+body.glass .vt-card::after,
+body.glass .rec-card::after,
+body.glass .wt-stat::after,
+body.glass .wl-item::after,
+body.glass .dc::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  filter:url(#grainF);
+  mix-blend-mode:overlay;
+  opacity:.35;
+  pointer-events:none;
 }
 body.glass.lt .card,
 body.glass.lt .sc,
@@ -560,11 +589,157 @@ body.glass.lt .rec-card,
 body.glass.lt .wt-stat,
 body.glass.lt .wl-item,
 body.glass.lt .dc{
-  background:rgba(255,255,255,.55);
-  border:1px solid rgba(255,255,255,.65);
+  position:relative;
+  background:rgba(255,255,255,.52);
+  border:1px solid rgba(255,255,255,.6);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.7),
-    0 6px 24px rgba(99,102,241,.08);
+    inset 0 .5px 0 rgba(255,255,255,.85),
+    inset 0 -10px 16px -14px rgba(99,102,241,.18),
+    0 8px 24px -8px rgba(99,102,241,.14);
+  overflow:hidden;
+}
+body.glass.lt .card::before,
+body.glass.lt .sc::before,
+body.glass.lt .stats-hero::before,
+body.glass.lt .ex-bl::before,
+body.glass.lt .kpi-c::before,
+body.glass.lt .ach-c::before,
+body.glass.lt .ch-c::before,
+body.glass.lt .tc-card::before,
+body.glass.lt .vt-card::before,
+body.glass.lt .rec-card::before,
+body.glass.lt .wt-stat::before,
+body.glass.lt .wl-item::before,
+body.glass.lt .dc::before{
+  content:'';
+  position:absolute;
+  top:0; left:10%; right:10%; height:1px;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,.95) 50%, transparent);
+  pointer-events:none;
+}
+body.glass.lt .card::after,
+body.glass.lt .sc::after,
+body.glass.lt .stats-hero::after,
+body.glass.lt .ex-bl::after,
+body.glass.lt .kpi-c::after,
+body.glass.lt .ach-c::after,
+body.glass.lt .ch-c::after,
+body.glass.lt .tc-card::after,
+body.glass.lt .vt-card::after,
+body.glass.lt .rec-card::after,
+body.glass.lt .wt-stat::after,
+body.glass.lt .wl-item::after,
+body.glass.lt .dc::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  filter:url(#grainF);
+  mix-blend-mode:overlay;
+  opacity:.2;
+  pointer-events:none;
+}
+
+/* Rounded corners for glass mode.
+   The base (non-glass) design language is intentionally sharp - every
+   card/button/input uses --r:2px, almost a right angle. That reads fine
+   as a flat dashboard look, but it's the opposite of what real glass/
+   Liquid Glass needs: Apple's whole system is built on soft, continuous
+   "squircle" curves, never hard corners. A glass surface with 2px corners
+   reads as a plastic chip, not a material. Scoped entirely under
+   body.glass so the non-glass theme (which this sharp radius actually
+   suits) is completely unaffected. Three tiers by element size/role:
+   - large containers (cards/sessions/hero/modals): generous rounded rect
+   - buttons/pills/inputs/badges: large enough relative to their own
+     height that they read as fully pill-shaped
+   - thin progress/volume bars: border-radius large enough to be a full
+     pill at their own (small) height, which is what a capsule meter
+     should look like in this design language anyway */
+body.glass .card,
+body.glass .sc,
+body.glass .stats-hero,
+body.glass .ex-bl,
+body.glass .kpi-c,
+body.glass .ach-c,
+body.glass .ch-c,
+body.glass .tc-card,
+body.glass .vt-card,
+body.glass .rec-card,
+body.glass .wt-stat,
+body.glass .wl-item,
+body.glass .dc,
+body.glass .deload-card,
+body.glass .pr-card,
+body.glass .eg-card,
+body.glass #confirm-box,
+body.glass #input-box,
+body.glass #info-box,
+body.glass #share-box,
+body.glass #tmpl-modal,
+body.glass #ex-modal,
+body.glass .sh,
+body.glass .cm-inner,
+body.glass .focus-empty{
+  border-radius:22px;
+}
+body.glass .ab-ban{border-radius:18px}
+body.glass .mm-stat,
+body.glass .ms-tile,
+body.glass .hm-c,
+body.glass .mm-log-item,
+body.glass .ms-cmp-row,
+body.glass .pr-item{border-radius:16px}
+/* left-border-accent banners keep a straight left edge (the accent rail
+   IS the design) so these get a moderate round, never a full pill */
+body.glass .ex-note-banner,
+body.glass .info-muscle{border-radius:0 14px 14px 0}
+
+/* buttons / pills / inputs / small badges -> fully pill-shaped */
+body.glass .btn,
+body.glass .btn-p,
+body.glass .btn-g,
+body.glass .ab,
+body.glass .eb,
+body.glass .fp,
+body.glass .theme-btn,
+body.glass .inp,
+body.glass .inp-sm,
+body.glass .tmpl-set-btn,
+body.glass .add-ex,
+body.glass .add-set,
+body.glass .edit-inp,
+body.glass .sc-tag,
+body.glass .ch-bdg,
+body.glass .cp,
+body.glass .qn,
+body.glass .tmr-in,
+body.glass .vt-status,
+body.glass .fo,
+body.glass .info-yt-btn{
+  border-radius:999px;
+}
+/* small square icon badges / grid cells: soften without losing their
+   square-ish shape (a day-of-week or calendar grid reads wrong as pills) */
+body.glass .btn-icon,
+body.glass .sc-chev,
+body.glass .tc-icon,
+body.glass .info-btn,
+body.glass .ex-note-btn,
+body.glass .day-cell,
+body.glass .feel-cell,
+body.glass .ms-cal-day{
+  border-radius:12px;
+}
+
+/* thin volume/progress bars -> capsule meters */
+body.glass .vb-tr, body.glass .vb-fl,
+body.glass .fb-tr, body.glass .fb-fl,
+body.glass .ach-pb, body.glass .ach-pf,
+body.glass .ch-pb, body.glass .ch-pf,
+body.glass .ms-mb-bar, body.glass .ms-mb-fill,
+body.glass .vt-bar, body.glass .vt-bar-fill,
+body.glass .ms-feel-tr, body.glass .ms-feel-fl,
+body.glass .sh-handle{
+  border-radius:999px;
 }
 
 /* Inputs subtle glass */
@@ -624,6 +799,24 @@ body.glass.lt #tmr{
 /* Buttons keep accent color but softer */
 body.glass .btn-p{
   box-shadow:0 4px 20px rgba(99,102,241,.45),inset 0 1px 0 rgba(255,255,255,.18);
+}
+
+/* Small action/edit pills (Kopieer/Deel/Verwijder, Wissel/✕) already use a
+   soft tinted-translucent background - adding backdrop-filter is what turns
+   that into an actual glass pill rather than a flat tinted rectangle. */
+body.glass .ab,
+body.glass .eb,
+body.glass .theme-btn{
+  backdrop-filter:blur(12px) saturate(160%);
+  -webkit-backdrop-filter:blur(12px) saturate(160%);
+}
+body.glass .theme-btn{
+  background:rgba(255,255,255,.05);
+  border-color:rgba(255,255,255,.12);
+}
+body.glass.lt .theme-btn{
+  background:rgba(255,255,255,.5);
+  border-color:rgba(255,255,255,.65);
 }
 
 /* Filter pills */
@@ -733,87 +926,9 @@ body.nav-lt .nb.on svg{filter:drop-shadow(0 0 6px rgba(99,102,241,.35)) !importa
    re-auditing specificity/source-order every time nav styling changes. */
 
 
-/* ═══════════════════════════════════════════════════════════
-   PASSPORT-FORMAT LAYOUT (Samsung Galaxy Z Fold 8 cover screen
-   and similar wide-short viewports)
-
-   Cover screen: 1248x1972px @ 5.5" -> ~416x657 CSS px @ DPR 3.0
-   Ratio 0.633 (width/height) vs a typical phone's ~0.46.
-
-   STRUCTURAL change (not a resize), current state: on this format,
-   .ex-passport now renders every exercise fully expanded, stacked one
-   under the next — the SAME simple pattern .ex-stack (the phone
-   accordion) uses for its markup (.ex-bl blocks via buildExerciseHeader/
-   buildExerciseDetail), just without that accordion's "only the active
-   one expands" restriction. No navigation, no single-active-exercise
-   concept, no peek cards. This is the FIFTH iteration on this specific
-   problem (how to present a session's exercise list on a wide-short
-   viewport), landing on request at the simplest option after four more
-   elaborate ones were each tried and reverted:
-   (1) horizontal filmstrip — wrong gesture (sideways swipe) for sweaty
-       gym hands mid-set, and always hid exercises off-screen;
-   (2) vertical list of FULL-WIDTH tiles — fixed the gesture, but a long
-       session's tiles could push the actual sets far below the fold;
-   (3) wrapping chip picker — fixed the space problem too, but was
-       rejected as visually/interactionally immature (a flat picker-
-       then-panel two-step, not a real "workbench");
-   (4) card stack with prev/next buttons, a progress bar, and peek
-       cards — added real depth and a "workbench" feel, but the
-       navigation itself (the buttons, then a swipe-up gesture, then
-       the buttons again after swipe was dropped) was the thing that
-       kept needing removal on request, round after round, until the
-       ask became: drop navigation entirely, just show everything.
-   setActiveEx()/toggleExCollapse() remain in use here (via the same
-   buildExerciseHeader compact=true path — tapping a header still
-   collapses/expands THAT exercise's own detail individually);
-   stepActiveEx() is no longer called from anywhere in this format's
-   UI (no button remains that steps between exercises) but is left
-   defined rather than deleted, since it's still valid, self-contained
-   logic that costs nothing sitting unused, and deleting working code
-   on a guess it's truly permanent is a needless risk.
-   Both .ex-stack and .ex-passport are always rendered by JS;
-   this media query is the ONLY thing that decides which one is
-   visible, so no JS branching on screen size is needed anywhere.
-   ═══════════════════════════════════════════════════════════ */
-@media (max-height: 700px) and (min-aspect-ratio: 55/100) {
-
-  /* ── THE view switch: stacked accordion -> filmstrip + focus ── */
-  .ex-stack{display:none}
-  .ex-passport{display:block}
-
-  /* ── Reclaim vertical space in fixed chrome ── */
-  #hdr{padding:20px 16px 0}
-  .logo{font-size:24px}
-  #greeting{font-size:10px}
-  #nav{min-height:52px;padding-top:5px}
-  .nb svg{width:18px;height:18px}
-  .nb span{font-size:8px}
-  #tmr{padding:4px 16px}
-
-  /* ── KPI tiles: genuinely BIGGER, not just "un-shrunk". At ~79px
-     per tile in a 5-column row there's room for a larger number
-     than even the standard 4-column phone size (17px) uses. ── */
-  .sc-kpi.five .kc-v{font-size:19px}
-  .sc-kpi.five .kc-l{font-size:8.5px}
-  .kc{padding:12px 4px}
-
-  /* ── Set-row: wider tap targets for the actual weight/reps inputs
-     (the thing you touch most during a set), plus room for the
-     existing 1RM/diff badges to sit comfortably rather than overlap. ── */
-  .set-row{grid-template-columns:32px 1fr 1fr 58px 24px;gap:6px;margin-bottom:6px}
-  .inp-sm{padding:10px 4px;font-size:16px}
-  .s-o{font-size:9px}
-  .diff{font-size:9px;top:-8px}
-
-  /* ── Session card / exercise block chrome ── */
-  .sc-top{margin-bottom:5px}
-  .sc-name{font-size:19px}
-  .ex-hd{padding:9px 12px}
-  .ex-nm{font-size:13px}
-  .ex-mt{font-size:9.5px}
-  .card{padding:14px}
-  .card-hdr{margin-bottom:9px}
-}
+/* Fold-passport-format layout (media query + .ex-passport view) removed
+   on request: the app now targets iPhone format only, so the screen-size
+   branching that used to live here is gone entirely. */
 </style>
 </head>
 <body>
@@ -823,6 +938,16 @@ body.nav-lt .nb.on svg{filter:drop-shadow(0 0 6px rgba(99,102,241,.35)) !importa
       <stop offset="0%" stop-color="#6366f1"/>
       <stop offset="100%" stop-color="#8b5cf6"/>
     </linearGradient>
+    <!-- Used by body.glass ::after on every glass card (see CSS above) to
+         give the surface a faint grain instead of looking perfectly flat/
+         digital - one real difference between actual frosted glass/plastic
+         and a plain flat-tinted rectangle. feColorMatrix collapses the
+         turbulence noise down to near-invisible white specks (alpha .02)
+         so it reads as texture, not as visible static. -->
+    <filter id="grainF">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.02 0"/>
+    </filter>
   </defs>
 </svg>
 
@@ -2176,26 +2301,13 @@ var APP_BUILD = '2026.08.28b';
 
 var sessions  = [];
 var library   = {};
-var user      = {name:'',weightLogs:[],theme:'dark',achievements:[]};
+var user      = {name:'',weightLogs:[],theme:'dark',achievements:[],glass:true};
 var weekPlan  = {};
 var templates = [];
 
 var openSess   = new Set();
-var activeEx = {}; // {sessionId: exerciseId} — the SINGLE active exercise per session.
-// One state model drives BOTH the phone accordion (shows this exercise expanded,
-// others as compact tappable headers) and the fold filmstrip+focus panel (this
-// exercise fills the focus panel, filmstrip highlights its card). Replaces what
-// were previously two independent state machines (openExSets Set + focusEx map)
-// that could silently drift out of sync — e.g. across a Fold device's live
-// cover<->inner screen transition, where the SAME session must show the SAME
-// active exercise regardless of which physical screen is rendering it.
-var collapsedEx = new Set(); // exercise ids (globally unique already) whose set-detail
-// body is currently hidden. Deliberately a SEPARATE concept from activeEx: "which
-// exercise is active" and "is the active exercise's body expanded" are orthogonal —
-// an exercise can be active AND collapsed (you're still on it, you just don't need
-// to see its sets right now). Keyed by exercise id alone (not per-session) since
-// exercise ids are already globally unique in this app; collapsing one instance of
-// a repeated exercise name in a different session is intentionally independent.
+var activeEx = {}; // {sessionId: exerciseId} — the SINGLE active (expanded) exercise
+// per session in the phone accordion; the rest render as compact tappable headers.
 var _importIdCounter = 0; // guards against Date.now() collisions when importData assigns fallback ids in a tight loop
 var openMonths = new Set();
 var editSessId = null;
@@ -3566,6 +3678,15 @@ function init() {
   if (!user.achievements) user.achievements = [];
   if (user.theme === 'lt') { document.body.classList.add('lt'); setThemeUI(true); }
   if (user.navLight === true) { document.body.classList.add('nav-lt'); setNavLightUI(true); }
+  // Glass design is now the default look (iPhone-oriented redesign): apply
+  // it on load the same way theme/navLight are applied above. Previously
+  // this was missing entirely here - the glass class was only ever set
+  // during the SAME session a user clicked the toggle, so the saved
+  // preference silently failed to re-apply on the next page load/app
+  // reopen. applyGlass() itself treats anything but an explicit false as
+  // "on", so this correctly defaults new AND pre-existing users to glass
+  // while still respecting anyone who had explicitly turned it off.
+  applyGlass();
 
   document.getElementById('sess-date').valueAsDate = new Date();
   document.getElementById('prof-name').value = user.name || '';
@@ -3584,6 +3705,45 @@ function init() {
   renderDeloadBanner();
   checkAutoMonthSummary();
   restoreTimerState();
+  attachNavScrollCollapse();
+}
+
+// ═══════════════════════════════════════════════════
+// ADAPTIVE TAB BAR (scroll-reactive, Liquid-Glass style)
+// ═══════════════════════════════════════════════════
+// Shrinks #nav while the user scrolls DOWN (more screen for content),
+// restores it on scrolling UP or on settling near the very top. A small
+// distance threshold per direction-change avoids flicker from tiny
+// scroll jitters (rubber-banding at the edges, a keyboard nudging the
+// page) - the bar only reacts once a scroll has actually moved a
+// deliberate amount in one direction.
+function attachNavScrollCollapse(){
+  var scrollEl = document.getElementById('scroll');
+  var navEl = document.getElementById('nav');
+  if(!scrollEl || !navEl) return;
+  var lastY = scrollEl.scrollTop;
+  var accumDown = 0, accumUp = 0;
+  var THRESHOLD = 24;
+  scrollEl.addEventListener('scroll', function(){
+    var y = scrollEl.scrollTop;
+    var dy = y - lastY;
+    lastY = y;
+
+    // Always expanded near the very top - nothing to reclaim space from yet.
+    if(y < 40){
+      accumDown = 0; accumUp = 0;
+      navEl.classList.remove('nav-collapsed');
+      return;
+    }
+
+    if(dy > 0){ // scrolling down
+      accumDown += dy; accumUp = 0;
+      if(accumDown > THRESHOLD) navEl.classList.add('nav-collapsed');
+    } else if(dy < 0){ // scrolling up
+      accumUp += -dy; accumDown = 0;
+      if(accumUp > THRESHOLD) navEl.classList.remove('nav-collapsed');
+    }
+  }, {passive:true});
 }
 
 // ═══════════════════════════════════════════════════
@@ -4012,22 +4172,6 @@ function setActiveEx(sessionId, exId){
   activeEx[sessionId] = exId;
   renderSessions();
 }
-function stepActiveEx(sessionId, delta){
-  var s = sessions.find(function(x){ return x.id === sessionId; });
-  if(!s || !s.exercises.length) return;
-  var curIdx = s.exercises.findIndex(function(e){ return e.id === activeEx[sessionId]; });
-  var nextIdx = curIdx + delta;
-  if(nextIdx < 0 || nextIdx >= s.exercises.length) return;
-  activeEx[sessionId] = s.exercises[nextIdx].id;
-  renderSessions();
-}
-
-function toggleExCollapse(exId){
-  if(collapsedEx.has(exId)) collapsedEx.delete(exId);
-  else collapsedEx.add(exId);
-  renderSessions();
-}
-
 function toggleMon(k){if(openMonths.has(k))openMonths.delete(k);else openMonths.add(k);renderSessions();}
 
 // ═══════════════════════════════════════════════════
@@ -4075,7 +4219,7 @@ function renderSessions() {
           +' onblur="commitEditName('+s.id+',this.value)"'
           +' onkeydown="if(event.key==String.fromCharCode(13))commitEditName('+s.id+',this.value)">'
         :'<div class="sc-name" onclick="startEditName('+s.id+')">'+esc(s.name)+'</div>';
-      h+='<div class="sc'+(isToday?' today':'')+'">'
+      h+='<div class="sc'+(isToday?' today':'')+'" data-session="'+s.id+'">'
         +'<div class="sc-head">'
         +'<div class="sc-top">'+nameEl
         +'<div class="sc-acts">'
@@ -4104,7 +4248,6 @@ function renderSessions() {
     });
   });
   list.innerHTML=h;
-  attachReorderDrag();
 }
 
 function toggleMon2(gi){ toggleMon(_gkArr[gi]); }
@@ -4230,34 +4373,11 @@ function renderExercises(s) {
   }
 
   // ── Shared: exercise header (name, PR badge, meta text, action buttons).
-  //    `compact` drops the reorder arrows for the fold focus panel, where
-  //    reordering happens via the filmstrip's natural left-to-right order
-  //    instead of dedicated up/down buttons — one less redundant control.
-  //    Header-tap behavior differs by context: on the phone accordion
-  //    (compact=false) tapping the header makes THIS exercise active —
-  //    that's how you switch between exercises there. On the card stack
-  //    (compact=true) the header already belongs to the active exercise,
-  //    so tapping it instead toggles whether its set-detail body is
-  //    shown at all (collapsedEx), with a chevron indicating state. ──
-  function buildExerciseHeader(ex, xi, isPR, metaText, compact){
-    var isCollapsed = compact && collapsedEx.has(ex.id);
-    var headerClick = compact ? 'toggleExCollapse(' + ex.id + ')' : 'setActiveEx(' + s.id + ',' + ex.id + ')';
-    // Drag handle: passport format only (compact=true). A small, explicit
-    // grip icon — the ONLY part of the card that starts a drag. Everything
-    // else keeps its normal tap behavior (header still collapses/expands
-    // via headerClick above; this icon is a separate element inside the
-    // header, not layered over it, so the two never compete for the same
-    // touch). data-ex-id/data-session let the drag handler in
-    // attachReorderDrag() identify which exercise this handle belongs to
-    // without needing a closure per-card.
-    var gripHtml = compact
-      ? '<div class="ex-grip" data-ex-id="' + ex.id + '" data-session="' + s.id + '" onclick="event.stopPropagation()">'
-        + '<svg viewBox="0 0 16 16" fill="currentColor"><circle cx="5" cy="3" r="1.3"/><circle cx="11" cy="3" r="1.3"/><circle cx="5" cy="8" r="1.3"/><circle cx="11" cy="8" r="1.3"/><circle cx="5" cy="13" r="1.3"/><circle cx="11" cy="13" r="1.3"/></svg>'
-        + '</div>'
-      : '';
+  //    Tapping the header makes THIS exercise the active one — that's how
+  //    you switch between exercises in the accordion list below. ──
+  function buildExerciseHeader(ex, xi, isPR, metaText){
+    var headerClick = 'setActiveEx(' + s.id + ',' + ex.id + ')';
     return '<div class="ex-hd" onclick="' + headerClick + '">'
-      + gripHtml
-      + (compact ? '<div class="ex-collapse-chevron' + (isCollapsed?'':' open') + '">›</div>' : '')
       + '<div style="flex:1;min-width:0">'
       + '<div class="ex-nm">' + esc(ex.name) + (isPR ? ' <span style="font-size:9px;color:#f59e0b">🏆 PR</span>' : '') + '</div>'
       + '<div class="ex-mt">' + metaText + '</div></div>'
@@ -4266,9 +4386,8 @@ function renderExercises(s) {
       + '<svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="display:block"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" d="M12 16v-4M12 8h.01"/></svg></button>'
       + '<button class="ob ex-note-btn' + (ex.note ? ' has-note' : '') + '" onclick="event.stopPropagation();editExNote(' + s.id + ',' + ex.id + ')" title="Notitie">'
       + '<svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="display:block"><path stroke-linecap="round" stroke-linejoin="round" d="M11 4H6a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-5"/><path stroke-linecap="round" stroke-linejoin="round" d="M18.5 2.5a2.121 2.121 0 113 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>'
-      + (compact ? '' :
-          '<button class="ob" onclick="event.stopPropagation();moveEx(' + s.id + ',' + xi + ',-1)">↑</button>'
-        + '<button class="ob" onclick="event.stopPropagation();moveEx(' + s.id + ',' + xi + ',1)">↓</button>')
+      + '<button class="ob" onclick="event.stopPropagation();moveEx(' + s.id + ',' + xi + ',-1)">↑</button>'
+      + '<button class="ob" onclick="event.stopPropagation();moveEx(' + s.id + ',' + xi + ',1)">↓</button>'
       + '<button class="eb eb-s" onclick="event.stopPropagation();swapExId=' + ex.id + ';openExModal(' + s.id + ')">Wissel</button>'
       + '<button class="eb eb-d" onclick="event.stopPropagation();delEx(' + s.id + ',' + xi + ')">&#x2715;</button>'
       + '</div></div>';
@@ -4286,57 +4405,25 @@ function renderExercises(s) {
     return { text: arr.join(' · '), isPR: isPR };
   }
 
-  // ── VIEW A: vertical list, phone-format. Exactly one exercise expanded
-  //    (the active one) at a time; the rest are compact tappable headers.
-  //    This is a DELIBERATE behavior refinement from the previous "several
-  //    can be open via a Set" model: predictable, and — critically — driven
-  //    by the SAME activeEx value the fold view uses, so there is only ever
-  //    one true answer to "which exercise is the user working on right now",
-  //    regardless of which physical screen renders it. ──
-  var stackedHtml = '<div class="ex-stack">';
-  s.exercises.forEach(function(ex, xi){
-    var isActive = activeEx[s.id] === ex.id;
-    var m = metaFor(ex);
-    stackedHtml += '<div class="ex-bl' + (isActive ? ' active' : '') + '">'
-      + buildExerciseHeader(ex, xi, m.isPR, m.text, false)
-      + (isActive ? buildExerciseDetail(ex) : '')
-      + '</div>';
-  });
-  stackedHtml += '</div>';
-
-  // ── VIEW B: filmstrip + focus panel, fold-format. Same activeEx value
-  //    highlights the filmstrip card AND fills the focus panel. ──
-  // ── Card-stack presentation: active exercise as a full card, next
-  //    1-2 exercises peeking behind it at decreasing scale/opacity. ──
-  // Simple stacked list: every exercise, fully expanded, one under the
-  // next. No navigation, no single-active-exercise concept, no peek
-  // cards — this format previously went through three navigation-based
-  // iterations (filmstrip, chip-wrap, card-stack-with-prev/next) before
-  // landing here on request: just the exercises, in order, all visible,
-  // scroll to see them all. Reuses the exact same buildExerciseHeader/
-  // buildExerciseDetail functions the phone accordion uses, but WITHOUT
-  // that accordion's "only the active one expands" behavior — every
-  // exercise's detail renders unconditionally.
-  var stackHtml;
+  // Exactly one exercise expanded (the active one) at a time; the rest are
+  // compact tappable headers.
+  var stackedHtml;
   if(s.exercises.length){
-    stackHtml = '<div class="ex-stack-simple" data-session="' + s.id + '">';
+    stackedHtml = '<div class="ex-stack">';
     s.exercises.forEach(function(ex, xi){
+      var isActive = activeEx[s.id] === ex.id;
       var m = metaFor(ex);
-      // data-ex-id on the block itself (not just the grip) lets the drag
-      // handler find and reorder the actual DOM node during a drag.
-      stackHtml += '<div class="ex-bl' + (m.isPR ? ' pr-glow' : '') + '" data-ex-id="' + ex.id + '">'
-        + buildExerciseHeader(ex, xi, m.isPR, m.text, true)
-        + (collapsedEx.has(ex.id) ? '' : buildExerciseDetail(ex))
+      stackedHtml += '<div class="ex-bl' + (isActive ? ' active' : '') + '">'
+        + buildExerciseHeader(ex, xi, m.isPR, m.text)
+        + (isActive ? buildExerciseDetail(ex) : '')
         + '</div>';
     });
-    stackHtml += '</div>';
+    stackedHtml += '</div>';
   } else {
-    stackHtml = '<div class="focus-empty">Geen oefeningen — tik op + om te beginnen.</div>';
+    stackedHtml = '<div class="focus-empty">Geen oefeningen — tik op + om te beginnen.</div>';
   }
 
-  var passportHtml = '<div class="ex-passport">' + stackHtml + '</div>';
-
-  return stackedHtml + passportHtml
+  return stackedHtml
     + '<button class="add-ex" onclick="swapExId=null;openExModal(' + s.id + ')">'
     + '<svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>'
     + ' Oefening Toevoegen</button></div>';
@@ -4410,112 +4497,9 @@ function moveEx(sId,xi,dir){
   var tmp=s.exercises[xi];s.exercises[xi]=s.exercises[to];s.exercises[to]=tmp;
   saveRender();
 }
-// Direct-position move for drag-and-drop: removes the exercise at fromIdx
-// and reinserts it at toIdx, shifting everything between — unlike moveEx
-// above (an adjacent swap, one step at a time), this handles a single
-// drag from any position to any other position in one operation.
-function moveExToIndex(sId, fromIdx, toIdx){
-  var s = sessions.find(function(x){ return x.id === sId; });
-  if(!s) return;
-  if(fromIdx < 0 || fromIdx >= s.exercises.length) return;
-  toIdx = Math.max(0, Math.min(s.exercises.length - 1, toIdx));
-  if(fromIdx === toIdx) return;
-  var moved = s.exercises.splice(fromIdx, 1)[0];
-  s.exercises.splice(toIdx, 0, moved);
-  saveRender();
-}
-
-// ── Drag-to-reorder, attached to every .ex-grip handle after each render.
-//    Scoped per .ex-stack-simple container (one per open session) so a
-//    drag can never move an exercise from one session's list into
-//    another's. The drag ONLY starts from the grip icon itself — nothing
-//    else on the card responds to a touch-and-drag — which is the
-//    deliberate difference from earlier, since-removed sleep gestures in
-//    this app that made a whole card or a whole screen implicitly
-//    draggable and kept causing accidental triggers. ──
-function attachReorderDrag(){
-  document.querySelectorAll('.ex-stack-simple').forEach(function(container){
-    var sId = parseInt(container.dataset.session, 10);
-    container.querySelectorAll('.ex-grip').forEach(function(grip){
-      var startY = null, dragging = false, block = null;
-      var blocks = [], blockTops = [], blockHeights = [], draggedIdx = -1;
-      var pendingDropIdx = -1;
-
-      grip.addEventListener('touchstart', function(e){
-        startY = e.touches[0].clientY;
-        block = grip.closest('.ex-bl');
-        dragging = true;
-        block.classList.add('dragging');
-        // Snapshot every block's top AND height once at drag-start. Height
-        // matters as much as position here: a collapsed exercise's block is
-        // much shorter than an expanded one, so "gap size" cannot be safely
-        // inferred from the distance between consecutive tops alone — an
-        // earlier version of this function did exactly that and produced a
-        // wrong, out-of-range index when dragging past the last block
-        // (verified with controlled test values before writing this fix).
-        blocks = Array.from(container.querySelectorAll('.ex-bl'));
-        blockTops = blocks.map(function(b){ return b.getBoundingClientRect().top; });
-        blockHeights = blocks.map(function(b){ return b.getBoundingClientRect().height; });
-        draggedIdx = blocks.indexOf(block);
-        pendingDropIdx = draggedIdx;
-      }, {passive:true});
-
-      grip.addEventListener('touchmove', function(e){
-        if(!dragging) return;
-        var dy = e.touches[0].clientY - startY;
-        block.style.transform = 'translateY(' + dy + 'px)';
-        block.style.position = 'relative';
-        block.style.zIndex = '50';
-
-        // Count how many OTHER blocks' own midpoints (from the snapshot)
-        // the dragged block's current midpoint has moved past. This count
-        // IS directly the correct resting index after removal-and-reinsert
-        // — verified algebraically and with simulated array splice/insert
-        // against several hand-checked scenarios, including uneven heights
-        // and dragging past every other block, before relying on it here.
-        var draggedMid = blockTops[draggedIdx] + dy + blockHeights[draggedIdx]/2;
-        var passed = 0;
-        for(var i = 0; i < blocks.length; i++){
-          if(i === draggedIdx) continue;
-          var otherMid = blockTops[i] + blockHeights[i]/2;
-          if(draggedMid > otherMid) passed++;
-        }
-        pendingDropIdx = passed;
-        showDropLine(container, blocks, block, passed);
-      }, {passive:true});
-
-      grip.addEventListener('touchend', function(){
-        if(!dragging) return;
-        dragging = false;
-        block.classList.remove('dragging');
-        block.style.transform = '';
-        block.style.position = '';
-        block.style.zIndex = '';
-        hideDropLine(container);
-        if(pendingDropIdx !== draggedIdx){
-          moveExToIndex(sId, draggedIdx, pendingDropIdx);
-        }
-      });
-    });
-  });
-}
-
-function showDropLine(container, blocks, draggedBlock, idx){
-  hideDropLine(container);
-  var line = document.createElement('div');
-  line.className = 'ex-drop-line show';
-  line.id = 'ex-drop-line-active';
-  var others = blocks.filter(function(b){ return b !== draggedBlock; });
-  if(idx >= others.length){
-    container.appendChild(line);
-  } else {
-    container.insertBefore(line, others[idx]);
-  }
-}
-function hideDropLine(container){
-  var existing = document.getElementById('ex-drop-line-active');
-  if(existing) existing.remove();
-}
+// moveExToIndex / attachReorderDrag / showDropLine / hideDropLine removed:
+// those were the passport-format grip-drag reorder system. Phone format
+// still reorders via the ↑/↓ buttons through plain moveEx() above.
 
 // ═══════════════════════════════════════════════════
 // FEEL SHEET
@@ -5648,14 +5632,20 @@ function setNavLightUI(navLt){
 // GLASS DESIGN TOGGLE
 // ═══════════════════════════════════════════════════
 function toggleGlass(){
-  user.glass = user.glass === true ? false : true;
+  // Glass design is the app's default look now (iPhone-oriented redesign) -
+  // only an explicit false means "off". Toggling flips from whatever the
+  // effective current state is, so someone on the implicit default (no
+  // glass key saved yet, e.g. an existing user from before this change)
+  // still gets a working toggle the first time they tap it.
+  var currentlyOn = user.glass !== false;
+  user.glass = !currentlyOn;
   applyGlass();
   save();
-  toast(user.glass ? 'Glass design aan' : 'Standaard design aan');
+  toast(user.glass !== false ? 'Glass design aan' : 'Standaard design aan');
 }
 
 function applyGlass(){
-  if(user.glass){
+  if(user.glass !== false){
     document.body.classList.add('glass');
   } else {
     document.body.classList.remove('glass');
@@ -5664,7 +5654,7 @@ function applyGlass(){
 }
 
 function setGlassUI(){
-  var on = user.glass === true;
+  var on = user.glass !== false;
   var ico = document.getElementById('glass-ico');
   var lbl = document.getElementById('glass-lbl');
   if(ico) ico.textContent = on ? '✨' : '🪟';
