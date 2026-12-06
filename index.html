@@ -34,6 +34,34 @@ html,body{height:100%;overflow-x:hidden;background:var(--bg);color:var(--tx);fon
 #scroll{height:100vh;height:100dvh;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding-bottom:80px}
 /* NAV - fixed at bottom, always visible */
 #nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;display:flex;justify-content:space-around;align-items:flex-start;padding-top:8px;padding-bottom:env(safe-area-inset-bottom);background:rgba(9,9,11,.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--b1);min-height:64px;z-index:999;transition:min-height .25s cubic-bezier(.4,0,.2,1),padding-top .25s cubic-bezier(.4,0,.2,1)}
+/* Glass mode: the nav bar floats clear of the screen edge with rounded
+   corners on all sides, matching the newest iOS Liquid Glass tab bar
+   (which detaches from the edge rather than spanning full-width flush to
+   it). Positioning/shape only - min-height/padding-top (and therefore the
+   existing scroll-collapse behavior below) are untouched so collapsing
+   still works exactly the same, just on a floating bar instead of a
+   docked one. safe-area-inset-bottom moves from padding (docked bar
+   compensating for the home-indicator strip under it) to the bottom
+   offset itself (floating bar needs clearance ABOVE the indicator, not
+   padding inside itself for it). */
+body.glass #nav{
+  bottom:calc(14px + env(safe-area-inset-bottom));
+  width:calc(100% - 28px);
+  max-width:402px;
+  padding-bottom:10px;
+  border-radius:28px;
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:
+    inset 0 .5px 0 rgba(255,255,255,.25),
+    0 12px 36px -8px rgba(0,0,0,.45);
+}
+body.glass.lt #nav{
+  background:rgba(255,255,255,.85);
+  border:1px solid rgba(255,255,255,.7);
+  box-shadow:
+    inset 0 .5px 0 rgba(255,255,255,.9),
+    0 10px 30px -10px rgba(99,102,241,.22);
+}
 /* Adaptive tab bar: shrinks while scrolling down (more room for content),
    springs back on scrolling up or stopping near the top - the same
    scroll-reactive behavior Apple's own Liquid Glass tab bars use. Driven
@@ -157,8 +185,34 @@ html,body{height:100%;overflow-x:hidden;background:var(--bg);color:var(--tx);fon
 /* FEEL SHEET */
 .sh-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:200}
 .sh-bg.on{display:block}
-.sh{position:fixed;bottom:64px;left:0;right:0;max-width:430px;margin:0 auto;z-index:201;background:var(--s1);border:1px solid var(--b1);border-radius:2px 20px 0 0;padding:20px 20px 24px;transform:translateY(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);max-height:80vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+/* Pre-existing bug fixed here: translateY(100%) only shifts the sheet by
+   its OWN height, not by the distance to the bottom of the screen. With
+   bottom:64px (hardcoded to roughly the old nav bar's height) this only
+   fully hid the sheet by coincidence, whenever the sheet's rendered
+   height happened to exceed the viewport height by enough margin - a
+   shorter sheet (or a taller viewport) left a sliver of it peeking above
+   the nav bar even in the "closed" state. Confirmed via actual rendering:
+   at 430x932 the sheet's closed rect still started at y=868, 64px into
+   the visible viewport. calc(100% + 64px) compensates for the bottom
+   offset itself, so the sheet is always fully off-screen when closed,
+   regardless of its own height. */
+.sh{position:fixed;bottom:64px;left:0;right:0;max-width:430px;margin:0 auto;z-index:201;background:var(--s1);border:1px solid var(--b1);border-radius:2px 20px 0 0;padding:20px 20px 24px;transform:translateY(calc(100% + 64px));transition:transform .3s cubic-bezier(.4,0,.2,1);max-height:80vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .sh.on{transform:translateY(0)}
+/* Glass mode: the nav bar floats (see body.glass #nav above) instead of
+   sitting flush at bottom:0, so this sheet's rest position needs to clear
+   a taller gap - measured by actually rendering the floating bar rather
+   than guessed: its top sits ~78px above the viewport bottom (14px floor
+   margin + its own ~64px content height). Add a few px of breathing room
+   so the sheet doesn't touch the bar edge-to-edge. The translateY offset
+   is updated to match - same "compensate for the bottom offset, not just
+   the sheet's own height" fix as the base rule above, so this stays fully
+   off-screen when closed regardless of the sheet's own rendered height. */
+body.glass .sh{
+  bottom:calc(86px + env(safe-area-inset-bottom));
+  border-radius:20px 20px 0 0;
+  transform:translateY(calc(100% + 86px + env(safe-area-inset-bottom)));
+}
+body.glass .sh.on{transform:translateY(0)}
 .sh-handle{width:36px;height:4px;background:var(--s2);border-radius:2px;margin:0 auto 18px}
 .feel-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
 .fo{border-radius:2px;padding:14px 6px;cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:900;font-style:italic;text-transform:uppercase;text-align:center;border:2px solid transparent;transition:all .15s;color:#fff}
@@ -379,6 +433,25 @@ html,body{height:100%;overflow-x:hidden;background:var(--bg);color:var(--tx);fon
 .mm-stat-l{font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mu);margin-top:3px}
 .mm-stat-s{font-size:8px;color:var(--mu);margin-top:2px;font-weight:600}
 .mm-log-item{display:flex;justify-content:space-between;align-items:center;padding:8px 11px;background:var(--s2);border-radius:2px;margin-bottom:4px;font-size:11px;font-weight:600}
+/* These three used to be built as plain inline-styled divs/spans with no
+   class (volume-targets summary bar in stats, template-exercise-list rows)
+   - given a class here purely so glass mode can reach them the same way
+   as every other panel; visually identical to their old inline values in
+   non-glass mode. */
+.vol-summary-bar{background:var(--s2);border-radius:2px}
+.tmpl-ex-row{background:var(--s2);border-radius:2px}
+.tmpl-ex-count-badge{background:var(--s3);border-radius:2px}
+/* Same deal: the template-builder's exercise-picker cards (renderTmplExGrid)
+   were plain inline-styled divs with no class at all - this is a SECOND,
+   entirely separate instance of the exact "KIES OEFENING" flat-card problem
+   reported, in a different screen (TEMPLATE AANMAKEN's own exercise grid),
+   confirmed by actually opening that screen and rendering it: the cards
+   there are built by different JS than .eg-card and were never touched by
+   any earlier pass. .added mirrors the "already in this template" state
+   (solid indigo, kept exactly as before - not given glass, same as .cp.on/
+   .ms-cal-day.high elsewhere: a selected/active state stays solid). */
+.tmpl-pick-card{background:var(--s1);border:1px solid var(--b1);border-radius:2px}
+.tmpl-pick-card.added{background:var(--ac);border:1px solid var(--ac)}
 .mm-log-info{display:flex;gap:7px;align-items:baseline;flex-wrap:wrap}
 .mm-log-v{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:900;font-style:italic;color:var(--ac)}
 .mm-log-d{color:var(--mu);font-size:10px}
@@ -687,11 +760,32 @@ body.glass .ms-tile,
 body.glass .hm-c,
 body.glass .mm-log-item,
 body.glass .ms-cmp-row,
-body.glass .pr-item{border-radius:16px}
+body.glass .pr-item,
+body.glass .vol-summary-bar,
+body.glass .tmpl-ex-row,
+body.glass .tmpl-pick-card{border-radius:16px}
+body.glass .tmpl-ex-count-badge{border-radius:999px}
 /* left-border-accent banners keep a straight left edge (the accent rail
    IS the design) so these get a moderate round, never a full pill */
 body.glass .ex-note-banner,
 body.glass .info-muscle{border-radius:0 14px 14px 0}
+
+/* Color-tinted accent elements (achievement banners, PR callouts, volume
+   tiles, note banners) already carry their own rgba color tint - these
+   don't need a background replacement, just a backdrop-filter layered on
+   top so they read as colored glass rather than a flat colored rectangle.
+   Their own background/border color is left completely alone. */
+body.glass .ab-ban,
+body.glass .deload-card,
+body.glass .pr-item,
+body.glass .ms-tile,
+body.glass .ex-note-banner,
+body.glass .info-muscle,
+body.glass .sc-tag,
+body.glass .fo{
+  backdrop-filter:blur(14px) saturate(160%);
+  -webkit-backdrop-filter:blur(14px) saturate(160%);
+}
 
 /* buttons / pills / inputs / small badges -> fully pill-shaped */
 body.glass .btn,
@@ -831,6 +925,131 @@ body.glass.lt .fp{
   border-color:rgba(0,0,0,.08);
 }
 
+/* Flat solid-panel elements that only ever got border-radius in the
+   previous rounding pass, never an actual background/backdrop-filter -
+   confirmed by diffing the full rounded-corners class list against the
+   classes that actually got a glass background rule: 20 of them never
+   did, which is exactly why "KIES OEFENING" cards (.eg-card) looked like
+   flat black blocks sitting on top of an otherwise-frosted modal - rounded
+   corners but no translucency or blur of their own. Same light-glass
+   treatment as .ab/.eb/.fp above (background tint + blur), scaled down a
+   touch for the smaller elements in this group (icon badges, chips).
+   :not(.on) on .cp/.tmpl-set-btn: both have an .on active-state modifier
+   (var(--ac) solid indigo fill) defined earlier in the stylesheet. Class
+   selectors of equal count tie on specificity by DOM-order rather than
+   source-order when one adds an element-type selector (body.glass .cp is
+   0-2-1, .cp.on is 0-2-0) - confirmed by rendering: without this exclusion
+   the active "Chest" tab silently lost its indigo highlight to this rule's
+   translucent fill. Excluding .on here leaves that selected-state color
+   completely untouched. */
+body.glass .eg-card,
+body.glass .cp:not(.on),
+body.glass .qn,
+body.glass .mm-log-item,
+body.glass .mm-stat,
+body.glass .tmpl-set-btn:not(.on),
+body.glass .btn-g,
+body.glass .edit-inp,
+body.glass .focus-empty,
+body.glass .ms-cmp-row,
+body.glass .vol-summary-bar,
+body.glass .tmpl-ex-row,
+body.glass .tmpl-ex-count-badge,
+body.glass .tmpl-pick-card:not(.added){
+  background:rgba(255,255,255,.055);
+  border-color:rgba(255,255,255,.1);
+  backdrop-filter:blur(16px) saturate(170%);
+  -webkit-backdrop-filter:blur(16px) saturate(170%);
+}
+body.glass.lt .eg-card,
+body.glass.lt .cp:not(.on),
+body.glass.lt .qn,
+body.glass.lt .mm-log-item,
+body.glass.lt .mm-stat,
+body.glass.lt .tmpl-set-btn:not(.on),
+body.glass.lt .btn-g,
+body.glass.lt .edit-inp,
+body.glass.lt .focus-empty,
+body.glass.lt .ms-cmp-row,
+body.glass.lt .vol-summary-bar,
+body.glass.lt .tmpl-ex-row,
+body.glass.lt .tmpl-ex-count-badge,
+body.glass.lt .tmpl-pick-card:not(.added){
+  background:rgba(255,255,255,.5);
+  border-color:rgba(255,255,255,.65);
+}
+/* Smaller square icon badges: same idea, lighter blur (they're tiny, a
+   strong blur on an 18-38px box reads as mush rather than glass).
+   :not(...) exclusions: same specificity trap as .cp/.tmpl-set-btn above -
+   each of these six has its own colored modifier class (.sc-chev.open,
+   .day-cell.tc/.tr/.pl, .feel-cell.fe/.fg/.fh, .ms-cal-day.trained/.high/
+   .today, .ex-note-btn.has-note, .info-btn.has-info) that this rule would
+   otherwise silently overpower the exact same way, confirmed by actually
+   rendering the month-summary calendar and feel-sheet before adding these
+   exclusions - .ms-cal-day.trained lost its indigo fill entirely without
+   them. backdrop-filter still applies regardless (it has no competing
+   value to clash with), only background/border-color are excluded. */
+body.glass .btn-icon,
+body.glass .sc-chev:not(.open),
+body.glass .tc-icon,
+body.glass .tmr-in,
+body.glass .day-cell:not(.tr):not(.pl),
+body.glass .feel-cell:not(.fe):not(.fg):not(.fh),
+body.glass .ms-cal-day:not(.trained):not(.high),
+body.glass .ex-note-btn:not(.has-note),
+body.glass .info-btn:not(.has-info){
+  background:rgba(255,255,255,.06);
+}
+/* .day-cell.tc only changes border-color/box-shadow (not background), so
+   it's excluded here (border-color specifically) but NOT from the
+   background rule above - it should still pick up the glass tint, it just
+   keeps its own accent border on top of it. */
+body.glass .btn-icon,
+body.glass .sc-chev:not(.open),
+body.glass .tc-icon,
+body.glass .tmr-in,
+body.glass .day-cell:not(.tc):not(.tr):not(.pl),
+body.glass .feel-cell:not(.fe):not(.fg):not(.fh),
+body.glass .ms-cal-day:not(.trained):not(.high),
+body.glass .ex-note-btn:not(.has-note),
+body.glass .info-btn:not(.has-info){
+  border-color:rgba(255,255,255,.12);
+}
+body.glass .btn-icon,
+body.glass .sc-chev,
+body.glass .tc-icon,
+body.glass .tmr-in,
+body.glass .day-cell,
+body.glass .feel-cell,
+body.glass .ms-cal-day,
+body.glass .ex-note-btn,
+body.glass .info-btn{
+  backdrop-filter:blur(10px) saturate(160%);
+  -webkit-backdrop-filter:blur(10px) saturate(160%);
+}
+body.glass.lt .btn-icon,
+body.glass.lt .sc-chev:not(.open),
+body.glass.lt .tc-icon,
+body.glass.lt .tmr-in,
+body.glass.lt .day-cell:not(.tr):not(.pl),
+body.glass.lt .feel-cell:not(.fe):not(.fg):not(.fh),
+body.glass.lt .ms-cal-day:not(.trained):not(.high),
+body.glass.lt .ex-note-btn:not(.has-note),
+body.glass.lt .info-btn:not(.has-info){
+  background:rgba(255,255,255,.5);
+}
+body.glass.lt .btn-icon,
+body.glass.lt .sc-chev:not(.open),
+body.glass.lt .tc-icon,
+body.glass.lt .tmr-in,
+body.glass.lt .day-cell:not(.tc):not(.tr):not(.pl),
+body.glass.lt .feel-cell:not(.fe):not(.fg):not(.fh),
+body.glass.lt .ms-cal-day:not(.trained):not(.high),
+body.glass.lt .ex-note-btn:not(.has-note),
+body.glass.lt .info-btn:not(.has-info){
+  border-color:rgba(255,255,255,.6);
+}
+
 /* Set rows subtle */
 body.glass .ex-bl{
   background:rgba(0,0,0,.18);
@@ -839,16 +1058,37 @@ body.glass.lt .ex-bl{
   background:rgba(255,255,255,.4);
 }
 
-/* Soft modal blurs - even more frosted */
+/* Soft modal blurs - even more frosted.
+   #mm-box (body measurements) and #vt-edit-box (volume target editor) were
+   missing from this list entirely in both earlier passes - confirmed by
+   grepping every inline background:var(--s1)+border-radius:2px panel in
+   the file, static AND JS-generated (vt-edit-box is built at runtime by
+   editVolumeTarget(), so it never showed up just reading the static HTML
+   for modal ids). Selectors match by id regardless of whether the element
+   exists in the markup yet or gets created later by JS, so adding the id
+   here is enough either way. */
+/* !important on background only: #confirm-box, #input-box, #info-box,
+   #mm-box, and the JS-generated #vt-edit-box all set background:var(--s1)
+   as an INLINE style attribute in the markup/cssText (not a class) - an
+   inline style always wins over any CSS rule regardless of selector
+   specificity, with the single exception of !important. Confirmed by
+   actually opening the confirm dialog and measuring its computed
+   background before this fix: it returned the raw rgb(24,24,27) (var
+   --s1) every time, not this rule's rgba(15,15,30,.85), despite the rule
+   "logically" applying - a rule that never wins is as good as no rule, so
+   this was a real gap in both earlier passes, not just today's. #share-box/
+   #tmpl-modal/#ex-modal have no inline background and never needed this. */
 body.glass #confirm-box,
 body.glass #input-box,
 body.glass #info-box,
 body.glass #share-box,
 body.glass #tmpl-modal,
 body.glass #ex-modal,
+body.glass #mm-box,
+body.glass #vt-edit-box,
 body.glass .sh,
 body.glass .cm-inner{
-  background:rgba(15,15,30,.85);
+  background:rgba(15,15,30,.85) !important;
   backdrop-filter:blur(30px) saturate(180%);
   -webkit-backdrop-filter:blur(30px) saturate(180%);
   border:1px solid rgba(255,255,255,.14);
@@ -859,9 +1099,11 @@ body.glass.lt #info-box,
 body.glass.lt #share-box,
 body.glass.lt #tmpl-modal,
 body.glass.lt #ex-modal,
+body.glass.lt #mm-box,
+body.glass.lt #vt-edit-box,
 body.glass.lt .sh,
 body.glass.lt .cm-inner{
-  background:rgba(255,255,255,.85);
+  background:rgba(255,255,255,.85) !important;
   border:1px solid rgba(255,255,255,.7);
 }
 
@@ -932,6 +1174,26 @@ body.nav-lt .nb.on svg{filter:drop-shadow(0 0 6px rgba(99,102,241,.35)) !importa
 </style>
 </head>
 <body>
+<script>
+/* Look classes, applied BEFORE the first paint.
+   init() only runs once the whole ~480 KB document has been parsed, so every
+   cold start - and every iOS "page was discarded in the background, reloading"
+   start - used to draw its first frames in the plain non-glass design and only
+   switched to glass when init() finally ran. Same rules as init(): glass is on
+   unless the user explicitly turned it off (glassV:2 marks a choice stored
+   after the old toggle bug was fixed, see init()). */
+(function(){
+  try{
+    var u = JSON.parse(localStorage.getItem('gl_u') || '{}') || {};
+    var b = document.body;
+    if(u.glassV !== 2 || u.glass !== false) b.classList.add('glass');
+    if(u.theme === 'lt') b.classList.add('lt');
+    if(u.navLight === true) b.classList.add('nav-lt');
+  }catch(e){
+    document.body.classList.add('glass');
+  }
+})();
+</script>
 <svg width="0" height="0" style="position:absolute">
   <defs>
     <linearGradient id="xpRingGradient" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -2297,11 +2559,11 @@ var LIB_DEFAULT = {
 };
 
 var APP_VERSION = '1.0.2';
-var APP_BUILD = '2026.08.28b';
+var APP_BUILD = '2026.12.06d';
 
 var sessions  = [];
 var library   = {};
-var user      = {name:'',weightLogs:[],theme:'dark',achievements:[],glass:true};
+var user      = {name:'',weightLogs:[],theme:'dark',achievements:[],glass:true,glassV:2};
 var weekPlan  = {};
 var templates = [];
 
@@ -3056,7 +3318,7 @@ function renderVolumeTargets(){
   var totalLow = cats.filter(function(c){ return vol[c] < VOLUME_TARGETS[c].min; }).length;
   var totalOk  = cats.filter(function(c){ var v=vol[c]; return v >= VOLUME_TARGETS[c].min && v <= VOLUME_TARGETS[c].max; }).length;
   var totalHigh= cats.filter(function(c){ return vol[c] > VOLUME_TARGETS[c].max; }).length;
-  html += '<div style="margin-top:12px;padding:10px 12px;background:var(--s2);border-radius:2px;display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700">'
+  html += '<div class="vol-summary-bar" style="margin-top:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700">'
     + '<span style="color:#f87171">' + totalLow + ' te weinig</span>'
     + '<span style="color:#4ade80">' + totalOk + ' optimaal</span>'
     + '<span style="color:#fbbf24">' + totalHigh + ' teveel</span>'
@@ -3668,7 +3930,38 @@ function checkAutoMonthSummary(){
 // ═══════════════════════════════════════════════════
 // INIT
 // ═══════════════════════════════════════════════════
+// Old service worker clean-up.
+// The repo used to ship an sw.js that was cache-first, with the fixed cache
+// name 'gymlog-v1', and precached index.html. Any device that ever registered
+// it keeps answering /Gymlog/index.html from that frozen copy no matter what
+// gets deployed later - this app never registers a worker, so nothing ever
+// replaced it (reproduced locally: after a deploy, /index.html still returned
+// the old build while /Gymlog/ returned the new one). Remove it here.
+// Scoped on purpose: fetkilic.github.io hosts other apps on the same origin
+// and both getRegistrations() and caches.keys() are origin-wide, so only
+// GymLog's own scope/script and 'gymlog*' caches are touched.
+// If a worker of this app is ever added again, delete this function.
+function retireOldServiceWorker(){
+  try{
+    if(!('serviceWorker' in navigator)) return;
+    var base  = new URL('./', location.href).href;
+    var swUrl = new URL('sw.js', location.href).href;
+    navigator.serviceWorker.getRegistrations().then(function(rs){
+      rs.forEach(function(r){
+        var w = r.active || r.waiting || r.installing;
+        if(r.scope === base || (w && w.scriptURL === swUrl)) r.unregister();
+      });
+    }).catch(function(){});
+    if(window.caches && caches.keys){
+      caches.keys().then(function(ks){
+        ks.forEach(function(k){ if(/^gymlog/i.test(k)) caches.delete(k); });
+      }).catch(function(){});
+    }
+  }catch(e){}
+}
+
 function init() {
+  retireOldServiceWorker();
   sessions  = JSON.parse(localStorage.getItem('gl_s')  || '[]');
   user      = JSON.parse(localStorage.getItem('gl_u')  || JSON.stringify(user));
   library   = JSON.parse(localStorage.getItem('gl_l')  || JSON.stringify(LIB_DEFAULT));
@@ -3678,6 +3971,13 @@ function init() {
   if (!user.achievements) user.achievements = [];
   if (user.theme === 'lt') { document.body.classList.add('lt'); setThemeUI(true); }
   if (user.navLight === true) { document.body.classList.add('nav-lt'); setNavLightUI(true); }
+  // One-time look reset (glassV 2). In the old builds applyGlass() only ran
+  // inside toggleGlass(), never on load: the label said "aan" while the app
+  // looked old, people tapped the toggle to "fix" it, and that stored
+  // glass:false. A stored false from that era is a leftover of the bug, not a
+  // choice - switch it back on once and stamp glassV, so every later choice
+  // (toggle off) is respected from here on.
+  if (user.glassV !== 2) { user.glass = true; user.glassV = 2; }
   // Glass design is now the default look (iPhone-oriented redesign): apply
   // it on load the same way theme/navLight are applied above. Previously
   // this was missing entirely here - the glass class was only ever set
@@ -3817,7 +4117,12 @@ function showView(v) {
   if(v==='settings'){
     setAutoTimerUI(); setGlassUI(); setNotifUI(); setSmartTimerUI(); setNavLightUI(document.body.classList.contains('nav-lt'));
     var vEl = document.getElementById('app-version');
-    if(vEl) vEl.textContent = 'GymLog v' + APP_VERSION + ' • ' + APP_BUILD;
+    if(vEl){
+      // "SW aan" = this page was served through a service worker. Should read
+      // "uit" - if it says "aan" an old worker is still being cleaned up.
+      var swOn = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
+      vEl.textContent = 'GymLog v' + APP_VERSION + ' • ' + APP_BUILD + ' • SW ' + (swOn ? 'aan' : 'uit');
+    }
   }
 }
 
@@ -5383,7 +5688,8 @@ function renderTmplExGrid(){
     // Check if already added
     var already = tmplExList.some(function(e){ return e.name === ex.toUpperCase(); });
     var card = document.createElement('div');
-    card.style.cssText = 'background:var('+(already?'--ac':'--s1')+');border:1px solid var('+(already?'--ac':'--b1')+');border-radius:2px;padding:11px;cursor:pointer;transition:all .15s;display:flex;flex-direction:column;gap:4px';
+    card.className = 'tmpl-pick-card' + (already ? ' added' : '');
+    card.style.cssText = 'padding:11px;cursor:pointer;transition:all .15s;display:flex;flex-direction:column;gap:4px';
     card.innerHTML = '<div style="font-size:12px;font-weight:700;color:'+(already?'#fff':'var(--tx)')+'">'+esc(ex)+'</div>'
       +'<div style="font-size:9px;color:'+(already?'rgba(255,255,255,.7)':'var(--mu)')+'">'+tmplSelSets+' sets '+(already?'&#10003; Toegevoegd':'+ Toevoegen')+'</div>';
     if(!already){
@@ -5425,12 +5731,14 @@ function refreshTmplEx(){
   }
   tmplExList.forEach(function(e, i){
     var row = document.createElement('div');
-    row.style.cssText = 'display:flex;align-items:center;gap:8px;padding:9px 10px;background:var(--s2);border-radius:2px;margin-bottom:6px';
+    row.className = 'tmpl-ex-row';
+    row.style.cssText = 'display:flex;align-items:center;gap:8px;padding:9px 10px;margin-bottom:6px';
     var nm = document.createElement('span');
     nm.style.cssText = 'flex:1;font-size:12px;font-weight:700';
     nm.textContent = e.name;
     var st = document.createElement('span');
-    st.style.cssText = 'font-size:10px;color:var(--mu);background:var(--s3);padding:2px 7px;border-radius:2px';
+    st.className = 'tmpl-ex-count-badge';
+    st.style.cssText = 'font-size:10px;color:var(--mu);padding:2px 7px';
     st.textContent = e.sets + 'x';
     var btn = document.createElement('button');
     btn.style.cssText = 'background:none;border:none;color:#f87171;cursor:pointer;font-size:18px;line-height:1;padding:0';
