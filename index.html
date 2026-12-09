@@ -1196,8 +1196,10 @@ body.glass .yw{--ywr:22px;--ywr-s:7px}
 .yw-prog i.done::after,.yw-prog i.cur::after{content:'';position:absolute;inset:0;background:#fff;border-radius:3px}
 .yw-prog i.cur::after{transform-origin:left;animation:ywSeg .55s cubic-bezier(.2,.8,.2,1) both}
 @keyframes ywSeg{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.yw-x{pointer-events:auto;position:relative;width:36px;height:36px;flex-shrink:0;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.38);color:#fff;font:600 15px/1 'DM Sans',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.yw-x::before{content:'';position:absolute;inset:-6px}
+.yw-x,.yw-sh{pointer-events:auto;position:relative;width:36px;height:36px;flex-shrink:0;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.38);color:#fff;font:600 15px/1 'DM Sans',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.yw-x::before,.yw-sh::before{content:'';position:absolute;inset:-5px}
+.yw-sh svg{width:18px;height:18px;display:block}
+.yw-sh.busy{opacity:.5;pointer-events:none}
 .yw-arr{display:none;position:absolute;top:50%;z-index:6;width:40px;height:40px;margin-top:-20px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.38);color:#fff;font:400 24px/1 'DM Sans',sans-serif;cursor:pointer;align-items:center;justify-content:center}
 .yw-arr:disabled{opacity:.25;cursor:default}
 .yw-arr-l{left:8px}.yw-arr-r{right:8px}
@@ -1227,8 +1229,8 @@ body.glass .yw{--ywr:22px;--ywr-s:7px}
 .yw-t-recap {--c1:#07070f;--c2:#161033;--c3:#0b0b1c;--g:rgba(99,102,241,.5);--g2:rgba(192,38,211,.4);--a:#c7d2fe}
 
 /* inhoud */
-.yw-in{position:relative;z-index:2;flex:1;min-height:0;display:flex;flex-direction:column;padding:calc(62px + env(safe-area-inset-top)) 26px calc(30px + env(safe-area-inset-bottom));overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior:contain;touch-action:none}
-.yw-in.yw-ovf{touch-action:pan-y}
+.yw-in{position:relative;z-index:2;flex:1;min-height:0;display:flex;flex-direction:column;padding:calc(62px + env(safe-area-inset-top)) 26px calc(30px + env(safe-area-inset-bottom));overflow-y:hidden;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior:contain;touch-action:none}
+.yw-in.yw-ovf{overflow-y:auto;touch-action:pan-y}
 .yw-in::-webkit-scrollbar{display:none}
 .yw-body{position:relative;z-index:2;width:100%;margin:auto 0}
 .yw-center{text-align:center}
@@ -1350,6 +1352,20 @@ body.glass .yw{--ywr:22px;--ywr-s:7px}
 .yw-card .facts .dot{width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.5)}
 .yw-card .ft{position:relative;text-align:center;font-size:9px;font-weight:800;letter-spacing:.24em;color:rgba(255,255,255,.5);margin-top:12px}
 .yw-export{position:fixed;left:-10000px;top:0;pointer-events:none}
+/* export van een losse slide: vast 360x640 (9:16), zonder animatie/knoppen, met merkregel onderaan */
+.yw-xslide{position:relative;inset:auto;width:360px;height:640px;overflow:hidden;animation:none}
+.yw-xslide *,.yw-xslide *::before,.yw-xslide *::after{animation:none!important;transition:none!important}
+.yw-xslide .yw-in{padding:46px 24px 54px;overflow:hidden;touch-action:auto}
+.yw-xslide .yw-conf,.yw-xslide .yw-floats,.yw-xslide .yw-tap{display:none!important}
+.yw-xslide .yw-pill,.yw-xslide .yw-cmp,.yw-xslide .yw-hl,.yw-xslide .yw-fc,.yw-xslide .yw-chip{box-shadow:none!important;border-top-color:rgba(255,255,255,.42)}
+.yw-xslide .yw-bg::before,.yw-xslide .yw-bg::after{will-change:auto}
+.yw-xft{position:absolute;left:0;right:0;bottom:20px;z-index:3;text-align:center;font-size:9px;font-weight:800;letter-spacing:.24em;color:rgba(255,255,255,.55)}
+
+/* melding onder in beeld (delen) */
+.yw-toast{position:absolute;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));z-index:7;display:flex;align-items:center;gap:12px;max-width:calc(100% - 36px);padding:10px 16px;border-radius:999px;background:rgba(8,8,20,.78);border:1px solid rgba(255,255,255,.24);color:#fff;font:700 13px/1.3 'DM Sans',sans-serif;opacity:0;transform:translate(-50%,10px);transition:opacity .2s,transform .2s;pointer-events:none}
+.yw-toast.on{opacity:1;transform:translate(-50%,0)}
+.yw-toast.act span{white-space:nowrap}
+.yw-toast button{pointer-events:auto;flex-shrink:0;padding:6px 14px;border-radius:999px;border:0;background:#fff;color:#1e1b4b;font:800 13px 'DM Sans',sans-serif;cursor:pointer}
 
 /* knoppen op de afsluitende slide */
 .yw-acts{width:100%;max-width:360px;margin-top:14px;display:flex;flex-direction:column;gap:9px}
@@ -1811,10 +1827,12 @@ body.glass.lt .yw-ent::before{background:linear-gradient(90deg,transparent,rgba(
     <div class="yw-stage" id="yw-stage"></div>
     <div class="yw-top">
       <div class="yw-prog" id="yw-prog" aria-hidden="true"></div>
+      <button type="button" class="yw-sh" id="yw-sh" aria-label="Deel deze dia als afbeelding" title="Deel als afbeelding" onclick="ywShareSlide()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
       <button type="button" class="yw-x" aria-label="Sluiten" onclick="closeYearWrapped()">✕</button>
     </div>
     <button type="button" class="yw-arr yw-arr-l" aria-label="Vorige" onclick="ywPrev()">‹</button>
     <button type="button" class="yw-arr yw-arr-r" aria-label="Volgende" onclick="ywNext()">›</button>
+    <div class="yw-toast" id="yw-toast" role="status" aria-live="polite"></div>
     <div class="yw-sr" id="yw-sr" aria-live="polite"></div>
   </div>
 </div>
@@ -2803,8 +2821,8 @@ var LIB_DEFAULT = {
   'Core':      ['PLANK','CRUNCHES','LEG RAISES','RUSSIAN TWIST','AB WHEEL']
 };
 
-var APP_VERSION = '1.1.0';
-var APP_BUILD = '2026.12.09a';
+var APP_VERSION = '1.1.1';
+var APP_BUILD = '2026.12.09b';
 
 var sessions  = [];
 var library   = {};
@@ -4198,7 +4216,7 @@ var YW_LADDER = [
   {kg:100000,   one:'blauwe vinvis',     many:'blauwe vinvissen',      e:'🐋', note:'Een blauwe vinvis weegt ± 100 ton.'},
   {kg:10100000, one:'Eiffeltoren',       many:'Eiffeltorens',          e:'🗼', note:'De Eiffeltoren weegt ± 10.100 ton.'}
 ];
-var YW = {on:false, year:null, W:null, slides:[], i:0, dir:1, down:null, lastFocus:null, lastKey:null};
+var YW = {on:false, year:null, W:null, slides:[], i:0, dir:1, down:null, lastFocus:null, lastKey:null, busy:false, tt:null};
 
 // ── kleine helpers ──────────────────────────────────
 function ywN(n, dec){
@@ -4703,7 +4721,7 @@ function ywSlEx(W){
   }).join('');
   return ywWm('🥇') + '<div class="yw-body">'
     + ywEl('yw-kick', 0, 'Jouw nummer 1')
-    + '<div class="yw-name D yw-rise" style="--i:1;font-size:' + fs + 'px">' + esc(top.name) + '</div>'
+    + '<div class="yw-name D yw-rise" style="--i:1;font-size:' + fs + 'px" data-fitw="' + fs + '">' + esc(top.name) + '</div>'
     + ywEl('yw-line', 2, '<b>' + top.sets + '</b> ' + ywPl(top.sets, 'set', 'sets') + ' in <b>' + top.sess + '</b> ' + ywPl(top.sess, 'training', 'trainingen') + (top.vol >= 1 ? ' · ' + ywTon(top.vol) + ' verplaatst' : ''))
     + (rows ? '<div class="yw-rows">' + rows + '</div>' : '')
     + '</div>';
@@ -4725,7 +4743,7 @@ function ywSlMus(W){
   }
   return ywWm('💪') + '<div class="yw-body">'
     + ywEl('yw-kick', 0, 'Je liefste spiergroep')
-    + '<div class="yw-name D yw-rise" style="--i:1;font-size:' + fs + 'px">' + esc(fav.name) + '</div>'
+    + '<div class="yw-name D yw-rise" style="--i:1;font-size:' + fs + 'px" data-fitw="' + fs + '">' + esc(fav.name) + '</div>'
     + ywEl('yw-line', 2, '<b>' + Math.round(fav.pct * 100) + '%</b> van al je sets ging hierheen.')
     + '<div class="yw-rows">' + rows + '</div>'
     + warn
@@ -4822,7 +4840,7 @@ function ywSlPersona(W){
   return ywConf(30) + '<div class="yw-body yw-center">'
     + ywEl('yw-kick', 0, 'Jouw trainingstype')
     + '<div class="yw-emoji yw-pop" style="--i:1" aria-hidden="true">' + p.e + '</div>'
-    + '<div class="yw-name D yw-rise" style="--i:2;font-size:' + fs + 'px">' + esc(p.t) + '</div>'
+    + '<div class="yw-name D yw-rise" style="--i:2;font-size:' + fs + 'px" data-fitw="' + fs + '">' + esc(p.t) + '</div>'
     + ywEl('yw-line', 3, esc(p.text))
     + '</div>';
 }
@@ -4896,7 +4914,31 @@ function ywBuildSlides(W){
 }
 
 // ── delen ───────────────────────────────────────────
-function ywHint(msg){ var h = document.getElementById('yw-hint'); if(h) h.textContent = msg || ''; }
+// melding: op de afsluitende slide staat een vaste hintregel, op alle andere slides verschijnt een pil onderin
+function ywToast(msg, act){
+  var t = document.getElementById('yw-toast'); if(!t) return;
+  clearTimeout(YW.tt);
+  t.innerHTML = '';
+  if(!msg){ t.classList.remove('on'); return; }
+  var sp = document.createElement('span'); sp.textContent = msg; t.appendChild(sp);
+  if(act){
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = act.label;
+    b.onclick = function(){ ywToast(''); act.fn(); };
+    t.appendChild(b);
+  }
+  t.classList.toggle('act', !!act);
+  t.classList.add('on');
+  if(msg.charAt(0) !== '⏳') YW.tt = setTimeout(function(){ t.classList.remove('on'); }, act ? 9000 : 2800);
+}
+function ywHint(msg, act){
+  var h = document.getElementById('yw-hint');
+  if(h && !act){ h.textContent = msg || ''; ywToast(''); return; }
+  ywToast(msg, act);
+}
+function ywBusy(on){
+  var b = document.getElementById('yw-sh');
+  if(b){ b.classList.toggle('busy', !!on); b.setAttribute('aria-busy', on ? 'true' : 'false'); }
+}
 function ywShareText(){
   var W = YW.W; if(!W) return;
   var c = W.totalVol >= YW_LADDER[0].kg ? ywCompare(W.totalVol) : null;
@@ -4924,39 +4966,103 @@ function ywShareText(){
     ywHint('Delen niet beschikbaar');
   }
 }
-function ywShareImage(){
-  var W = YW.W; if(!W) return;
-  if(typeof html2canvas === 'undefined'){ ywHint('Afbeelding maken lukt nu niet (geen verbinding). Deel anders de tekst.'); return; }
-  ywHint('⏳ Afbeelding maken...');
+// afbeelding aanbieden: deelblad met bestand; geen bestand-delen (desktop) = download.
+// iOS laat het deelblad soms niet meer toe nadat het maken van het plaatje even duurde (NotAllowedError):
+// dan staat het plaatje al klaar en is één tik op "Deel" genoeg.
+function ywDeliver(blob, fileName, title){
+  var file = new File([blob], fileName, {type:'image/png'});
+  var canFile = !!(navigator.share && navigator.canShare && navigator.canShare({files:[file]}));
+  if(!canFile){ downloadBlob(blob, fileName); ywHint('✓ Gedownload'); return; }
+  function again(){
+    navigator.share({files:[file], title:title})
+      .then(function(){ ywHint(''); })
+      .catch(function(err){
+        if(err && err.name === 'AbortError'){ ywHint(''); return; }
+        downloadBlob(blob, fileName); ywHint('✓ Gedownload');
+      });
+  }
+  navigator.share({files:[file], title:title})
+    .then(function(){ ywHint(''); })
+    .catch(function(err){
+      if(err && err.name === 'AbortError'){ ywHint(''); return; }
+      if(err && err.name === 'NotAllowedError'){ ywHint('Afbeelding klaar', {label:'Deel', fn:again}); return; }
+      downloadBlob(blob, fileName); ywHint('✓ Gedownload');
+    });
+}
+// o: {build(host) -> node, after(node), file, title, offline, fail}
+function ywExport(o){
+  if(YW.busy) return;
+  if(typeof html2canvas === 'undefined'){ ywHint(o.offline); return; }
+  YW.busy = true; ywBusy(true); ywHint('⏳ Afbeelding maken...');
   var host = document.createElement('div');
   host.className = 'yw-export';
-  host.innerHTML = ywCardHTML(W);
+  var node = o.build(host);
   document.getElementById('yw').appendChild(host);
-  var cleanup = function(){ if(host.parentNode) host.parentNode.removeChild(host); };
-  html2canvas(host.firstChild, {backgroundColor:null, scale:3, logging:false, useCORS:true, allowTaint:true})
-    .then(function(canvas){
-      canvas.toBlob(function(blob){
-        cleanup();
-        if(!blob){ ywHint('Mislukt. Probeer de tekst.'); return; }
-        var fileName = 'gymlog_wrapped_' + W.year + '.png';
-        var file = new File([blob], fileName, {type:'image/png'});
-        if(navigator.canShare && navigator.canShare({files:[file]})){
-          navigator.share({files:[file], title:'GymLog Wrapped ' + W.year})
-            .then(function(){ ywHint(''); })
-            .catch(function(err){
-              if(err && err.name !== 'AbortError'){ downloadBlob(blob, fileName); ywHint('✓ Gedownload'); }
-              else ywHint('');
-            });
-        } else {
-          downloadBlob(blob, fileName); ywHint('✓ Gedownload');
-        }
-      }, 'image/png');
-    })
-    .catch(function(){ cleanup(); ywHint('Mislukt. Probeer de tekst.'); });
+  var finish = function(){ if(host.parentNode) host.parentNode.removeChild(host); YW.busy = false; ywBusy(false); };
+  var go = function(){
+    try{
+      if(o.after) o.after(node);
+      html2canvas(node, {backgroundColor:null, scale:3, logging:false, useCORS:true, allowTaint:true})
+        .then(function(canvas){
+          canvas.toBlob(function(blob){
+            canvas.width = 0; canvas.height = 0;
+            finish();
+            if(!blob){ ywHint(o.fail); return; }
+            if(!YW.on) return;
+            ywDeliver(blob, o.file, o.title);
+          }, 'image/png');
+        })
+        .catch(function(){ finish(); ywHint(o.fail); });
+    }catch(e){ finish(); ywHint(o.fail); }
+  };
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(go, go); else go();
+}
+// afsluitende kaart (vaste 360x640)
+function ywShareImage(){
+  var W = YW.W; if(!W) return;
+  ywExport({
+    build: function(host){ host.innerHTML = ywCardHTML(W); return host.firstChild; },
+    file: 'gymlog_wrapped_' + W.year + '.png', title: 'GymLog Wrapped ' + W.year,
+    offline: 'Afbeelding maken lukt nu niet (geen verbinding). Deel anders de tekst.',
+    fail: 'Mislukt. Probeer de tekst.'
+  });
+}
+// losse slide: zelfde opmaak als op het scherm, vast 360x640 (9:16); past de inhoud niet, dan wordt die geschaald
+function ywFitExport(node){
+  ywFit(node);
+  var inn = node.querySelector('.yw-in'), body = node.querySelector('.yw-body');
+  if(!inn || !body) return;
+  var cs = getComputedStyle(inn), availH = inn.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  if(body.offsetHeight > availH + 1){
+    body.style.transformOrigin = '50% 0';
+    body.style.transform = 'scale(' + (availH / body.offsetHeight).toFixed(4) + ')';
+  }
+}
+function ywShareSlide(){
+  var sl = YW.slides[YW.i], W = YW.W;
+  if(!sl || !W) return;
+  if(sl.id === 'recap'){ ywShareImage(); return; }
+  ywExport({
+    build: function(host){
+      host.innerHTML = '<div class="yw-slide yw-xslide yw-t-' + sl.theme + '"><div class="yw-bg"></div><div class="yw-in">' + sl.html
+        + '</div><div class="yw-xft">GYMLOG · WRAPPED ' + W.year + '</div></div>';
+      return host.firstChild;
+    },
+    after: ywFitExport,
+    file: 'gymlog_wrapped_' + W.year + '_' + sl.id + '.png', title: 'GymLog Wrapped ' + W.year,
+    offline: 'Afbeelding maken lukt nu niet (geen verbinding).',
+    fail: 'Mislukt. Probeer het opnieuw.'
+  });
 }
 
 // ── overlay: openen, sluiten, navigeren ─────────────
 function ywFit(root){
+  root.querySelectorAll('[data-fitw]').forEach(function(el){
+    var fs = parseFloat(el.getAttribute('data-fitw')) || 60, g = 0;
+    el.style.overflowWrap = 'normal'; el.style.fontSize = fs + 'px';
+    while(el.scrollWidth > el.clientWidth + 1 && fs > 30 && g++ < 40){ fs -= 3; el.style.fontSize = fs + 'px'; }
+    if(el.scrollWidth > el.clientWidth + 1) el.style.overflowWrap = '';
+  });
   root.querySelectorAll('[data-fit]').forEach(function(el){
     var fs = parseFloat(el.getAttribute('data-fit')) || 120, g = 0;
     el.style.fontSize = fs + 'px';
@@ -4964,8 +5070,12 @@ function ywFit(root){
   });
 }
 function ywOvf(root){
-  var inn = root.querySelector('.yw-in');
-  if(inn) inn.classList.toggle('yw-ovf', inn.scrollHeight > inn.clientHeight + 1);
+  var inn = root.querySelector('.yw-in'); if(!inn) return;
+  var wm = inn.querySelector('.yw-wm');
+  if(wm) wm.style.display = 'none';
+  var over = inn.scrollHeight > inn.clientHeight + 1;
+  if(wm) wm.style.display = '';
+  inn.classList.toggle('yw-ovf', over);
 }
 function ywFits(root){ ywFit(root); ywFitCard(root); ywOvf(root); }
 function ywFitCard(root){
@@ -5049,8 +5159,9 @@ function ywKey(e){
     var f = Array.prototype.filter.call(document.querySelectorAll('#yw button:not([disabled])'), function(b){ return b.offsetParent !== null; });
     if(!f.length){ e.preventDefault(); return; }
     var first = f[0], last = f[f.length - 1], a = document.activeElement;
+    var inBtn = !!(a && a.closest && a.closest('#yw button'));
     if(!document.getElementById('yw').contains(a)){ e.preventDefault(); first.focus(); }
-    else if(e.shiftKey && (a === first || a === document.getElementById('yw'))){ e.preventDefault(); last.focus(); }
+    else if(e.shiftKey && (a === first || !inBtn)){ e.preventDefault(); last.focus(); }
     else if(!e.shiftKey && a === last){ e.preventDefault(); first.focus(); }
   }
 }
