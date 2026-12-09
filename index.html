@@ -1171,6 +1171,235 @@ body.nav-lt .nb.on svg{filter:drop-shadow(0 0 6px rgba(99,102,241,.35)) !importa
 /* Fold-passport-format layout (media query + .ex-passport view) removed
    on request: the app now targets iPhone format only, so the screen-size
    branching that used to live here is gone entirely. */
+
+/* ═══════════════════════════════════════════════════
+   YEAR WRAPPED (jaaroverzicht)
+   Eigen immersieve laag bovenop de app: alleen gradients + transform/opacity-animaties
+   (geen backdrop-filter in de slides, dat kost op iOS veel geheugen).
+   Hoekradius volgt het thema: scherp (2px) in het platte thema, ronde glass-curven in glass.
+   Alle animaties staan als "from"-keyframes met fill-mode both, dus zonder animatie
+   (prefers-reduced-motion) staat alles meteen in de eindtoestand.
+   ═══════════════════════════════════════════════════ */
+.yw{position:fixed;inset:0;z-index:9700;display:none;background:#04040a;color:#fff;font-family:'DM Sans',sans-serif;touch-action:none;overscroll-behavior:contain;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;outline:none;--ywr:2px;--ywr-s:1px}
+.yw.on{display:flex;align-items:center;justify-content:center}
+body.glass .yw{--ywr:22px;--ywr-s:7px}
+.yw *,.yw *::before,.yw *::after{box-sizing:border-box}
+.yw-frame{position:relative;width:100%;max-width:430px;height:100%;overflow:hidden;background:#0a0a18}
+@media (min-width:520px) and (min-height:720px){.yw-frame{height:min(100%,900px);border-radius:30px;box-shadow:0 40px 140px rgba(0,0,0,.75)}}
+.yw-stage{position:absolute;inset:0}
+.yw-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* bovenbalk: voortgang + sluiten */
+.yw-top{position:absolute;left:0;right:0;top:0;z-index:6;display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 14px 0;pointer-events:none}
+.yw-prog{flex:1;display:flex;gap:4px}
+.yw-prog i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.28);position:relative;overflow:hidden}
+.yw-prog i.done::after,.yw-prog i.cur::after{content:'';position:absolute;inset:0;background:#fff;border-radius:3px}
+.yw-prog i.cur::after{transform-origin:left;animation:ywSeg .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ywSeg{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.yw-x{pointer-events:auto;position:relative;width:36px;height:36px;flex-shrink:0;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.38);color:#fff;font:600 15px/1 'DM Sans',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.yw-x::before{content:'';position:absolute;inset:-6px}
+.yw-arr{display:none;position:absolute;top:50%;z-index:6;width:40px;height:40px;margin-top:-20px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.38);color:#fff;font:400 24px/1 'DM Sans',sans-serif;cursor:pointer;align-items:center;justify-content:center}
+.yw-arr:disabled{opacity:.25;cursor:default}
+.yw-arr-l{left:8px}.yw-arr-r{right:8px}
+@media (hover:hover) and (pointer:fine){.yw-arr{display:flex}}
+
+/* slide + achtergrond */
+.yw-slide{position:absolute;inset:0;display:flex;flex-direction:column;animation:ywIn .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ywIn{from{opacity:0;transform:translate3d(calc(var(--dir,1)*30px),0,0)}to{opacity:1;transform:none}}
+.yw-bg{position:absolute;inset:0;overflow:hidden;background:linear-gradient(165deg,var(--c1),var(--c2) 58%,var(--c3))}
+.yw-bg::before,.yw-bg::after{content:'';position:absolute;left:-25%;width:150%;height:62%;border-radius:50%;pointer-events:none;will-change:transform}
+.yw-bg::before{top:-18%;background:radial-gradient(closest-side,var(--g),transparent);opacity:.6;animation:ywDriftA 15s ease-in-out infinite alternate}
+.yw-bg::after{bottom:-24%;background:radial-gradient(closest-side,var(--g2),transparent);opacity:.55;animation:ywDriftB 18s ease-in-out infinite alternate}
+@keyframes ywDriftA{to{transform:translate3d(9%,12%,0) scale(1.14)}}
+@keyframes ywDriftB{to{transform:translate3d(-11%,-9%,0) scale(1.12)}}
+.yw-t-intro {--c1:#1e1b4b;--c2:#4c1d95;--c3:#9d174d;--g:rgba(129,140,248,.8);--g2:rgba(244,114,182,.75);--a:#c7d2fe}
+.yw-t-green {--c1:#052e1b;--c2:#065f46;--c3:#166534;--g:rgba(52,211,153,.65);--g2:rgba(190,242,100,.5);--a:#bbf7d0}
+.yw-t-fire  {--c1:#2a0a05;--c2:#9a3412;--c3:#b91c1c;--g:rgba(251,146,60,.75);--g2:rgba(250,204,21,.5);--a:#fed7aa}
+.yw-t-cyan  {--c1:#04122a;--c2:#075985;--c3:#0e7490;--g:rgba(56,189,248,.7);--g2:rgba(45,212,191,.5);--a:#bae6fd}
+.yw-t-amber {--c1:#2a1405;--c2:#92400e;--c3:#9f1239;--g:rgba(251,191,36,.7);--g2:rgba(244,63,94,.55);--a:#fde68a}
+.yw-t-violet{--c1:#1a0b33;--c2:#5b21b6;--c3:#86198f;--g:rgba(167,139,250,.75);--g2:rgba(232,121,249,.55);--a:#ddd6fe}
+.yw-t-gold  {--c1:#1c1304;--c2:#78350f;--c3:#a16207;--g:rgba(251,191,36,.8);--g2:rgba(253,224,71,.45);--a:#fde68a}
+.yw-t-teal  {--c1:#02201f;--c2:#115e59;--c3:#0f766e;--g:rgba(45,212,191,.7);--g2:rgba(56,189,248,.45);--a:#99f6e4}
+.yw-t-rose  {--c1:#2b0614;--c2:#9f1239;--c3:#86198f;--g:rgba(251,113,133,.75);--g2:rgba(192,132,252,.55);--a:#fecdd3}
+.yw-t-lime  {--c1:#0b1a05;--c2:#3f6212;--c3:#166534;--g:rgba(163,230,53,.65);--g2:rgba(52,211,153,.5);--a:#d9f99d}
+.yw-t-sky   {--c1:#06122c;--c2:#1d4ed8;--c3:#6d28d9;--g:rgba(96,165,250,.75);--g2:rgba(167,139,250,.6);--a:#bfdbfe}
+.yw-t-aurora{--c1:#0f0a2e;--c2:#6d28d9;--c3:#0e7490;--g:rgba(167,139,250,.8);--g2:rgba(34,211,238,.6);--a:#e9d5ff}
+.yw-t-recap {--c1:#07070f;--c2:#161033;--c3:#0b0b1c;--g:rgba(99,102,241,.5);--g2:rgba(192,38,211,.4);--a:#c7d2fe}
+
+/* inhoud */
+.yw-in{position:relative;z-index:2;flex:1;min-height:0;display:flex;flex-direction:column;padding:calc(62px + env(safe-area-inset-top)) 26px calc(30px + env(safe-area-inset-bottom));overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior:contain;touch-action:none}
+.yw-in.yw-ovf{touch-action:pan-y}
+.yw-in::-webkit-scrollbar{display:none}
+.yw-body{position:relative;z-index:2;width:100%;margin:auto 0}
+.yw-center{text-align:center}
+.yw-center .yw-line{max-width:330px;margin-left:auto;margin-right:auto}
+.yw-rise{animation:ywRise .65s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*90ms + 140ms)}
+@keyframes ywRise{from{opacity:0;transform:translate3d(0,20px,0)}to{opacity:1;transform:none}}
+
+.yw-kick{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--a);margin-bottom:10px}
+.yw-bigw{margin:2px 0 0}
+.yw-big{display:block;font-size:150px;line-height:.88;letter-spacing:-.01em;white-space:nowrap;text-shadow:0 8px 50px rgba(0,0,0,.35)}
+.yw-year{display:block;font-size:200px;line-height:.82;letter-spacing:-.02em;white-space:nowrap;margin:2px 0 0;text-shadow:0 10px 70px rgba(244,114,182,.55)}
+.yw-hero{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-style:italic;font-size:44px;line-height:.98;text-transform:uppercase;margin-top:16px}
+.yw-hero b{color:var(--a);font-weight:900}
+.yw-tap{margin-top:36px;font-size:13px;font-weight:700;letter-spacing:.06em;color:rgba(255,255,255,.72)}
+.yw-tap span{display:inline-block;animation:ywPulse 1.6s ease-in-out infinite}
+@keyframes ywPulse{50%{transform:translateX(6px);opacity:.5}}
+.yw-unit{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-style:italic;font-size:30px;text-transform:uppercase;letter-spacing:.02em;color:var(--a);margin-top:8px}
+.yw-name{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-style:italic;text-transform:uppercase;line-height:.92;letter-spacing:-.005em;overflow-wrap:anywhere;margin:2px 0 0;text-shadow:0 6px 40px rgba(0,0,0,.3)}
+.yw [data-fit]{white-space:nowrap}
+.yw-line{font-size:17px;line-height:1.42;font-weight:500;color:rgba(255,255,255,.93);margin-top:16px}
+.yw-line b{color:#fff;font-weight:800}
+.yw-note{font-size:12px;line-height:1.45;font-weight:500;color:rgba(255,255,255,.72);margin-top:9px}
+.yw-pill{display:inline-block;margin-top:18px;padding:11px 15px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);border-radius:var(--ywr);font-size:14px;font-weight:700;line-height:1.38;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.yw-chips{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:18px}
+.yw-chip{display:inline-block;padding:9px 13px;background:rgba(0,0,0,.26);border:1px solid rgba(255,255,255,.17);border-radius:var(--ywr);font-size:12.5px;font-weight:600;line-height:1.4;color:rgba(255,255,255,.96)}
+.yw-chip b{font-weight:800;color:#fff}
+.yw-wm{position:absolute;right:-34px;bottom:5%;z-index:1;font-size:290px;line-height:1;opacity:.1;transform:rotate(-12deg);pointer-events:none}
+
+/* vergelijking (volume) */
+.yw-cmp{display:flex;align-items:center;gap:14px;margin-top:22px;padding:14px 16px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.24);border-radius:var(--ywr);box-shadow:inset 0 1px 0 rgba(255,255,255,.26)}
+.yw-cmp-e{font-size:46px;line-height:1;flex-shrink:0;animation:ywWobble 2.6s ease-in-out infinite}
+@keyframes ywWobble{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) translateY(-3px)}}
+.yw-cmp-t{font-size:17px;line-height:1.25;font-weight:600;min-width:0}
+.yw-cmp-t b{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-style:italic;font-size:32px;text-transform:uppercase;line-height:1.02;margin-top:2px;overflow-wrap:anywhere}
+
+/* balken */
+.yw-rows{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+.yw-row{display:grid;grid-template-columns:24px minmax(0,1fr) 62px;gap:11px;align-items:center}
+.yw-row.nr{grid-template-columns:minmax(0,1fr) 46px}
+.yw-row .n{font-size:22px;line-height:1;color:var(--a);text-align:center}
+.yw-row .nm{font-size:13px;font-weight:700;margin-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yw-row .v{font-size:12.5px;font-weight:800;color:rgba(255,255,255,.92);white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.yw-track{height:9px;background:rgba(255,255,255,.17);border-radius:var(--ywr-s);overflow:hidden}
+.yw-track i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--a),#fff);transform-origin:left;animation:ywGrowX .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*80ms + 420ms)}
+@keyframes ywGrowX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* kolommen (maanden / weekdagen) */
+.yw-cols{display:flex;gap:5px;align-items:flex-end;height:150px;margin-top:24px}
+.yw-col{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.yw-col .bar{width:100%;height:122px;display:flex;align-items:flex-end}
+.yw-col .bar i{display:block;width:100%;border-radius:var(--ywr-s) var(--ywr-s) 2px 2px;background:rgba(255,255,255,.32);transform-origin:bottom;animation:ywGrowY .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*45ms + 380ms)}
+.yw-col.hi .bar i{background:linear-gradient(180deg,#fff,var(--a));box-shadow:0 0 24px var(--a)}
+.yw-col span{font-size:11px;font-weight:800;margin-top:7px;color:rgba(255,255,255,.74)}
+.yw-col.hi span{color:#fff}
+@keyframes ywGrowY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+
+/* heatmap van het jaar */
+.yw-heatw{margin-top:22px}
+.yw-heatm{position:relative;height:14px;margin-bottom:4px}
+.yw-heatm span{position:absolute;top:0;font-size:9px;font-weight:800;color:rgba(255,255,255,.62)}
+.yw-heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,auto);gap:2px}
+.yw-heat i{display:block;aspect-ratio:1;border-radius:2px;background:rgba(255,255,255,.11)}
+.yw-heat i.l1{background:rgba(255,255,255,.4)}
+.yw-heat i.l2{background:rgba(255,255,255,.7)}
+.yw-heat i.l3{background:#fff;box-shadow:0 0 6px rgba(255,255,255,.75)}
+.yw-heat i.f{opacity:.45}
+.yw-heat i.x{background:transparent;box-shadow:none}
+
+/* record-kaarten, gevoel */
+.yw-hls{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+.yw-hl{display:flex;gap:13px;align-items:center;padding:12px 14px;background:rgba(0,0,0,.27);border:1px solid rgba(255,255,255,.19);border-radius:var(--ywr);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.yw-hl .e{font-size:28px;line-height:1;flex-shrink:0}
+.yw-hl .t{min-width:0}
+.yw-hl small{display:block;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--a)}
+.yw-hl b{display:block;font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yw-hl span{display:block;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.85);margin-top:1px}
+.yw-fcs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.yw-fc{text-align:center;padding:14px 6px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.17);border-radius:var(--ywr);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+.yw-fc .e{font-size:34px;line-height:1}
+.yw-fc .p{font-size:46px;line-height:1;margin-top:8px}
+.yw-fc .l{font-size:12px;font-weight:800;margin-top:6px}
+.yw-fc .c{font-size:10.5px;font-weight:600;color:rgba(255,255,255,.72);margin-top:2px}
+
+/* persona, confetti, zwevende emoji */
+.yw-emoji{font-size:128px;line-height:1;margin:14px 0 10px;filter:drop-shadow(0 12px 30px rgba(0,0,0,.35))}
+.yw-pop{animation:ywPop .9s cubic-bezier(.2,1.4,.3,1) both;animation-delay:calc(var(--i,0)*90ms + 150ms)}
+@keyframes ywPop{from{opacity:0;transform:scale(.2) rotate(-20deg)}to{opacity:1;transform:none}}
+.yw-conf{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.yw-conf span{position:absolute;top:-24px;border-radius:2px;animation:ywFall linear both}
+@keyframes ywFall{from{transform:translate3d(0,-30px,0) rotate(0)}to{transform:translate3d(var(--dx,0),115vh,0) rotate(560deg)}}
+.yw-floats{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.yw-fl{position:absolute;bottom:-60px;font-size:38px;opacity:0;animation:ywFloat linear infinite}
+@keyframes ywFloat{0%{transform:translate3d(0,0,0) rotate(-10deg);opacity:0}12%{opacity:.55}88%{opacity:.55}100%{transform:translate3d(30px,-115vh,0) rotate(20deg);opacity:0}}
+
+/* afsluitende kaart: vaste 360x640 (9:16), op het scherm geschaald, exact zo geëxporteerd */
+.yw-recap{display:flex;flex-direction:column;align-items:center}
+.yw-cardwrap{--k:1;position:relative;flex-shrink:0;width:calc(360px*var(--k));height:calc(640px*var(--k))}
+.yw-cardwrap .yw-card{position:absolute;left:0;top:0;transform:scale(var(--k));transform-origin:0 0}
+.yw-card{position:relative;display:flex;flex-direction:column;width:360px;height:640px;overflow:hidden;padding:26px 24px 20px;color:#fff;font-family:'DM Sans',sans-serif;background:linear-gradient(160deg,#0a0a1a 0%,#251a52 46%,#6d28d9 100%);border:1px solid rgba(255,255,255,.2);border-radius:var(--ywr,2px)}
+.yw-card::before{content:'';position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(244,114,182,.5),transparent 70%)}
+.yw-card .k{position:relative;font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#c7d2fe}
+.yw-card .y{position:relative;font-size:96px;line-height:.86;margin-top:6px;color:#fff}
+.yw-card .nm{position:relative;min-height:16px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#e9d5ff;margin-top:6px}
+.yw-card .tiles{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:20px}
+.yw-card .tl{padding:13px 12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:var(--ywr,2px)}
+.yw-card .tl .v{font-size:38px;line-height:1;color:#fff}
+.yw-card .tl .v small{font-size:16px;margin-left:4px;color:#c7d2fe}
+.yw-card .tl .l{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#c7d2fe;margin-top:5px}
+.yw-card .sec{position:relative;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#c7d2fe;margin:20px 0 8px}
+.yw-card .cr{position:relative;display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.yw-card .cr .n{width:18px;font-size:20px;line-height:1;color:#f9a8d4}
+.yw-card .cr .t{flex:1;min-width:0;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yw-card .cr .v{font-size:12px;font-weight:800;color:#e9d5ff}
+.yw-card .pers{position:relative;display:flex;align-items:center;gap:10px;margin-top:auto;padding:12px 14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);border-radius:var(--ywr,2px)}
+.yw-card .pers .e{font-size:30px;line-height:1}
+.yw-card .pers .t{font-size:26px;line-height:1;text-transform:uppercase;color:#fff}
+.yw-card .facts{position:relative;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:9px;margin-top:12px;font-size:12px;font-weight:600;color:#e9d5ff}
+.yw-card .facts b{color:#fff}
+.yw-card .facts .dot{width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.5)}
+.yw-card .ft{position:relative;text-align:center;font-size:9px;font-weight:800;letter-spacing:.24em;color:rgba(255,255,255,.5);margin-top:12px}
+.yw-export{position:fixed;left:-10000px;top:0;pointer-events:none}
+
+/* knoppen op de afsluitende slide */
+.yw-acts{width:100%;max-width:360px;margin-top:14px;display:flex;flex-direction:column;gap:9px}
+.yw-acts .r{display:flex;gap:9px}
+.yw-btn{flex:1;min-height:46px;padding:11px 12px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:var(--ywr);border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);color:#fff;font:700 14px 'DM Sans',sans-serif;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.yw-btn.p{background:linear-gradient(135deg,#6366f1,#c026d3);border-color:rgba(255,255,255,.35)}
+.yw-btn.g{background:transparent;border-color:rgba(255,255,255,.2);font-weight:600;color:rgba(255,255,255,.88);box-shadow:none}
+.yw-btn:active{transform:scale(.98)}
+.yw-yrs{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}
+.yw-yr{min-height:34px;padding:6px 14px;border-radius:var(--ywr);border:1px solid rgba(255,255,255,.26);background:transparent;color:#fff;font:800 13px 'DM Sans',sans-serif;cursor:pointer}
+.yw-yr.on{background:#fff;color:#1e1b4b}
+.yw-hint{min-height:16px;text-align:center;font-size:12px;font-weight:600;color:rgba(255,255,255,.82)}
+
+/* ingangen in de app (buiten de overlay): banner in december + jaarlijst in Stats */
+.yw-ban{position:relative;display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:14px;overflow:hidden;text-align:left;color:#fff;cursor:pointer;font-family:'DM Sans',sans-serif;border:1px solid rgba(255,255,255,.2);border-radius:var(--r,2px);background:linear-gradient(120deg,#4338ca 0%,#7c3aed 48%,#db2777 100%);box-shadow:0 8px 26px rgba(124,58,237,.35)}
+.yw-ban .e{font-size:30px;line-height:1;flex-shrink:0}
+.yw-ban .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.yw-ban .t b{font-size:15px;font-weight:800;line-height:1.2}
+.yw-ban .t small{font-size:11.5px;font-weight:600;color:rgba(255,255,255,.85)}
+.yw-ban .go{font-size:26px;line-height:1;opacity:.85}
+.yw-ban::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);transform:translateX(-120%);animation:ywShine 4.2s ease-in-out infinite;pointer-events:none}
+@keyframes ywShine{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.yw-new{position:absolute;top:5px;right:9px;padding:2px 7px;border-radius:999px;background:#fbbf24;color:#1a1100;font:900 9px/1.3 'DM Sans',sans-serif;letter-spacing:.08em}
+.yw-ent{margin-bottom:10px;padding:12px;background:var(--s1);border:1px solid var(--b1);border-radius:var(--r)}
+.yw-ent-h{margin:2px 2px 9px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+.yw-erow{position:relative;display:flex;align-items:center;gap:13px;width:100%;margin-top:7px;padding:11px 13px;text-align:left;color:#fff;cursor:pointer;font-family:'DM Sans',sans-serif;border:1px solid rgba(255,255,255,.16);border-radius:var(--r);background:linear-gradient(120deg,#4338ca,#7c3aed 55%,#be185d)}
+.yw-ent-h + .yw-erow{margin-top:0}
+.yw-erow .y{font-size:30px;line-height:1}
+.yw-erow .s{flex:1;min-width:0;display:flex;flex-direction:column}
+.yw-erow .s b{font-size:13.5px;font-weight:800}
+.yw-erow .s small{font-size:11px;font-weight:600;color:rgba(255,255,255,.82)}
+.yw-erow .go{font-size:12px;font-weight:800;white-space:nowrap}
+.yw-erow.lock{background:var(--s2);color:var(--sub);border-color:var(--b1)}
+.yw-erow.lock .s small{color:var(--mu)}
+
+/* glass-thema: zelfde materiaal en afrondingen als de overige kaarten */
+body.glass .yw-ban{border-radius:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 12px 34px rgba(124,58,237,.42)}
+body.glass .yw-ent{position:relative;overflow:hidden;border-radius:22px;background:rgba(255,255,255,.05);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 .5px 0 rgba(255,255,255,.3),inset 0 -10px 18px -14px rgba(0,0,0,.35),0 10px 28px -10px rgba(0,0,0,.32)}
+body.glass .yw-ent::before{content:'';position:absolute;top:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55) 50%,transparent);pointer-events:none}
+body.glass .yw-ent::after{content:'';position:absolute;inset:0;filter:url(#grainF);mix-blend-mode:overlay;opacity:.35;pointer-events:none}
+body.glass .yw-erow{border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+body.glass.lt .yw-ent{background:rgba(255,255,255,.52);border:1px solid rgba(255,255,255,.6);box-shadow:inset 0 .5px 0 rgba(255,255,255,.85),inset 0 -10px 16px -14px rgba(99,102,241,.18),0 8px 24px -8px rgba(99,102,241,.14)}
+body.glass.lt .yw-ent::before{background:linear-gradient(90deg,transparent,rgba(255,255,255,.95) 50%,transparent)}
+
+@media (prefers-reduced-motion:reduce){
+  .yw *,.yw *::before,.yw *::after{animation:none!important;transition:none!important}
+  .yw-conf,.yw-floats{display:none!important}
+  .yw-ban::after{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -1576,6 +1805,20 @@ body.nav-lt .nb.on svg{filter:drop-shadow(0 0 6px rgba(99,102,241,.35)) !importa
 </div>
 
 <!-- TOAST -->
+<!-- YEAR WRAPPED: fullscreen story overlay (content is rendered by openYearWrapped) -->
+<div id="yw" class="yw" role="dialog" aria-modal="true" aria-label="GymLog Wrapped" aria-hidden="true" tabindex="-1">
+  <div class="yw-frame" id="yw-frame">
+    <div class="yw-stage" id="yw-stage"></div>
+    <div class="yw-top">
+      <div class="yw-prog" id="yw-prog" aria-hidden="true"></div>
+      <button type="button" class="yw-x" aria-label="Sluiten" onclick="closeYearWrapped()">✕</button>
+    </div>
+    <button type="button" class="yw-arr yw-arr-l" aria-label="Vorige" onclick="ywPrev()">‹</button>
+    <button type="button" class="yw-arr yw-arr-r" aria-label="Volgende" onclick="ywNext()">›</button>
+    <div class="yw-sr" id="yw-sr" aria-live="polite"></div>
+  </div>
+</div>
+
 <div id="toast"></div>
 
 <!-- APP -->
@@ -1624,6 +1867,7 @@ body.nav-lt .nb.on svg{filter:drop-shadow(0 0 6px rgba(99,102,241,.35)) !importa
 
       <!-- TRAIN -->
       <section id="view-train">
+        <div id="yw-banner"></div>
         <div class="card" style="margin-top:12px">
           <input class="inp D" id="sess-name" placeholder="WORKOUT NAAM" style="margin-bottom:8px;font-size:17px;text-transform:uppercase">
           <div id="qnames" style="margin-bottom:8px"></div>
@@ -1645,6 +1889,7 @@ body.nav-lt .nb.on svg{filter:drop-shadow(0 0 6px rgba(99,102,241,.35)) !importa
             <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="margin-right:7px"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
             GymLog Wrapped — Maand samenvatting
           </button>
+          <div id="yw-entry"></div>
           <div class="card">
             <div class="card-hdr">
               <div>
@@ -2558,8 +2803,8 @@ var LIB_DEFAULT = {
   'Core':      ['PLANK','CRUNCHES','LEG RAISES','RUSSIAN TWIST','AB WHEEL']
 };
 
-var APP_VERSION = '1.0.2';
-var APP_BUILD = '2026.12.06d';
+var APP_VERSION = '1.1.0';
+var APP_BUILD = '2026.12.09a';
 
 var sessions  = [];
 var library   = {};
@@ -3926,6 +4171,981 @@ function checkAutoMonthSummary(){
   setTimeout(function(){ openMonthSummary(year, month); }, 1500);
 }
 
+// ═══════════════════════════════════════════════════
+// YEAR WRAPPED — jaaroverzicht
+// Beschikbaar vanaf 1 december van het betreffende jaar en daarna altijd
+// terug te kijken. Alle cijfers worden live uit `sessions` berekend.
+// ═══════════════════════════════════════════════════
+var YW_MON  = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+var YW_MON3 = ['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
+var YW_MON1 = ['J','F','M','A','M','J','J','A','S','O','N','D'];
+var YW_DAY  = ['maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag','zondag'];
+var YW_DAY1 = ['M','D','W','D','V','Z','Z'];
+var YW_DAYQ = [
+  'Maandag is geen excuus. Bij jou is het het startschot.',
+  'Dinsdag: terwijl anderen nog opwarmen, ben jij al bezig.',
+  'Woensdag: halverwege de week, jij maakt er een piek van.',
+  'Donderdag: jouw vaste afspraak met het ijzer.',
+  'Vrijdag: anderen checken uit, jij checkt in.',
+  'Zaterdag: het weekend begint met zware platen.',
+  'Zondag: rustdag? Niet voor jou.'
+];
+var YW_LADDER = [
+  {kg:80,       one:'koelkast',          many:'koelkasten',            e:'🧊', note:'Een koelkast weegt ± 80 kg.'},
+  {kg:1300,     one:'auto',              many:'auto’s',           e:'🚗', note:'Een auto weegt ± 1,3 ton.'},
+  {kg:5000,     one:'olifant',           many:'olifanten',             e:'🐘', note:'Een olifant weegt ± 5 ton.'},
+  {kg:41000,    one:'lege Boeing 737',   many:'lege Boeing 737’s',e:'✈️', note:'Een lege Boeing 737 weegt ± 41 ton.'},
+  {kg:100000,   one:'blauwe vinvis',     many:'blauwe vinvissen',      e:'🐋', note:'Een blauwe vinvis weegt ± 100 ton.'},
+  {kg:10100000, one:'Eiffeltoren',       many:'Eiffeltorens',          e:'🗼', note:'De Eiffeltoren weegt ± 10.100 ton.'}
+];
+var YW = {on:false, year:null, W:null, slides:[], i:0, dir:1, down:null, lastFocus:null, lastKey:null};
+
+// ── kleine helpers ──────────────────────────────────
+function ywN(n, dec){
+  dec = dec || 0;
+  return Number(n || 0).toLocaleString('nl-NL', {minimumFractionDigits:dec, maximumFractionDigits:dec});
+}
+function ywPl(n, one, many){ return n === 1 ? one : many; }
+function ywTon(kg){
+  var t = kg / 1000;
+  if(t >= 100) return ywN(Math.round(t)) + ' ton';
+  if(t >= 1)   return ywN(t, 1) + ' ton';
+  return ywN(Math.round(kg)) + ' kg';
+}
+function ywDur(ms){
+  var m = Math.round(ms / 60000), h = Math.floor(m / 60);
+  return h > 0 ? h + 'u' + (m % 60 ? ' ' + (m % 60) + 'm' : '') : m + 'm';
+}
+function ywDate(d){ return d.getDate() + ' ' + YW_MON3[d.getMonth()]; }
+function ywReduced(){
+  try{ return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){ return false; }
+}
+// 'YYYY-MM-DD' veilig als lokale datum lezen (geen UTC-verschuiving)
+function ywParse(raw){
+  var m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(String(raw == null ? '' : raw));
+  var d = m ? new Date(+m[1], +m[2] - 1, +m[3], 12) : new Date(raw);
+  return isNaN(d.getTime()) ? null : d;
+}
+function ywDayNum(d){ return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000); }
+// weeknummer met maandag als eerste dag (1970-01-05 was een maandag = dagnummer 4)
+function ywWeekNum(d){ return Math.floor((ywDayNum(d) - 4) / 7); }
+
+// ── welke sessies tellen mee ────────────────────────
+// Een sessie telt als er minstens één set is ingevuld (zelfde definitie van
+// "set" als de maand-Wrapped) en de datum niet in de toekomst ligt.
+function ywInfo(s){
+  var d = ywParse(s && s.rawDate);
+  if(!d) return null;
+  var sets = 0, reps = 0, vol = 0;
+  ((s && s.exercises) || []).forEach(function(ex){
+    ((ex && ex.sets) || []).forEach(function(st){
+      if(!st || !(st.w || st.r)) return;
+      var r = Math.max(0, parseInt(st.r) || 0);
+      sets++; reps += r; vol += Math.max(0, w2f(st.w)) * r;
+    });
+  });
+  if(!sets) return null;
+  var end = new Date(); end.setHours(23, 59, 59, 999);
+  if(d > end) return null;
+  return {s:s, d:d, sets:sets, reps:reps, vol:vol};
+}
+// één doorloop over alle sessies: per jaar aantal sessies en volume (renderAll draait vaak, dus zuinig)
+function ywSummaries(){
+  var by = {};
+  (sessions || []).forEach(function(s){
+    var o = ywInfo(s);
+    if(!o) return;
+    var y = o.d.getFullYear(), b = by[y] || (by[y] = {n:0, vol:0});
+    b.n++; b.vol += o.vol;
+  });
+  return {by:by, years:Object.keys(by).map(Number).sort(function(a, b){ return b - a; })};
+}
+function ywYears(){ return ywSummaries().years; }
+// Wrapped van jaar Y opent op 1 december van Y
+function ywAvailable(y){ return new Date() >= new Date(y, 11, 1); }
+function ywSummary(year){ return ywSummaries().by[year] || {n:0, vol:0}; }
+
+// ── vergelijking voor het totale volume ─────────────
+function ywCompare(kg){
+  var pick = YW_LADDER[0];
+  for(var i = 0; i < YW_LADDER.length; i++){ if(kg >= YW_LADDER[i].kg) pick = YW_LADDER[i]; }
+  var n = kg / pick.kg;
+  var txt = n >= 10 ? ywN(Math.round(n)) : ywN(n, 1);
+  if(/,0$/.test(txt)) txt = txt.slice(0, -2);
+  var single = (txt === '1');
+  return {n:n, txt:txt, single:single, name:(single ? pick.one : pick.many), e:pick.e, note:pick.note};
+}
+
+// ── de statistiek-engine ────────────────────────────
+function computeYearWrapped(year){
+  var now = new Date();
+  var rows = [];
+  (sessions || []).forEach(function(s){
+    var o = ywInfo(s);
+    if(o && o.d.getFullYear() === year) rows.push(o);
+  });
+  rows.sort(function(a, b){ return a.d - b.d; });
+  var W = {year:year, hasData:rows.length > 0, sessCount:rows.length};
+  if(!rows.length) return W;
+
+  var catOf = {};
+  try{ catOf = e2cat() || {}; }catch(e){ catOf = {}; }   // a corrupt library must never block the Wrapped
+  var totalSets = 0, totalReps = 0, totalVol = 0;
+  var dayMap = {}, weekSet = {};
+  var months = []; for(var mi = 0; mi < 12; mi++) months.push({sess:0, sets:0, vol:0});
+  var wd = [0,0,0,0,0,0,0], wdVol = [0,0,0,0,0,0,0];
+  var nameCnt = {}, big = null, hours = [], durs = [];
+  var exAgg = {}, catAgg = {};
+  var feel = {EASY:0, GOOD:0, HARD:0};
+  var heavy = null, best1 = null, H1 = 0, H2 = 0;
+
+  rows.forEach(function(o){
+    var s = o.s, d = o.d, dn = ywDayNum(d), m = d.getMonth(), w = (d.getDay() + 6) % 7;
+    totalSets += o.sets; totalReps += o.reps; totalVol += o.vol;
+    var dm = dayMap[dn] || (dayMap[dn] = {sets:0, vol:0, d:d});
+    dm.sets += o.sets; dm.vol += o.vol;
+    weekSet[ywWeekNum(d)] = 1;
+    months[m].sess++; months[m].sets += o.sets; months[m].vol += o.vol;
+    wd[w]++; wdVol[w] += o.vol;
+    if(m < 6) H1++; else H2++;
+    var nm = String(s.name || '').trim().toUpperCase();
+    if(nm) nameCnt[nm] = (nameCnt[nm] || 0) + 1;
+    if(!big || o.vol > big.vol) big = {name:(nm || 'TRAINING'), vol:o.vol, d:d};
+    if(+s.startedAt > 0){ var sh = new Date(+s.startedAt); if(!isNaN(sh.getTime())) hours.push(sh.getHours()); }
+    var du = +s.duration;
+    if(du > 0 && du <= 12 * 3600000) durs.push({ms:du, nm:nm, d:d});
+
+    (s.exercises || []).forEach(function(ex){
+      if(!ex || !ex.name) return;
+      var key = String(ex.name).toUpperCase();
+      var cat = catOf[key] || 'Overig';
+      var A = exAgg[key] || (exAgg[key] = {name:key, sets:0, reps:0, vol:0, sess:0, cat:cat, rated:0, hard:0, orms:[]});
+      var seen = false, bestOrm = 0;
+      (ex.sets || []).forEach(function(st){
+        if(!st || !(st.w || st.r)) return;
+        var wf = Math.max(0, w2f(st.w)), r = Math.max(0, parseInt(st.r) || 0);
+        A.sets++; A.reps += r; A.vol += wf * r; seen = true;
+        var C = catAgg[cat] || (catAgg[cat] = {name:cat, sets:0, vol:0});
+        C.sets++; C.vol += wf * r;
+        if(feel[st.feel] !== undefined){ feel[st.feel]++; A.rated++; if(st.feel === 'HARD') A.hard++; }
+        if(wf > 0 && r > 0 && !isBodyweight(key)){
+          var oo = orm(st.w, st.r);
+          if(oo > bestOrm) bestOrm = oo;
+          if(!heavy || wf > heavy.w || (wf === heavy.w && r > heavy.r)) heavy = {name:key, w:wf, r:r, d:d};
+          if(oo > 0 && (!best1 || oo > best1.orm)) best1 = {name:key, orm:oo, w:wf, r:r, d:d};
+        }
+      });
+      if(seen){ A.sess++; if(bestOrm > 0) A.orms.push(bestOrm); }
+    });
+  });
+
+  W.totalSets = totalSets; W.totalReps = totalReps; W.totalVol = totalVol;
+  W.firstDate = rows[0].d; W.lastDate = rows[rows.length - 1].d;
+  W.big = big; W.heavy = heavy; W.best1 = best1; W.H1 = H1; W.H2 = H2;
+  W.dayMap = dayMap; W.months = months; W.wd = wd;
+  W.avgSessVol = totalVol / rows.length;
+  W.avgSessSets = totalSets / rows.length;
+
+  // dagen, weken, reeksen
+  var dns = Object.keys(dayMap).map(Number).sort(function(a, b){ return a - b; });
+  W.activeDays = dns.length;
+  var wk = Object.keys(weekSet).map(Number).sort(function(a, b){ return a - b; });
+  W.activeWeeks = wk.length;
+  var run = 1, longest = 1;
+  for(var i = 1; i < wk.length; i++){
+    run = (wk[i] === wk[i - 1] + 1) ? run + 1 : 1;
+    if(run > longest) longest = run;
+  }
+  W.longestStreak = longest;
+  var endRef = (year === now.getFullYear()) ? now : new Date(year, 11, 31, 12);
+  W.weekSpan = Math.max(wk.length, ywWeekNum(endRef) - wk[0] + 1);
+  var gap = null;
+  for(var j = 1; j < dns.length; j++){
+    var g = dns[j] - dns[j - 1] - 1;
+    if(g > 0 && (!gap || g > gap.days)) gap = {days:g, from:dayMap[dns[j - 1]].d, to:dayMap[dns[j]].d};
+  }
+  W.gap = (dns.length >= 4 && gap && gap.days >= 5) ? gap : null;
+  W.daysLeft = (year === now.getFullYear()) ? Math.max(0, Math.ceil((new Date(year + 1, 0, 1) - now) / 86400000)) : 0;
+
+  // vaste prik = meest gelogde sessienaam
+  var topName = null;
+  Object.keys(nameCnt).forEach(function(k){
+    if(!topName || nameCnt[k] > topName.n) topName = {name:k, n:nameCnt[k]};
+  });
+  W.topName = (topName && topName.n >= 2) ? topName : null;
+
+  // beste / rustigste maand
+  var bm = 0;
+  for(var b = 1; b < 12; b++){
+    if(months[b].sess > months[bm].sess || (months[b].sess === months[bm].sess && months[b].vol > months[bm].vol)) bm = b;
+  }
+  W.bestMonth = {m:bm, sess:months[bm].sess, vol:months[bm].vol, sets:months[bm].sets};
+  W.monthsActive = months.filter(function(x){ return x.sess > 0; }).length;
+  var qs = rows[0].d.getMonth(), qe = (year === now.getFullYear()) ? now.getMonth() : 11;
+  W.quietMonth = null;
+  if(qe - qs >= 2){
+    var qm = qs;
+    for(var q = qs; q <= qe; q++){ if(months[q].sess < months[qm].sess) qm = q; }
+    if(qm !== bm && months[qm].sess < months[bm].sess) W.quietMonth = {m:qm, sess:months[qm].sess};
+  }
+
+  // vaste dag
+  var fd = 0;
+  for(var k = 1; k < 7; k++){ if(wd[k] > wd[fd] || (wd[k] === wd[fd] && wdVol[k] > wdVol[fd])) fd = k; }
+  W.favDay = {idx:fd, n:wd[fd], share:wd[fd] / rows.length};
+
+  // starttijden (alleen sessies met een timer)
+  W.hourN = hours.length; W.favHour = null; W.early = 0; W.late = 0;
+  if(hours.length >= 5){
+    var hc = {}; hours.forEach(function(h){ hc[h] = (hc[h] || 0) + 1; });
+    var fh = null; Object.keys(hc).forEach(function(h){ if(fh === null || hc[h] > hc[fh]) fh = h; });
+    W.favHour = +fh;
+    W.early = hours.filter(function(h){ return h < 9; }).length / hours.length;
+    W.late  = hours.filter(function(h){ return h >= 20; }).length / hours.length;
+  }
+
+  // tijd
+  W.durN = durs.length; W.durTotal = 0; W.durLongest = null;
+  durs.forEach(function(x){ W.durTotal += x.ms; if(!W.durLongest || x.ms > W.durLongest.ms) W.durLongest = x; });
+
+  // oefeningen
+  var exList = Object.keys(exAgg).map(function(k){ return exAgg[k]; })
+    .sort(function(a, b){ return (b.sets - a.sets) || (b.vol - a.vol); });
+  W.exList = exList;
+  W.exCount = exList.length;
+  var prog = null;
+  exList.forEach(function(A){
+    var a = A.orms;
+    if(a.length < 3) return;
+    var first = a[0], top = Math.max.apply(null, a);
+    if(first <= 0 || top - first < 2) return;
+    var pct = (top - first) / first;
+    if(!prog || pct > prog.pct) prog = {name:A.name, from:first, to:top, pct:pct, n:a.length};
+  });
+  W.prog = prog;
+
+  // spiergroepen
+  var catList = Object.keys(catAgg).map(function(k){ return catAgg[k]; }).sort(function(a, b){ return b.sets - a.sets; });
+  catList.forEach(function(c){ c.pct = c.sets / totalSets; });
+  W.catList = catList;
+  W.catReal = catList.filter(function(c){ return c.name !== 'Overig'; });
+  W.favCat = W.catReal[0] || null;
+  W.neglect = null;
+  var libCats = Object.keys(library || {}).filter(function(c){ return (library[c] || []).length > 0; });
+  if(libCats.length >= 3 && W.favCat){
+    var low = null;
+    libCats.forEach(function(c){
+      var st = catAgg[c] ? catAgg[c].sets : 0;
+      if(!low || st < low.sets) low = {name:c, sets:st};
+    });
+    if(low && low.name !== W.favCat.name && low.sets / totalSets < 0.10){
+      W.neglect = {name:low.name, sets:low.sets, pct:low.sets / totalSets};
+    }
+  }
+
+  // gevoel
+  W.feel = feel;
+  W.feelTotal = feel.EASY + feel.GOOD + feel.HARD;
+  var tough = null;
+  exList.forEach(function(A){
+    if(A.rated < 10) return;
+    var sh = A.hard / A.rated;
+    if(sh >= 0.25 && (!tough || sh > tough.pct)) tough = {name:A.name, pct:sh, n:A.rated};
+  });
+  W.tough = tough;
+
+  // PR's. De detectie zelf komt van detectPRsInMonth (zelfde regels voor "beter dan eerder"),
+  // maar het jaaroverzicht telt strenger dan de maandoverzichten, anders loopt het totaal op tot
+  // een onzinnig getal: (1) de eerste keer dat je een oefening logt is geen record (er is niets
+  // om te verbeteren) en (2) meerdere verbeteringen binnen één training tellen als één PR.
+  // Eén PR = één oefening op één trainingsdag waarop je beste gewicht of geschatte 1RM verbeterde.
+  var firstSeen = {};
+  (sessions || []).forEach(function(s){
+    var rd = String((s && s.rawDate) || '');
+    if(!rd) return;
+    ((s && s.exercises) || []).forEach(function(ex){
+      if(!ex || !ex.name) return;
+      var has = (ex.sets || []).some(function(st){ return st && w2f(st.w) > 0 && (parseInt(st.r) || 0) > 0; });
+      if(!has) return;
+      var k = String(ex.name).toUpperCase();
+      if(!firstSeen[k] || rd < firstSeen[k]) firstSeen[k] = rd;
+    });
+  });
+  var prSeen = {}, prList = [], prEvents = 0;
+  for(var pm = 0; pm < 12; pm++){
+    detectPRsInMonth(year, pm).forEach(function(p){
+      prEvents++;
+      var k = String(p.ex).toUpperCase();
+      if(!(firstSeen[k] && String(p.date) > firstSeen[k])) return;
+      var key = k + '|' + p.date;
+      if(prSeen[key]) return;
+      prSeen[key] = 1;
+      prList.push({ex:k, date:p.date, type:p.type, val:p.val, prev:p.prev});
+    });
+  }
+  W.prs = prList;
+  W.prCount = prList.length;
+  W.prEvents = prEvents;
+  var pd = {}; prList.forEach(function(p){ pd[p.date] = 1; });
+  W.prDays = Object.keys(pd).length;
+
+  // vorig jaar (alleen als daar genoeg data staat)
+  var pv = ywSummary(year - 1);
+  W.prev = pv.n >= 3 ? pv : null;
+
+  W.persona = ywPersona(W);
+  return W;
+}
+
+// ── persona ─────────────────────────────────────────
+function ywCatFlavor(cat){
+  var c = String(cat).toLowerCase();
+  if(/borst|chest|pec/.test(c))                 return {e:'🦍', t:'De Borstkas-Baas'};
+  if(/rug|back|lats/.test(c))                   return {e:'🦅', t:'De Rugkampioen'};
+  if(/been|leg|quad|hamstring/.test(c))         return {e:'🦵', t:'De Beenfanaat'};
+  if(/schouder|shoulder|delt/.test(c))          return {e:'🏔️', t:'De Schouderbaas'};
+  if(/tricep/.test(c))                          return {e:'🔱', t:'De Triceps-Tiran'};
+  if(/bicep|arm/.test(c))                       return {e:'💪', t:'De Armenkoning'};
+  if(/core|abs|buik/.test(c))                   return {e:'🧱', t:'De Corekoning'};
+  return {e:'🎯', t:'De ' + String(cat) + '-Specialist'};
+}
+function ywPersona(W){
+  var n = W.sessCount, C = [];
+  function add(score, e, t, text){ if(score >= 1) C.push({score:score, e:e, t:t, text:text}); }
+  if(n < 8){
+    return {e:'🌱', t:'De Starter', text:'Je legde dit jaar de basis: ' + n + ' ' + ywPl(n, 'sessie', 'sessies') + ' gelogd. Volgend jaar bouw je daarop voort.'};
+  }
+  if(W.weekSpan >= 8){
+    add((W.activeWeeks / W.weekSpan) / 0.75, '⏰', 'De Klok',
+      'Je trainde in ' + W.activeWeeks + ' van de ' + W.weekSpan + ' weken. Regelmaat is jouw superkracht.');
+  }
+  if(n >= 10){
+    var wk = (W.wd[5] + W.wd[6]) / n;
+    add(wk / 0.5, '⚔️', 'De Weekendkrijger', Math.round(wk * 100) + '% van je sessies viel in het weekend.');
+    var fd = W.favDay;
+    add(fd.share / 0.35, '📆', 'De ' + YW_DAY[fd.idx].charAt(0).toUpperCase() + YW_DAY[fd.idx].slice(1) + '-Specialist',
+      Math.round(fd.share * 100) + '% van je sessies viel op een ' + YW_DAY[fd.idx] + '.');
+  }
+  if(W.hourN >= 6){
+    add(W.early / 0.6, '🐦', 'De Vroege Vogel', Math.round(W.early * 100) + '% van je sessies startte vóór 09:00.');
+    add(W.late / 0.6, '🦉', 'De Nachtraaf', Math.round(W.late * 100) + '% van je sessies startte na 20:00.');
+  }
+  var top = W.catReal[0], second = W.catReal[1];
+  if(top && top.pct >= 0.33 && (!second || top.pct >= second.pct * 1.4)){
+    var f = ywCatFlavor(top.name);
+    add(top.pct / 0.33, f.e, f.t, Math.round(top.pct * 100) + '% van al je sets ging naar ' + top.name.toLowerCase() + '.');
+  }
+  var spread = W.catReal.filter(function(c){ return c.pct >= 0.10; }).length;
+  if(top && spread >= 4 && top.pct <= 0.30){
+    add(spread / 4, '🤹', 'De Alleskunner', 'Je verdeelde je werk over ' + spread + ' spiergroepen. Geen enkele bleef achter.');
+  }
+  if(n >= 10 && W.prCount >= 5 && W.activeDays > 0){
+    add((W.prDays / W.activeDays) / 0.4, '🎯', 'De PR-Jager',
+      'Op ' + W.prDays + ' van je ' + W.activeDays + ' trainingsdagen verbeterde je een record.');
+  }
+  if(W.feelTotal >= 50){
+    var hard = W.feel.HARD / W.feelTotal;
+    add(hard / 0.25, '😤', 'De Doorbijter', Math.round(hard * 100) + '% van je sets voelde zwaar. Je deed ze toch.');
+  }
+  if(W.H2 >= 10 && W.H2 >= W.H1 * 1.6){
+    add((W.H2 / Math.max(1, W.H1)) / 1.6, '🔥', 'De Comeback Kid',
+      'Tweede jaarhelft: ' + W.H2 + ' sessies tegenover ' + W.H1 + ' in de eerste.');
+  }
+  var best = null;
+  C.forEach(function(c){ if(!best || c.score > best.score) best = c; });
+  if(best) return {e:best.e, t:best.t, text:best.text};
+  return {e:'💪', t:'De Doorzetter',
+    text:n + ' sessies, ' + ywN(W.totalSets) + ' sets, ' + ywTon(W.totalVol) + '. Je bleef komen.'};
+}
+
+// ── bouwstenen voor de slides ───────────────────────
+function ywEl(cls, i, inner){
+  return '<div class="' + cls + ' yw-rise" style="--i:' + i + '">' + inner + '</div>';
+}
+function ywBig(n, dec, fit, i){
+  return '<div class="yw-bigw yw-rise" style="--i:' + i + '"><div class="yw-big D" data-count="' + n + '" data-dec="' + (dec || 0)
+    + '" data-fit="' + fit + '">' + ywN(n, dec || 0) + '</div></div>';
+}
+function ywCh(arr, i){
+  arr = arr.filter(Boolean);
+  if(!arr.length) return '';
+  return '<div class="yw-chips yw-rise" style="--i:' + i + '">'
+    + arr.map(function(c){ return '<span class="yw-chip">' + c + '</span>'; }).join('') + '</div>';
+}
+function ywWm(e){ return '<div class="yw-wm" aria-hidden="true">' + e + '</div>'; }
+function ywConf(n){
+  var cols = ['#fbbf24','#f472b6','#60a5fa','#34d399','#a78bfa','#fb923c'], h = '';
+  for(var i = 0; i < n; i++){
+    var sz = 6 + Math.floor(Math.random() * 6);
+    h += '<span style="left:' + (Math.random() * 100).toFixed(1) + '%;width:' + sz + 'px;height:' + Math.round(sz * 1.6)
+      + 'px;background:' + cols[i % cols.length] + ';animation-delay:' + (Math.random() * 0.9).toFixed(2)
+      + 's;animation-duration:' + (2.4 + Math.random() * 1.8).toFixed(2) + 's;--dx:' + Math.round(Math.random() * 120 - 60) + 'px"></span>';
+  }
+  return '<div class="yw-conf" aria-hidden="true">' + h + '</div>';
+}
+function ywCols(vals, labels, hiIdx, maxH){
+  var mx = Math.max.apply(null, vals) || 1;
+  return '<div class="yw-cols yw-rise" style="--i:3">' + vals.map(function(v, k){
+    var h = v > 0 ? Math.max(6, Math.round(v / mx * maxH)) : 3;
+    return '<div class="yw-col' + (k === hiIdx ? ' hi' : '') + '"><div class="bar"><i style="height:' + h + 'px;--i:' + k + '"></i></div><span>' + labels[k] + '</span></div>';
+  }).join('') + '</div>';
+}
+function ywHeat(W){
+  var y = W.year, jan1 = new Date(y, 0, 1, 12), dec31 = new Date(y, 11, 31, 12);
+  var jan1Dn = ywDayNum(jan1), endDn = ywDayNum(dec31);
+  var startDn = jan1Dn - ((jan1.getDay() + 6) % 7);
+  var cols = Math.ceil((endDn - startDn + 1) / 7), today = ywDayNum(new Date());
+  var vals = Object.keys(W.dayMap).map(function(k){ return W.dayMap[k].sets; }).sort(function(a, b){ return a - b; });
+  var q1 = vals[Math.floor(vals.length * 0.33)] || 1, q2 = vals[Math.floor(vals.length * 0.66)] || q1;
+  var cells = '';
+  for(var c = 0; c < cols; c++){
+    for(var r = 0; r < 7; r++){
+      var dn = startDn + c * 7 + r;
+      if(dn < jan1Dn || dn > endDn){ cells += '<i class="x"></i>'; continue; }
+      var dm = W.dayMap[dn];
+      var lv = !dm ? 0 : dm.sets > q2 ? 3 : dm.sets > q1 ? 2 : 1;
+      cells += '<i class="l' + lv + (dn > today ? ' f' : '') + '"></i>';
+    }
+  }
+  var labels = '';
+  for(var m = 0; m < 12; m++){
+    var col = Math.floor((ywDayNum(new Date(y, m, 1, 12)) - startDn) / 7);
+    labels += '<span style="left:' + (col / cols * 100).toFixed(2) + '%">' + YW_MON1[m] + '</span>';
+  }
+  return '<div class="yw-heatw yw-rise" style="--i:4" role="img" aria-label="Jaaroverzicht van je trainingsdagen">'
+    + '<div class="yw-heatm">' + labels + '</div>'
+    + '<div class="yw-heat" style="grid-template-columns:repeat(' + cols + ',1fr)">' + cells + '</div></div>';
+}
+
+// ── de slides ───────────────────────────────────────
+function ywSlIntro(W){
+  var fl = ['🏋️','🔥','💪','🏆','⚡','🥇','💥'].map(function(e, k){
+    return '<span class="yw-fl" style="left:' + (3 + k * 14) + '%;animation-delay:-' + (k * 2.1).toFixed(1)
+      + 's;animation-duration:' + (12 + (k % 3) * 3) + 's">' + e + '</span>';
+  }).join('');
+  return '<div class="yw-floats" aria-hidden="true">' + fl + '</div><div class="yw-body">'
+    + ywEl('yw-kick', 0, 'GymLog Wrapped')
+    + '<div class="yw-year D yw-rise" style="--i:1" data-fit="200">' + W.year + '</div>'
+    + ywEl('yw-hero', 2, 'Jouw jaar<br>in ijzer.')
+    + (user.name ? ywEl('yw-pill', 3, esc(user.name)) : '')
+    + ywEl('yw-tap', 5, 'Tik om te beginnen <span>&rarr;</span>')
+    + '</div>';
+}
+
+function ywVolPart(v, sep){ return v >= 1 ? sep + ywTon(v) : ''; }
+
+function ywSlSess(W){
+  var per = W.activeWeeks ? W.sessCount / W.activeWeeks : 0;
+  var q = per >= 4 ? 'Bijna dagelijks. Rust is ook een spier.'
+        : per >= 3 ? 'Drie keer per week: de gouden regel.'
+        : per >= 2 ? 'Twee keer per week: een stevige basis.'
+        : 'Elke sessie telt. Volgend jaar bouwen we hierop verder.';
+  var chips = [];
+  if(W.topName) chips.push('📌 Vaste prik: <b>' + esc(W.topName.name) + '</b> · ' + W.topName.n + '×');
+  if(W.prev){
+    var dd = W.sessCount - W.prev.n;
+    chips.push((dd >= 0 ? '▲ +' + dd : '▼ −' + Math.abs(dd)) + ' t.o.v. ' + (W.year - 1));
+  }
+  return ywWm('🏋️') + '<div class="yw-body">'
+    + ywEl('yw-kick', 0, 'Dit jaar trainde je')
+    + ywBig(W.sessCount, 0, 170, 1)
+    + ywEl('yw-unit', 2, 'keer in de gym')
+    + ywEl('yw-line', 3, W.activeWeeks > 1
+        ? 'Op <b>' + W.activeDays + '</b> verschillende ' + ywPl(W.activeDays, 'dag', 'dagen') + ', verdeeld over <b>' + W.activeWeeks + '</b> weken. In weken dat je trainde: gemiddeld <b>' + ywN(per, 1) + '×</b>.'
+        : 'Op <b>' + W.activeDays + '</b> ' + ywPl(W.activeDays, 'dag', 'dagen') + ' in <b>1</b> week.')
+    + ywEl('yw-pill', 4, q)
+    + ywCh(chips, 5)
+    + '</div>';
+}
+
+function ywSlVol(W){
+  var c = W.totalVol >= YW_LADDER[0].kg ? ywCompare(W.totalVol) : null, chips = [];
+  if(W.big) chips.push('🏆 Zwaarste training: <b>' + esc(W.big.name) + '</b><br>' + ywTon(W.big.vol) + ' · ' + ywDate(W.big.d));
+  if(W.prev && W.prev.vol > 0){
+    var pc = Math.round((W.totalVol - W.prev.vol) / W.prev.vol * 100);
+    chips.push((pc >= 0 ? '▲ +' + pc : '▼ −' + Math.abs(pc)) + '% t.o.v. ' + (W.year - 1));
+  }
+  return ywWm('🔥') + '<div class="yw-body">'
+    + ywEl('yw-kick', 0, 'Je verplaatste')
+    + ywBig(W.totalVol, 0, 150, 1)
+    + ywEl('yw-unit', 2, 'kg aan ijzer')
+    + (c ? '<div class="yw-cmp yw-rise" style="--i:3"><div class="yw-cmp-e" aria-hidden="true">' + c.e + '</div><div class="yw-cmp-t">'
+        + (c.single ? 'Dat is' : 'Dat zijn') + ' <b>' + c.txt + ' ' + c.name + '</b></div></div>' : '')
+    + (c ? ywEl('yw-note', 4, c.note) : '')
+    + ywCh(chips, 5)
+    + '</div>';
+}
+
+function ywSlSets(W){
+  var chips = [];
+  if(W.durN >= 3){
+    var hrs = W.durTotal / 3600000;
+    var cmp = hrs >= 24 ? ywN(hrs / 24, 1) + ' etmaal non-stop' : ywN(hrs / 2, 1) + ' films van 2 uur';
+    chips.push('⏱ <b>' + ywDur(W.durTotal) + '</b> in de gym (' + cmp + ')');
+    if(W.durLongest) chips.push('🐢 Langste sessie: <b>' + ywDur(W.durLongest.ms) + '</b>' + (W.durLongest.nm ? ' · ' + esc(W.durLongest.nm) : ''));
+  }
+  return ywWm('💥') + '<div class="yw-body">'
+    + ywEl('yw-kick', 0, 'Je deed')
+    + ywBig(W.totalSets, 0, 150, 1)
+    + ywEl('yw-unit', 2, ywPl(W.totalSets, 'set', 'sets'))
+    + ywEl('yw-line', 3, 'Samen goed voor <b>' + ywN(W.totalReps) + '</b> herhalingen. Gemiddeld <b>' + ywN(W.avgSessSets, 0) + '</b> sets per sessie.')
+    + ywCh(chips, 4)
+    + '</div>';
+}
+
+function ywSlEx(W){
+  var top = W.exList[0], rest = W.exList.slice(1, 5), mx = top.sets, len = top.name.length;
+  var fs = len <= 12 ? 78 : len <= 20 ? 62 : 50;
+  var rows = rest.map(function(a, k){
+    return '<div class="yw-row yw-rise" style="--i:' + (k + 4) + '"><div class="n D">' + (k + 2) + '</div><div class="t"><div class="nm">'
+      + esc(a.name) + '</div><div class="yw-track"><i style="width:' + Math.round(a.sets / mx * 100) + '%;--i:' + k + '"></i></div></div><div class="v">'
+      + a.sets + ' ' + ywPl(a.sets, 'set', 'sets') + '</div></div>';
+  }).join('');
+  return ywWm('🥇') + '<div class="yw-body">'
+    + ywEl('yw-kick', 0, 'Jouw nummer 1')
+    + '<div class="yw-name D yw-rise" style="--i:1;font-size:' + fs + 'px">' + esc(top.name) + '</div>'
+    + ywEl('yw-line', 2, '<b>' + top.sets + '</b> ' + ywPl(top.sets, 'set', 'sets') + ' in <b>' + top.sess + '</b> ' + ywPl(top.sess, 'training', 'trainingen') + (top.vol >= 1 ? ' · ' + ywTon(top.vol) + ' verplaatst' : ''))
+    + (rows ? '<div class="yw-rows">' + rows + '</div>' : '')
+    + '</div>';
+}
+
+function ywSlMus(W){
+  var fav = W.favCat, list = W.catReal.slice(0, 5), mx = list[0].sets, len = fav.name.length;
+  var fs = len <= 10 ? 78 : len <= 16 ? 62 : 50;
+  var rows = list.map(function(c, k){
+    return '<div class="yw-row nr yw-rise" style="--i:' + (k + 3) + '"><div class="t"><div class="nm">' + esc(c.name)
+      + '</div><div class="yw-track"><i style="width:' + Math.round(c.sets / mx * 100) + '%;--i:' + k + '"></i></div></div><div class="v">'
+      + Math.round(c.pct * 100) + '%</div></div>';
+  }).join('');
+  var warn = '';
+  if(W.neglect){
+    var np = Math.round(W.neglect.pct * 100);
+    warn = ywEl('yw-pill', 8, '👀 Aandachtspunt: <b>' + esc(W.neglect.name) + '</b> '
+      + (W.neglect.sets === 0 ? 'kreeg geen enkele set.' : 'kreeg maar ' + (np < 1 ? 'minder dan 1' : np) + '% van je sets.'));
+  }
+  return ywWm('💪') + '<div class="yw-body">'
+    + ywEl('yw-kick', 0, 'Je liefste spiergroep')
+    + '<div class="yw-name D yw-rise" style="--i:1;font-size:' + fs + 'px">' + esc(fav.name) + '</div>'
+    + ywEl('yw-line', 2, '<b>' + Math.round(fav.pct * 100) + '%</b> van al je sets ging hierheen.')
+    + '<div class="yw-rows">' + rows + '</div>'
+    + warn
+    + '</div>';
+}
+
+function ywSlPR(W){
+  var hl = [];
+  if(W.heavy) hl.push(['🏋️', 'Zwaarste set', W.heavy.name, ywN(W.heavy.w, W.heavy.w % 1 ? 1 : 0) + ' kg × ' + W.heavy.r + ' · ' + ywDate(W.heavy.d)]);
+  if(W.best1) hl.push(['⭐', 'Hoogste geschatte 1RM', W.best1.name, ywN(W.best1.orm) + ' kg · ' + ywDate(W.best1.d)]);
+  if(W.prog)  hl.push(['🚀', 'Grootste sprong', W.prog.name, '+' + Math.round(W.prog.pct * 100) + '% · ' + ywN(W.prog.from) + ' → ' + ywN(W.prog.to) + ' kg geschat 1RM']);
+  var cards = hl.map(function(h, k){
+    return '<div class="yw-hl yw-rise" style="--i:' + (k + 3) + '"><div class="e" aria-hidden="true">' + h[0] + '</div><div class="t"><small>' + h[1]
+      + '</small><b>' + esc(h[2]) + '</b><span>' + h[3] + '</span></div></div>';
+  }).join('');
+  var head = W.prCount > 0
+    ? ywEl('yw-kick', 0, 'Records') + ywBig(W.prCount, 0, 150, 1) + ywEl('yw-unit', 2, ywPl(W.prCount, 'PR', 'PR’s') + ' gevestigd')
+    : ywEl('yw-kick', 0, 'Records') + ywEl('yw-hero', 1, 'Jouw zwaarste<br>momenten') ;
+  return (W.prCount > 0 ? ywConf(26) : '') + ywWm('🏆') + '<div class="yw-body">'
+    + head
+    + '<div class="yw-hls">' + cards + '</div>'
+    + (W.prCount > 0 ? ywEl('yw-note', 7, 'Een PR = een oefening waarin je in één training je beste gewicht of geschatte 1RM verbeterde. De eerste keer loggen telt niet mee.') : '')
+    + '</div>';
+}
+
+function ywSlMonth(W){
+  var bm = W.bestMonth, chips = [];
+  if(W.quietMonth){
+    chips.push('🌙 Rustigste maand: <b>' + YW_MON[W.quietMonth.m] + '</b> ('
+      + (W.quietMonth.sess === 0 ? 'geen sessies' : W.quietMonth.sess + ' ' + ywPl(W.quietMonth.sess, 'sessie', 'sessies')) + ')');
+  }
+  return ywWm('📈') + '<div class="yw-body">'
+    + ywEl('yw-kick', 0, 'Jouw topmaand')
+    + '<div class="yw-name D yw-rise" style="--i:1;font-size:96px" data-fit="96">' + YW_MON[bm.m].toUpperCase() + '</div>'
+    + ywEl('yw-line', 2, '<b>' + bm.sess + '</b> ' + ywPl(bm.sess, 'sessie', 'sessies') + (bm.vol >= 1 ? ' · <b>' + ywTon(bm.vol) + '</b>' : '') + ' · <b>' + ywN(bm.sets) + '</b> ' + ywPl(bm.sets, 'set', 'sets'))
+    + ywCols(W.months.map(function(m){ return m.sess; }), YW_MON1, bm.m, 120)
+    + ywCh(chips, 5)
+    + '</div>';
+}
+
+function ywSlDay(W){
+  var fd = W.favDay, chips = [];
+  if(W.favHour !== null) chips.push('🕐 Je start meestal rond <b>' + String(W.favHour).padStart(2, '0') + ':00</b>');
+  return ywWm('🗓️') + '<div class="yw-body">'
+    + ywEl('yw-kick', 0, 'Jouw vaste dag')
+    + '<div class="yw-name D yw-rise" style="--i:1;font-size:84px" data-fit="84">' + YW_DAY[fd.idx].toUpperCase() + '</div>'
+    + ywEl('yw-line', 2, '<b>' + fd.n + '</b> ' + ywPl(fd.n, 'sessie', 'sessies') + ' · <b>' + Math.round(fd.share * 100) + '%</b> van al je trainingen')
+    + ywCols(W.wd, YW_DAY1, fd.idx, 120)
+    + ywEl('yw-pill', 5, YW_DAYQ[fd.idx])
+    + ywCh(chips, 6)
+    + '</div>';
+}
+
+function ywSlCons(W){
+  var useStreak = W.longestStreak >= 2, chips = [];
+  if(W.gap){
+    chips.push('😴 Langste pauze: <b>' + W.gap.days + ' dagen</b> niet getraind (' + ywDate(W.gap.from) + ' – ' + ywDate(W.gap.to) + ')');
+  }
+  return ywWm('🔥') + '<div class="yw-body">'
+    + ywEl('yw-kick', 0, useStreak ? 'Je langste reeks' : 'Actieve weken')
+    + ywBig(useStreak ? W.longestStreak : W.activeWeeks, 0, 150, 1)
+    + ywEl('yw-unit', 2, useStreak ? ywPl(W.longestStreak, 'week', 'weken') + ' op rij' : ywPl(W.activeWeeks, 'week', 'weken') + ' getraind')
+    + ywEl('yw-line', 3, 'In <b>' + W.activeWeeks + '</b> van de <b>' + W.weekSpan + '</b> weken sinds je eerste training (' + ywDate(W.firstDate) + ') stond je in de gym.')
+    + ywHeat(W)
+    + ywCh(chips, 5)
+    + '</div>';
+}
+
+function ywSlFeel(W){
+  var f = W.feel, t = W.feelTotal;
+  var items = [['😎', 'Makkelijk', f.EASY, 'EASY'], ['💪', 'Goed', f.GOOD, 'GOOD'], ['😤', 'Zwaar', f.HARD, 'HARD']];
+  var dom = items.slice().sort(function(a, b){ return b[2] - a[2]; })[0][3];
+  var quip = dom === 'EASY' ? 'Veel makkelijke sets. Misschien tijd voor zwaardere platen?'
+           : dom === 'HARD' ? 'Je zoekt de grens op. Vergeet het herstel niet.'
+           : 'Precies in de zone: zwaar genoeg om te groeien.';
+  var cols = items.map(function(it, k){
+    return '<div class="yw-fc yw-rise" style="--i:' + (k + 2) + '"><div class="e" aria-hidden="true">' + it[0] + '</div>'
+      + '<div class="p D" data-count="' + Math.round(it[2] / t * 100) + '" data-dec="0" data-suf="%">' + Math.round(it[2] / t * 100) + '%</div>'
+      + '<div class="l">' + it[1] + '</div><div class="c">' + ywN(it[2]) + ' sets</div></div>';
+  }).join('');
+  var chips = [];
+  if(W.tough) chips.push('🥵 Zwaarste voor jou: <b>' + esc(W.tough.name) + '</b> · ' + Math.round(W.tough.pct * 100) + '% van die sets voelde zwaar');
+  return ywWm('😎') + '<div class="yw-body">'
+    + ywEl('yw-kick', 0, 'Hoe voelde het?')
+    + ywEl('yw-hero', 1, 'Je beoordeelde<br><b>' + ywN(t) + '</b> sets.')
+    + '<div class="yw-fcs">' + cols + '</div>'
+    + ywEl('yw-pill', 5, quip)
+    + ywCh(chips, 6)
+    + '</div>';
+}
+
+function ywSlPersona(W){
+  var p = W.persona, len = p.t.length, fs = len <= 14 ? 64 : len <= 20 ? 52 : 42;
+  return ywConf(30) + '<div class="yw-body yw-center">'
+    + ywEl('yw-kick', 0, 'Jouw trainingstype')
+    + '<div class="yw-emoji yw-pop" style="--i:1" aria-hidden="true">' + p.e + '</div>'
+    + '<div class="yw-name D yw-rise" style="--i:2;font-size:' + fs + 'px">' + esc(p.t) + '</div>'
+    + ywEl('yw-line', 3, esc(p.text))
+    + '</div>';
+}
+
+// ── de afsluitende kaart (ook gebruikt voor de afbeelding) ──
+function ywCardHTML(W){
+  var hasVol = W.totalVol >= 1;
+  var t4 = W.prCount > 0 ? [ywPl(W.prCount, 'PR', 'PR’s'), ywN(W.prCount)]
+         : hasVol ? ['Herhalingen', ywN(W.totalReps)]
+         : ['Actieve weken', ywN(W.activeWeeks)];
+  var vol = ywTon(W.totalVol).split(' ');
+  var t2 = hasVol ? '<div class="v D">' + vol[0] + '<small>' + vol[1] + '</small></div><div class="l">Verplaatst</div>'
+                  : '<div class="v D">' + ywN(W.totalReps) + '</div><div class="l">Herhalingen</div>';
+  var top3 = W.exList.slice(0, 3).map(function(a, k){
+    return '<div class="cr"><span class="n D">' + (k + 1) + '</span><span class="t">' + esc(a.name) + '</span><span class="v">' + a.sets + '</span></div>';
+  }).join('');
+  var facts = ['<span>📅 Topmaand: <b>' + YW_MON[W.bestMonth.m] + '</b></span>'];
+  if(W.longestStreak >= 2) facts.push('<span>🔥 <b>' + W.longestStreak + '</b> weken op rij</span>');
+  return '<div class="yw-card">'
+    + '<div class="k">GymLog Wrapped</div>'
+    + '<div class="y D">' + W.year + '</div>'
+    + (user.name ? '<div class="nm">' + esc(user.name) + '</div>' : '<div class="nm">&nbsp;</div>')
+    + '<div class="tiles">'
+    +   '<div class="tl"><div class="v D">' + W.sessCount + '</div><div class="l">' + ywPl(W.sessCount, 'Sessie', 'Sessies') + '</div></div>'
+    +   '<div class="tl">' + t2 + '</div>'
+    +   '<div class="tl"><div class="v D">' + ywN(W.totalSets) + '</div><div class="l">' + ywPl(W.totalSets, 'Set', 'Sets') + '</div></div>'
+    +   '<div class="tl"><div class="v D">' + t4[1] + '</div><div class="l">' + t4[0] + '</div></div>'
+    + '</div>'
+    + '<div class="sec">Top oefeningen</div>' + top3
+    + '<div class="pers"><span class="e">' + W.persona.e + '</span><span class="t D">' + esc(W.persona.t) + '</span></div>'
+    + '<div class="facts">' + facts.join('<span class="dot"></span>') + '</div>'
+    + '<div class="ft">GYMLOG · WRAPPED ' + W.year + '</div>'
+    + '</div>';
+}
+function ywSlRecap(W){
+  var ys = ywYears().filter(ywAvailable), yrs = '';
+  if(ys.length > 1){
+    yrs = '<div class="yw-yrs">' + ys.map(function(y){
+      return '<button type="button" class="yw-yr' + (y === W.year ? ' on' : '') + '" onclick="openYearWrapped(' + y + ')">' + y + '</button>';
+    }).join('') + '</div>';
+  }
+  return '<div class="yw-body yw-recap">'
+    + '<div class="yw-cardwrap yw-rise" style="--i:0">' + ywCardHTML(W) + '</div>'
+    + '<div class="yw-acts" data-yw-no="1">'
+    +   '<div class="r"><button type="button" class="yw-btn p" onclick="ywShareImage()">📷 Deel afbeelding</button>'
+    +   '<button type="button" class="yw-btn" onclick="ywShareText()">✉️ Deel tekst</button></div>'
+    +   yrs
+    +   '<div class="r"><button type="button" class="yw-btn g" onclick="ywReplay()">↺ Opnieuw</button>'
+    +   '<button type="button" class="yw-btn g" onclick="closeYearWrapped()">Sluiten</button></div>'
+    +   '<div class="yw-hint" id="yw-hint" role="status"></div>'
+    + '</div></div>';
+}
+
+function ywBuildSlides(W){
+  var L = [];
+  function add(id, theme, label, html){ L.push({id:id, theme:theme, label:label, html:html}); }
+  add('intro', 'intro', 'Intro', ywSlIntro(W));
+  add('sess', 'green', 'Sessies', ywSlSess(W));
+  if(W.totalVol >= 1) add('vol', 'fire', 'Volume', ywSlVol(W));
+  add('sets', 'cyan', 'Sets en herhalingen', ywSlSets(W));
+  if(W.exList.length) add('ex', 'amber', 'Favoriete oefening', ywSlEx(W));
+  if(W.favCat) add('mus', 'violet', 'Spiergroepen', ywSlMus(W));
+  if(W.prCount > 0 || W.heavy) add('pr', 'gold', 'Records', ywSlPR(W));
+  if(W.monthsActive >= 2) add('month', 'teal', 'Topmaand', ywSlMonth(W));
+  if(W.sessCount >= 5) add('day', 'rose', 'Vaste dag', ywSlDay(W));
+  add('cons', 'lime', 'Consistentie', ywSlCons(W));
+  if(W.feelTotal >= 20) add('feel', 'sky', 'Gevoel', ywSlFeel(W));
+  add('persona', 'aurora', 'Jouw trainingstype', ywSlPersona(W));
+  add('recap', 'recap', 'Overzicht', ywSlRecap(W));
+  return L;
+}
+
+// ── delen ───────────────────────────────────────────
+function ywHint(msg){ var h = document.getElementById('yw-hint'); if(h) h.textContent = msg || ''; }
+function ywShareText(){
+  var W = YW.W; if(!W) return;
+  var c = W.totalVol >= YW_LADDER[0].kg ? ywCompare(W.totalVol) : null;
+  var L = [
+    '🏋️ GymLog Wrapped ' + W.year, '',
+    '📅 ' + W.sessCount + ' ' + ywPl(W.sessCount, 'sessie', 'sessies') + ' · ' + ywN(W.totalSets) + ' ' + ywPl(W.totalSets, 'set', 'sets'),
+    W.totalVol >= 1 ? '⚖️ ' + ywTon(W.totalVol) + ' verplaatst' + (c ? ' (= ' + c.txt + ' ' + c.name + ' ' + c.e + ')' : '') : '🔁 ' + ywN(W.totalReps) + ' herhalingen',
+    W.prCount > 0 ? '🏆 ' + W.prCount + ' ' + ywPl(W.prCount, 'PR', 'PR\'s') : null,
+    W.exList[0] ? '🥇 Nr. 1 oefening: ' + W.exList[0].name : null,
+    W.longestStreak >= 2 ? '🔥 ' + W.longestStreak + ' weken op rij' : null,
+    W.persona.e + ' Ik ben: ' + W.persona.t,
+    '', '— GymLog'
+  ].filter(function(l){ return l !== null; });
+  var text = L.join('\n');
+  if(navigator.share){
+    navigator.share({title:'GymLog Wrapped ' + W.year, text:text}).catch(function(err){
+      if(err && err.name !== 'AbortError'){
+        if(navigator.clipboard) navigator.clipboard.writeText(text);
+        ywHint('✓ Tekst gekopieerd');
+      }
+    });
+  } else if(navigator.clipboard){
+    navigator.clipboard.writeText(text).then(function(){ ywHint('✓ Tekst gekopieerd'); }, function(){ ywHint('Delen niet beschikbaar'); });
+  } else {
+    ywHint('Delen niet beschikbaar');
+  }
+}
+function ywShareImage(){
+  var W = YW.W; if(!W) return;
+  if(typeof html2canvas === 'undefined'){ ywHint('Afbeelding maken lukt nu niet (geen verbinding). Deel anders de tekst.'); return; }
+  ywHint('⏳ Afbeelding maken...');
+  var host = document.createElement('div');
+  host.className = 'yw-export';
+  host.innerHTML = ywCardHTML(W);
+  document.getElementById('yw').appendChild(host);
+  var cleanup = function(){ if(host.parentNode) host.parentNode.removeChild(host); };
+  html2canvas(host.firstChild, {backgroundColor:null, scale:3, logging:false, useCORS:true, allowTaint:true})
+    .then(function(canvas){
+      canvas.toBlob(function(blob){
+        cleanup();
+        if(!blob){ ywHint('Mislukt. Probeer de tekst.'); return; }
+        var fileName = 'gymlog_wrapped_' + W.year + '.png';
+        var file = new File([blob], fileName, {type:'image/png'});
+        if(navigator.canShare && navigator.canShare({files:[file]})){
+          navigator.share({files:[file], title:'GymLog Wrapped ' + W.year})
+            .then(function(){ ywHint(''); })
+            .catch(function(err){
+              if(err && err.name !== 'AbortError'){ downloadBlob(blob, fileName); ywHint('✓ Gedownload'); }
+              else ywHint('');
+            });
+        } else {
+          downloadBlob(blob, fileName); ywHint('✓ Gedownload');
+        }
+      }, 'image/png');
+    })
+    .catch(function(){ cleanup(); ywHint('Mislukt. Probeer de tekst.'); });
+}
+
+// ── overlay: openen, sluiten, navigeren ─────────────
+function ywFit(root){
+  root.querySelectorAll('[data-fit]').forEach(function(el){
+    var fs = parseFloat(el.getAttribute('data-fit')) || 120, g = 0;
+    el.style.fontSize = fs + 'px';
+    while(el.scrollWidth > el.clientWidth + 1 && fs > 34 && g++ < 40){ fs -= 4; el.style.fontSize = fs + 'px'; }
+  });
+}
+function ywOvf(root){
+  var inn = root.querySelector('.yw-in');
+  if(inn) inn.classList.toggle('yw-ovf', inn.scrollHeight > inn.clientHeight + 1);
+}
+function ywFits(root){ ywFit(root); ywFitCard(root); ywOvf(root); }
+function ywFitCard(root){
+  var wrap = root.querySelector('.yw-cardwrap'); if(!wrap) return;
+  var inn = root.querySelector('.yw-in'), acts = root.querySelector('.yw-acts');
+  var cs = getComputedStyle(inn);
+  var availW = inn.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  var availH = inn.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - (acts ? acts.offsetHeight : 150) - 14;
+  var k = Math.max(0.42, Math.min(1, availW / 360, availH / 640));
+  wrap.style.setProperty('--k', k.toFixed(3));
+}
+function ywAfterMount(root){
+  ywFits(root);
+  if(document.fonts && document.fonts.ready){
+    document.fonts.ready.then(function(){ if(YW.on && root.isConnected) ywFits(root); });
+  }
+  if(ywReduced()) return;
+  root.querySelectorAll('[data-count]').forEach(function(el, k){
+    var to = parseFloat(el.getAttribute('data-count')) || 0, dec = +el.getAttribute('data-dec') || 0;
+    var suf = el.getAttribute('data-suf') || '', t0 = null, dur = 1100, delay = 280 + k * 70;
+    el.textContent = ywN(0, dec) + suf;
+    function step(ts){
+      if(!el.isConnected) return;
+      if(t0 === null) t0 = ts + delay;
+      var p = Math.min(1, Math.max(0, (ts - t0) / dur)), e = 1 - Math.pow(1 - p, 4);
+      el.textContent = ywN(to * e, dec) + suf;
+      if(p < 1) requestAnimationFrame(step); else el.textContent = ywN(to, dec) + suf;
+    }
+    requestAnimationFrame(step);
+  });
+}
+function ywProg(){
+  var p = document.getElementById('yw-prog'), n = YW.slides.length;
+  if(p.children.length !== n){
+    var h = ''; for(var i = 0; i < n; i++) h += '<i></i>';
+    p.innerHTML = h;
+  }
+  for(var j = 0; j < n; j++) p.children[j].className = j < YW.i ? 'done' : (j === YW.i ? 'cur' : '');
+}
+function ywShow(i, dir){
+  if(i < 0 || i >= YW.slides.length) return;
+  YW.i = i; YW.dir = dir || 1;
+  var sl = YW.slides[i], stage = document.getElementById('yw-stage');
+  stage.style.setProperty('--dir', YW.dir);
+  stage.innerHTML = '<div class="yw-slide yw-t-' + sl.theme + '" data-id="' + sl.id + '"><div class="yw-bg"></div><div class="yw-in">' + sl.html + '</div></div>';
+  ywProg();
+  var sr = document.getElementById('yw-sr');
+  if(sr) sr.textContent = 'Dia ' + (i + 1) + ' van ' + YW.slides.length + ': ' + sl.label;
+  var prev = document.querySelector('.yw-arr-l'), next = document.querySelector('.yw-arr-r');
+  if(prev) prev.disabled = (i === 0);
+  if(next) next.disabled = (i === YW.slides.length - 1);
+  ywAfterMount(stage.firstChild);
+}
+function ywNext(){ if(YW.on && YW.i < YW.slides.length - 1) ywShow(YW.i + 1, 1); }
+function ywPrev(){ if(YW.on && YW.i > 0) ywShow(YW.i - 1, -1); }
+function ywReplay(){ if(YW.on) ywShow(0, -1); }
+
+function ywDown(e){
+  YW.down = {x:e.clientX, y:e.clientY, ok:!(e.target.closest && e.target.closest('button,a,input,[data-yw-no]'))};
+}
+function ywUp(e){
+  var d = YW.down; YW.down = null;
+  if(!d || !d.ok) return;
+  if(e.target.closest && e.target.closest('button,a,input,[data-yw-no]')) return;
+  var dx = e.clientX - d.x, dy = e.clientY - d.y;
+  if(Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.3){ if(dx < 0) ywNext(); else ywPrev(); return; }
+  if(Math.abs(dx) < 12 && Math.abs(dy) < 12){
+    var r = document.getElementById('yw-frame').getBoundingClientRect();
+    if(e.clientX - r.left < r.width * 0.33) ywPrev(); else ywNext();
+  }
+}
+function ywCancel(){ YW.down = null; }
+function ywKey(e){
+  if(!YW.on) return;
+  var k = e.key, onBtn = !!(e.target.closest && e.target.closest('button,a'));
+  if(k === 'Escape'){ e.preventDefault(); closeYearWrapped(); return; }
+  if(k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown'){ e.preventDefault(); ywNext(); return; }
+  if(k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp'){ e.preventDefault(); ywPrev(); return; }
+  if((k === ' ' || k === 'Enter') && !onBtn){ e.preventDefault(); ywNext(); return; }
+  if(k === 'Tab'){
+    var f = Array.prototype.filter.call(document.querySelectorAll('#yw button:not([disabled])'), function(b){ return b.offsetParent !== null; });
+    if(!f.length){ e.preventDefault(); return; }
+    var first = f[0], last = f[f.length - 1], a = document.activeElement;
+    if(!document.getElementById('yw').contains(a)){ e.preventDefault(); first.focus(); }
+    else if(e.shiftKey && (a === first || a === document.getElementById('yw'))){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && a === last){ e.preventDefault(); first.focus(); }
+  }
+}
+function ywResize(){
+  var s = document.getElementById('yw-stage');
+  if(YW.on && s && s.firstChild) ywFits(s.firstChild);
+}
+function ywBind(on){
+  var st = document.getElementById('yw-stage'), fn = on ? 'addEventListener' : 'removeEventListener';
+  st[fn]('pointerdown', ywDown); st[fn]('pointerup', ywUp); st[fn]('pointercancel', ywCancel);
+  document[fn]('keydown', ywKey, true); window[fn]('resize', ywResize);
+}
+
+function openYearWrapped(year){
+  var opener = YW.on ? null : document.activeElement;
+  if(year === undefined || year === null){
+    var ys = ywYears().filter(ywAvailable);
+    year = ys.length ? ys[0] : null;
+  }
+  if(year === null){ toast('Nog geen Wrapped beschikbaar'); return; }
+  if(!ywAvailable(year)){
+    var dl = Math.ceil((new Date(year, 11, 1) - new Date()) / 86400000);
+    toast('Wrapped ' + year + ' opent op 1 december (nog ' + dl + ' ' + ywPl(dl, 'dag', 'dagen') + ')');
+    return;
+  }
+  var W = computeYearWrapped(year);
+  if(!W.hasData){ toast('Geen sessies in ' + year); return; }
+  YW.W = W; YW.year = year; YW.slides = ywBuildSlides(W);
+  if(!user.ywSeen) user.ywSeen = {};
+  if(!user.ywSeen[year]){ user.ywSeen[year] = 1; save(); renderYwEntry(); }
+  var el = document.getElementById('yw');
+  if(!YW.on){
+    YW.lastFocus = opener;
+    YW.lastKey = YW.lastFocus && YW.lastFocus.getAttribute ? YW.lastFocus.getAttribute('data-yf') : null;
+    YW.on = true;
+    el.classList.add('on');
+    el.setAttribute('aria-hidden', 'false');
+    ywBind(true);
+  }
+  el.setAttribute('aria-label', 'GymLog Wrapped ' + year);
+  document.getElementById('yw-prog').innerHTML = '';
+  ywShow(0, 1);
+  try{ el.focus({preventScroll:true}); }catch(e){}
+}
+function closeYearWrapped(){
+  if(!YW.on) return;
+  YW.on = false; YW.down = null;
+  ywBind(false);
+  var el = document.getElementById('yw');
+  el.classList.remove('on');
+  el.setAttribute('aria-hidden', 'true');
+  document.getElementById('yw-stage').innerHTML = '';
+  var f = YW.lastFocus, key = YW.lastKey; YW.lastFocus = null; YW.lastKey = null;
+  try{
+    if(!(f && document.contains(f)) && key && /^[a-z0-9-]+$/.test(key)) f = document.querySelector('[data-yf="' + key + '"]');
+    if(f && f.focus && document.contains(f)) f.focus({preventScroll:true});
+  }catch(e){}
+}
+
+// ── ingangen in de app: banner (december) + jaaroverzicht in Stats ──
+function renderYwEntry(){
+  var ban = document.getElementById('yw-banner'), ent = document.getElementById('yw-entry');
+  if(!ban && !ent) return;
+  var now = new Date(), cy = now.getFullYear(), SM = ywSummaries(), years = SM.years;
+  if(ban){
+    var h = '';
+    if(now.getMonth() === 11 && years.indexOf(cy) > -1){
+      var sm = SM.by[cy], isNew = !(user.ywSeen && user.ywSeen[cy]);
+      h = '<button type="button" class="yw-ban" data-yf="ban-' + cy + '" onclick="openYearWrapped(' + cy + ')">'
+        + '<span class="e" aria-hidden="true">🎁</span>'
+        + '<span class="t"><b>Je GymLog Wrapped ' + cy + ' staat klaar</b><small>' + sm.n + ' ' + ywPl(sm.n, 'sessie', 'sessies') + ywVolPart(sm.vol, ' · ') + ' · bekijk je jaar</small></span>'
+        + (isNew ? '<span class="yw-new">NIEUW</span>' : '')
+        + '<span class="go" aria-hidden="true">›</span></button>';
+    }
+    if(ban.__h !== h || (h && !ban.firstChild)){ ban.__h = h; ban.innerHTML = h; }   // geen DOM-vervanging als er niets verandert (houdt focus en scheelt werk)
+  }
+  if(ent){
+    if(!years.length){ if(ent.__h !== ''){ ent.__h = ''; ent.innerHTML = ''; } return; }
+    var rows = years.map(function(y){
+      var sm = SM.by[y], ok = ywAvailable(y), isNew = ok && !(user.ywSeen && user.ywSeen[y]);
+      var dl = ok ? 0 : Math.ceil((new Date(y, 11, 1) - now) / 86400000);
+      return '<button type="button" class="yw-erow' + (ok ? '' : ' lock') + '" data-yf="row-' + y + '" onclick="openYearWrapped(' + y + ')">'
+        + '<span class="y D">' + y + '</span>'
+        + '<span class="s"><b>' + (ok ? 'Wrapped ' + y : 'Wrapped ' + y + ' · 1 december') + '</b><small>'
+        + (ok ? sm.n + ' ' + ywPl(sm.n, 'sessie', 'sessies') + ywVolPart(sm.vol, ' · ') : 'Nog ' + dl + ' ' + ywPl(dl, 'dag', 'dagen') + ' · ' + sm.n + ' ' + ywPl(sm.n, 'sessie', 'sessies') + ' tot nu toe') + '</small></span>'
+        + (isNew ? '<span class="yw-new">NIEUW</span>' : '')
+        + '<span class="go" aria-hidden="true">' + (ok ? 'Bekijk ›' : '🔒') + '</span></button>';
+    }).join('');
+    var eh = '<div class="yw-ent"><div class="yw-ent-h">🎁 GymLog Wrapped · jaaroverzicht</div>' + rows + '</div>';
+    if(ent.__h !== eh || !ent.firstChild){ ent.__h = eh; ent.innerHTML = eh; }
+  }
+}
+document.addEventListener('visibilitychange', function(){ if(!document.hidden) renderYwEntry(); });
+window.addEventListener('pageshow', function(){ renderYwEntry(); });
+
 
 // ═══════════════════════════════════════════════════
 // INIT
@@ -4137,6 +5357,7 @@ function renderAll() {
   if(activeView==='stats')   renderStats();
   if(activeView==='plan')    renderPlan();
   if(activeView==='profile'){renderWtChart(30,null);renderXP();}
+  renderYwEntry();
 }
 
 // ═══════════════════════════════════════════════════
