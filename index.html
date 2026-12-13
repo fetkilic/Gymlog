@@ -1520,7 +1520,8 @@ body.lt .hero{background:linear-gradient(160deg,rgba(99,102,241,.2),rgba(124,78,
 .lr-n{font:900 italic 21px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lr-s{font-size:12px;color:var(--sub)}
 .chev{color:var(--mu);flex-shrink:0}
-#yw-banner{margin-top:2px}
+#yw-banner{margin:0 0 14px}
+#yw-banner:empty{display:none}
 
 /* trainingsscherm */
 #wk,#dn{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:var(--bg)}
@@ -1999,6 +2000,32 @@ body.lt .rec-new,body.lt .ch-prb{color:#92400e}
 /* donker thema: indigo-label (Gevoel per set) iets lichter voor genoeg contrast op de glazen kaart */
 body:not(.lt) #view-stats [style*="color:#818cf8"]{color:#a5b4fc!important}
 
+/* ═════ 1.4 — oefeningen beheren, plateau-lijst ═════ */
+.xd-mg{width:100%;margin-top:14px}
+.xd-mg + .xd-ok{margin-top:8px}
+.xm-nm{color:var(--tx);font-weight:800}
+.xm-flow{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:4px 10px 12px;font:800 15px 'DM Sans',sans-serif}
+.xm-flow span,.xm-flow b{padding:7px 11px;border-radius:12px;border:1px solid var(--hl);background:var(--fld);overflow-wrap:anywhere}
+.xm-flow span{color:var(--sub);text-decoration:line-through;text-decoration-color:var(--mu)}
+.xm-flow b{background:rgba(129,140,248,.18);border-color:rgba(129,140,248,.42);color:var(--tx)}
+.xm-flow i{font-style:normal;color:var(--ac3);margin-right:2px}
+.yw-ban .t b{text-wrap:balance}
+.xm-txt{margin:0 10px 8px;font-size:13.5px;line-height:1.45;color:var(--sub)}
+.xm-txt b{color:var(--tx)}
+.xm-mu{color:var(--mu)}
+.xm-btns{display:flex;gap:8px;margin-top:14px}
+.xm-btns .kb{flex:1;min-width:0;padding:0 14px}
+.xm-list,.pl-list{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.xm-r,.pl-r{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;padding:8px 12px;border:0;border-radius:12px;background:var(--fld);color:var(--tx);font:inherit;font-size:14px;text-align:left;cursor:pointer}
+.xm-n,.pl-n{flex:1;min-width:0;font-weight:800;overflow-wrap:anywhere}
+.xm-m,.pl-m{flex:0 0 auto;color:var(--mu);font-size:12px;text-align:right}
+.xm-sl{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin:10px 4px 0}
+.xm-none{padding:10px 6px}
+#as .pk-search{margin:6px 0 4px}
+.xm-err{min-height:18px;margin-top:6px;font-size:12.5px;font-weight:700;color:var(--bad)}
+.xm-err:empty{min-height:0;margin:0}
+.as-f.xm-f label{display:flex;align-items:center;min-height:24px;margin:6px 0 4px}
+
 </style>
 </head>
 <body>
@@ -2421,10 +2448,10 @@ body:not(.lt) #view-stats [style*="color:#818cf8"]{color:#a5b4fc!important}
           <div id="td-streak"></div>
         </div>
         <div id="greeting" class="greet"></div>
+        <div id="yw-banner"></div>
         <div id="td-week"></div>
         <div id="td-hero"></div>
         <div id="td-last"></div>
-        <div id="yw-banner"></div>
       </section>
 
       <!-- ═══ SESSIES (geopend vanuit Vandaag) ═══ -->
@@ -3251,7 +3278,11 @@ var EX_ALIASES = {
 };
 
 function getExInfo(name){
-  var n = String(name||'').trim().toUpperCase();
+  var n = String(name||'').trim().toUpperCase(), r = getExInfoBy(n), a;
+  if(!r && (a = exAliasOf(n)) && a !== n) r = getExInfoBy(a);
+  return r;
+}
+function getExInfoBy(n){
   // Direct match
   if(EX_INFO[n]) return EX_INFO[n];
   // Alias match
@@ -3280,8 +3311,8 @@ var LIB_DEFAULT = {
   'Core':      ['PLANK','CRUNCHES','LEG RAISES','RUSSIAN TWIST','AB WHEEL']
 };
 
-var APP_VERSION = '1.3.0';
-var APP_BUILD = '2026.12.13c';
+var APP_VERSION = '1.4.0';
+var APP_BUILD = '2026.12.13d';
 
 var sessions  = [];
 var library   = {};
@@ -3344,9 +3375,11 @@ var BW_STRICT = ['PUSH UP','PUSHUP','PUSH-UP','PULL UP','PULLUP','PULL-UP','CHIN
 var BW_AMBIGUOUS = ['CRUNCH','SIT UP','SITUP','LEG RAISE','DIP','DIPS','PIKE PUSH','HANGING'];
 
 function nameMatchesAny(name, list){
-  var n = String(name||'').toUpperCase();
-  for(var i=0;i<list.length;i++){
-    if(n.indexOf(list[i]) !== -1) return true;
+  var n = String(name||'').toUpperCase(), a = exAliasOf(n), names = a && a !== n ? [n, a] : [n];
+  for(var j=0;j<names.length;j++){
+    for(var i=0;i<list.length;i++){
+      if(names[j].indexOf(list[i]) !== -1) return true;
+    }
   }
   return false;
 }
@@ -5630,7 +5663,7 @@ function saveRender() { save(); clearBwCache(); renderAll(); renderDeloadBanner(
 function mk(d) { return d.getFullYear() + '-' + d.getMonth(); }
 function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
 function w2f(w) { return parseFloat(String(w||0).replace(',','.')) || 0; }
-function orm(w,r) { var wf=w2f(w),ri=parseInt(r)||0; if(!wf||!ri||ri<1||ri>36)return 0; return ri===1?wf:Math.round(wf*(36/(37-ri))); }
+function orm(w,r) { var wf=w2f(w),ri=parseInt(r)||0; if(!wf||!ri||ri<1||ri>ORM_MAX)return 0; return ri===1?wf:Math.round(wf*(36/(37-ri))); }
 function cutoff(days) { var d=new Date(); d.setDate(d.getDate()-days); return d; }
 
 function fmtDur(ms){
@@ -7316,21 +7349,65 @@ function sugFor(p, bw){
 }
 var FEEL_NL = {EASY: 'makkelijk', GOOD: 'goed', HARD: 'zwaar'};
 
-// ── records: beste 1RM-schatting (of reps bij bodyweight) per oefening, chronologisch ──
+// ── 1RM-schatting (Brzycki) is alleen betrouwbaar tot ORM_MAX herhalingen; daarboven geeft hij onzin (20 reps ≈ 2,1× je gewicht) ──
+var ORM_MAX = 12;
+function medOf(a){
+  if(!a.length) return 0;
+  var b = a.slice().sort(function(x, y){ return x - y; }), k = b.length;
+  return k % 2 ? b[(k - 1) / 2] : (b[k / 2 - 1] + b[k / 2]) / 2;
+}
+// werksets van één training: sets die minstens 80% wegen van de zwaarste set (warming-up valt af); sets: [{w, r}] met getallen
+function workSets(sets){
+  var top = 0;
+  sets.forEach(function(s){ if(s.w > top) top = s.w; });
+  return sets.filter(function(s){ return s.w > 0 && s.r > 0 && s.w >= top * 0.8; });
+}
+// beste werkset op gewicht × reps
+function bestWork(sets){
+  var best = null;
+  workSets(sets).forEach(function(s){ var v = s.w * s.r; if(!best || v > best.v || (v === best.v && s.w > best.w)) best = {w: s.w, r: s.r, v: v}; });
+  return best;
+}
+// soort oefening uit alle trainingen (groups = lijst set-lijsten): 'reps' = nooit een gewicht gelogd, 'set' = werksets zitten meestal boven ORM_MAX reps (dan telt de beste werkset), anders 'orm'
+function kindOfGroups(groups){
+  var anyW = false, rs = [];
+  groups.forEach(function(g){
+    g.forEach(function(s){ if(s.w > 0) anyW = true; });
+    workSets(g).forEach(function(s){ rs.push(s.r); });
+  });
+  return !anyW ? 'reps' : medOf(rs) > ORM_MAX ? 'set' : 'orm';
+}
+function exKinds(){
+  var g = {}, out = {};
+  sessions.forEach(function(s){
+    s.exercises.forEach(function(ex){
+      var arr = [];
+      ex.sets.forEach(function(st){ if(st.done !== false) arr.push({w: w2f(st.w), r: parseInt(st.r) || 0}); });
+      if(arr.length) (g[ex.name.toUpperCase()] = g[ex.name.toUpperCase()] || []).push(arr);
+    });
+  });
+  Object.keys(g).forEach(function(n){ out[n] = kindOfGroups(g[n]); });
+  return out;
+}
+
+// ── records: beste 1RM-schatting (tot ORM_MAX reps), bij veel reps de beste werkset (gewicht × reps), bij bodyweight de meeste reps; per oefening chronologisch ──
 function computePRs(){
   var asc = sessions.slice().sort(function(a, b){ return -newestFirst(a, b); });
-  var best = {}, out = {};
+  var best = {}, out = {}, kinds = exKinds();
   asc.forEach(function(s){
     var list = [];
     s.exercises.forEach(function(ex){
-      var n = ex.name.toUpperCase(), bw = isBodyweight(n), top = 0, tw = 0, tr = 0;
-      ex.sets.forEach(function(st){
-        var v = bw ? (parseInt(st.r) || 0) : orm(st.w, st.r);
-        if(v > top){ top = v; tw = w2f(st.w); tr = parseInt(st.r) || 0; }
+      var n = ex.name.toUpperCase(), bw = isBodyweight(n), hi = !bw && kinds[n] === 'set', top = 0, tw = 0, tr = 0;
+      if(hi){
+        var bk = bestWork(ex.sets.map(function(st){ return {w: w2f(st.w), r: parseInt(st.r) || 0}; }));
+        if(bk){ top = Math.round(bk.v * 10) / 10; tw = bk.w; tr = bk.r; }
+      } else ex.sets.forEach(function(st){
+        var r = parseInt(st.r) || 0, v = bw ? r : orm(st.w, st.r);
+        if(v > top){ top = v; tw = w2f(st.w); tr = r; }
       });
       if(!top) return;
       var prev = best[n] || 0;
-      if(prev && top > prev) list.push({name: n, bw: bw, val: top, prev: prev, w: tw, r: tr});
+      if(prev && top > prev) list.push({name: n, bw: bw, hi: hi, val: top, prev: prev, w: tw, r: tr});
       if(top > prev) best[n] = top;
     });
     out[s.id] = list;
@@ -8031,7 +8108,7 @@ function showDone(id){
   if(rec){
     recH = '<div class="gc rec"><div class="rec-ico">' + ic('trophy', 24, 2) + '</div><div style="min-width:0"><div class="k1">NIEUW RECORD</div>'
       + '<div class="k2">' + esc(rec.name) + ' · ' + (rec.bw ? rec.val + ' reps' : nl(rec.w) + ' kg × ' + rec.r) + '</div>'
-      + '<div class="k3">' + (rec.bw ? 'was ' + rec.prev + ' reps' : 'geschat 1RM ≈ ' + rec.val + ' kg (was ' + rec.prev + ')') + '</div></div></div>';
+      + '<div class="k3">' + (rec.bw ? 'was ' + rec.prev + ' reps' : rec.hi ? 'beste set ' + nl(rec.val) + ' kg (was ' + nl(rec.prev) + ')' : 'geschat 1RM ≈ ' + rec.val + ' kg (was ' + rec.prev + ')') + '</div></div></div>';
   }
   var tg = weekTargets(), wk = setsByCat(weekSessions(0)), mine = setsByCat([s]);
   var cats = Object.keys(tg).filter(function(c){ return mine[c]; }).sort(function(a, b){ return mine[b] - mine[a]; }).slice(0, 4);
@@ -8496,9 +8573,9 @@ IC.target = '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><pa
 var NEW_DAYS = 14;
 var CAT_ORDER = ['Borst', 'Rug', 'Schouders', 'Biceps', 'Triceps', 'Benen', 'Core'];
 var RNGS = [[90, '3 mnd'], [180, '6 mnd'], [365, '1 jaar'], [9999, 'Alles']];
-var MODE_NL = {weight: 'Gewicht', orm: '1RM', volume: 'Volume', reps: 'Reps'};
-var MODE_LBL = {weight: 'Max gewicht', orm: 'Geschatte 1RM', volume: 'Volume', reps: 'Max reps'};
-var BEST_LBL = {weight: 'Zwaarst', orm: 'Beste 1RM', volume: 'Beste sessie', reps: 'Beste'};
+var MODE_NL = {weight: 'Gewicht', orm: '1RM', set: 'Beste set', volume: 'Volume', reps: 'Reps'};
+var MODE_LBL = {weight: 'Max gewicht', orm: 'Geschatte 1RM', set: 'Beste set (gewicht × reps)', volume: 'Volume', reps: 'Max reps'};
+var BEST_LBL = {weight: 'Zwaarst', orm: 'Beste 1RM', set: 'Beste set', volume: 'Beste sessie', reps: 'Beste'};
 var PROG = {name: '', mode: 'weight', rng: 9999};
 var XD = {name: '', mode: 'weight', rng: 9999};
 var HM = {weeks: 10, sel: null};   // 10 weken: cellen blijven ≥ 24 px breed, ook op een smal scherm (360 px)
@@ -8530,45 +8607,60 @@ function exAll(){
       if(last && last.d === x.d){ last.sets = last.sets.concat(x.sets); } else out.push({d: x.d, sid: x.sid, sets: x.sets.slice()});
     });
     out.forEach(exMetrics);
+    out.kind = kindOfGroups(out.map(function(e){ return e.sets; }));
     map[n] = out;
   });
   return map;
 }
 function exMetrics(e){
-  var vol = 0, o = 0, reps = 0, tw = null;
+  var vol = 0, o = 0, reps = 0, tw = null, bk = bestWork(e.sets);
   e.sets.forEach(function(s){
     vol += s.w * s.r; if(s.r > reps) reps = s.r;
     var so = orm(s.w, s.r); if(so > o) o = so;
     if(!tw || s.w > tw.w || (s.w === tw.w && s.r > tw.r)) tw = s;
   });
-  e.top = tw ? tw.w : 0; e.vol = Math.round(vol * 10) / 10; e.orm = o; e.reps = reps;
+  e.top = tw ? tw.w : 0; e.vol = Math.round(vol * 10) / 10; e.orm = o; e.reps = reps; e.setv = bk ? Math.round(bk.v * 10) / 10 : 0; e.sb = bk ? {w: bk.w, r: bk.r} : null;
 }
-function exBw(L){ return L.every(function(e){ return e.top === 0; }); }
-function exModeFor(L, mode){ if(exBw(L)) return mode === 'volume' ? 'volume' : 'reps'; return mode === 'orm' || mode === 'volume' ? mode : 'weight'; }
-function exVal(e, mode){ return mode === 'weight' ? e.top : mode === 'orm' ? e.orm : mode === 'volume' ? e.vol : e.reps; }
+function exBw(L){ return L.kind === 'reps'; }
+// hoofdmaat voor records/plateau: bodyweight → reps, veel reps → beste werkset (gewicht × reps), anders geschatte 1RM
+function exPrimary(L){ return L.kind === 'reps' ? 'reps' : L.kind === 'set' ? 'set' : 'orm'; }
+function exModeFor(L, mode){
+  if(L.kind === 'reps') return mode === 'volume' ? 'volume' : 'reps';
+  if(L.kind === 'set') return mode === 'volume' || mode === 'set' ? mode : mode === 'orm' ? 'set' : 'weight';
+  return mode === 'orm' || mode === 'volume' ? mode : mode === 'set' ? 'orm' : 'weight';
+}
+function exVal(e, mode){ return mode === 'weight' ? e.top : mode === 'orm' ? e.orm : mode === 'set' ? e.setv : mode === 'volume' ? e.vol : e.reps; }
 // record = strikt beter dan alles daarvoor (de eerste sessie is de nulmeting, dus geen record)
 function exPRs(vals){ var best = 0; return vals.map(function(v){ var pr = best > 0 && v > best; if(v > best) best = v; return pr; }); }
-function fmtVal(v, mode){ return mode === 'reps' ? Math.round(v) + ' reps' : mode === 'volume' ? Math.round(v).toLocaleString('nl-NL') + ' kg' : nlNum(v, 1) + ' kg'; }
+function fmtVal(v, mode){ return mode === 'reps' ? Math.round(v) + ' reps' : mode === 'volume' || mode === 'set' ? Math.round(v).toLocaleString('nl-NL') + ' kg' : nlNum(v, 1) + ' kg'; }
 function exSets(sets){
   var g = [];
   sets.forEach(function(s){ var l = g[g.length - 1]; if(l && l.w === s.w && l.r === s.r) l.n++; else g.push({w: s.w, r: s.r, n: 1}); });
   return g.map(function(x){ return x.n + '×' + x.r + (x.w > 0 ? ' @ ' + nlNum(x.w, 1) + ' kg' : ''); }).join(' · ');
 }
-// record = beste set op geschatte 1RM (zelfde begrip als de PR-viering na een training); bodyweight: meeste reps
+// record = beste set op geschatte 1RM (zelfde begrip als de PR-viering na een training); bodyweight: meeste reps; veel reps: hoogste gewicht × reps
 function exRecord(L){
-  var bw = exBw(L), rec = null;
-  L.forEach(function(e){
-    e.sets.forEach(function(s){
-      var v = bw ? s.r : orm(s.w, s.r);
-      if(v > 0 && (!rec || v > rec.v || (v === rec.v && !bw && s.w > rec.w))) rec = {w: s.w, r: s.r, d: e.d, v: v};
+  var k = L.kind;
+  function best(kind){
+    var rec = null;
+    L.forEach(function(e){
+      var sets = kind === 'set' ? [bestWork(e.sets)].filter(Boolean) : e.sets;
+      sets.forEach(function(s){
+        var v = kind === 'reps' ? s.r : kind === 'set' ? s.w * s.r : orm(s.w, s.r);
+        if(v > 0 && (!rec || v > rec.v || (v === rec.v && kind !== 'reps' && s.w > rec.w))) rec = {w: s.w, r: s.r, d: e.d, v: v};
+      });
     });
-  });
-  return rec ? {w: rec.w, r: rec.r, d: rec.d, o: bw ? 0 : rec.v, bw: bw} : null;
+    return rec;
+  }
+  var rec = best(k);
+  if(!rec && k === 'orm'){ k = 'set'; rec = best(k); }   // alleen sets boven ORM_MAX reps met gewicht: dan telt de beste set
+  return rec ? {w: rec.w, r: rec.r, d: rec.d, o: k === 'orm' ? rec.v : 0, bw: k === 'reps', k: k} : null;
 }
-// plateau: ≥4 sessies achter elkaar én ≥3 weken zonder nieuwe beste geschatte 1RM (bodyweight: reps)
-function exPlateau(L){
+// plateau: ≥4 sessies achter elkaar én ≥3 weken zonder nieuw record op de hoofdmaat (1RM, beste set of reps)
+function exPlateau(L0){
+  var md = exPrimary(L0), L = L0.filter(function(e){ return exVal(e, md) > 0; });
   if(L.length < 6) return null;
-  var md = exBw(L) ? 'reps' : 'orm', pr = exPRs(L.map(function(e){ return exVal(e, md); })), lp = pr.lastIndexOf(true), since = L.length - 1 - lp;
+  var pr = exPRs(L.map(function(e){ return exVal(e, md); })), lp = pr.lastIndexOf(true), since = L.length - 1 - lp;
   var days = dayDiff(lp >= 0 ? L[lp].d : L[0].d, L[L.length - 1].d);
   return since >= 4 && days >= 21 ? {since: since, days: days, lp: lp} : null;
 }
@@ -8598,7 +8690,7 @@ function volByCat(list){
 // ── grafiek + samenvatting voor één oefening (Progressie-kaart én detailblad) ──
 function exView(name, mode, rng, cid){
   var L = exAll()[String(name).toUpperCase()] || [];
-  if(!L.length) return {cfg: {id: cid, pts: [], empty: 'Nog geen sessies met deze oefening.'}, s: null, md: mode, bw: false};
+  if(!L.length) return {cfg: {id: cid, pts: [], empty: 'Nog geen sessies met deze oefening.'}, s: null, md: mode, bw: false, kind: 'orm'};
   var md = exModeFor(L, mode), vals = L.map(function(e){ return exVal(e, md); }), pr = exPRs(vals);
   var from = rng >= 9999 ? '0000-00-00' : addDays(dayKey(), -rng + 1), idx = [];
   L.forEach(function(e, i){ if(e.d >= from && vals[i] > 0) idx.push(i); });
@@ -8614,13 +8706,13 @@ function exView(name, mode, rng, cid){
          prs: idx.filter(function(i){ return pr[i]; }).length};
   }
   return {cfg: {id: cid, pts: pts, zero: md === 'volume', empty: 'Geen sessies in deze periode — kies "Alles".',
-    aria: MODE_LBL[md] + ' ' + niceEx(name) + (s ? ': ' + s.n + ' sessies, van ' + fmtVal(s.first, md) + ' naar ' + fmtVal(s.last, md) : '')}, s: s, md: md, bw: exBw(L), L: L, pr: pr};
+    aria: MODE_LBL[md] + ' ' + niceEx(name) + (s ? ': ' + s.n + ' sessies, van ' + fmtVal(s.first, md) + ' naar ' + fmtVal(s.last, md) : '')}, s: s, md: md, bw: exBw(L), kind: L.kind, L: L, pr: pr};
 }
 function deltaTxt(s){
   if(!s || s.n < 2) return '–';
-  var d = Math.abs(s.delta), r = s.md === 'reps' || s.md === 'volume' ? Math.round(d) : Math.round(d * 10) / 10;
+  var big = s.md === 'volume' || s.md === 'set', d = Math.abs(s.delta), r = s.md === 'reps' || big ? Math.round(d) : Math.round(d * 10) / 10;
   if(r === 0) return 'gelijk';
-  var t = s.md === 'reps' ? r + ' reps' : s.md === 'volume' ? r.toLocaleString('nl-NL') + ' kg' : nlNum(r, 1) + ' kg';
+  var t = s.md === 'reps' ? r + ' reps' : big ? r.toLocaleString('nl-NL') + ' kg' : nlNum(r, 1) + ' kg';
   return (s.delta > 0 ? '+' : '\u2212') + t;
 }
 function deltaCls(s){
@@ -8630,7 +8722,7 @@ function deltaCls(s){
 function chipsHtml(list, cur, act, key){
   return list.map(function(x){ return '<button type="button" class="fp' + (x[0] === cur ? ' on' : '') + '" data-a="' + act + '" data-' + key + '="' + x[0] + '" aria-pressed="' + (x[0] === cur) + '">' + esc(x[1]) + '</button>'; }).join('');
 }
-function modeChips(bw){ return bw ? [['reps', 'Reps'], ['volume', 'Volume']] : [['weight', 'Gewicht'], ['orm', '1RM'], ['volume', 'Volume']]; }
+function modeChips(kind){ return kind === 'reps' ? [['reps', 'Reps'], ['volume', 'Volume']] : kind === 'set' ? [['weight', 'Gewicht'], ['set', 'Beste set'], ['volume', 'Volume']] : [['weight', 'Gewicht'], ['orm', '1RM'], ['volume', 'Volume']]; }
 
 // ── Progressie-kaart (tab Oefeningen) ──
 function populateProg(){
@@ -8647,7 +8739,7 @@ function renderProg(){
   if(sel.value) PROG.name = sel.value;
   var v = exView(PROG.name, PROG.mode, PROG.rng, 'ch-prog');
   PROG.mode = v.md;
-  var fp = byId('prog-fp'); if(fp) fp.innerHTML = PROG.name ? chipsHtml(modeChips(v.bw), v.md, 'pgmode', 'm') : '';
+  var fp = byId('prog-fp'); if(fp) fp.innerHTML = PROG.name ? chipsHtml(modeChips(v.kind), v.md, 'pgmode', 'm') : '';
   var rg = byId('prog-rng'); if(rg) rg.innerHTML = PROG.name ? chipsHtml(RNGS, PROG.rng, 'pgrng', 'r') : '';
   chartInto('prog-chart', v.cfg);
   var sm = byId('prog-sum'); if(!sm) return;
@@ -8717,10 +8809,10 @@ function buildInsights(inf, cur, prev, A, B){
   var rows = [];
   if(sessions.length < 3) return rows;
   var all = exAll(), names = Object.keys(all), today = dayKey(), a = inf.a, b = inf.b;
-  // 1. nieuwe records in de periode (nieuwe beste geschatte 1RM; bodyweight: reps)
+  // 1. nieuwe records in de periode (nieuwe beste geschatte 1RM; veel reps: beste set; bodyweight: reps)
   var rec = [];
   names.forEach(function(n){
-    var L = all[n], md = exBw(L) ? 'reps' : 'orm', pr = exPRs(L.map(function(e){ return exVal(e, md); })), last = null;
+    var L = all[n], md = exPrimary(L), pr = exPRs(L.map(function(e){ return exVal(e, md); })), last = null;
     L.forEach(function(e, i){ if(pr[i] && e.d >= a && e.d <= b) last = e.d; });
     if(last) rec.push({n: n, d: last});
   });
@@ -8731,28 +8823,29 @@ function buildInsights(inf, cur, prev, A, B){
   // 2. sterkste stijging t.o.v. je beste daarvoor (of de eerste sessie in de periode)
   var gain = null;
   names.forEach(function(n){
-    var L = all[n], md = exBw(L) ? 'reps' : 'orm', before = 0, inW = [];
-    L.forEach(function(e){ var v = exVal(e, md); if(e.d < a){ if(v > before) before = v; } else if(e.d <= b && v > 0) inW.push(v); });
+    var L = all[n], md = exPrimary(L), before = null, inW = [];
+    L.forEach(function(e){ var v = exVal(e, md); if(e.d < a){ if(v > 0 && (!before || v > before.v)) before = {v: v, e: e}; } else if(e.d <= b && v > 0) inW.push({v: v, e: e}); });
     if(!inW.length || (!before && inW.length < 2)) return;
-    var base = before || inW[0], best = Math.max.apply(null, inW), g = best - base;
-    if(g <= 0 || base <= 0) return;
-    var pct = g / base;
-    if(!gain || pct > gain.pct || (pct === gain.pct && g > gain.g)) gain = {n: n, g: g, pct: pct, md: md, had: !!before};
+    var base = before || inW[0], top = inW[0];
+    inW.forEach(function(x){ if(x.v >= top.v) top = x; });
+    var g = top.v - base.v;
+    if(g <= 0 || base.v <= 0) return;
+    var pct = g / base.v;
+    if(!gain || pct > gain.pct || (pct === gain.pct && g > gain.g)) gain = {n: n, g: g, pct: pct, md: md, had: !!before, base: base.e, top: top.e};
   });
-  if(gain) rows.push({k: 'gain', tone: 'ok', ic: 'trend', n: gain.n,
-    t: niceEx(gain.n) + ' ' + (gain.md === 'reps' ? '+' + gain.g + ' reps' : '+' + nlNum(gain.g, 0) + ' kg 1RM'),
-    s: '+' + Math.round(gain.pct * 100) + '% ' + (gain.had ? 'boven je vorige beste' : 'sinds de eerste sessie in deze periode')});
-  // 3. plateau: ≥4 sessies achter elkaar zonder nieuw record, nog steeds in training
-  var plat = [];
-  names.forEach(function(n){
-    var L = all[n]; if(dayDiff(L[L.length - 1].d, today) > 28) return;
-    var pl = exPlateau(L); if(pl) plat.push({n: n, since: pl.since, days: pl.days});
-  });
+  if(gain){
+    var setTxt = function(e){ return e && e.sb ? nlNum(e.sb.w, 1) + ' kg × ' + e.sb.r : ''; }, when = gain.had ? 'boven je vorige beste' : 'sinds de eerste sessie in deze periode';
+    rows.push({k: 'gain', tone: 'ok', ic: 'trend', n: gain.n,
+      t: niceEx(gain.n) + ' ' + (gain.md === 'reps' ? '+' + gain.g + ' reps' : gain.md === 'set' ? '+' + Math.round(gain.pct * 100) + '% beste set' : '+' + nlNum(gain.g, 0) + ' kg 1RM'),
+      s: gain.md === 'set' ? 'nu ' + setTxt(gain.top) + ' · eerder ' + setTxt(gain.base) : '+' + Math.round(gain.pct * 100) + '% ' + when});
+  }
+  // 3. plateau: ≥4 sessies achter elkaar zonder nieuw record, nog steeds in training; bij meer dan één: het langste, de rest in een lijst
+  var plat = platList();
   if(plat.length){
-    plat.sort(function(x, y){ return y.since - x.since || (x.n < y.n ? -1 : 1); });
-    rows.push({k: 'plat', tone: 'warn', ic: 'alert', n: plat[0].n,
-      t: plat.length === 1 ? 'Plateau: ' + niceEx(plat[0].n) : plat.length + ' oefeningen staan stil',
-      s: plat.length === 1 ? plat[0].since + ' sessies in ' + Math.round(plat[0].days / 7) + ' weken zonder nieuw record' : nameList(plat.map(function(x){ return x.n; }), 3)});
+    var p0 = plat[0], wk = Math.round(p0.days / 7), pl1 = p0.since + ' sessies in ' + wk + (wk === 1 ? ' week' : ' weken');
+    rows.push({k: 'plat', tone: 'warn', ic: 'alert', n: p0.n, c: plat.length,
+      t: (plat.length === 1 ? 'Plateau: ' : 'Langste plateau: ') + niceEx(p0.n),
+      s: plat.length === 1 ? pl1 + ' zonder nieuw record' : pl1 + ' · nog ' + (plat.length - 1) + ' andere'});
   }
   // 4. spiergroep die achterblijft: sterk teruggelopen t.o.v. vorige periode, of lang niet getraind
   var mc = setsByCat(cur), mp = prev ? setsByCat(prev) : null, low = null, stale = null, cl = catLast();
@@ -8772,19 +8865,39 @@ function buildInsights(inf, cur, prev, A, B){
   }
   return rows;
 }
+function platList(){
+  var all = exAll(), today = dayKey(), out = [];
+  Object.keys(all).forEach(function(n){
+    var L = all[n]; if(dayDiff(L[L.length - 1].d, today) > 28) return;
+    var pl = exPlateau(L); if(pl) out.push({n: n, since: pl.since, days: pl.days});
+  });
+  return out.sort(function(x, y){ return y.since - x.since || y.days - x.days || (x.n < y.n ? -1 : 1); });
+}
+function openPlatList(){
+  var L = platList();
+  var h = '<div class="xd-hd"><div class="as-t">Plateaus</div><button type="button" class="xd-x" data-a="asclose" aria-label="Sluiten">' + ic('close', 22, 2.4) + '</button></div>'
+    + '<div class="ksub xd-sub">' + (L.length ? L.length + (L.length === 1 ? ' oefening' : ' oefeningen') + ' zonder nieuw record in ≥ 4 sessies en ≥ 3 weken, nog steeds in training' : 'Geen plateaus meer — goed bezig.') + '</div><div class="pl-list">';
+  L.forEach(function(x){
+    var wk = Math.round(x.days / 7);
+    h += '<button type="button" class="pl-r" data-a="pgex" data-n="' + esc(x.n) + '"><span class="pl-n">' + esc(niceEx(x.n)) + '</span><span class="pl-m">' + x.since + ' sessies · ' + wk + (wk === 1 ? ' week' : ' weken') + '</span><span class="ins-c">' + ic('chev', 16, 2.4) + '</span></button>';
+  });
+  h += '</div><button type="button" class="kb g xd-ok" data-a="asclose">Sluiten</button>';
+  showSheetHtml(h);
+}
 function renderInsights(inf, cur, prev, A, B){
   var el = byId('pg-ins'); if(!el) return;
   var sub = byId('pg-ins-sub'); if(sub) sub.textContent = perLabel().toLowerCase();
   var rows = buildInsights(inf, cur, prev, A, B);
   el.innerHTML = rows.length ? rows.map(function(r){
     var go = r.k !== 'frq', tag = go ? 'button type="button"' : 'div';
-    return '<' + tag + ' class="ins ' + r.tone + '"' + (go ? ' data-a="insgo" data-k="' + r.k + '"' + (r.n ? ' data-n="' + esc(r.n) + '"' : '') : '') + '>'
+    return '<' + tag + ' class="ins ' + r.tone + '"' + (go ? ' data-a="insgo" data-k="' + r.k + '"' + (r.n ? ' data-n="' + esc(r.n) + '"' : '') + (r.c ? ' data-c="' + r.c + '"' : '') : '') + '>'
       + '<span class="ins-i">' + ic(r.ic, 20, 2.2) + '</span><span class="ins-t"><b>' + esc(r.t) + '</b>' + (r.s ? '<small>' + esc(r.s) + '</small>' : '') + '</span>' + (go ? '<span class="ins-c">' + ic('chev', 18, 2.4) + '</span>' : '')
       + '</' + (go ? 'button' : 'div') + '>';
   }).join('') : '<div class="ksub">' + (sessions.length < 3 ? 'Log een paar trainingen, dan verschijnen hier inzichten.' : 'Nog niets opvallends in deze periode.') + '</div>';
 }
 ACT.insgo = function(el){
   var k = el.getAttribute('data-k'), n = el.getAttribute('data-n'), sc = byId('scroll');
+  if(k === 'plat' && (parseInt(el.getAttribute('data-c')) || 0) > 1){ openPlatList(); return; }
   if(k === 'gain' || k === 'plat'){ openExDetail(n); return; }
   if(k === 'rec'){
     recMode = 'recent'; PSEG = 'oe'; renderStats();
@@ -8801,13 +8914,14 @@ function renderXD(){
   var all = exAll(), L = all[XD.name], box = byId('as'), keep = box ? box.scrollTop : 0;
   if(!L){ showSheetHtml('<div class="as-t">' + esc(XD.name) + '</div><div class="ksub xd-sub">Nog geen sessies met deze oefening.</div><button type="button" class="kb g xd-ok" data-a="asclose">Sluiten</button>'); return; }
   var v = exView(XD.name, XD.mode, XD.rng, 'ch-xd'), s = v.s, md = v.md, bw = v.bw, rec = exRecord(L), last = L[L.length - 1];
+  if(!rec) rec = {w: 0, r: 0, d: last.d, o: 0, bw: bw, k: L.kind};
   XD.mode = md;
   var cat = catKey(e2cat()[XD.name] || 'Overig');
-  var primary = bw ? 'reps' : 'orm', pp = exPRs(L.map(function(e){ return exVal(e, primary); })), lp = pp.lastIndexOf(true), pl = exPlateau(L);
-  var h = '<div class="xd-hd"><div class="as-t">' + esc(XD.name) + '</div><button type="button" class="xd-x" data-a="asclose" aria-label="Sluiten">' + ic('close', 22, 2.4) + '</button></div>'
+  var primary = exPrimary(L), pp = exPRs(L.map(function(e){ return exVal(e, primary); })), lp = pp.lastIndexOf(true), pl = exPlateau(L);
+  var h = '<div class="xd-hd"><div class="as-t">' + esc(XD.name) + '</div><button type="button" class="xd-x" data-a="xdmanage" data-n="' + esc(XD.name) + '" aria-label="Oefening hernoemen of samenvoegen">' + ic('edit', 20, 2.2) + '</button><button type="button" class="xd-x" data-a="asclose" aria-label="Sluiten">' + ic('close', 22, 2.4) + '</button></div>'
     + '<div class="ksub xd-sub">' + esc(cat) + ' · ' + L.length + (L.length === 1 ? ' sessie' : ' sessies') + ' · laatst ' + esc(agoTxt(dayDiff(last.d, dayKey()))) + '</div>'
-    + '<div class="xd-rec">' + ic('trophy', 18, 2.2) + '<span>Beste set <b>' + (bw ? rec.r + ' reps' : nlNum(rec.w, 1) + ' kg × ' + rec.r) + '</b>' + (!bw && rec.o && rec.r > 1 ? ' · 1RM ≈ ' + rec.o + ' kg' : '') + ' · ' + esc(fmtDayLong(rec.d)) + '</span></div>'
-    + '<div class="fp-row xd-chips">' + chipsHtml(modeChips(bw), md, 'xdmode', 'm') + '</div>'
+    + '<div class="xd-rec">' + ic('trophy', 18, 2.2) + '<span>Beste set <b>' + (rec.bw ? rec.r + ' reps' : nlNum(rec.w, 1) + ' kg × ' + rec.r) + '</b>' + (!rec.bw && rec.o && rec.r > 1 ? ' · 1RM ≈ ' + rec.o + ' kg' : '') + ' · ' + esc(fmtDayLong(rec.d)) + '</span></div>'
+    + '<div class="fp-row xd-chips">' + chipsHtml(modeChips(v.kind), md, 'xdmode', 'm') + '</div>'
     + '<div class="fp-row xd-chips">' + chipsHtml(RNGS, XD.rng, 'xdrng', 'r') + '</div>'
     + '<div id="xd-chart" class="xd-chart"></div>';
   h += '<div class="xd-tiles">'
@@ -8834,7 +8948,7 @@ function renderXD(){
     h += '<button type="button" class="xd-s" data-a="xdopen" data-id="' + esc(e.sid) + '"><span class="xd-sd">' + esc(fmtDayShort(e.d)) + '</span><span class="xd-st">' + esc(exSets(e.sets)) + '</span>'
       + (pp[i] ? '<i class="ch-prb">PR</i>' : '') + '<span class="ins-c">' + ic('chev', 16, 2.4) + '</span></button>';
   });
-  h += '</div><button type="button" class="kb g xd-ok" data-a="asclose">Sluiten</button>';
+  h += '</div><button type="button" class="kb g xd-mg" data-a="xdmanage" data-n="' + esc(XD.name) + '">' + ic('edit', 18, 2.2) + 'Hernoemen of samenvoegen</button><button type="button" class="kb g xd-ok" data-a="asclose">Sluiten</button>';
   showSheetHtml(h);
   chartInto('xd-chart', v.cfg);
   if(box) box.scrollTop = keep;
@@ -8937,6 +9051,264 @@ function renderMmChart(days, el){
   if(logs.length < 2 && all.length >= 2){ logs = all.slice(-6); note = '<div class="ksub ch-note">Te weinig metingen in deze periode: de laatste ' + logs.length + ' staan hieronder.</div>'; }
   var pts = logs.map(function(l){ var t = new Date(l.date).getTime(); return {t: t, y: +l[currentMmType], rv: nlNum(+l[currentMmType], 1) + ' cm', rd: chDay(t, true)}; });
   chartInto(host, {id: 'ch-mm', h: 176, pts: pts, pre: pts.length ? note + '<div class="ch-leg"><span class="lg1">' + esc(MM_LABELS[currentMmType]) + ' (cm)</span></div>' : '', aria: 'Verloop van ' + MM_LABELS[currentMmType].toLowerCase(), empty: 'Geen metingen in deze periode'});
+}
+
+// ═══════════════════════════════════════════════════
+// OEFENINGEN BEHEREN — hernoemen en samenvoegen over sessies, bibliotheek en templates, met ongedaan maken
+// ═══════════════════════════════════════════════════
+IC.merge = '<circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path stroke-linecap="round" stroke-linejoin="round" d="M6 21V9a9 9 0 009 9"/>';
+
+var XM = {name: '', undo: null};
+var XM_MAX = 48;
+
+// bijnaam: een hernoemde oefening houdt de uitleg en de bodyweight-herkenning van de oorspronkelijke naam
+function exAliasOf(n){
+  var m = (typeof user !== 'undefined' && user) ? user.exAlias : null;
+  return m && Object.prototype.hasOwnProperty.call(m, n) && typeof m[n] === 'string' ? m[n] : '';
+}
+function xmNorm(v){ return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().toUpperCase().slice(0, XM_MAX).trim(); }
+function xmHasMeta(n){ return !!getExInfo(n) || nameMatchesAny(n, BW_STRICT) || nameMatchesAny(n, BW_AMBIGUOUS); }
+function xmNames(){
+  var m = {};
+  sessions.forEach(function(s){ s.exercises.forEach(function(ex){ m[String(ex.name).toUpperCase()] = 1; }); });
+  Object.keys(library).forEach(function(c){ (library[c] || []).forEach(function(e){ m[String(e).toUpperCase()] = 1; }); });
+  return m;
+}
+function xmLive(){ return sessions.some(function(s){ return isLive(s); }); }
+
+// aantallen voor de bevestiging (geen wijzigingen)
+function xmCount(name, to){
+  var N = String(name).toUpperCase(), T = to ? String(to).toUpperCase() : '', c = {ses: 0, sets: 0, both: 0, toSes: 0, tm: 0, lib: false};
+  sessions.forEach(function(s){
+    var f = false, t = false;
+    s.exercises.forEach(function(ex){
+      var n = String(ex.name).toUpperCase();
+      if(n === N){ f = true; c.sets += (ex.sets || []).length; }
+      if(T && n === T) t = true;
+    });
+    if(f) c.ses++;
+    if(t) c.toSes++;
+    if(f && t) c.both++;
+  });
+  templates.forEach(function(t){ if((t.exercises || []).some(function(e){ return String(e.name).toUpperCase() === N; })) c.tm++; });
+  Object.keys(library).forEach(function(k){ if((library[k] || []).some(function(e){ return String(e).toUpperCase() === N; })) c.lib = true; });
+  return c;
+}
+
+// de wijziging zelf: alle oefening-entries met naam `from` krijgen naam `to`
+function xmApply(from, to){
+  from = String(from).toUpperCase(); to = String(to).toUpperCase();
+  var res = {ses: 0, sets: 0, comb: 0, tm: 0, lib: false};
+  sessions.forEach(function(s){
+    var hasFrom = false, hasTo = false;
+    s.exercises.forEach(function(ex){ var n = String(ex.name).toUpperCase(); if(n === from) hasFrom = true; if(n === to) hasTo = true; });
+    if(!hasFrom) return;
+    res.ses++;
+    s.exercises.forEach(function(ex){ if(String(ex.name).toUpperCase() === from){ ex.name = to; res.sets += (ex.sets || []).length; } });
+    if(hasTo){   // beide stonden in dezelfde training: één oefening van maken (sets achter elkaar, notities samen)
+      var first = null;
+      s.exercises = s.exercises.filter(function(ex){
+        if(String(ex.name).toUpperCase() !== to) return true;
+        if(!first){ first = ex; return true; }
+        first.sets = (first.sets || []).concat(ex.sets || []);
+        if(ex.note && ex.note !== first.note) first.note = first.note ? first.note + ' · ' + ex.note : ex.note;
+        res.comb++;
+        return false;
+      });
+    }
+  });
+  // bibliotheek: de plek van `from` wordt de plek van `to` (tenzij `to` er al staat)
+  var toExists = false;
+  Object.keys(library).forEach(function(c){ if((library[c] || []).some(function(e){ return String(e).toUpperCase() === to; })) toExists = true; });
+  Object.keys(library).forEach(function(c){
+    var out = [];
+    (library[c] || []).forEach(function(e){
+      if(String(e).toUpperCase() !== from){ out.push(e); return; }
+      res.lib = true;
+      if(!toExists){ out.push(to); toExists = true; }
+    });
+    library[c] = out;
+  });
+  // templates
+  templates.forEach(function(t){
+    var seen = false, out = [], hit = false;
+    (t.exercises || []).forEach(function(e){
+      var n = String(e.name).toUpperCase();
+      if(n === from){ hit = true; e.name = to; n = to; }
+      if(n === to){ if(seen) return; seen = true; }
+      out.push(e);
+    });
+    if(hit){ t.exercises = out; res.tm++; }
+  });
+  // uitleg en bodyweight-herkenning meenemen
+  var src = exAliasOf(from) || from;
+  if(!user.exAlias || typeof user.exAlias !== 'object') user.exAlias = {};
+  delete user.exAlias[from];
+  if(src !== to && !xmHasMeta(to) && xmHasMeta(src)) user.exAlias[to] = src;
+  if(!Object.keys(user.exAlias).length) delete user.exAlias;
+  return res;
+}
+
+// ── ongedaan maken: een momentopname van vóór de wijziging; alleen geldig zolang er daarna niets anders is veranderd ──
+function xmHash(str){ var h = 5381; for(var i = 0; i < str.length; i++){ h = ((h << 5) + h + str.charCodeAt(i)) | 0; } return h + ':' + str.length; }
+function xmSnap(){ return {s: JSON.stringify(sessions), l: JSON.stringify(library), t: JSON.stringify(templates), a: JSON.stringify(user.exAlias || {})}; }
+function xmFp(){ var x = xmSnap(); return xmHash(x.s + '|' + x.l + '|' + x.t + '|' + x.a); }
+function xmCanUndo(){ return !!(XM.undo && XM.undo.fp === xmFp()); }
+function xmRestore(u){
+  var S = JSON.parse(u.s), L = JSON.parse(u.l), T = JSON.parse(u.t), A = JSON.parse(u.a);
+  sessions.length = 0; Array.prototype.push.apply(sessions, S);
+  Object.keys(library).forEach(function(k){ delete library[k]; }); Object.keys(L).forEach(function(k){ library[k] = L[k]; });
+  templates.length = 0; Array.prototype.push.apply(templates, T);
+  if(Object.keys(A).length) user.exAlias = A; else delete user.exAlias;
+}
+function xmAfter(from, to){
+  clearBwCache();
+  if(PROG.name === from) PROG.name = to;
+  if(XD.name === from) XD.name = to;
+  save(); renderAll();
+}
+function xmRun(from, to, kind){
+  if(xmLive()){ toast('Rond eerst je lopende training af'); return; }
+  var snap = xmSnap(), r = xmApply(from, to);
+  XM.undo = {s: snap.s, l: snap.l, t: snap.t, a: snap.a, from: from, to: to, fp: ''};
+  xmAfter(from, to);
+  XM.undo.fp = xmFp();
+  xmDone(from, to, r, kind);
+}
+ACT.xmundo = function(){
+  if(!xmCanUndo()){ asClose(); toast('Ongedaan maken kan niet meer: er is sindsdien iets gewijzigd'); XM.undo = null; return; }
+  var u = XM.undo; XM.undo = null;
+  xmRestore(u);
+  if(PROG.name === u.to) PROG.name = u.from;
+  clearBwCache(); save(); renderAll();
+  asClose(); toast('Wijziging ongedaan gemaakt');
+};
+
+// ── schermen ──
+function xmHead(title){
+  return '<div class="xd-hd"><div class="as-t">' + esc(title) + '</div><button type="button" class="xd-x" data-a="asclose" aria-label="Sluiten">' + ic('close', 22, 2.4) + '</button></div>';
+}
+function xmPl(n, one, many){ return n + ' ' + (n === 1 ? one : many); }
+function openExManage(name){
+  XM.name = String(name || '').toUpperCase();
+  var c = xmCount(XM.name), live = xmLive(), u = xmCanUndo() ? XM.undo : null;
+  var h = xmHead('Oefening beheren')
+    + '<div class="ksub xd-sub"><b class="xm-nm">' + esc(niceEx(XM.name)) + '</b> · ' + xmPl(c.ses, 'sessie', 'sessies') + ' · ' + xmPl(c.sets, 'set', 'sets') + '</div>';
+  if(live){
+    h += '<div class="xd-bd warn">' + ic('alert', 18, 2.2) + '<span><b>Er loopt een training.</b> Rond die eerst af, daarna kun je oefeningen hernoemen of samenvoegen.</span></div>';
+  } else {
+    h += '<button type="button" class="as-i" data-a="xmrename">' + ic('edit', 22) + '<span style="flex:1">Naam wijzigen<small>Typfout of andere schrijfwijze</small></span></button>'
+      + '<button type="button" class="as-i" data-a="xmmerge">' + ic('merge', 22) + '<span style="flex:1">Samenvoegen met…<small>Twee oefeningen worden één, met samengevoegde geschiedenis</small></span></button>';
+  }
+  if(u) h += '<button type="button" class="as-i" data-a="xmundo">' + ic('back', 22) + '<span style="flex:1">Laatste wijziging ongedaan maken<small>' + esc(niceEx(u.from)) + ' → ' + esc(niceEx(u.to)) + '</small></span></button>';
+  h += '<button type="button" class="kb g xd-ok" data-a="xmback">Terug</button>';
+  showSheetHtml(h);
+}
+ACT.xdmanage = function(el){ openExManage(el.getAttribute('data-n') || XD.name); };
+ACT.xmback = function(){ openExDetail(XM.name); };
+
+ACT.xmrename = function(){
+  if(xmLive()){ openExManage(XM.name); return; }
+  var h = xmHead('Naam wijzigen')
+    + '<div class="ksub xd-sub">Nu: <b class="xm-nm">' + esc(niceEx(XM.name)) + '</b></div>'
+    + '<div class="as-f xm-f"><label for="xm-nn">NIEUWE NAAM</label><input id="xm-nn" maxlength="' + XM_MAX + '" value="' + esc(niceEx(XM.name)) + '" autocomplete="off" autocapitalize="sentences" spellcheck="false"><div class="xm-err" id="xm-err" role="alert"></div></div>'
+    + '<p class="xm-txt xm-mu">Bestaat de naam al, dan worden de twee oefeningen samengevoegd. Je ziet eerst wat er gebeurt.</p>'
+    + '<div class="xm-btns"><button type="button" class="kb g" data-a="xmmgback">Terug</button><button type="button" class="kb ok" data-a="xmsave">Opslaan</button></div>';
+  showSheetHtml(h);
+  var i = byId('xm-nn'); if(i){ i.focus(); i.select(); }
+};
+ACT.xmsave = function(){
+  var i = byId('xm-nn'), err = byId('xm-err'); if(!i) return;
+  var nn = xmNorm(i.value), cur = XM.name;
+  if(!nn){ if(err) err.textContent = 'Vul een naam in.'; return; }
+  if(nn === cur){ if(err) err.textContent = 'Dit is al de huidige naam.'; return; }
+  if(xmNames()[nn]){ xmReview(cur, nn); return; }   // die naam bestaat al: dan is het samenvoegen
+  xmRun(cur, nn, 'rename');
+};
+document.addEventListener('keydown', function(e){ if(e.key === 'Enter' && e.target && e.target.id === 'xm-nn'){ e.preventDefault(); ACT.xmsave(); } });
+
+// gelijkenis voor "Lijkt op": één bevat de ander, of een kleine bewerkingsafstand
+function xmLev(a, b){
+  var m = a.length, n = b.length, p = [], i, j;
+  for(j = 0; j <= n; j++) p[j] = j;
+  for(i = 1; i <= m; i++){
+    var prev = p[0]; p[0] = i;
+    for(j = 1; j <= n; j++){ var t = p[j]; p[j] = Math.min(p[j] + 1, p[j - 1] + 1, prev + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1)); prev = t; }
+  }
+  return p[n];
+}
+function xmSimilar(a, b){
+  var x = a.replace(/[^A-Z0-9]/g, ''), y = b.replace(/[^A-Z0-9]/g, '');
+  if(!x || !y) return false;
+  if(x.length >= 4 && y.length >= 4 && (x.indexOf(y) !== -1 || y.indexOf(x) !== -1)) return true;
+  return xmLev(x, y) <= Math.max(2, Math.floor(Math.min(x.length, y.length) * 0.25));
+}
+function xmRows(list, cnt, cat){
+  return list.map(function(n){
+    var k = cnt[n] || 0;
+    return '<button type="button" class="xm-r" data-a="xmpick" data-n="' + esc(n) + '"><span class="xm-n">' + esc(niceEx(n)) + '</span><span class="xm-m">' + (k ? xmPl(k, 'sessie', 'sessies') : 'alleen in lijst') + '</span><span class="ins-c">' + ic('chev', 16, 2.4) + '</span></button>';
+  }).join('');
+}
+function xmFill(q){
+  var el = byId('xm-list'); if(!el) return;
+  var A = XM.name, names = xmNames(), cnt = {}, all = exAll();
+  Object.keys(all).forEach(function(n){ cnt[n] = all[n].length; });
+  var list = Object.keys(names).filter(function(n){ return n !== A; }).sort(function(a, b){ return a.localeCompare(b, 'nl'); });
+  q = String(q || '').trim().toUpperCase();
+  var h = '';
+  if(q){
+    var qq = q.replace(/\s+/g, ''), hit = list.filter(function(n){ return n.indexOf(q) !== -1 || n.replace(/\s+/g, '').indexOf(qq) !== -1; });
+    h = hit.length ? xmRows(hit, cnt) : '<div class="ksub xm-none">Geen oefening gevonden.</div>';
+  } else {
+    var sim = list.filter(function(n){ return xmSimilar(A, n); }), rest = list.filter(function(n){ return sim.indexOf(n) === -1; });
+    if(sim.length) h += '<div class="xm-sl">Lijkt op</div>' + xmRows(sim, cnt);
+    h += '<div class="xm-sl">' + (sim.length ? 'Alle andere oefeningen' : 'Alle oefeningen') + '</div>' + (rest.length ? xmRows(rest, cnt) : '<div class="ksub xm-none">Geen andere oefeningen.</div>');
+  }
+  el.innerHTML = h;
+}
+ACT.xmmerge = function(){
+  if(xmLive()){ openExManage(XM.name); return; }
+  var h = xmHead('Samenvoegen met…')
+    + '<div class="ksub xd-sub"><b class="xm-nm">' + esc(niceEx(XM.name)) + '</b> gaat op in de oefening die je kiest.</div>'
+    + '<div class="pk-search">' + ic('search', 20, 2) + '<input id="xm-q" type="search" placeholder="Zoek oefening" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Zoek oefening"></div>'
+    + '<div id="xm-list" class="xm-list"></div>'
+    + '<button type="button" class="kb g xd-ok" data-a="xmmgback">Terug</button>';
+  showSheetHtml(h);
+  xmFill('');
+  var box = byId('as'); if(box) box.scrollTop = 0;
+};
+ACT.xmmgback = function(){ openExManage(XM.name); };
+document.addEventListener('input', function(e){ if(e.target && e.target.id === 'xm-q') xmFill(e.target.value); });
+ACT.xmpick = function(el){ var n = el.getAttribute('data-n'); if(n) xmReview(XM.name, n); };
+
+// bevestigingsblad met wat er precies gebeurt
+function xmReview(from, to){
+  if(xmLive()){ toast('Rond eerst je lopende training af'); return; }
+  XM.name = from;
+  var c = xmCount(from, to), after = c.ses + c.toSes - c.both;
+  var h = xmHead('Samenvoegen?')
+    + '<div class="xm-flow"><span>' + esc(niceEx(from)) + '</span><b><i aria-hidden="true">→</i> ' + esc(niceEx(to)) + '</b></div>'
+    + '<p class="xm-txt"><b>' + esc(niceEx(from)) + '</b> verdwijnt. ' + (c.ses ? 'Je ' + xmPl(c.ses, 'sessie', 'sessies') + ' (' + xmPl(c.sets, 'set', 'sets') + ') krijgen de naam <b>' + esc(niceEx(to)) + '</b>' + (c.toSes ? ', dat daarna ' + xmPl(after, 'sessie', 'sessies') + ' heeft' : '') + '.' : 'Er zijn geen sessies met deze oefening; alleen de lijst en de templates worden aangepast.') + '</p>'
+    + (c.both ? '<p class="xm-txt">In ' + xmPl(c.both, 'training', 'trainingen') + ' stonden ze allebei; daar worden de sets samengevoegd tot één oefening.</p>' : '')
+    + (c.tm ? '<p class="xm-txt">Ook aangepast in ' + xmPl(c.tm, 'template', 'templates') + '.</p>' : '')
+    + '<p class="xm-txt xm-mu">Je kunt dit meteen ongedaan maken.</p>'
+    + '<div class="xm-btns"><button type="button" class="kb g" data-a="xmswap" data-f="' + esc(from) + '" data-t="' + esc(to) + '">' + ic('swap', 18) + 'Andersom</button>'
+    + '<button type="button" class="kb ok" data-a="xmgo" data-f="' + esc(from) + '" data-t="' + esc(to) + '">Samenvoegen</button></div>'
+    + '<button type="button" class="kb g xd-ok" data-a="xmmerge">Terug</button>';
+  showSheetHtml(h);
+}
+ACT.xmswap = function(el){ xmReview(el.getAttribute('data-t'), el.getAttribute('data-f')); };
+ACT.xmgo = function(el){ xmRun(el.getAttribute('data-f'), el.getAttribute('data-t'), 'merge'); };
+
+function xmDone(from, to, r, kind){
+  var merged = kind === 'merge';
+  var h = xmHead(merged ? 'Samengevoegd' : 'Hernoemd')
+    + '<div class="xm-flow"><span>' + esc(niceEx(from)) + '</span><b><i aria-hidden="true">→</i> ' + esc(niceEx(to)) + '</b></div>'
+    + '<p class="xm-txt">' + xmPl(r.ses, 'sessie', 'sessies') + ' aangepast (' + xmPl(r.sets, 'set', 'sets') + ')' + (r.tm ? ', ' + xmPl(r.tm, 'template', 'templates') : '') + (r.lib ? ' en de lijst met oefeningen' : '') + '.'
+    + (r.comb ? ' In ' + xmPl(r.comb, 'training', 'trainingen') + ' zijn de sets samengevoegd.' : '') + '</p>'
+    + '<div class="xm-btns"><button type="button" class="kb g" data-a="xmundo">' + ic('back', 18) + 'Ongedaan maken</button>'
+    + '<button type="button" class="kb ok" data-a="pgex" data-n="' + esc(to) + '">Bekijk</button></div>';
+  showSheetHtml(h);
 }
 
 // ═══════════════════════════════════════════════════
