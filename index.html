@@ -1590,9 +1590,19 @@ body.lt .wk-rest{background:rgba(255,255,255,.92)}
 .rest-l b{display:block;color:var(--tx);font-size:15px}
 .rest-t{font:900 italic 46px/1 'Barlow Condensed',sans-serif;font-variant-numeric:tabular-nums}
 .wk-rest.over .rest-t{color:var(--ok)}
-.rest-btns{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;margin-top:8px}
-.rest-btns button{min-height:44px;border-radius:14px;border:1px solid var(--hl);background:var(--fld);color:var(--tx);font:800 14px 'DM Sans',sans-serif;cursor:pointer}
+.rest-btns{display:grid;grid-template-columns:1fr 1fr 1.8fr;gap:8px;margin-top:8px}
+.rest-btns button{min-height:44px;border-radius:14px;border:1px solid var(--hl);background:var(--fld);color:var(--tx);font:800 14px 'DM Sans',sans-serif;cursor:pointer;white-space:nowrap;padding:0 6px}
 .rest-btns button.skip{background:var(--grad);border-color:transparent;color:#fff}
+.rest-fb{margin-top:10px;padding-top:10px;border-top:1px solid var(--hl)}
+.feel-q{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font:700 14px 'DM Sans',sans-serif;color:var(--tx)}
+.feel-q small{font-size:12px;font-weight:600;color:var(--mu)}
+.feel-done{display:flex;align-items:center;gap:10px;min-height:44px}
+.fd-ic{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:rgba(52,211,153,.2);color:var(--ok)}
+.fd-t{flex:1;min-width:0;font:700 14px 'DM Sans',sans-serif;color:var(--sub)}
+.fd-t b{font-weight:800}
+.fd-t b.e{color:var(--ok)}.fd-t b.g{color:var(--ac3)}.fd-t b.h{color:var(--bad)}
+.fd-t small{display:block;margin-top:1px;font-size:12px;font-weight:600;color:var(--mu)}
+.fd-b{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--hl);background:var(--fld);color:var(--ac3);font:700 13px 'DM Sans',sans-serif;cursor:pointer;flex-shrink:0}
 .feelp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
 .feelp button{min-height:44px;border-radius:999px;border:1px solid var(--hl);background:var(--fld);color:var(--sub);font:700 13px 'DM Sans',sans-serif;cursor:pointer}
 .feelp .e.on{background:rgba(52,211,153,.2);color:var(--ok);border-color:rgba(52,211,153,.55)}
@@ -3107,8 +3117,8 @@ var LIB_DEFAULT = {
   'Core':      ['PLANK','CRUNCHES','LEG RAISES','RUSSIAN TWIST','AB WHEEL']
 };
 
-var APP_VERSION = '1.2.1';
-var APP_BUILD = '2026.12.13a';
+var APP_VERSION = '1.2.2';
+var APP_BUILD = '2026.12.13b';
 
 var sessions  = [];
 var library   = {};
@@ -7723,7 +7733,7 @@ function renderAll(){
 // TRAININGSSCHERM (live of bewerken), RUSTTIMER, KLAAR
 // ═══════════════════════════════════════════════════
 var WK = {open: false, sid: null, mode: 'live'};
-var REST = {sid: null, exId: null, idx: 0, t0: 0, over: false, on: false};
+var REST = {sid: null, exId: null, idx: 0, t0: 0, over: false, on: false, edit: false, note: ''};
 
 function wkSession(){ return WK.open ? getSess(WK.sid) : null; }
 function firstPending(ex, bw){
@@ -8014,7 +8024,7 @@ function restSecondsFor(ex, st){
   return Math.max(10, parseInt(user.restDefault) || 90);
 }
 function startRest(sId, exId, idx, sec){
-  REST.sid = sId; REST.exId = exId; REST.idx = idx; REST.t0 = Date.now(); REST.over = false; REST.on = true;
+  REST.sid = sId; REST.exId = exId; REST.idx = idx; REST.t0 = Date.now(); REST.over = false; REST.on = true; REST.edit = false; REST.note = '';
   tmrTotal = sec; tmrLeft = sec; tmrExpiry = REST.t0 + sec * 1000; tmrAlertedFor = null;
   persistTimerState({running: true, expiry: tmrExpiry, totalSec: tmrTotal, t0: REST.t0, sid: sId, exId: exId, idx: idx});
   if(tmrIv) clearInterval(tmrIv);
@@ -8028,14 +8038,34 @@ function syncRestPanel(){
   var el = byId('wk-rest'); if(!el) return;
   var c = REST.on && WK.open && WK.mode === 'live' && sameId(REST.sid, WK.sid) ? restSet() : null;
   if(!c || !c.st){ el.classList.add('hidden'); el.innerHTML = ''; return; }
-  var f = c.st.feel || '';
+  // bovenin: de rust (timer, ±15, overslaan). Daaronder, los daarvan: de optionele vraag "Hoe voelde de set?"
   el.innerHTML = '<div class="rest-bar" id="rest-bar"></div>'
-    + '<div class="rest-row"><div class="rest-l" id="rest-l">Rust<b>Hoe voelde set ' + (REST.idx + 1) + '?</b></div><div class="rest-t" id="rest-t">00:00</div></div>'
-    + '<div class="rest-btns"><button data-a="restadj" data-d="-15">−15</button><button data-a="restadj" data-d="15">+15</button><button class="skip" data-a="restskip">Sla over</button></div>'
-    + '<div class="feelp"><button class="e' + (f === 'EASY' ? ' on' : '') + '" data-a="restfeel" data-f="EASY">Makkelijk</button><button class="g' + (f === 'GOOD' ? ' on' : '') + '" data-a="restfeel" data-f="GOOD">Goed</button><button class="h' + (f === 'HARD' ? ' on' : '') + '" data-a="restfeel" data-f="HARD">Zwaar</button></div>';
+    + '<div class="rest-row"><div class="rest-l" id="rest-l">Rust<b>Set ' + (REST.idx + 1) + ' klaar</b></div><div class="rest-t" id="rest-t">00:00</div></div>'
+    + '<div class="rest-btns"><button data-a="restadj" data-d="-15">−15</button><button data-a="restadj" data-d="15">+15</button><button class="skip" id="rest-skip" data-a="restskip">Rust overslaan</button></div>'
+    + '<div class="rest-fb" id="rest-fb" aria-live="polite">' + restFeelHtml(c) + '</div>';
   el.classList.remove('hidden');
   el.classList.toggle('over', REST.over);
   updateTmrUI();
+  ensureActVisible();
+}
+function restFmt(sec){ sec = Math.max(0, Math.round(sec)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); }
+// gevoel nog niet gekozen: de vraag met drie knoppen. Gekozen: één regel met bevestiging en "Wijzig" (de vraag verdwijnt dus meteen)
+function restFeelHtml(c){
+  var f = c.st.feel || '', n = REST.idx + 1;
+  if(f && !REST.edit){
+    return '<div class="feel-done"><span class="fd-ic">' + ic('check', 16, 3) + '</span>'
+      + '<span class="fd-t">Set ' + n + ': <b class="' + (f === 'EASY' ? 'e' : f === 'GOOD' ? 'g' : 'h') + '">' + capFirst(FEEL_NL[f]) + '</b>' + (REST.note ? '<small>' + esc(REST.note) + '</small>' : '') + '</span>'
+      + '<button class="fd-b" data-a="restedit">Wijzig</button></div>';
+  }
+  return '<div class="feel-q"><span>Hoe voelde set ' + n + '?</span><small>optioneel</small></div>'
+    + '<div class="feelp"><button class="e' + (f === 'EASY' ? ' on' : '') + '" data-a="restfeel" data-f="EASY">Makkelijk</button>'
+    + '<button class="g' + (f === 'GOOD' ? ' on' : '') + '" data-a="restfeel" data-f="GOOD">Goed</button>'
+    + '<button class="h' + (f === 'HARD' ? ' on' : '') + '" data-a="restfeel" data-f="HARD">Zwaar</button></div>';
+}
+function renderRestFeel(){
+  var fb = byId('rest-fb'), c = restSet();
+  if(!fb || !c || !c.st) return;
+  fb.innerHTML = restFeelHtml(c);
   ensureActVisible();
 }
 // houd de actieve set zichtbaar boven het zwevende rustpaneel / de onderbalk
@@ -8056,6 +8086,8 @@ function updateTmrUI(){
   if(p) p.classList.toggle('over', REST.over);
   var l = byId('rest-l');
   if(l) l.firstChild.nodeValue = REST.over ? 'Rust voorbij' : 'Rust';
+  var sk = byId('rest-skip');
+  if(sk) sk.textContent = REST.over ? 'Sluiten' : 'Rust overslaan';   // is de rust al voorbij, dan valt er niets over te slaan
 }
 ACT.restadj = function(el){
   var d = +el.getAttribute('data-d');
@@ -8071,22 +8103,26 @@ ACT.restfeel = function(el){
   if(!c || !c.st) return;
   c.st.feel = c.st.feel === f ? '' : f;
   var chosen = c.st.feel;
+  REST.edit = false; REST.note = '';
   if(user.autoTimer !== false && chosen && tmrExpiry && !REST.over){
-    var tot = user.smartTimer === true ? calcSmartRest(c.ex.name, chosen, c.st.r) : (chosen === 'EASY' ? 60 : chosen === 'GOOD' ? 90 : 150);
+    // het gevoel stuurt de rusttijd bij (makkelijk 1:00, goed 1:30, zwaar 2:30; slim: eigen berekening); dat zeggen we er nu ook bij
+    var before = tmrTotal, tot = user.smartTimer === true ? calcSmartRest(c.ex.name, chosen, c.st.r) : (chosen === 'EASY' ? 60 : chosen === 'GOOD' ? 90 : 150);
     tmrExpiry = Math.max(Date.now() + 5000, REST.t0 + tot * 1000);
     tmrTotal = Math.max(5, Math.round((tmrExpiry - REST.t0) / 1000));
     persistTimerState({running: true, expiry: tmrExpiry, totalSec: tmrTotal, t0: REST.t0, sid: REST.sid, exId: REST.exId, idx: REST.idx});
     scheduleRestNotif(tmrExpiry);
+    if(tot !== before) REST.note = (tot > before ? 'rust verlengd naar ' : 'rust ingekort naar ') + restFmt(tot);
   }
   save();
-  document.querySelectorAll('#wk-rest .feelp button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-f') === chosen); });
+  renderRestFeel();
   tickTimer();
 };
+ACT.restedit = function(){ REST.edit = true; renderRestFeel(); };
 function resetTimer(){
   clearTimeout(REST.hideT);
   if(tmrIv){ clearInterval(tmrIv); tmrIv = null; }
   tmrLeft = 0; tmrExpiry = null; tmrAlertedFor = null; tmrTotal = 0;
-  REST.on = false; REST.over = false;
+  REST.on = false; REST.over = false; REST.edit = false; REST.note = '';
   cancelRestNotif(); clearTimerState(); clearAlertedState();
   syncRestPanel();
 }
