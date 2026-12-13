@@ -1542,6 +1542,10 @@ body.wk-on .sh{bottom:0}
 .wk-title{padding:4px 16px 8px;font:900 italic 40px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;cursor:text;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wk-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 12px;scrollbar-width:none;flex-shrink:0}
 .wk-chips::-webkit-scrollbar{display:none}
+.wk-cr{display:flex;align-items:flex-start;flex-shrink:0}
+.wk-cr .wk-chips{flex:1;min-width:0}
+.wk-ord{flex:0 0 auto;margin:2px 16px 0 0}
+.wk-ord.hidden{display:none!important}
 .wchip{flex:0 0 auto;min-height:44px;max-width:190px;padding:0 15px;border-radius:999px;border:1px solid var(--hl);background:var(--fld);color:var(--sub);font:700 13px 'DM Sans',sans-serif;display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
 .wchip span{overflow:hidden;text-overflow:ellipsis}
 .wchip.on{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 8px 18px -8px rgba(99,102,241,.8)}
@@ -1786,6 +1790,43 @@ body:not(.lt) .vt-card [style*="color:#f87171"]{color:#fca5a5!important}
 .vb-lbl,.vb-lbl span{font-size:11px}
 body:not(.lt) #view-stats [style*="color:#f87171"]{color:#fca5a5!important}
 .vb-lbl span:last-child{font-size:11px}
+
+/* ── volgorde-blad (training + template-bouwer) ── */
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.ro-hint{padding:0 10px 10px;font-size:12px;line-height:1.35;color:var(--mu);font-weight:600}
+.ro-list{display:flex;flex-direction:column;gap:8px;max-height:min(58vh,480px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:2px 2px 8px;position:relative}
+.ro-r{display:flex;align-items:center;gap:6px;height:68px;flex-shrink:0;padding:0 8px 0 2px;border-radius:18px;background:var(--fld);border:1px solid var(--hl);position:relative;transition:transform .16s ease,background .2s,box-shadow .2s}
+.ro-h{width:44px;align-self:stretch;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--sub);touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.ro-n{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font:900 italic 16px 'Barlow Condensed',sans-serif;color:var(--sub)}
+.ro-r.now .ro-n{background:var(--grad);color:#fff}
+.ro-t{flex:1;min-width:0;margin:0 4px}
+.ro-t b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;overflow-wrap:anywhere;font:700 15px/1.15 'DM Sans',sans-serif;color:var(--tx)}
+@media (max-width:380px){.ro-t b{font-size:14px}.ro-h{width:40px}}
+.ro-t small{display:block;margin-top:1px;font-size:12px;color:var(--mu);font-weight:600}
+.ro-r.done .ro-t small{color:var(--ok)}
+.ro-b{width:44px;height:44px;border-radius:50%;border:1px solid var(--hl);background:transparent;color:var(--sub);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;padding:0;cursor:pointer}
+.ro-b:disabled{opacity:.3;cursor:default}
+.ro-b:active:not(:disabled){transform:scale(.92)}
+.ro-r.drag{z-index:5;transition:none;background:linear-gradient(rgba(129,140,248,.3),rgba(129,140,248,.3)),#1e1b3a;border-color:rgba(129,140,248,.75);box-shadow:0 18px 38px -12px rgba(0,0,0,.6)}
+.ro-r.settle{z-index:5;transition:transform .16s ease;background:linear-gradient(rgba(129,140,248,.3),rgba(129,140,248,.3)),#1e1b3a;border-color:rgba(129,140,248,.75)}
+.ro-r.flash{animation:roflash .9s ease}
+@keyframes roflash{0%,100%{background:var(--fld)}25%{background:rgba(129,140,248,.34)}}
+.ro-ok{width:100%;margin-top:10px}
+body.lt .ro-r.drag,body.lt .ro-r.settle{background:linear-gradient(rgba(99,102,241,.16),rgba(99,102,241,.16)),#fff;box-shadow:0 16px 32px -12px rgba(67,56,202,.35)}
+.tm-ord{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--hl);background:var(--fld);color:var(--ac3);font:700 12px 'DM Sans',sans-serif;cursor:pointer}
+.tm-ord.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){.ro-r{transition:none!important}.ro-r.flash{animation:none!important}}
+
+/* ── template-bouwer (oud scherm): leesbaarheid, nu ook met de Volgorde-knop erin ── */
+#tmpl-modal .tm-hdr .btn-icon{color:var(--tx)}
+#tmpl-modal [style*="font-size:9px"],#tmpl-modal [style*="font-size:10px"]{font-size:11px!important}
+#tmpl-modal #tmpl-ex-count{color:var(--ac3)!important}
+#tmpl-ex-list .tmpl-ex-row button{color:#fca5a5!important;min-width:40px;min-height:40px;display:inline-flex;align-items:center;justify-content:center}
+body.lt #tmpl-ex-list .tmpl-ex-row button{color:var(--bad)!important}
+#tmpl-modal .tmpl-set-btn.on,#tmpl-modal .cp.on,#tmpl-modal .tmpl-pick-card.added{background:#4f46e5!important;border-color:#4f46e5!important}
+#tmpl-modal .tmpl-pick-card.added div{color:#fff!important}
+#tmpl-modal .tmpl-ex-count-badge{font-size:11px!important}
+#tmpl-modal .btn-p{background:linear-gradient(135deg,#4f46e5,#7c3aed)!important}
 
 </style>
 </head>
@@ -2148,7 +2189,7 @@ body:not(.lt) #view-stats [style*="color:#f87171"]{color:#fca5a5!important}
     <div style="padding:0 18px">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
         <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--mu)">Oefeningen</div>
-        <div id="tmpl-ex-count" style="font-size:10px;color:var(--ac);font-weight:700"></div>
+        <div style="display:flex;align-items:center;gap:10px"><div id="tmpl-ex-count" style="font-size:10px;color:var(--ac);font-weight:700"></div><button type="button" class="tm-ord hidden" id="tmpl-ord" onclick="openTmplReorder()" aria-label="Volgorde van oefeningen wijzigen"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 20V4M8 4L4.5 7.5M8 4l3.5 3.5M16 4v16M16 20l-3.5-3.5M16 20l3.5-3.5"/></svg>Volgorde</button></div>
       </div>
       <div id="tmpl-ex-list" style="margin-bottom:10px"></div>
     </div>
@@ -2419,7 +2460,10 @@ body:not(.lt) #view-stats [style*="color:#f87171"]{color:#fca5a5!important}
     <div id="wk-right"></div>
   </div>
   <div class="wk-title" id="wk-title"></div>
-  <div class="wk-chips" id="wk-chips"></div>
+  <div class="wk-cr">
+    <div class="wk-chips" id="wk-chips"></div>
+    <button class="ibtn wk-ord hidden" id="wk-ord" data-a="reorder" aria-label="Volgorde van oefeningen wijzigen"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 20V4M8 4L4.5 7.5M8 4l3.5 3.5M16 4v16M16 20l-3.5-3.5M16 20l3.5-3.5"/></svg></button>
+  </div>
   <div class="wk-body" id="wk-body"></div>
   <div class="wk-rest hidden" id="wk-rest"></div>
   <div class="wk-bar" id="wk-bar"></div>
@@ -3063,8 +3107,8 @@ var LIB_DEFAULT = {
   'Core':      ['PLANK','CRUNCHES','LEG RAISES','RUSSIAN TWIST','AB WHEEL']
 };
 
-var APP_VERSION = '1.2.0';
-var APP_BUILD = '2026.12.12a';
+var APP_VERSION = '1.2.1';
+var APP_BUILD = '2026.12.13a';
 
 var sessions  = [];
 var library   = {};
@@ -6391,6 +6435,7 @@ function refreshTmplEx(){
   if(!el) return;
   var cnt = document.getElementById('tmpl-ex-count');
   if(cnt) cnt.textContent = tmplExList.length ? tmplExList.length + ' oefeningen' : '';
+  var ordB = document.getElementById('tmpl-ord'); if(ordB) ordB.classList.toggle('hidden', tmplExList.length < 2);
   el.innerHTML = '';
   if(!tmplExList.length){
     el.innerHTML = '<div style="font-size:12px;color:var(--mu);text-align:center;padding:8px 0">Tik een oefening aan om toe te voegen</div>';
@@ -7184,7 +7229,9 @@ var IC = {
   swap:'<path stroke-linecap="round" stroke-linejoin="round" d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/>',
   note:'<path stroke-linecap="round" stroke-linejoin="round" d="M5 4h14v12l-5 5H5V4zM14 21v-5h5"/>',
   clock:'<circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/>',
-  cal:'<rect x="3" y="4" width="18" height="18" rx="3"/><path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18"/>'
+  cal:'<rect x="3" y="4" width="18" height="18" rx="3"/><path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18"/>',
+  sort:'<path stroke-linecap="round" stroke-linejoin="round" d="M8 20V4M8 4L4.5 7.5M8 4l3.5 3.5M16 4v16M16 20l-3.5-3.5M16 20l3.5-3.5"/>',
+  grip:'<g fill="currentColor" stroke="none"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></g>'
 };
 function ic(n, size, sw){
   size = size || 20;
@@ -7213,16 +7260,145 @@ function openSheet(title, items){
   showSheetHtml(h);
 }
 function showSheetHtml(h){
+  roCancel(); RO_CFG = null;
   byId('as').innerHTML = h;
   byId('as-bg').classList.remove('hidden'); byId('as').classList.remove('hidden');
 }
-function asClose(){ byId('as-bg').classList.add('hidden'); byId('as').classList.add('hidden'); _asItems = []; }
+function asClose(){ roCancel(); RO_CFG = null; byId('as-bg').classList.add('hidden'); byId('as').classList.add('hidden'); _asItems = []; }
 ACT.asclose = function(){ asClose(); };
 ACT.asitem = function(el){
   var it = _asItems[+el.getAttribute('data-i')];
   asClose();
   if(it && it.fn) setTimeout(it.fn, 0);
 };
+
+// ── volgorde-blad: sleep aan de greep of gebruik de pijlen ──
+// cfg: {title, items(): [{t, sub, now, done}], move(from, to)}. Eén blad voor de training én de template-bouwer.
+var RO_CFG = null, RO_DRAG = null;
+function arrMove(a, from, to){
+  if(from === to || from < 0 || to < 0 || from >= a.length || to >= a.length) return false;
+  a.splice(to, 0, a.splice(from, 1)[0]);
+  return true;
+}
+function openReorder(cfg){
+  showSheetHtml('<div class="as-t">' + esc(cfg.title || 'Volgorde') + '</div>'
+    + '<div class="ro-hint">Sleep aan de greep of gebruik de pijlen.</div>'
+    + '<div class="ro-list" id="ro-list" role="list"></div>'
+    + '<div class="sr-only" id="ro-live" role="status" aria-live="polite"></div>'
+    + '<button class="kb ro-ok" data-a="asclose">Klaar</button>');
+  RO_CFG = cfg;
+  renderReorder();
+}
+function renderReorder(){
+  var list = byId('ro-list'); if(!list || !RO_CFG) return;
+  var items = RO_CFG.items(), keep = list.scrollTop, n = items.length;
+  list.innerHTML = items.map(function(it, i){
+    return '<div class="ro-r' + (it.now ? ' now' : '') + (it.done ? ' done' : '') + '" role="listitem" data-i="' + i + '">'
+      + '<span class="ro-h" aria-hidden="true">' + ic('grip', 22) + '</span>'
+      + '<span class="ro-n">' + (i + 1) + '</span>'
+      + '<span class="ro-t"><b>' + esc(it.t) + '</b>' + (it.sub ? '<small>' + esc(it.sub) + '</small>' : '') + '</span>'
+      + '<button class="ro-b" data-a="roup" data-i="' + i + '"' + (i === 0 ? ' disabled' : '') + ' aria-label="Verplaats ' + esc(it.t) + ' omhoog">' + ic('up', 20, 2.4) + '</button>'
+      + '<button class="ro-b" data-a="rodn" data-i="' + i + '"' + (i === n - 1 ? ' disabled' : '') + ' aria-label="Verplaats ' + esc(it.t) + ' omlaag">' + ic('down', 20, 2.4) + '</button></div>';
+  }).join('');
+  list.scrollTop = keep;
+}
+// na een verplaatsing: lijst opnieuw tekenen, rij kort laten oplichten, toetsenbordfocus en schermlezer bijwerken
+function roAfterMove(from, to, btn){
+  renderReorder();
+  var list = byId('ro-list'), row = list && list.children[to];
+  if(!row) return;
+  row.classList.add('flash');
+  if(row.scrollIntoView){ try{ row.scrollIntoView({block: 'nearest'}); }catch(e){} }
+  var b = btn && row.querySelector('[data-a="' + btn + '"]:not([disabled])') || row.querySelector('.ro-b:not([disabled])');
+  if(b && btn) b.focus();
+  var live = byId('ro-live'), t = row.querySelector('b');
+  if(live && t) live.textContent = t.textContent + ' staat nu op plek ' + (to + 1) + ' van ' + list.children.length;
+}
+function roStep(i, d, btn){
+  if(!RO_CFG) return;
+  var n = RO_CFG.items().length, to = i + d;
+  if(i < 0 || i >= n || to < 0 || to >= n) return;
+  RO_CFG.move(i, to);
+  roAfterMove(i, to, btn);
+}
+ACT.roup = function(el){ roStep(+el.getAttribute('data-i'), -1, 'roup'); };
+ACT.rodn = function(el){ roStep(+el.getAttribute('data-i'), 1, 'rodn'); };
+
+// slepen aan de greep (pointer events: muis én aanraking), met automatisch scrollen bij de rand
+function roCancel(){
+  var d = RO_DRAG; if(!d) return;
+  RO_DRAG = null; clearTimeout(d.t); cancelAnimationFrame(d.raf);
+  try{ d.h.releasePointerCapture(d.pid); }catch(e){}
+}
+function roLayout(){
+  var d = RO_DRAG; if(!d || d.settling) return;
+  var dy = d.y - d.y0 + (d.list.scrollTop - d.sc0), n = d.rows.length;
+  var to = Math.max(0, Math.min(n - 1, Math.round(d.from + dy / d.pitch)));
+  var lo = -d.from * d.pitch, hi = (n - 1 - d.from) * d.pitch;
+  d.row.style.transform = 'translateY(' + Math.max(lo, Math.min(hi, dy)) + 'px) scale(1.02)';
+  if(to !== d.to){ d.to = to; if(navigator.vibrate) navigator.vibrate(4); }
+  d.rows.forEach(function(r, i){
+    if(i === d.from) return;
+    var sh = 0;
+    if(d.from < d.to && i > d.from && i <= d.to) sh = -d.pitch;
+    else if(d.from > d.to && i >= d.to && i < d.from) sh = d.pitch;
+    r.style.transform = sh ? 'translateY(' + sh + 'px)' : '';
+  });
+}
+function roLoop(){
+  var d = RO_DRAG; if(!d || d.settling) return;
+  var lr = d.list.getBoundingClientRect(), edge = 56, v = 0;
+  if(d.y < lr.top + edge) v = -Math.ceil((lr.top + edge - d.y) / 5);
+  else if(d.y > lr.bottom - edge) v = Math.ceil((d.y - (lr.bottom - edge)) / 5);
+  if(v){
+    var before = d.list.scrollTop;
+    d.list.scrollTop = before + Math.max(-14, Math.min(14, v));
+    if(d.list.scrollTop !== before) roLayout();
+  }
+  d.raf = requestAnimationFrame(roLoop);
+}
+function roEnd(cancel){
+  var d = RO_DRAG; if(!d || d.settling) return;
+  cancelAnimationFrame(d.raf);
+  try{ d.h.releasePointerCapture(d.pid); }catch(e){}
+  var go = !cancel && d.to !== d.from && !!RO_CFG;
+  var fin = function(){
+    if(RO_DRAG !== d) return;           // blad inmiddels gesloten
+    RO_DRAG = null;
+    d.list.classList.remove('dragging');
+    d.rows.forEach(function(r){ r.style.transform = ''; r.classList.remove('drag'); });
+    if(go){ RO_CFG.move(d.from, d.to); roAfterMove(d.from, d.to); }
+  };
+  if(!go){ fin(); return; }
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(calm){ fin(); return; }
+  // rij zakt zacht op de plek waar hij landt, daarna pas de echte verplaatsing
+  d.settling = true;
+  d.row.classList.remove('drag'); d.row.classList.add('settle');
+  d.row.style.transform = 'translateY(' + (d.to - d.from) * d.pitch + 'px)';
+  d.t = setTimeout(fin, 170);
+}
+document.addEventListener('pointerdown', function(e){
+  var h = e.target && e.target.closest ? e.target.closest('.ro-h') : null;
+  if(!h || !RO_CFG || RO_DRAG) return;
+  if(e.pointerType === 'mouse' && e.button !== 0) return;
+  var list = byId('ro-list'), row = h.closest('.ro-r');
+  if(!list || !row || list.children.length < 2) return;
+  e.preventDefault();
+  var rows = [].slice.call(list.children), from = rows.indexOf(row);
+  RO_DRAG = {row: row, rows: rows, from: from, to: from, y0: e.clientY, y: e.clientY, sc0: list.scrollTop, pid: e.pointerId, h: h, list: list, raf: 0, t: 0, settling: false,
+    pitch: rows[1].getBoundingClientRect().top - rows[0].getBoundingClientRect().top};
+  row.classList.add('drag'); list.classList.add('dragging');
+  try{ h.setPointerCapture(e.pointerId); }catch(x){}
+  if(navigator.vibrate) navigator.vibrate(6);
+  roLoop();
+});
+document.addEventListener('pointermove', function(e){
+  var d = RO_DRAG;
+  if(d && !d.settling && e.pointerId === d.pid){ d.y = e.clientY; roLayout(); e.preventDefault(); }
+});
+document.addEventListener('pointerup', function(e){ if(RO_DRAG && e.pointerId === RO_DRAG.pid) roEnd(false); });
+document.addEventListener('pointercancel', function(e){ if(RO_DRAG && e.pointerId === RO_DRAG.pid) roEnd(true); });
 
 // ── toast, optioneel met actieknop (bijv. "Ongedaan maken") ──
 var _tt;
@@ -7614,6 +7790,7 @@ function renderWorkout(){
     return '<button class="wchip' + (i === ai ? ' on' : '') + (exDone(e) ? ' done' : '') + '" data-a="pickex" data-e="' + esc(String(e.id)) + '">'
       + (exDone(e) ? ic('check', 16, 2.8) : '') + '<span>' + esc(e.name) + '</span></button>';
   }).join('');
+  byId('wk-ord').classList.toggle('hidden', s.exercises.length < 2);
   var on = byId('wk-chips').querySelector('.wchip.on');
   if(on && on.scrollIntoView){ try{ on.scrollIntoView({inline: 'center', block: 'nearest'}); }catch(e){} }
 
@@ -7740,11 +7917,40 @@ ACT.addset = function(el){
 function addSet(sId, exId){ var s = getSess(sId), ex = getEx(s, exId); if(ex){ ex.sets.push(newSet()); saveRender(); } }
 function delSet(sId, exId, idx){ var s = getSess(sId), ex = getEx(s, exId); if(ex){ ex.sets.splice(idx, 1); saveRender(); } }
 function delEx(sId, xi){ var s = getSess(sId); if(s){ s.exercises.splice(xi, 1); saveRender(); } }
-function moveEx(sId, xi, dir){
-  var s = getSess(sId), to = xi + dir;
-  if(!s || to < 0 || to >= s.exercises.length) return;
-  var tmp = s.exercises[xi]; s.exercises[xi] = s.exercises[to]; s.exercises[to] = tmp;
-  saveRender();
+// oefening van plek `from` naar plek `to`: alleen de volgorde verandert, sets en afgevinkte data blijven bij hun oefening
+function moveExTo(sId, from, to){
+  var s = getSess(sId);
+  if(!s || !arrMove(s.exercises, from, to)) return false;
+  if(isLive(s)) markActivity(s);
+  save();
+  return true;
+}
+function moveEx(sId, xi, dir){ if(moveExTo(sId, xi, xi + dir)) renderWorkout(); }
+// volgorde-blad voor de lopende/geopende training
+ACT.reorder = function(){
+  var s = wkSession(); if(!s || s.exercises.length < 2) return;
+  var sid = s.id;
+  openReorder({
+    title: 'Volgorde',
+    items: function(){
+      var cur = getSess(sid); if(!cur) return [];
+      return cur.exercises.map(function(e){
+        var n = e.sets.length, bw = isBodyweight(e.name), d = e.sets.filter(function(st){ return setIsDone(st, bw); }).length;
+        return {t: e.name, now: sameId(e.id, activeEx[sid]), done: exDone(e),
+          sub: exDone(e) ? 'Klaar · ' + n + (n === 1 ? ' set' : ' sets') : d ? d + ' van ' + n + ' sets' : n + (n === 1 ? ' set' : ' sets')};
+      });
+    },
+    move: function(from, to){ if(moveExTo(sid, from, to)) renderWorkout(); }
+  });
+};
+// volgorde-blad voor de template-bouwer (tmplExList is de lijst die straks de template wordt)
+function openTmplReorder(){
+  if(tmplExList.length < 2) return;
+  openReorder({
+    title: 'Volgorde template',
+    items: function(){ return tmplExList.map(function(e){ return {t: e.name, sub: e.sets + ' sets'}; }); },
+    move: function(from, to){ if(arrMove(tmplExList, from, to)) refreshTmplEx(); }
+  });
 }
 
 ACT.pickex = function(el){ var s = wkSession(); if(!s) return; activeEx[s.id] = getEx(s, el.getAttribute('data-e')).id; renderWorkout(); var b = byId('wk-body'); if(b) b.scrollTop = 0; };
@@ -7773,8 +7979,7 @@ ACT.exmenu = function(el){
     {ic: 'note', label: ex.note ? 'Notitie aanpassen' : 'Notitie toevoegen', fn: function(){ editExNote(sid, ex.id); }},
     {ic: 'swap', label: 'Wissel oefening', fn: function(){ swapExId = ex.id; openExModal(sid); }}
   ];
-  if(xi > 0) items.push({ic: 'up', label: 'Eerder in de training', fn: function(){ moveEx(sid, xi, -1); }});
-  if(xi < s.exercises.length - 1) items.push({ic: 'down', label: 'Later in de training', fn: function(){ moveEx(sid, xi, 1); }});
+  if(s.exercises.length > 1) items.push({ic: 'sort', label: 'Volgorde wijzigen', sub: 'Oefening ' + (xi + 1) + ' van ' + s.exercises.length, fn: function(){ ACT.reorder(); }});
   items.push({ic: 'trash', cls: 'bad', label: 'Verwijder oefening', fn: function(){
     doConfirm('"' + ex.name + '" uit deze training verwijderen?', function(ok){ if(ok){ delEx(sid, xi); } });
   }});
