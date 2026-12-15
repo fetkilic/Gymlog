@@ -2096,6 +2096,51 @@ body.lt{--tlc:rgba(79,70,229,.42)}
 .tl-clr{width:calc(100% - 20px);margin:8px 10px 0}
 .as-f input[type=time]{min-height:50px}
 
+/* ═════ Coach (v1.6) ═════ */
+.coc{display:flex;align-items:center;gap:12px;width:100%;text-align:left;color:var(--tx);cursor:pointer;font:inherit;min-height:72px;padding:12px 14px}
+.coc-i{width:42px;height:42px;border-radius:14px;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;flex:0 0 auto;box-shadow:0 8px 18px -8px rgba(99,102,241,.8)}
+.coc-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.coc-k{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--mu)}
+.coc-t b{font-size:15px;font-weight:800;line-height:1.25}
+.coc-t small{font-size:12px;color:var(--sub);line-height:1.35}
+.coc.warn{border-color:rgba(251,191,36,.5);background:linear-gradient(100deg,rgba(251,191,36,.14),rgba(251,191,36,.04) 68%),var(--fld)}
+.coc.warn .coc-k{color:var(--warn)}
+.co-hero{margin-bottom:14px}
+.co-n{font:900 italic 30px/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:2px 0 6px}
+.co-hero .kb{width:100%;margin-top:12px}
+.co-sec{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);margin:18px 2px 8px}
+.co-prog{padding:6px 14px}
+.co-pr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--hl)}
+.co-pr:last-child{border-bottom:0}
+.co-pn{font-weight:800;font-size:14px;min-width:0;display:flex;flex-direction:column;gap:2px}
+.co-pn small{font-size:12px;font-weight:600;color:var(--sub)}
+.co-pv{display:flex;align-items:center;gap:6px;font-size:13px;text-align:right;flex-wrap:wrap;justify-content:flex-end}
+.co-pv span{color:var(--sub)}
+.co-pv i{font-style:normal;color:var(--mu)}
+.co-pv b{color:var(--tx);font-weight:800}
+.co-plan{display:flex;flex-direction:column;gap:10px}
+.co-slot{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:0}
+.co-d{flex:0 0 74px;font-size:13px;font-weight:800;color:var(--ac3)}
+.co-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.co-b b{font:900 italic 20px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.co-b small{font-size:12px;color:var(--sub)}
+.co-go{min-height:44px!important;padding:0 16px!important;font-size:16px!important}
+.co-chat{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.co-m{max-width:88%;padding:10px 14px;border-radius:18px;font-size:14px;line-height:1.45}
+.co-m.c{align-self:flex-start;background:var(--fld);border:1px solid var(--hl);color:var(--tx);border-bottom-left-radius:6px}
+.co-m.u{align-self:flex-end;background:var(--grad);color:#fff;border-bottom-right-radius:6px}
+.co-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.co-chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--hl);background:var(--fld);color:var(--tx);font:700 13px 'DM Sans',sans-serif;cursor:pointer;text-align:left}
+.co-in{display:flex;gap:8px;align-items:center}
+.co-in input{flex:1;min-width:0;height:50px;border-radius:999px;border:1px solid var(--hl);background:var(--fld);color:var(--tx);font:600 16px 'DM Sans',sans-serif;padding:0 18px;outline:none}
+.co-in .kb{min-height:50px;padding:0 20px}
+.co-close{width:100%;margin-top:16px}
+.cofb ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.cofb li{font-size:14px;line-height:1.45;color:var(--sub);padding-left:14px;position:relative}
+.cofb li::before{content:'';position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--ac3)}
+.cofb li b{color:var(--tx)}
+.coi{color:var(--ac3);display:flex}
+
 </style>
 </head>
 <body>
@@ -2522,6 +2567,7 @@ body.lt{--tlc:rgba(79,70,229,.42)}
         <div id="td-week"></div>
         <div id="td-hero"></div>
         <div id="td-day"></div>
+        <div id="td-coach"></div>
         <div id="td-last"></div>
       </section>
 
@@ -3383,8 +3429,8 @@ var LIB_DEFAULT = {
   'Core':      ['PLANK','CRUNCHES','LEG RAISES','RUSSIAN TWIST','AB WHEEL']
 };
 
-var APP_VERSION = '1.5.2';
-var APP_BUILD = '2026.12.15c';
+var APP_VERSION = '1.6.0';
+var APP_BUILD = '2026.12.15d';
 
 var sessions  = [];
 var library   = {};
@@ -7625,7 +7671,7 @@ function renderToday(){
     + '<div class="greet-h">' + gr + (user.name ? ', <b>' + esc(user.name) + '</b>' : '') + '</div>';
   var st = streak();
   byId('td-streak').innerHTML = st > 0 ? '<span class="pill warn">' + ic('flame', 16, 2) + st + (st === 1 ? ' week' : ' weken') + '</span>' : '';
-  renderWeekCard(); renderHeroCard(); renderDayCard(); renderLastRow();
+  renderWeekCard(); renderHeroCard(); renderDayCard(); renderCoachCard(); renderLastRow();
   renderYwEntry();
 }
 function renderWeekCard(){
@@ -8218,7 +8264,7 @@ function showDone(id){
     + '<div class="dn-dt">' + esc(dateLabel(s.rawDate, {weekday: 'long', day: 'numeric', month: 'long'})) + (min ? ' · ' + min + ' min' : '') + '</div>'
     + '<div class="gc" style="text-align:center"><div class="kl">' + (bwOnly ? 'Totaal reps' : 'Totaal volume') + '</div><div class="dn-v">' + (bwOnly ? reps + '<small>reps</small>' : fmtTon(vol) + '<small>ton</small>') + '</div>' + cmp
     + '<div class="dn-3"><div><b>' + ex + '</b><span>oefeningen</span></div><div><b>' + sets + '</b><span>sets</span></div><div><b>' + (min || '–') + '</b><span>minuten</span></div></div></div>'
-    + recH
+    + recH + coFeedbackCard(s)
     + (goalH ? '<div class="gc"><div class="gc-h"><div class="kt2">Weekdoel</div></div>' + goalH + '</div>' : '')
     + '<div class="dn-bar"><button class="kb g" data-a="dnshare" data-id="' + esc(String(s.id)) + '">' + ic('share', 20) + 'Deel</button><button class="kb" data-a="dnclose">Naar vandaag</button></div>';
   byId('dn').classList.remove('hidden'); byId('dn').scrollTop = 0;
@@ -9628,6 +9674,315 @@ ACT.tltimeclear = function(){
   if(!s){ asClose(); return; }
   delete s.tod; save(); renderAll(); tlTimeLeave();
 };
+
+// ═══════════════════════════════════════════════════
+// COACH (v1.6) — slimme coach op je eigen data: geen AI-koppeling, geen netwerk, alles blijft op dit toestel
+// onderdelen: signalen (herstel/deload), weekplan, volgende gewichten, vragen met snelkeuze, feedback na een training
+// ═══════════════════════════════════════════════════
+IC.coach = '<path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.8 4.7L18.5 9l-4.7 1.8L12 15.5l-1.8-4.7L5.5 9l4.7-1.8L12 3zM18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z"/>';
+
+var CO = {tab: 'ov', msgs: []};
+
+function coDays(){ var d = {}; sessions.forEach(function(s){ if(s.rawDate && sessSets(s) > 0) d[s.rawDate] = 1; }); return d; }
+function coCatList(arr){ return arr.length > 1 ? arr.slice(0, -1).join(', ') + ' en ' + arr[arr.length - 1] : (arr[0] || ''); }
+function coTodayDone(){ var k = dayKey(); return sessions.some(function(s){ return s.rawDate === k && sessSets(s) > 0; }); }
+
+// gewone frequentie: gemiddeld aantal trainingsdagen per week over de laatste 4 weken (2–5, standaard 3)
+function coFreq(){
+  var d = coDays(), n = 0;
+  Object.keys(d).forEach(function(k){ var a = daysAgo(k); if(a >= 0 && a < 28) n++; });
+  var f = Math.round(n / 4);
+  return Math.max(2, Math.min(5, f || 3));
+}
+
+// ── signalen: herstel, deload, achterblijvende spiergroepen ──
+function coSignals(){
+  var out = [], days = coDays(), keys = Object.keys(days);
+  if(!keys.length) return out;
+  var lastK = keys.sort().pop(), gap = daysAgo(lastK), dl = detectDeload();
+  if(dl){
+    out.push({tone: 'warn', ic: 'alert', t: 'Deload aanbevolen',
+      s: dl.hardPct + '% van je sets voelde zwaar' + (dl.declining ? ' en ' + dl.declining + ' van ' + dl.tracked + ' oefeningen lopen terug' : '') + '. Train een week met ±10% minder gewicht of minder sets.'});
+  }
+  var run = 0, st = days[dayKey()] ? 0 : 1;
+  for(var i = st; i < 14; i++){ var d = new Date(); d.setDate(d.getDate() - i); if(days[dayKey(d)]) run++; else break; }
+  if(run >= 4) out.push({tone: 'warn', ic: 'alert', t: run + ' dagen achter elkaar getraind', s: 'Plan een rustdag in; je spieren groeien tijdens het herstel.'});
+  var cur = 0, pv = [];
+  weekSessions(0).forEach(function(s){ cur += sessSets(s); });
+  [1, 2, 3].forEach(function(o){ var n = 0; weekSessions(o).forEach(function(s){ n += sessSets(s); }); pv.push(n); });
+  var avg = (pv[0] + pv[1] + pv[2]) / 3;
+  if(avg > 0 && cur >= 20 && cur > avg * 1.3) out.push({tone: 'warn', ic: 'trend', t: 'Volume ligt hoog deze week', s: cur + ' sets, ' + Math.round((cur / avg - 1) * 100) + '% boven je gemiddelde van de 3 weken ervoor. Let op je herstel.'});
+  if(gap >= 10) out.push({tone: 'warn', ic: 'cal', t: gap + ' dagen niet getraind', s: 'Begin rustig: ±10% lichter dan je laatste gewichten en bouw in 1–2 trainingen weer op.'});
+  var cl = catLast(), tg = weekTargets(), lag = [];
+  Object.keys(tg).forEach(function(c){ var l = cl[c]; if(l && daysAgo(l) >= 10) lag.push({c: c, d: daysAgo(l)}); });
+  lag.sort(function(a, b){ return b.d - a.d; });
+  lag.slice(0, 2).forEach(function(x){ out.push({tone: 'warn', ic: 'target', t: x.c + ' blijft achter', s: x.d + ' dagen niet getraind. Zet er deze week een oefening voor in je plan.'}); });
+  if(!out.length) out.push({tone: 'ok', ic: 'check', t: 'Herstel ziet er goed uit', s: 'Geen overbelasting of achterstand gesignaleerd. Hou je ritme vast.'});
+  return out;
+}
+
+// ── volgende gewichten (dubbele progressie op basis van hoe de set voelde) ──
+function coLast(name){
+  var sets = prevExSets({id: -1, rawDate: '9999-12-31'}, name); if(!sets) return null;
+  var top = null, n = 0;
+  sets.forEach(function(st){
+    if(!setHasData(st)) return; n++;
+    if(!top || w2f(st.w) > w2f(top.w) || (w2f(st.w) === w2f(top.w) && (parseInt(st.r) || 0) > (parseInt(top.r) || 0))) top = st;
+  });
+  return top ? {top: top, n: n} : null;
+}
+function coProg(name, light){
+  var bw = isBodyweight(name), l = coLast(name); if(!l) return null;
+  var p = l.top, pw = w2f(p.w), pr = parseInt(p.r) || 0, sg = sugFor(p, bw); if(!sg) return null;
+  var cur = bw ? pr + ' reps' : nl(pw) + ' kg × ' + pr, nxt = bw ? sg.r + ' reps' : nl(sg.w) + ' kg × ' + sg.r, why;
+  if(light && !bw){ nxt = nl(Math.round(pw * 0.9 / 2.5) * 2.5) + ' kg × ' + pr; why = 'lichte week: ±10% minder'; }
+  else why = sg.feel === 'EASY' ? 'voelde makkelijk' : sg.feel === 'GOOD' ? 'voelde goed' : sg.feel === 'HARD' ? 'voelde zwaar: houd het gewicht' : 'geen gevoel gelogd: houd het gewicht';
+  return {name: name, cur: cur, nxt: nxt, same: cur === nxt, why: why};
+}
+
+// ── weekplan: de komende 7 dagen ──
+function coPlan(){
+  var names = {}, tk = dayKey(), done = coTodayDone(), f = coFreq(), tg = weekTargets(), cats = Object.keys(tg);
+  sessions.slice().sort(newestFirst).forEach(function(s){ if(!s.exercises.length || sessSets(s) === 0) return; if(!names[s.name]) names[s.name] = s; });
+  var list = Object.keys(names); if(!list.length) return {slots: [], f: f, light: false};
+  var def = {}, todaySets = done ? setsByCat(sessions.filter(function(s){ return s.rawDate === tk; })) : {};
+  cats.forEach(function(c){ def[c] = Math.max(0, tg[c].min - (todaySets[c] || 0)); });
+  var days = coDays(), lastK = Object.keys(days).sort().pop(), gap = lastK ? daysAgo(lastK) : 99;
+  var start = done ? 1 : (gap === 1 && f <= 3 ? 1 : 0), n = Math.max(0, f - (done ? 1 : 0)), picked = [], used = {};
+  for(var i = 0; i < n; i++){
+    var best = null, pool = list.filter(function(nm){ return !used[nm]; });
+    if(!pool.length) pool = list;
+    pool.forEach(function(nm){
+      var sc = setsByCat([names[nm]]), cover = 0;
+      cats.forEach(function(c){ cover += Math.min(def[c], sc[c] || 0); });
+      var days2 = daysAgo(names[nm].rawDate);
+      if(!best || cover > best.cover || (cover === best.cover && days2 > best.days)) best = {name: nm, cover: cover, days: days2, sc: sc};
+    });
+    used[best.name] = (used[best.name] || 0) + 1;
+    cats.forEach(function(c){ def[c] = Math.max(0, def[c] - (best.sc[c] || 0)); });
+    picked.push(best);
+  }
+  picked.sort(function(a, b){ return b.days - a.days; });
+  var slots = [];
+  if(done){
+    var ts = sessions.filter(function(s){ return s.rawDate === tk && sessSets(s) > 0; });
+    slots.push({off: 0, k: tk, label: 'Vandaag', name: ts[0].name, done: true, cats: Object.keys(setsByCat(ts)).slice(0, 3), ex: ts[0].exercises.length});
+  }
+  picked.forEach(function(p, i){
+    var off = start + Math.round(i * (7 - start) / Math.max(1, picked.length)), d = new Date(); d.setDate(d.getDate() + off);
+    var k = dayKey(d), s = names[p.name];
+    var cs = Object.keys(p.sc).filter(function(c){ return tg[c]; }).sort(function(a, b){ return p.sc[b] - p.sc[a]; }).slice(0, 3);
+    slots.push({off: off, k: k, label: off === 0 ? 'Vandaag' : off === 1 ? 'Morgen' : dateLabel(k, {weekday: 'short', day: 'numeric', month: 'short'}), name: p.name, id: s.id, cats: cs, ex: s.exercises.length, min: estMin(p.name)});
+  });
+  return {slots: slots, f: f, light: !!detectDeload()};
+}
+
+// waarom past deze training nu? (welk tekort dekt hij)
+function coWhy(sg){
+  var tg = weekTargets(), parts = [];
+  Object.keys(sg.sc).forEach(function(c){ if(!tg[c]) return; var gap = tg[c].min - (sg.wk[c] || 0); if(gap > 0) parts.push({c: c, g: gap}); });
+  parts.sort(function(a, b){ return b.g - a.g; });
+  if(!parts.length) return 'Je weekdoelen zijn gehaald. Dit is de training die het langst geleden is.';
+  return 'Dekt je tekort aan ' + coCatList(parts.slice(0, 2).map(function(x){ return x.c + ' (nog ' + x.g + ' sets)'; })) + '.';
+}
+
+// ── waarom stagneert een oefening? ──
+function coFeels(name, n){
+  var out = {hard: 0, easy: 0, tot: 0}, got = 0;
+  sessions.slice().sort(newestFirst).forEach(function(s){
+    if(got >= n) return;
+    var ex = null; s.exercises.forEach(function(e){ if(e.name.toUpperCase() === name && e.sets.some(setHasData)) ex = e; });
+    if(!ex) return; got++;
+    ex.sets.forEach(function(st){ if(!st.feel) return; out.tot++; if(st.feel === 'HARD') out.hard++; if(st.feel === 'EASY') out.easy++; });
+  });
+  return out;
+}
+function coStuck(name){
+  var L = exAll()[name], nm = niceEx(name);
+  if(!L || L.length < 4) return '<b>' + esc(nm) + '</b>: ik heb nog te weinig sessies (' + (L ? L.length : 0) + ') om iets over stilstand te zeggen. Na 4–6 sessies kan ik dat wel.';
+  var md = exPrimary(L), vals = L.map(function(e){ return exVal(e, md); }), pr = exPRs(vals), lp = pr.lastIndexOf(true), since = L.length - 1 - (lp >= 0 ? lp : 0);
+  var days = dayDiff(L[lp >= 0 ? lp : 0].d, L[L.length - 1].d);
+  if(since < 3) return '<b>' + esc(nm) + '</b> stagneert niet: je laatste record was ' + (since === 0 ? 'je laatste sessie' : since + ' sessies geleden') + '.';
+  var tips = [], recent = L.filter(function(e){ return daysAgo(e.d) < 42; }).length / 6, fl = coFeels(name, 3);
+  if(recent < 1) tips.push('Je traint hem gemiddeld ' + nl(Math.round(recent * 10) / 10) + '× per week. Probeer 1–2× per week.');
+  if(fl.tot >= 5 && fl.hard / fl.tot >= 0.5) tips.push('Meer dan de helft van je sets voelt zwaar. Neem een lichte week (−10%) en bouw daarna weer op.');
+  else if(fl.tot >= 5 && fl.easy / fl.tot >= 0.5) tips.push('Je sets voelen makkelijk. Verhoog het gewicht met 2,5 kg.');
+  var l3 = L.slice(-3).map(function(e){ return e.sb ? e.sb.w + 'x' + e.sb.r : ''; });
+  if(l3.length === 3 && l3[0] && l3[0] === l3[1] && l3[1] === l3[2]) tips.push('Drie keer dezelfde topset. Werk eerst naar meer reps (dubbele progressie) en ga dan 2,5 kg omhoog.');
+  if(!tips.length) tips.push('Wissel 3 weken van rep-bereik (bijvoorbeeld 5×5 zwaarder of 3×12 lichter) en kom daarna terug.');
+  return '<b>' + esc(nm) + '</b> heeft al ' + since + ' sessies (' + days + ' dagen) geen record meer.<br>' + tips.map(function(t){ return '• ' + esc(t); }).join('<br>');
+}
+function coStuckList(){
+  var all = exAll(), out = [];
+  Object.keys(all).forEach(function(n){ var p = exPlateau(all[n]); if(p) out.push({n: n, since: p.since}); });
+  return out.sort(function(a, b){ return b.since - a.since; });
+}
+
+// ── vragen beantwoorden (trefwoorden + oefeningnamen; alles op je eigen data) ──
+function coFindEx(q){
+  var all = Object.keys(exAll()), best = null;
+  all.forEach(function(n){
+    var words = n.toLowerCase().split(/[^a-z0-9à-ÿ]+/).filter(function(w){ return w.length >= 3; }), sc = 0;
+    if(q.indexOf(n.toLowerCase()) >= 0) sc = 100 + n.length;
+    else words.forEach(function(w){ if(q.indexOf(w) >= 0) sc += w.length; });
+    if(sc >= 4 && (!best || sc > best.sc)) best = {n: n, sc: sc};
+  });
+  return best ? best.n : null;
+}
+function coWeekTxt(){
+  var c = weekSessions(0), p = weekSessions(1);
+  function agg(l){ var d = {}, sets = 0, vol = 0; l.forEach(function(s){ var n = sessSets(s); if(!n) return; d[s.rawDate] = 1; sets += n; vol += sesVol(s); }); return {n: Object.keys(d).length, sets: sets, vol: vol}; }
+  var a = agg(c), b = agg(p), prs = 0, all = computePRs();
+  c.forEach(function(s){ prs += (all[s.id] || []).length; });
+  if(!a.n) return 'Deze week nog geen training. Vorige week: ' + b.n + ' ' + (b.n === 1 ? 'training' : 'trainingen') + ', ' + b.sets + ' sets.';
+  var tg = weekTargets(), wk = setsByCat(c), low = Object.keys(tg).filter(function(k){ return (wk[k] || 0) < tg[k].min; });
+  return 'Deze week: <b>' + a.n + (a.n === 1 ? ' training' : ' trainingen') + '</b>, ' + a.sets + ' sets, ' + fmtTon(a.vol) + ' ton' + (prs ? ', ' + prs + (prs === 1 ? ' record' : ' records') : '') + '.<br>Vorige week: ' + b.n + ', ' + b.sets + ' sets, ' + fmtTon(b.vol) + ' ton.'
+    + (low.length ? '<br>Onder je weekdoel: ' + esc(coCatList(low.slice(0, 4))) + '.' : '<br>Alle weekdoelen gehaald.');
+}
+function coPlanTxt(){
+  var pl = coPlan(); if(!pl.slots.length) return 'Log eerst een paar trainingen; dan maak ik een weekplan.';
+  return 'Plan voor de komende 7 dagen (' + pl.f + '× per week):<br>' + pl.slots.map(function(s){ return '• ' + esc(s.label) + ': <b>' + esc(s.name) + '</b>' + (s.done ? ' (gedaan)' : ''); }).join('<br>');
+}
+function coAnswer(raw){
+  var q = String(raw || '').toLowerCase(), ex = coFindEx(q), light = !!detectDeload();
+  if(/stagn|plateau|vast\b|stilstand|geen progress|komt niet|wil niet omhoog/.test(q)){
+    if(ex) return coStuck(ex);
+    var sl = coStuckList();
+    return sl.length ? 'Op dit moment stilstaand: ' + sl.slice(0, 4).map(function(x){ return '<b>' + esc(niceEx(x.n)) + '</b> (' + x.since + ' sessies)'; }).join(', ') + '. Vraag me gerust "waarom stagneert ' + esc(niceEx(sl[0].n).toLowerCase()) + '".' : 'Ik zie geen oefening die stilstaat. Je records groeien nog.';
+  }
+  if(/pijn|blessure|geblesseerd|duizel|bloed|ziek/.test(q)) return 'Bij pijn, een blessure of klachten kan ik niet helpen: stop met die oefening en laat het nakijken door een huisarts of fysiotherapeut. Ik kan alleen naar je trainingsdata kijken.';
+  if(/rust|deload|moe\b|moe |herstel|overtrain|uitgeput/.test(q)){
+    return coSignals().map(function(s){ return '• <b>' + esc(s.t) + '</b>: ' + esc(s.s); }).join('<br>');
+  }
+  if(/verwaarloos|achter|spiergroep|tekort|ontbreek|mis ik|vergeet/.test(q)){
+    var tg = weekTargets(), wk = setsByCat(weekSessions(0)), cl = catLast(), low = Object.keys(tg).map(function(c){ return {c: c, g: tg[c].min - (wk[c] || 0), d: cl[c] ? daysAgo(cl[c]) : null}; }).filter(function(x){ return x.g > 0; }).sort(function(a, b){ return b.g - a.g; });
+    return low.length ? 'Onder je weekdoel:<br>' + low.slice(0, 5).map(function(x){ return '• <b>' + esc(x.c) + '</b>: nog ' + x.g + ' sets' + (x.d != null ? ', laatst ' + agoTxt(x.d) : ''); }).join('<br>') : 'Alle spiergroepen zitten op of boven je weekdoel. 💪';
+  }
+  if(/record|\bpr\b|sterkst|beste|zwaarst/.test(q)){
+    var all = exAll(), rs = [];
+    Object.keys(all).forEach(function(n){ var r = exRecord(all[n]); if(r) rs.push({n: n, r: r}); });
+    rs.sort(function(a, b){ return (b.r.o || b.r.w * b.r.r) - (a.r.o || a.r.w * a.r.r); });
+    return rs.length ? 'Je sterkste lifts:<br>' + rs.slice(0, 3).map(function(x){ return '• <b>' + esc(niceEx(x.n)) + '</b>: ' + (x.r.bw ? x.r.r + ' reps' : nl(x.r.w) + ' kg × ' + x.r.r) + (x.r.o ? ' (≈ ' + Math.round(x.r.o) + ' kg 1RM)' : ''); }).join('<br>') : 'Nog geen records gelogd.';
+  }
+  if(/week|samenvat|hoe ging|hoe gaat/.test(q) && !/plan|schema|volgende week/.test(q)) return coWeekTxt();
+  if(/plan|schema|volgende week|komende dagen|rooster/.test(q)) return coPlanTxt();
+  if(/volgende|hoeveel|zwaarder|gewicht|opbouw|progress|omhoog/.test(q) && ex){
+    var p = coProg(ex, light); return p ? '<b>' + esc(niceEx(ex)) + '</b>: laatst ' + esc(p.cur) + ', volgende keer <b>' + esc(p.nxt) + '</b> (' + esc(p.why) + ').' : 'Van ' + esc(niceEx(ex)) + ' heb ik geen eerdere sets.';
+  }
+  if(/vandaag|nu trainen|moet ik trainen|voorstel|welke training|wat trainen|training doen/.test(q)){
+    if(!sessions.some(function(s){ return sessSets(s) > 0; })) return 'Log eerst een training; dan kan ik een voorstel doen.';
+    var sg = suggestWorkout(); return 'Ik stel <b>' + esc(sg.name) + '</b> voor. ' + esc(coWhy(sg)) + ' Laatst ' + agoTxt(sg.days) + '.';
+  }
+  if(ex){
+    var pg = coProg(ex, light), ps = exPlateau(exAll()[ex]);
+    return '<b>' + esc(niceEx(ex)) + '</b>' + (pg ? ': laatst ' + esc(pg.cur) + ', volgende keer <b>' + esc(pg.nxt) + '</b> (' + esc(pg.why) + ').' : '.') + (ps ? '<br>Let op: ' + ps.since + ' sessies zonder record. Vraag "waarom stagneert ' + esc(niceEx(ex).toLowerCase()) + '".' : '');
+  }
+  return 'Dat begrijp ik niet. Ik kan antwoord geven over je training van vandaag, je week, je plan, achterblijvende spiergroepen, herstel, records, stilstand en je volgende gewicht per oefening (noem de oefening erbij).';
+}
+
+// ── feedback na een training (klaar-scherm) ──
+function coFeedback(s){
+  var out = [], hard = 0, easy = 0, tot = 0;
+  s.exercises.forEach(function(e){ e.sets.forEach(function(st){ if(!setHasData(st) || !st.feel) return; tot++; if(st.feel === 'HARD') hard++; if(st.feel === 'EASY') easy++; }); });
+  if(tot >= 5 && hard / tot >= 0.6) out.push('Meer dan de helft van je sets voelde zwaar. Houd de gewichten volgende keer gelijk en let op je slaap en eten.');
+  else if(tot >= 5 && easy / tot >= 0.6) out.push('De meeste sets voelden makkelijk. Volgende keer mag het zwaarder.');
+  var light = !!detectDeload(), ex = s.exercises.filter(function(e){ return e.sets.some(setHasData); })
+    .map(function(e){ var v = 0; e.sets.forEach(function(st){ v += w2f(st.w) * (parseInt(st.r) || 0) || (parseInt(st.r) || 0); }); return {n: e.name.toUpperCase(), v: v}; })
+    .sort(function(a, b){ return b.v - a.v; }).slice(0, 2);
+  ex.forEach(function(x){ var p = coProg(x.n, light); if(p) out.push('<b>' + esc(niceEx(x.n)) + '</b> volgende keer: ' + esc(p.nxt) + (p.same ? ' (zelfde als nu)' : '') + '.'); });
+  if(light) out.push('Deload aanbevolen: train de komende week ±10% lichter.');
+  var sg = suggestWorkout();
+  if(sg && sg.name) out.push('Volgende training: <b>' + esc(sg.name) + '</b>. ' + esc(coWhy(sg)));
+  return out.slice(0, 4);
+}
+function coFeedbackCard(s){
+  var l = coFeedback(s); if(!l.length) return '';
+  return '<div class="gc cofb"><div class="gc-h"><div class="kt2">Coach</div><span class="coi">' + ic('coach', 18, 2.2) + '</span></div>'
+    + '<ul>' + l.map(function(t){ return '<li>' + t + '</li>'; }).join('') + '</ul></div>';
+}
+
+// ── Vandaag-kaart ──
+function renderCoachCard(){
+  var el = byId('td-coach'); if(!el) return;
+  if(!sessions.some(function(s){ return sessSets(s) > 0; }) || getActiveSession()){ el.innerHTML = ''; return; }
+  var sg = coSignals().filter(function(x){ return x.tone === 'warn'; })[0], t, sub;
+  if(sg){ t = sg.t; sub = sg.s; }
+  else {
+    var pl = coPlan(), nx = pl.slots.filter(function(x){ return !x.done; })[0], wn = Object.keys(coDays()).filter(function(k){ return k >= dayKey(weekStart(new Date())); }).length;
+    t = 'Deze week ' + wn + ' van ' + pl.f + ' trainingen'; sub = nx ? 'Volgende: ' + nx.name + ' · ' + nx.label.toLowerCase() : 'Je weekplan is gehaald. 💪';
+  }
+  el.innerHTML = '<button type="button" class="gc coc' + (sg ? ' warn' : '') + '" data-a="coach" aria-label="Coach openen: ' + esc(t) + '">'
+    + '<span class="coc-i">' + ic('coach', 22, 2) + '</span><span class="coc-t"><span class="coc-k">COACH</span><b>' + esc(t) + '</b><small>' + esc(sub) + '</small></span>'
+    + '<span class="chev">' + ic('chev', 20) + '</span></button>';
+}
+
+// ── Coach-blad ──
+function coRow(x){
+  return '<div class="ins ' + x.tone + '"><span class="ins-i">' + ic(x.ic, 20, 2.2) + '</span><span class="ins-t"><b>' + esc(x.t) + '</b>' + (x.s ? '<small>' + esc(x.s) + '</small>' : '') + '</span></div>';
+}
+function coTabOv(){
+  var h = '', hasAny = sessions.some(function(s){ return sessSets(s) > 0; });
+  if(!hasAny) return '<div class="ksub">Log een paar trainingen; dan krijg je hier een voorstel, een weekplan en advies.</div>';
+  var sg = suggestWorkout(), light = !!detectDeload(), m = estMin(sg.name);
+  h += '<div class="gc co-hero"><div class="kl">' + (coTodayDone() ? 'Volgende training' : 'Voorstel voor vandaag') + '</div><div class="co-n">' + esc(sg.name) + '</div>'
+    + '<div class="ksub">' + esc(coWhy(sg)) + '</div>'
+    + '<button class="kb main" data-a="costart" data-id="' + esc(String(sg.session.id)) + '">Start ' + esc(sg.name) + (m ? ' · ±' + m + ' min' : '') + '</button></div>';
+  h += '<div class="co-sec">Signalen</div><div class="ins-l">' + coSignals().map(coRow).join('') + '</div>';
+  var rows = sg.session.exercises.filter(function(e){ return e.sets.length; }).slice(0, 6).map(function(e){ return coProg(e.name.toUpperCase(), light); }).filter(Boolean);
+  if(rows.length){
+    h += '<div class="co-sec">Volgende keer in ' + esc(sg.name) + '</div><div class="gc co-prog">'
+      + rows.map(function(p){ return '<div class="co-pr"><div class="co-pn">' + esc(niceEx(p.name)) + '<small>' + esc(p.why) + '</small></div><div class="co-pv"><span>' + esc(p.cur) + '</span>' + (p.same ? '<i>=</i>' : '<i>→</i>') + '<b>' + esc(p.nxt) + '</b></div></div>'; }).join('') + '</div>';
+  }
+  return h;
+}
+function coTabPlan(){
+  var pl = coPlan();
+  if(!pl.slots.length) return '<div class="ksub">Log een paar trainingen; dan maak ik een weekplan.</div>';
+  var h = '<div class="ksub" style="margin-bottom:10px">Gebaseerd op je ritme van ' + pl.f + '× per week en je weekdoelen per spiergroep.' + (pl.light ? ' Deload aanbevolen: train deze week ±10% lichter.' : '') + '</div><div class="co-plan">';
+  pl.slots.forEach(function(s){
+    h += '<div class="gc co-slot' + (s.done ? ' done' : '') + '"><div class="co-d">' + esc(s.label) + '</div><div class="co-b"><b>' + esc(s.name) + '</b>'
+      + '<small>' + (s.cats.length ? esc(s.cats.join(' · ')) + ' · ' : '') + s.ex + (s.ex === 1 ? ' oefening' : ' oefeningen') + (s.min ? ' · ±' + s.min + ' min' : '') + '</small></div>'
+      + (s.done ? '<span class="pill ok">Gedaan</span>' : s.off === 0 ? '<button class="kb main co-go" data-a="costart" data-id="' + esc(String(s.id)) + '">Start</button>' : '') + '</div>';
+  });
+  return h + '</div><div class="ksub" style="margin-top:10px">De overige dagen zijn rustdagen.</div>';
+}
+function coChips(){
+  var c = ['Wat moet ik vandaag trainen?', 'Hoe ging mijn week?', 'Welke spiergroep verwaarloos ik?', 'Moet ik rusten?', 'Wat zijn mijn records?'];
+  var sl = coStuckList()[0]; if(sl) c.splice(1, 0, 'Waarom stagneert ' + niceEx(sl.n).toLowerCase() + '?');
+  return c;
+}
+function coTabAsk(){
+  var h = '<div class="co-chat" id="co-chat">';
+  if(!CO.msgs.length) h += '<div class="co-m c">Vraag me iets over je training. Ik reken op je eigen data en blijf op dit toestel.</div>';
+  CO.msgs.forEach(function(m){ h += '<div class="co-m ' + m.r + '">' + m.h + '</div>'; });
+  h += '</div><div class="co-chips">' + coChips().map(function(c){ return '<button type="button" class="co-chip" data-a="coq" data-q="' + esc(c) + '">' + esc(c) + '</button>'; }).join('') + '</div>'
+    + '<div class="co-in"><input id="co-q" type="text" enterkeyhint="send" autocomplete="off" placeholder="Stel een vraag…" aria-label="Vraag aan de coach"><button type="button" class="kb main" data-a="coask">Vraag</button></div>';
+  return h;
+}
+function renderCoach(keepScroll){
+  var sc = byId('as') ? byId('as').scrollTop : 0;
+  var tabs = [['ov', 'Overzicht'], ['plan', 'Weekplan'], ['ask', 'Vraag']];
+  var h = '<div class="xd-hd"><div class="as-t">Coach</div><button type="button" class="xd-x" data-a="asclose" aria-label="Sluiten">' + ic('close', 20, 2.2) + '</button></div>'
+    + '<div class="seg" role="tablist" aria-label="Coach">' + tabs.map(function(t){ return '<button type="button" role="tab" aria-selected="' + (CO.tab === t[0]) + '" class="' + (CO.tab === t[0] ? 'on' : '') + '" data-a="cotab" data-t="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>'
+    + (CO.tab === 'plan' ? coTabPlan() : CO.tab === 'ask' ? coTabAsk() : coTabOv())
+    + '<button class="kb g co-close" data-a="asclose">Sluiten</button>';
+  showSheetHtml(h);
+  var el = byId('as'); if(el) el.scrollTop = keepScroll === 'bottom' ? el.scrollHeight : (keepScroll ? sc : 0);
+}
+ACT.coach = function(){ CO.tab = 'ov'; renderCoach(); };
+ACT.cotab = function(el){ CO.tab = el.getAttribute('data-t') || 'ov'; renderCoach(); };
+ACT.costart = function(el){ var id = el.getAttribute('data-id'); asClose(); startFrom(id); };
+function coSend(q){
+  q = String(q || '').trim(); if(!q) return;
+  CO.msgs.push({r: 'u', h: esc(q)}); CO.msgs.push({r: 'c', h: coAnswer(q)});
+  if(CO.msgs.length > 40) CO.msgs = CO.msgs.slice(-40);
+  CO.tab = 'ask'; renderCoach('bottom');
+}
+ACT.coq = function(el){ coSend(el.getAttribute('data-q')); };
+ACT.coask = function(){ var i = byId('co-q'); if(i) coSend(i.value); };
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Enter' && e.target && e.target.id === 'co-q'){ e.preventDefault(); coSend(e.target.value); }
+});
 
 // ═══════════════════════════════════════════════════
 // VOORTGANG (één periode-filter, 4 segmenten) + JIJ
