@@ -2026,6 +2026,63 @@ body:not(.lt) #view-stats [style*="color:#818cf8"]{color:#a5b4fc!important}
 .xm-err:empty{min-height:0;margin:0}
 .as-f.xm-f label{display:flex;align-items:center;min-height:24px;margin:6px 0 4px}
 
+/* ═════ Tijdlijn per dag (v1.5): Vandaag-kaart, Sessies → Tijdlijn, dagblad ═════ */
+:root{--tlc:rgba(129,140,248,.55)}
+body.lt{--tlc:rgba(79,70,229,.42)}
+.tl{list-style:none;margin:0;padding:0}
+.tl-ev{--ny:13px;--nr:13px;display:grid;grid-template-columns:46px 26px minmax(0,1fr);column-gap:10px;margin:0;padding:0}
+.tl-ev.sub{--ny:11px;--nr:7px}
+.tl-t{font-size:14px;line-height:26px;font-weight:600;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tl-ev.sub .tl-t{font-size:12px;line-height:22px;font-weight:500;color:var(--mu)}
+.tl-t.na{color:var(--mu);font-weight:500}
+.tl-tb{min-height:28px;width:46px;padding:0;border:1px solid var(--hl);border-radius:999px;background:var(--fld);color:var(--ac3);font:700 12px 'DM Sans',sans-serif;cursor:pointer;white-space:nowrap}
+.tl-r{position:relative}
+.tl-r::before,.tl-r::after{content:'';position:absolute;left:50%;width:2px;margin-left:-1px;background:var(--tlc)}
+.tl-r::before{top:0;height:calc(var(--ny) - var(--nr))}
+.tl-r::after{top:calc(var(--ny) + var(--nr));bottom:0}
+.tl-ev:first-child .tl-r::before,.tl-ev:last-child .tl-r::after{display:none}
+.tl-n{position:absolute;left:50%;top:0;width:26px;height:26px;margin:0 0 0 -13px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--grad);color:#fff;box-sizing:border-box}
+.tl-n.live{background:var(--okg)}
+.tl-n.live b{display:block;width:8px;height:8px;border-radius:50%;background:#fff}
+.tl-n.sub{top:4px;width:14px;height:14px;margin-left:-7px;background:transparent;border:2px solid var(--c1)}
+.tl-b{min-width:0;padding-bottom:18px}
+.tl-ev.sub .tl-b{padding-bottom:12px}
+.tl-ev:last-child .tl-b{padding-bottom:0}
+.tl-c .tl-b{padding-bottom:14px}
+.tl-c .tl-ev:last-child .tl-b{padding-bottom:0}
+.tl-h{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;min-height:26px;font:900 italic 20px/26px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.02em;overflow-wrap:anywhere}
+.tl-eh{min-height:26px;font:800 15px/26px 'DM Sans',sans-serif}
+.tl-sh{font:700 15px/22px 'DM Sans',sans-serif;overflow-wrap:anywhere}
+.tl-m{font-size:12.5px;line-height:1.35;color:var(--mu);margin-top:1px}
+.tl-c .tl-m{color:var(--sub)}
+.tl-card{display:flex;align-items:center;gap:8px;width:100%;min-height:56px;margin-top:8px;padding:10px 12px 10px 6px;border:1px solid var(--hl);border-radius:18px;background:var(--fld);color:var(--tx);font:inherit;text-align:left;cursor:pointer}
+.tl-card > svg{flex:0 0 auto;color:var(--mu)}
+.tl-cs{flex:1;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}
+.tl-cs span{display:block;padding:0 4px;font-size:11px;line-height:1.2;font-weight:700;color:var(--mu)}
+.tl-cs span + span{border-left:1px solid var(--hl)}
+.tl-cs b{display:block;margin-bottom:3px;font:900 italic 21px/1 'Barlow Condensed',sans-serif;color:var(--tx)}
+.tl-top{margin:8px 0 18px;padding:14px 16px;border:1px solid var(--hl);border-radius:22px;background:var(--fld)}
+.tl-top-h{display:flex;align-items:center;gap:12px}
+.tl-top-h .tl-n{position:static;margin:0;flex:0 0 auto;width:30px;height:30px}
+.tl-top-t{flex:1;min-width:0;font:900 italic 22px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.tl-tog{display:flex;align-items:center;gap:4px;min-height:44px;padding:0 2px 0 10px;border:0;background:none;color:var(--ac3);font:700 14px 'DM Sans',sans-serif;cursor:pointer}
+.tl-top-c{display:flex;flex-wrap:wrap;margin:2px 0 0 42px;font-size:14px;color:var(--sub)}
+.tl-top-c span + span::before{content:'';display:inline-block;width:1px;height:12px;margin:0 10px;background:var(--hl);vertical-align:-1px}
+.tl-sum{display:grid;grid-template-columns:repeat(3,1fr);margin:20px 0 12px;padding:16px 8px;border:1px solid var(--hl);border-radius:22px;background:var(--fld);text-align:center}
+.tl-sum b{display:block;font:900 italic 30px/1 'Barlow Condensed',sans-serif}
+.tl-sum span{display:block;margin-top:4px;font-size:12px;font-weight:700;color:var(--mu)}
+.tlc{display:block;width:100%;padding:14px 16px 16px;color:var(--tx);font:inherit;text-align:left;cursor:pointer}
+.tlc-h{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.tlc-t{flex:1;min-width:0}
+.tlc-t b{font:900 italic 20px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.tlc-t span{display:block;margin-top:2px;font-size:12px;color:var(--mu)}
+.tlc-n{font-size:12px;font-weight:700;color:var(--mu);white-space:nowrap}
+.tlc .chev{display:flex;color:var(--mu)}
+.tl-fb{display:flex;gap:10px;padding:14px 10px 4px}
+.tl-fb .kb{flex:1}
+.tl-clr{width:calc(100% - 20px);margin:8px 10px 0}
+.as-f input[type=time]{min-height:50px}
+
 </style>
 </head>
 <body>
@@ -2451,6 +2508,7 @@ body:not(.lt) #view-stats [style*="color:#818cf8"]{color:#a5b4fc!important}
         <div id="yw-banner"></div>
         <div id="td-week"></div>
         <div id="td-hero"></div>
+        <div id="td-day"></div>
         <div id="td-last"></div>
       </section>
 
@@ -2461,6 +2519,7 @@ body:not(.lt) #view-stats [style*="color:#818cf8"]{color:#a5b4fc!important}
           <div class="vt"><div class="kt">SESSIES</div><div class="ksub" id="ss-sub"></div></div>
           <button class="kback" data-a="newpast" aria-label="Eerdere training loggen"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg></button>
         </div>
+        <div class="seg" id="ss-mode" role="tablist" aria-label="Weergave"></div>
         <div id="ss-filter" class="chips"></div>
         <div id="sess-list"></div>
       </section>
@@ -3311,8 +3370,8 @@ var LIB_DEFAULT = {
   'Core':      ['PLANK','CRUNCHES','LEG RAISES','RUSSIAN TWIST','AB WHEEL']
 };
 
-var APP_VERSION = '1.4.0';
-var APP_BUILD = '2026.12.13d';
+var APP_VERSION = '1.5.0';
+var APP_BUILD = '2026.12.15a';
 
 var sessions  = [];
 var library   = {};
@@ -7296,6 +7355,19 @@ function setIsDone(st, bw){
   return bw ? (parseInt(st.r) || 0) > 0 : (w2f(st.w) > 0 && (parseInt(st.r) || 0) > 0);   // oude data zonder vinkje: klaar zodra kg en reps er staan
 }
 function sessSets(s){ var n = 0; s.exercises.forEach(function(ex){ ex.sets.forEach(function(st){ if(setHasData(st)) n++; }); }); return n; }
+// volume van een training als tekst: ton, of bij alleen bodyweight (pushups) het totaal aantal reps in plaats van "0,0 ton"
+function volTxt(s){
+  var v = sesVol(s), r = 0;
+  if(v > 0) return fmtTon(v) + ' ton';
+  s.exercises.forEach(function(ex){ ex.sets.forEach(function(st){ if(setHasData(st)) r += parseInt(st.r) || 0; }); });
+  return r > 0 ? r + ' reps' : fmtTon(v) + ' ton';
+}
+// een training die nog "TRAINING" heet en uit 1–2 oefeningen bestaat, krijgt die oefeningen als naam (pushups thuis → "PUSHUPS")
+function autoName(s){
+  if(String(s.name || '').toUpperCase() !== 'TRAINING') return;
+  var n = s.exercises.filter(function(e){ return e.sets.some(setHasData); }).length;
+  if(n >= 1 && n <= 2) s.name = tlTitle(s);
+}
 function weekSessions(off){
   var w0 = weekStart(new Date()); w0.setDate(w0.getDate() - 7 * (off || 0));
   var k = dayKey(w0);
@@ -7473,7 +7545,7 @@ function tickSessTimer(){
       sessions = sessions.filter(function(x){ return x !== s; });
       toast('Lege training weggegooid');
     } else {
-      s.duration = Math.max(60000, s.lastActivityAt - s.startedAt);
+      s.duration = Math.max(60000, s.lastActivityAt - s.startedAt); autoName(s);
       toast('Training automatisch beëindigd na ' + to + ' min inactiviteit');
     }
     if(WK.open && sameId(WK.sid, s.id)){ resetTimer(); closeWorkout(); }
@@ -7540,7 +7612,7 @@ function renderToday(){
     + '<div class="greet-h">' + gr + (user.name ? ', <b>' + esc(user.name) + '</b>' : '') + '</div>';
   var st = streak();
   byId('td-streak').innerHTML = st > 0 ? '<span class="pill warn">' + ic('flame', 16, 2) + st + (st === 1 ? ' week' : ' weken') + '</span>' : '';
-  renderWeekCard(); renderHeroCard(); renderLastRow();
+  renderWeekCard(); renderHeroCard(); renderDayCard(); renderLastRow();
   renderYwEntry();
 }
 function renderWeekCard(){
@@ -7593,10 +7665,17 @@ function renderHeroCard(){
 function renderLastRow(){
   var el = byId('td-last'), act = getActiveSession(), l = lastSession(act ? act.id : null);
   if(!l){ el.innerHTML = ''; return; }
+  if(l.rawDate === dayKey()){   // de training van vandaag staat al in de dagkaart erboven: hier alleen de weg naar alle sessies
+    var tv = sessions.reduce(function(a, s){ return a + sesVol(s); }, 0);
+    el.innerHTML = '<button class="gc lastrow" data-a="goto" data-v="sessions" aria-label="Alle sessies bekijken">'
+      + '<div class="lr-t"><div class="lr-d">Geschiedenis</div><div class="lr-n">Alle sessies</div><div class="lr-s">' + sessions.length + (sessions.length === 1 ? ' sessie' : ' sessies') + ' · ' + Math.round(tv / 1000).toLocaleString('nl-NL') + ' ton</div></div>'
+      + '<span class="chev">' + ic('chev', 20) + '</span></button>';
+    return;
+  }
   var prs = computePRs()[l.id] || [], ex = l.exercises.filter(function(e){ return e.sets.some(setHasData); }).length;
   el.innerHTML = '<button class="gc lastrow" data-a="goto" data-v="sessions" aria-label="Alle sessies bekijken">'
     + '<div class="lr-t"><div class="lr-d">' + esc(agoCap(daysAgo(l.rawDate))) + '</div><div class="lr-n">' + esc(l.name) + '</div>'
-    + '<div class="lr-s">' + ex + ' oefeningen · ' + sessSets(l) + ' sets · ' + fmtTon(sesVol(l)) + ' ton</div></div>'
+    + '<div class="lr-s">' + ex + ' oefeningen · ' + sessSets(l) + ' sets · ' + volTxt(l) + '</div></div>'
     + (prs.length ? '<span class="pill pr">' + prs.length + ' PR</span>' : '') + '<span class="chev">' + ic('chev', 20) + '</span></button>';
 }
 
@@ -7668,7 +7747,7 @@ function closeWorkout(){
   try{ localStorage.removeItem('gl_wk'); }catch(e){}
   renderAll();
 }
-function wkMetaTxt(s){ var n = sessSets(s); return ' · ' + n + (n === 1 ? ' set' : ' sets') + ' · ' + fmtTon(sesVol(s)) + ' ton'; }
+function wkMetaTxt(s){ var n = sessSets(s); return ' · ' + n + (n === 1 ? ' set' : ' sets') + ' · ' + volTxt(s); }
 function updateWkMeta(){
   var s = wkSession(), el = byId('wk-sets-ton');
   if(s && el) el.textContent = wkMetaTxt(s);
@@ -7911,6 +7990,7 @@ ACT.sessmenu = function(){
   openSheet(s.name, [
     {ic: 'copy', label: 'Kopieer naar vandaag', fn: function(){ closeWorkout(); startFrom(s.id); }},
     {ic: 'share', label: 'Deel', fn: function(){ shareSession(s.id); }},
+    {ic: 'play', label: 'Starttijd aanpassen', sub: tlStart(s) ? tlHM(tlStart(s)) : 'Nog niet ingesteld', fn: function(){ tlTimeSheet(s.id, ''); }},
     {ic: 'clock', label: 'Duur aanpassen', sub: s.duration ? Math.round(s.duration / 60000) + ' min' : 'Nog niet ingesteld', fn: function(){ editSessDuration(s.id); }},
     {ic: 'trash', cls: 'bad', label: 'Verwijder training', fn: function(){ closeWorkout(); deleteSession(s.id); }}
   ]);
@@ -8086,7 +8166,7 @@ function finishWorkout(){
     var bw = isBodyweight(e.name);
     e.sets.forEach(function(st){ if(!st.done){ var d = Object.assign({}, st); delete d.done; if(setIsDone(d, bw)) st.done = true; } });
   });
-  s.duration = Math.max(60000, Date.now() - s.startedAt);
+  s.duration = Math.max(60000, Date.now() - s.startedAt); autoName(s);
   resetTimer(); save(); checkAch();
   WK.open = false; byId('wk').classList.add('hidden'); document.body.classList.remove('wk-on');
   try{ localStorage.removeItem('gl_wk'); }catch(e){}
@@ -8100,9 +8180,11 @@ function bestRecord(s){
 function showDone(id){
   var s = getSess(id); if(!s) return;
   var vol = sesVol(s), ex = s.exercises.length, sets = sessSets(s), min = s.duration ? Math.max(1, Math.round(s.duration / 60000)) : 0;
-  var prevS = sessions.filter(function(o){ return o.name === s.name && !sameId(o.id, s.id) && (o.rawDate < s.rawDate || (o.rawDate === s.rawDate && (Number(o.id) || 0) < (Number(s.id) || 0))) && sesVol(o) > 0; }).sort(newestFirst)[0];
-  var cmp = prevS && vol > 0
-    ? (function(){ var pct = Math.round((vol - sesVol(prevS)) / sesVol(prevS) * 100); return '<div class="dn-c ' + (pct >= 0 ? 'kd up' : 'kd dn') + '">' + (pct > 0 ? '+' : '') + pct + '% t.o.v. vorige ' + esc(s.name) + ' (' + fmtTon(sesVol(prevS)) + ' ton)</div>'; })()
+  var reps = tlStats(s).reps, bwOnly = vol === 0 && reps > 0, ttl = tlTitle(s);   // alleen bodyweight (pushups): totaal reps in plaats van 0,0 ton
+  var metric = function(o){ return bwOnly ? tlStats(o).reps : sesVol(o); };
+  var prevS = sessions.filter(function(o){ return tlTitle(o) === ttl && !sameId(o.id, s.id) && (o.rawDate < s.rawDate || (o.rawDate === s.rawDate && (Number(o.id) || 0) < (Number(s.id) || 0))) && metric(o) > 0; }).sort(newestFirst)[0];
+  var cmp = prevS && (bwOnly ? reps : vol) > 0
+    ? (function(){ var cur = bwOnly ? reps : vol, pv = metric(prevS), pct = Math.round((cur - pv) / pv * 100); return '<div class="dn-c ' + (pct >= 0 ? 'kd up' : 'kd dn') + '">' + (pct > 0 ? '+' : '') + pct + '% t.o.v. vorige ' + esc(s.name) + ' (' + (bwOnly ? pv + ' reps' : fmtTon(pv) + ' ton') + ')</div>'; })()
     : '<div class="dn-c kd fl">Eerste keer ' + esc(s.name) + '</div>';
   var rec = bestRecord(s), recH = '';
   if(rec){
@@ -8121,7 +8203,7 @@ function showDone(id){
   byId('dn').innerHTML = '<div class="dn-ck">' + ic('check', 44, 3) + '</div><div class="dn-k">TRAINING KLAAR</div>'
     + '<div class="dn-nm">' + esc(s.name) + '</div>'
     + '<div class="dn-dt">' + esc(dateLabel(s.rawDate, {weekday: 'long', day: 'numeric', month: 'long'})) + (min ? ' · ' + min + ' min' : '') + '</div>'
-    + '<div class="gc" style="text-align:center"><div class="kl">Totaal volume</div><div class="dn-v">' + fmtTon(vol) + '<small>ton</small></div>' + cmp
+    + '<div class="gc" style="text-align:center"><div class="kl">' + (bwOnly ? 'Totaal reps' : 'Totaal volume') + '</div><div class="dn-v">' + (bwOnly ? reps + '<small>reps</small>' : fmtTon(vol) + '<small>ton</small>') + '</div>' + cmp
     + '<div class="dn-3"><div><b>' + ex + '</b><span>oefeningen</span></div><div><b>' + sets + '</b><span>sets</span></div><div><b>' + (min || '–') + '</b><span>minuten</span></div></div></div>'
     + recH
     + (goalH ? '<div class="gc"><div class="gc-h"><div class="kt2">Weekdoel</div></div>' + goalH + '</div>' : '')
@@ -8157,10 +8239,11 @@ function renderSessions(){
   var tv = all.reduce(function(a, s){ return a + sesVol(s); }, 0);
   byId('ss-sub').textContent = all.length + (all.length === 1 ? ' sessie' : ' sessies') + ' · ' + Math.round(tv / 1000).toLocaleString('nl-NL') + ' ton';
   if(!all.length){
-    byId('ss-filter').innerHTML = '';
+    byId('ss-filter').innerHTML = ''; byId('ss-mode').innerHTML = '';
     list.innerHTML = '<div class="empty"><div class="kt2">Nog geen sessies</div><div class="ksub">Start een training op het Vandaag-scherm.</div></div>';
     return;
   }
+  renderSessMode();
   var cats = Object.keys(library).filter(function(c){ return all.some(function(s){ return sessCats(s).indexOf(c) >= 0; }); });
   if(SS.cat !== 'ALL' && cats.indexOf(SS.cat) < 0) SS.cat = 'ALL';
   byId('ss-filter').innerHTML = ['ALL'].concat(cats).map(function(c){
@@ -8180,13 +8263,14 @@ function renderSessions(){
     h += '<button class="wkh' + (open ? ' open' : '') + '" data-a="weektog" data-k="' + w.k + '" aria-expanded="' + open + '">' + ic('chev', 16, 2.6)
       + '<span class="wl">' + esc(weekLabel(w.k)) + '</span><span class="wm">' + n + (n === 1 ? ' training' : ' trainingen') + ' · ' + fmtTon(vol) + ' ton</span></button>';
     if(!open) return;
+    if(ssMode() === 'tl'){ h += tlWeekCards(w.list, prs); return; }
     w.list.forEach(function(s){
       var d = parseDay(s.rawDate), p = (prs[s.id] || []).length, id = esc(String(s.id)), live = isLive(s);
       var exN = s.exercises.filter(function(e){ return e.sets.some(setHasData); }).length;
       h += '<div class="swp"><div class="acts"><button class="a-cp" data-a="swcopy" data-id="' + id + '">' + ic('copy', 20) + 'Kopieer</button>'
         + '<button class="a-rm" data-a="swdel" data-id="' + id + '">' + ic('trash', 20) + 'Verwijder</button></div>'
         + '<button class="gc srow" data-a="opensess" data-id="' + id + '"><div class="sdate"><b>' + d.getDate() + '</b><span>' + DOW_SHORT[d.getDay()] + '</span></div>'
-        + '<div class="st"><div class="sn">' + esc(s.name) + '</div><div class="ss">' + exN + ' oef · ' + sessSets(s) + ' sets · ' + fmtTon(sesVol(s)) + ' ton' + (live ? ' · <span class="live">bezig</span>' : '') + '</div></div>'
+        + '<div class="st"><div class="sn">' + esc(s.name) + '</div><div class="ss">' + exN + ' oef · ' + sessSets(s) + ' sets · ' + volTxt(s) + (tlStart(s) ? ' · ' + tlHM(tlStart(s)) : '') + (live ? ' · <span class="live">bezig</span>' : '') + '</div></div>'
         + (p ? '<span class="pill pr">' + p + ' PR</span>' : '') + '<span class="chev">' + ic('chev', 20) + '</span></button></div>';
     });
   });
@@ -8257,7 +8341,7 @@ function deleteSession(id){
 ACT.newpast = function(){
   var tk = dayKey();
   showSheetHtml('<div class="as-t">Eerdere training loggen</div><div class="as-f"><label for="np-name">NAAM</label>'
-    + '<input id="np-name" placeholder="BIJV. BORST" autocomplete="off" style="text-transform:uppercase"><label for="np-date">DATUM</label><input id="np-date" type="date" value="' + tk + '" max="' + tk + '"></div>'
+    + '<input id="np-name" placeholder="BIJV. BORST" autocomplete="off" style="text-transform:uppercase"><label for="np-date">DATUM</label><input id="np-date" type="date" value="' + tk + '" max="' + tk + '"><label for="np-time">TIJDSTIP (OPTIONEEL)</label><input id="np-time" type="time"></div>'
     + '<div style="display:flex;gap:10px;padding:14px 10px 4px"><button class="kb g" data-a="asclose" style="flex:1">Annuleer</button><button class="kb" data-a="npgo" style="flex:1">Maak aan</button></div>');
 };
 ACT.npgo = function(){
@@ -8265,6 +8349,8 @@ ACT.npgo = function(){
   if(raw > dayKey()){ toast('Kies een datum in het verleden'); return; }
   var s = makeSession(name, [], false);
   s.rawDate = raw; s.date = parseDay(raw).toLocaleDateString('nl-NL', {weekday: 'long', day: 'numeric', month: 'short'});
+  var tv = byId('np-time') ? byId('np-time').value.trim() : '';
+  if(/^\d{1,2}:\d{2}$/.test(tv)) s.tod = tlP2(+tv.split(':')[0]) + ':' + tv.split(':')[1];
   sessions.unshift(s); save(); asClose(); renderAll();
   openWorkout(s.id, 'edit'); openExModal(s.id);
 };
@@ -9310,6 +9396,225 @@ function xmDone(from, to, r, kind){
     + '<button type="button" class="kb ok" data-a="pgex" data-n="' + esc(to) + '">Bekijk</button></div>';
   showSheetHtml(h);
 }
+
+// ═══════════════════════════════════════════════════
+// TIJDLIJN PER DAG (v1.5)
+// Een dag met één of meer trainingen (pushups thuis in de ochtend, sportschool om 16:00) als verticale tijdlijn:
+// tijd links, stip + lijn, per training een kaartje met de oefeningen als subregels, onderaan een samenvatting.
+// Tijdstip van een training = s.tod ("HH:MM", handmatig of bij een eerdere training) of anders s.startedAt (live gestart).
+// Zonder tijd staat de training achteraan de dag, met een "+ tijd"-knop in het dagblad.
+// Waar: Vandaag (kaart met de dag van nu), Sessies → Tijdlijn (kaart per dag) en het dagblad (alles, met oefeningen).
+// ═══════════════════════════════════════════════════
+IC.play = '<path stroke-linecap="round" stroke-linejoin="round" d="M8 5.5v13l10.5-6.5L8 5.5z"/>';
+var TL = {hide: false, k: null, edit: null};
+
+function tlP2(n){ return (n < 10 ? '0' : '') + n; }
+function tlHM(ms){ var d = new Date(ms); return tlP2(d.getHours()) + ':' + tlP2(d.getMinutes()); }
+function tlDur(ms){ var m = Math.max(1, Math.round(ms / 60000)); return m >= 60 ? Math.floor(m / 60) + ' u ' + tlP2(m % 60) + ' min' : m + ' min'; }
+function tlDayName(k){ return capFirst(dateLabel(k, {weekday: 'long', day: 'numeric', month: 'short'}).replace('.', '')); }
+function tlCount(n){ return n + (n === 1 ? ' training' : ' trainingen'); }
+
+// starttijd in ms: handmatige tijd (op de datum van de training) wint van de automatische; 0 = onbekend
+function tlStart(s){
+  var m = /^(\d{1,2}):(\d{2})$/.exec(String(s && s.tod || '')), d;
+  if(m && +m[1] < 24 && +m[2] < 60){
+    d = parseDay(s.rawDate);
+    if(!isNaN(d.getTime())){ d.setHours(+m[1], +m[2], 0, 0); return d.getTime(); }
+  }
+  return s && s.startedAt > 0 ? +s.startedAt : 0;
+}
+// een training die nog de standaardnaam heeft toont zijn oefeningen als titel ("PUSHUPS" in plaats van "TRAINING")
+function tlTitle(s){
+  var n = String(s.name || '').trim();
+  if(n && n.toUpperCase() !== 'TRAINING') return n;
+  var ex = s.exercises.filter(function(e){ return e.sets.some(setHasData); }).map(function(e){ return e.name; });
+  if(!ex.length) return n || 'TRAINING';
+  return ex.slice(0, 2).join(' + ').toUpperCase() + (ex.length > 2 ? ' +' + (ex.length - 2) : '');
+}
+function tlStats(s){
+  var sets = 0, reps = 0, ex = 0;
+  s.exercises.forEach(function(e){
+    var n = 0;
+    e.sets.forEach(function(st){ if(setHasData(st)){ n++; reps += parseInt(st.r) || 0; } });
+    if(n){ sets += n; ex++; }
+  });
+  return {sets: sets, reps: reps, ex: ex, vol: sesVol(s)};
+}
+// de trainingen van één dag in volgorde van starttijd; zonder tijd achteraan (op aanmaakvolgorde); lege trainingen tellen niet mee
+function tlSessions(k, only, prs){
+  var out = (only || sessions).filter(function(s){ return s.rawDate === k && (isLive(s) || sessSets(s) > 0); }).map(function(s){
+    var st = tlStart(s), live = isLive(s);
+    return {s: s, start: st, live: live, end: !live && st && s.duration > 0 ? st + s.duration : 0, prs: ((prs || {})[s.id] || []).length, stt: tlStats(s)};
+  });
+  out.sort(function(a, b){
+    if(!!a.start !== !!b.start) return a.start ? -1 : 1;
+    if(a.start !== b.start) return a.start - b.start;
+    return (Number(a.s.id) || 0) - (Number(b.s.id) || 0);
+  });
+  return out;
+}
+// één regel per oefening: sets + zwaarste set (gewicht) of totaal reps (bodyweight); tijd = eerste afgevinkte set, alleen als die echt gemeten is
+function tlExercises(e){
+  var out = [];
+  e.s.exercises.forEach(function(x){
+    var bw = isBodyweight(x.name), n = 0, reps = 0, top = null, t0 = 0;
+    x.sets.forEach(function(st){
+      if(!setHasData(st)) return;
+      n++;
+      var r = parseInt(st.r) || 0, w = w2f(st.w); reps += r;
+      if(!top || (bw ? r > top.r : (w > top.w || (w === top.w && r > top.r)))) top = {w: w, r: r};
+      if(st.at > 0 && (!t0 || st.at < t0)) t0 = +st.at;
+    });
+    if(!n) return;
+    out.push({name: x.name, t: e.s.tod ? 0 : t0,
+      line: n + (n === 1 ? ' set' : ' sets') + (!bw && top && top.w > 0 ? ' · zwaarste ' + nl(top.w) + ' kg × ' + top.r : reps ? ' · ' + reps + ' reps' : '')});
+  });
+  return out;
+}
+function tlMeta(e){
+  if(e.live && !e.stt.sets) return 'Net gestart';
+  var p = [e.stt.sets + (e.stt.sets === 1 ? ' set' : ' sets'), e.stt.vol > 0 ? fmtTon(e.stt.vol) + ' ton' : e.stt.reps + ' reps'];
+  if(e.live) p.push('bezig'); else if(e.s.duration > 0) p.push(tlDur(e.s.duration));
+  return p.join(' · ');
+}
+function tlNode(kind, big){
+  return '<i class="tl-n ' + kind + (big ? ' big' : '') + '" aria-hidden="true">' + (kind === 'sub' ? '' : kind === 'live' ? '<b></b>' : ic('check', big ? 18 : 15, 3.2)) + '</i>';
+}
+
+// ── compact: Vandaag-kaart en kaart per dag in Sessies → Tijdlijn ──
+function tlRowCompact(e){
+  return '<div class="tl-ev"><div class="tl-t' + (e.start ? '' : ' na') + '">' + (e.start ? tlHM(e.start) : '–:–') + '</div>'
+    + '<div class="tl-r">' + tlNode(e.live ? 'live' : 'ok') + '</div>'
+    + '<div class="tl-b"><div class="tl-h"><span>' + esc(tlTitle(e.s)) + '</span>' + (e.prs ? '<span class="pill pr">' + e.prs + ' PR</span>' : '') + '</div>'
+    + '<div class="tl-m">' + esc(tlMeta(e)) + '</div></div></div>';
+}
+function tlDayCard(k, evs){
+  var dd = daysAgo(k), near = dd >= 0 && dd <= 1, nm = tlDayName(k);
+  return '<button type="button" class="gc tlc" data-a="dayopen" data-k="' + esc(k) + '" aria-label="' + esc(nm + ', ' + tlCount(evs.length) + '. Tijdlijn openen') + '">'
+    + '<div class="tlc-h"><div class="tlc-t"><b>' + esc(near ? agoCap(dd) : nm) + '</b>' + (near ? '<span>' + esc(nm) + '</span>' : '') + '</div>'
+    + '<span class="tlc-n">' + esc(tlCount(evs.length)) + '</span><span class="chev">' + ic('chev', 18, 2.4) + '</span></div>'
+    + '<div class="tl tl-c">' + evs.map(tlRowCompact).join('') + '</div></button>';
+}
+function renderDayCard(){
+  var el = byId('td-day'); if(!el) return;
+  var k = dayKey(), evs = tlSessions(k, null, null);
+  if(!evs.length){ el.innerHTML = ''; return; }
+  evs = tlSessions(k, null, computePRs());
+  el.innerHTML = tlDayCard(k, evs);
+}
+
+// ── dagblad: alles van één dag, met oefeningen en samenvatting ──
+function tlTop(evs, sum){
+  var live = evs.some(function(e){ return e.live; }), cats = [];
+  evs.forEach(function(e){ sessCats(e.s).forEach(function(c){ c = catKey(c); if(cats.indexOf(c) < 0) cats.push(c); }); });
+  var parts = cats.slice(0, 5).map(esc);
+  parts.push(sum.sets + (sum.sets === 1 ? ' set' : ' sets'));
+  return '<div class="tl-top"><div class="tl-top-h">' + tlNode(live ? 'live' : 'ok', true)
+    + '<div class="tl-top-t">' + (live ? 'Bezig met trainen' : evs.length === 1 ? 'Training gedaan' : evs.length + ' trainingen gedaan') + '</div>'
+    + '<button type="button" class="tl-tog" data-a="tltog" aria-expanded="' + (!TL.hide) + '">' + (TL.hide ? 'Toon' : 'Verberg') + ic(TL.hide ? 'down' : 'up', 16, 2.4) + '</button></div>'
+    + '<div class="tl-top-c">' + parts.map(function(p){ return '<span>' + p + '</span>'; }).join('') + '</div></div>';
+}
+function tlSum(evs){
+  var ms = 0, o = {sets: 0, vol: 0, reps: 0, min: 0};
+  evs.forEach(function(e){ if(!e.live && e.s.duration > 0) ms += e.s.duration; o.sets += e.stt.sets; o.vol += e.stt.vol; o.reps += e.stt.reps; });
+  o.min = ms ? Math.max(1, Math.round(ms / 60000)) : 0;
+  return o;
+}
+function tlRowsFull(evs){
+  var h = '';
+  evs.forEach(function(e){
+    var s = e.s, id = esc(String(s.id)), nm = esc(tlTitle(s)), cs = [
+      '<b>' + e.stt.ex + '</b> ' + (e.stt.ex === 1 ? 'oefening' : 'oefeningen'),
+      '<b>' + e.stt.sets + '</b> ' + (e.stt.sets === 1 ? 'set' : 'sets'),
+      e.stt.vol > 0 ? '<b>' + fmtTon(e.stt.vol) + '</b> ton' : '<b>' + e.stt.reps + '</b> reps'];
+    h += '<li class="tl-ev"><div class="tl-t' + (e.start ? '' : ' na') + '">'
+      + (e.start ? tlHM(e.start) : '<button type="button" class="tl-tb" data-a="tlsettime" data-id="' + id + '" aria-label="Starttijd instellen voor ' + nm + '">+ tijd</button>') + '</div>'
+      + '<div class="tl-r">' + tlNode(e.live ? 'live' : 'ok') + '</div>'
+      + '<div class="tl-b"><div class="tl-h"><span>' + nm + '</span>' + (e.prs ? '<span class="pill pr">' + e.prs + ' PR</span>' : '') + (e.live ? '<span class="pill ok">Bezig</span>' : '') + '</div>'
+      + '<button type="button" class="tl-card" data-a="xdopen" data-id="' + id + '" aria-label="' + nm + ' openen"><span class="tl-cs">' + cs.map(function(c){ return '<span>' + c + '</span>'; }).join('') + '</span>' + ic('chev', 16, 2.4) + '</button></div></li>';
+    if(!TL.hide) tlExercises(e).forEach(function(x){
+      h += '<li class="tl-ev sub"><div class="tl-t">' + (x.t ? tlHM(x.t) : '') + '</div><div class="tl-r">' + tlNode('sub') + '</div>'
+        + '<div class="tl-b"><div class="tl-sh">' + esc(niceEx(x.name)) + '</div><div class="tl-m">' + esc(x.line) + '</div></div></li>';
+    });
+    if(e.end) h += '<li class="tl-ev"><div class="tl-t">' + tlHM(e.end) + '</div><div class="tl-r">' + tlNode('ok') + '</div>'
+      + '<div class="tl-b"><div class="tl-eh">Klaar</div><div class="tl-m">Duur ' + esc(tlDur(s.duration)) + '</div></div></li>';
+  });
+  return h;
+}
+function renderDayTl(k, keep){
+  var box = byId('as'), top0 = box ? box.scrollTop : 0, dd = daysAgo(k), evs = tlSessions(k, null, computePRs());
+  var h = '<div class="xd-hd"><div class="as-t">' + esc(tlDayName(k)) + '</div><button type="button" class="xd-x" data-a="asclose" aria-label="Sluiten">' + ic('close', 20, 2.2) + '</button></div>'
+    + '<div class="ksub xd-sub">' + esc(dd <= 0 ? 'Vandaag' : dd === 1 ? 'Gisteren' : dd + ' dagen geleden') + (evs.length ? ' · ' + esc(tlCount(evs.length)) : '') + '</div>';
+  if(!evs.length){
+    h += '<div class="ksub xd-sub">Geen trainingen op deze dag.</div>';
+  } else {
+    var sum = tlSum(evs);
+    h += tlTop(evs, sum) + '<ol class="tl">' + tlRowsFull(evs) + '</ol>'
+      + '<div class="tl-sum"><div><b>' + (sum.min || '–') + '</b><span>minuten</span></div><div><b>' + sum.sets + '</b><span>sets</span></div>'
+      + '<div><b>' + (sum.vol > 0 ? fmtTon(sum.vol) : sum.reps) + '</b><span>' + (sum.vol > 0 ? 'ton' : 'reps') + '</span></div></div>';
+  }
+  h += '<button type="button" class="kb g xd-ok" data-a="asclose">Sluiten</button>';
+  showSheetHtml(h);
+  if(box) box.scrollTop = keep ? top0 : 0;
+}
+function openDayTl(k){ TL.k = k; renderDayTl(k, false); }
+ACT.dayopen = function(el){ openDayTl(el.getAttribute('data-k')); };
+ACT.tltog = function(){ TL.hide = !TL.hide; renderDayTl(TL.k, true); };
+
+// ── Sessies: Lijst | Tijdlijn ──
+function ssMode(){ return user && user.sessMode === 'tl' ? 'tl' : 'list'; }
+function renderSessMode(){
+  var el = byId('ss-mode'); if(!el) return;
+  var m = ssMode();
+  el.innerHTML = [['list', 'Lijst'], ['tl', 'Tijdlijn']].map(function(x){
+    return '<button type="button" role="tab" aria-selected="' + (m === x[0]) + '" class="' + (m === x[0] ? 'on' : '') + '" data-a="ssmode" data-m="' + x[0] + '">' + x[1] + '</button>';
+  }).join('');
+}
+ACT.ssmode = function(el){
+  user.sessMode = el.getAttribute('data-m') === 'tl' ? 'tl' : 'list';
+  save(); renderSessions();
+  var sc = byId('scroll'); if(sc) sc.scrollTop = 0;
+};
+// kaarten per dag voor één (open) week; list = de sessies van die week in de huidige filter, nieuwste eerst
+function tlWeekCards(list, prs){
+  var by = {}, order = [], h = '';
+  list.forEach(function(s){ if(!by[s.rawDate]){ by[s.rawDate] = []; order.push(s.rawDate); } by[s.rawDate].push(s); });
+  order.forEach(function(k){
+    var evs = tlSessions(k, by[k], prs);
+    if(evs.length) h += tlDayCard(k, evs);
+  });
+  return h;
+}
+
+// ── starttijd instellen (blad onderaan): vanuit het dagblad ("+ tijd") of het ⋯-menu van een training ──
+function tlTimeSheet(id, back){
+  var s = getSess(id); if(!s) return;
+  TL.edit = {id: s.id, back: back || ''};
+  var cur = tlStart(s);
+  showSheetHtml('<div class="as-t">Starttijd</div><div class="ksub xd-sub">' + esc(tlTitle(s)) + ' · ' + esc(tlDayName(s.rawDate)) + '</div>'
+    + '<div class="as-f xm-f"><label for="tl-time">TIJDSTIP</label><input id="tl-time" type="time" value="' + (cur ? tlHM(cur) : '') + '"></div>'
+    + '<div class="tl-fb"><button type="button" class="kb g" data-a="tltimeback">Annuleer</button><button type="button" class="kb" data-a="tltimego">Bewaar</button></div>'
+    + (s.tod ? '<button type="button" class="kb g tl-clr" data-a="tltimeclear">Handmatige tijd wissen</button>' : ''));
+}
+function tlTimeLeave(){
+  var e = TL.edit; TL.edit = null;
+  if(e && e.back === 'day'){ var s = getSess(e.id); if(s){ openDayTl(s.rawDate); return; } }
+  asClose();
+}
+ACT.tlsettime = function(el){ tlTimeSheet(el.getAttribute('data-id'), 'day'); };
+ACT.tltimeback = function(){ tlTimeLeave(); };
+ACT.tltimego = function(){
+  var e = TL.edit, s = e && getSess(e.id), inp = byId('tl-time'), v = inp ? inp.value.trim() : '';
+  if(!s){ asClose(); return; }
+  if(!/^\d{1,2}:\d{2}$/.test(v)){ toast('Kies een tijdstip'); return; }
+  s.tod = tlP2(+v.split(':')[0]) + ':' + v.split(':')[1];
+  save(); renderAll(); tlTimeLeave();
+};
+ACT.tltimeclear = function(){
+  var e = TL.edit, s = e && getSess(e.id);
+  if(!s){ asClose(); return; }
+  delete s.tod; save(); renderAll(); tlTimeLeave();
+};
 
 // ═══════════════════════════════════════════════════
 // VOORTGANG (één periode-filter, 4 segmenten) + JIJ
