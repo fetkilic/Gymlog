@@ -1933,20 +1933,19 @@ button.ins{cursor:pointer}
 .ins-t b{font-size:14px;font-weight:800;line-height:1.25}
 .ins-t small{font-size:12px;color:var(--mu);line-height:1.35}
 .ins-c{color:var(--mu);flex:0 0 auto;display:flex}
-/* inzichten die aandacht vragen (oranje = waarschuwing, rood = alarm): gekleurde gloed + rustige ademhaling, zoals de glow van de jaar recap */
+/* inzichten die aandacht vragen (oranje = waarschuwing, rood = alarm): rustige kleur in rust; bij het openen van Voortgang een korte gloed-puls (2x), daarna uit */
 .ins-l{gap:10px}
-.ins.warn,.ins.bad{--gl:251,191,36;position:relative;border-color:rgba(var(--gl),.6);background:linear-gradient(100deg,rgba(var(--gl),.2),rgba(var(--gl),.07) 68%),var(--fld);box-shadow:0 0 0 1px rgba(var(--gl),.14),0 0 14px rgba(var(--gl),.3),inset 0 0 18px rgba(var(--gl),.12)}
+.ins.warn,.ins.bad{--gl:251,191,36;position:relative;border-color:rgba(var(--gl),.5);background:linear-gradient(100deg,rgba(var(--gl),.16),rgba(var(--gl),.05) 68%),var(--fld)}
 .ins.bad{--gl:248,113,113}
-.ins.warn::after,.ins.bad::after{content:'';position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;box-shadow:0 0 24px 3px rgba(var(--gl),.6);opacity:.2;animation:insglow 3.4s ease-in-out infinite}
-.ins.bad::after{animation-duration:2.4s}
-.ins.warn .ins-i,.ins.bad .ins-i{background:rgba(var(--gl),.26);box-shadow:0 0 16px rgba(var(--gl),.55),inset 0 0 0 1px rgba(var(--gl),.4)}
+.ins.warn::after,.ins.bad::after{content:'';position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;box-shadow:0 0 22px 3px rgba(var(--gl),.65),inset 0 0 14px rgba(var(--gl),.25);opacity:0;animation:insglow 1.4s ease-in-out .35s 2 both}
+.ins.bad::after{animation-duration:1s}
+.ins.warn .ins-i,.ins.bad .ins-i{background:rgba(var(--gl),.24);box-shadow:inset 0 0 0 1px rgba(var(--gl),.4)}
 .ins.bad .ins-i{color:var(--bad)}
-.ins.warn .ins-i svg,.ins.bad .ins-i svg{filter:drop-shadow(0 0 5px rgba(var(--gl),.8))}
 .ins.warn .ins-t small,.ins.bad .ins-t small{color:var(--sub)}
 body.lt .ins.warn,body.lt .ins.bad{--gl:245,158,11}
 body.lt .ins.bad{--gl:220,38,38}
-@keyframes insglow{0%,100%{opacity:.2}50%{opacity:1}}
-@media (prefers-reduced-motion:reduce){.ins.warn::after,.ins.bad::after{animation:none;opacity:.6}}
+@keyframes insglow{0%,100%{opacity:0}45%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.ins.warn::after,.ins.bad::after{animation:none}}
 /* oefening-detail */
 .xd-hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .xd-hd .as-t{flex:1;min-width:0;line-height:1.05}
@@ -3384,8 +3383,8 @@ var LIB_DEFAULT = {
   'Core':      ['PLANK','CRUNCHES','LEG RAISES','RUSSIAN TWIST','AB WHEEL']
 };
 
-var APP_VERSION = '1.5.1';
-var APP_BUILD = '2026.12.15b';
+var APP_VERSION = '1.5.2';
+var APP_BUILD = '2026.12.15c';
 
 var sessions  = [];
 var library   = {};
