@@ -2140,6 +2140,7 @@ body.lt{--tlc:rgba(79,70,229,.42)}
 .cofb li::before{content:'';position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--ac3)}
 .cofb li b{color:var(--tx)}
 .coi{color:var(--ac3);display:flex}
+.co-sp{font-size:20px;letter-spacing:.06em;color:var(--ac3)!important;font-weight:400!important}
 
 </style>
 </head>
@@ -3429,8 +3430,8 @@ var LIB_DEFAULT = {
   'Core':      ['PLANK','CRUNCHES','LEG RAISES','RUSSIAN TWIST','AB WHEEL']
 };
 
-var APP_VERSION = '1.6.0';
-var APP_BUILD = '2026.12.15d';
+var APP_VERSION = '1.7.0';
+var APP_BUILD = '2026.12.15e';
 
 var sessions  = [];
 var library   = {};
@@ -9804,6 +9805,7 @@ function coStuck(name){
   var days = dayDiff(L[lp >= 0 ? lp : 0].d, L[L.length - 1].d);
   if(since < 3) return '<b>' + esc(nm) + '</b> stagneert niet: je laatste record was ' + (since === 0 ? 'je laatste sessie' : since + ' sessies geleden') + '.';
   var tips = [], recent = L.filter(function(e){ return daysAgo(e.d) < 42; }).length / 6, fl = coFeels(name, 3);
+  coCause(L, lp).forEach(function(t){ tips.push(t); });
   if(recent < 1) tips.push('Je traint hem gemiddeld ' + nl(Math.round(recent * 10) / 10) + '× per week. Probeer 1–2× per week.');
   if(fl.tot >= 5 && fl.hard / fl.tot >= 0.5) tips.push('Meer dan de helft van je sets voelt zwaar. Neem een lichte week (−10%) en bouw daarna weer op.');
   else if(fl.tot >= 5 && fl.easy / fl.tot >= 0.5) tips.push('Je sets voelen makkelijk. Verhoog het gewicht met 2,5 kg.');
@@ -9818,66 +9820,222 @@ function coStuckList(){
   return out.sort(function(a, b){ return b.since - a.since; });
 }
 
-// ── vragen beantwoorden (trefwoorden + oefeningnamen; alles op je eigen data) ──
+// ── trends en voorspellingen (lineaire trend door de laatste sessies, ≤ 120 dagen) ──
+var CO_SPARK = '▁▂▃▄▅▆▇█';
+function coSpark(a){ var mx = Math.max.apply(null, a), mn = Math.min.apply(null, a); return a.map(function(v){ return CO_SPARK.charAt(mx === mn ? 3 : Math.round((v - mn) / (mx - mn) * 7)); }).join(''); }
+function coSeries(L){
+  var md = exPrimary(L), pts = [];
+  L.forEach(function(e){ var a = daysAgo(e.d); if(a >= 0 && a <= 120){ var v = exVal(e, md); if(v > 0) pts.push({x: -a, y: v}); } });
+  return {md: md, pts: pts.slice(-12)};
+}
+function coFit(pts){
+  var n = pts.length; if(n < 4) return null;
+  var mx = 0, my = 0; pts.forEach(function(p){ mx += p.x; my += p.y; }); mx /= n; my /= n;
+  var sxx = 0, sxy = 0, syy = 0; pts.forEach(function(p){ sxx += (p.x - mx) * (p.x - mx); sxy += (p.x - mx) * (p.y - my); syy += (p.y - my) * (p.y - my); });
+  if(!sxx) return null;
+  var b = sxy / sxx;
+  return {b: b, a: my - b * mx, r2: syy > 0 ? sxy * sxy / (sxx * syy) : 0, n: n};   // x = 0 is vandaag
+}
+// volgende mijlpaal van een oefening (of een eigen doel): wanneer volgens de trend?
+function coMilestone(name, target){
+  var L = exAll()[name]; if(!L) return null;
+  var sr = coSeries(L), rec = exRecord(L); if(!rec || sr.md === 'set') return null;
+  var fit = coFit(sr.pts), bestV = sr.md === 'reps' ? rec.r : rec.o;
+  var t = target || (sr.md === 'reps' && bestV < 10 ? bestV + 2 : (Math.floor(bestV / 5) + 1) * 5);
+  var m = {name: name, md: sr.md, target: t, best: bestV, have: t <= bestV, days: null, perWeek: fit ? fit.b * 7 : 0, sure: !!fit && fit.r2 >= 0.5 && fit.n >= 6, n: fit ? fit.n : sr.pts.length};
+  if(fit && fit.b > 0.0005 && !m.have) m.days = Math.max(0, (t - fit.a) / fit.b);
+  return m;
+}
+function coMsTxt(m){
+  var unit = m.md === 'reps' ? ' reps' : ' kg 1RM', nm = '<b>' + esc(niceEx(m.name)) + '</b>', tt = nl(m.target) + unit;
+  if(m.have) return nm + ': ' + tt + ' heb je al gehaald (record ≈ ' + nl(Math.round(m.best * 10) / 10) + unit + ').';
+  if(m.n < 4) return nm + ': ik heb te weinig sessies uit de laatste 4 maanden (' + m.n + ') om een voorspelling te doen. Vanaf 4 sessies kan het.';
+  if(m.days == null) return nm + ': de laatste maanden is er geen stijgende trend, dus ik kan niet voorspellen wanneer je ' + tt + ' haalt.';
+  var wk = Math.max(1, Math.round(m.days / 7)), when = m.days > 365 ? 'meer dan een jaar' : wk > 12 ? '≈ ' + Math.round(m.days / 30) + ' maanden' : '≈ ' + wk + (wk === 1 ? ' week' : ' weken');
+  return nm + ': ' + tt + ' over ' + when + (m.days <= 365 ? ' (rond ' + dateLabel(addDays(dayKey(), Math.round(m.days)), {day: 'numeric', month: 'short'}) + ')' : '') + '. Trend: +' + nl(Math.round(m.perWeek * 10) / 10) + (m.md === 'reps' ? ' reps' : ' kg') + ' per week' + (m.sure ? '.' : ' (onzeker: weinig of wisselende data).');
+}
+// mijlpaal-kandidaten: oefeningen met ≥4 recente sessies en stijgende trend, meest getraind eerst
+function coMilestones(max){
+  var all = exAll(), out = [];
+  Object.keys(all).forEach(function(n){
+    var L = all[n], recent = L.filter(function(e){ return daysAgo(e.d) <= 56; }).length;
+    if(recent < 3) return;
+    var m = coMilestone(n); if(m && m.days != null) out.push({m: m, r: recent});
+  });
+  out.sort(function(a, b){ return b.r - a.r; });
+  return out.slice(0, max || 3).map(function(x){ return x.m; });
+}
+// word ik sterker? hoogste waarde van de laatste `win` dagen tegenover de `win` dagen daarvoor
+function coStronger(win){
+  var all = exAll(), up = [], dn = [], eq = 0;
+  Object.keys(all).forEach(function(n){
+    var L = all[n], md = exPrimary(L), cur = 0, prev = 0;
+    L.forEach(function(e){ var a = daysAgo(e.d), v = exVal(e, md); if(a < 0) return; if(a < win){ if(v > cur) cur = v; } else if(a < 2 * win){ if(v > prev) prev = v; } });
+    if(cur > 0 && prev > 0){ var pc = (cur - prev) / prev * 100; if(pc > 1.5) up.push({n: n, pc: pc}); else if(pc < -1.5) dn.push({n: n, pc: pc}); else eq++; }
+  });
+  up.sort(function(a, b){ return b.pc - a.pc; }); dn.sort(function(a, b){ return a.pc - b.pc; });
+  return {up: up, dn: dn, eq: eq, tot: up.length + dn.length + eq, win: win};
+}
+function coPct(v){ return (v > 0 ? '+' : '−') + Math.abs(Math.round(v)) + '%'; }
+function coStrongTxt(win){
+  var r = coStronger(win), per = win === 28 ? 'de laatste 4 weken' : win === 56 ? 'de laatste 2 maanden' : win === 90 ? 'het laatste kwartaal' : 'de laatste ' + win + ' dagen';
+  if(!r.tot) return 'Ik kan nog niet vergelijken: ik heb van dezelfde oefeningen sessies nodig uit ' + per + ' én uit de periode daarvoor.';
+  var h = 'Over ' + per + ' (tegenover de periode daarvoor): <b>' + r.up.length + ' sterker</b>, ' + r.dn.length + ' zwakker, ' + r.eq + ' gelijk.';
+  if(r.up.length) h += '<br>' + r.up.slice(0, 3).map(function(x){ return '• ' + esc(niceEx(x.n)) + ' ' + coPct(x.pc); }).join('<br>');
+  if(r.dn.length) h += '<br>Terug: ' + r.dn.slice(0, 3).map(function(x){ var f = coFeels(x.n, 3); return esc(niceEx(x.n)) + ' ' + coPct(x.pc) + (f.tot >= 5 && f.hard / f.tot >= 0.5 ? ' (sets voelden zwaar)' : ''); }).join(', ') + '.';
+  return h;
+}
+function coWeekSets(){ var a = []; for(var o = 7; o >= 0; o--){ var n = 0; weekSessions(o).forEach(function(s){ n += sessSets(s); }); a.push(n); } return a; }
+function coVolTxt(){
+  var a = coWeekSets(), cur = a[7], p1 = (a[4] + a[5] + a[6]) / 3, p0 = (a[1] + a[2] + a[3]) / 3;
+  if(!a.some(function(x){ return x > 0; })) return 'Nog geen sets gelogd in de laatste 8 weken.';
+  var tr = p0 > 0 ? Math.round((p1 / p0 - 1) * 100) : 0;
+  return 'Sets per week (8 weken, oud → nieuw): <b>' + coSpark(a) + '</b><br>' + a.join(' · ') + ' (de laatste week loopt nog).<br>Laatste 3 volledige weken tegenover de 3 daarvoor: ' + (p0 > 0 ? coPct(tr) : 'geen vergelijking') + '.';
+}
+// waarom stagneert het? vergelijk de 4 weken vóór je laatste record met de periode erna
+function coCause(L, lp){
+  var out = [], rd = L[lp >= 0 ? lp : 0].d, ad = daysAgo(rd), bf = [], af = [];
+  L.forEach(function(e){ var a = daysAgo(e.d); if(a > ad && a <= ad + 28) bf.push(e); else if(a < ad) af.push(e); });
+  if(bf.length < 2 || !af.length) return out;
+  var wk = Math.max(1, ad / 7), vb = 0, va = 0; bf.forEach(function(e){ vb += e.vol; }); af.forEach(function(e){ va += e.vol; });
+  var fb = bf.length / 4, fa = af.length / wk, vbw = vb / 4, vaw = va / wk;
+  if(fa < fb * 0.75) out.push('Sinds je record train je hem minder vaak (' + nl(Math.round(fb * 10) / 10) + '× → ' + nl(Math.round(fa * 10) / 10) + '× per week).');
+  if(vbw > 0 && vaw < vbw * 0.75) out.push('Je volume voor deze oefening ligt ' + Math.round((1 - vaw / vbw) * 100) + '% lager dan toen je nog vooruitging.');
+  else if(vbw > 0 && vaw > vbw * 1.3) out.push('Je volume is ' + Math.round((vaw / vbw - 1) * 100) + '% hoger dan toen je nog vooruitging. Mogelijk te veel: probeer een lichte week.');
+  return out;
+}
+
+// ── vragen begrijpen: tolerant voor typefouten, synoniemen en vervolgvragen ──
+function coNorm(s){ s = String(s || '').toLowerCase(); try{ s = s.normalize('NFD').replace(/[̀-ͯ]/g, ''); }catch(e){} return s; }
+function coLev(a, b){
+  var m = a.length, n = b.length; if(Math.abs(m - n) > 2) return 9;
+  var d = [], i, j; for(i = 0; i <= m; i++){ d[i] = [i]; } for(j = 1; j <= n; j++) d[0][j] = j;
+  for(i = 1; i <= m; i++) for(j = 1; j <= n; j++){
+    var c = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c);
+    if(i > 1 && j > 1 && a.charAt(i - 1) === b.charAt(j - 2) && a.charAt(i - 2) === b.charAt(j - 1)) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+  }
+  return d[m][n];
+}
+function coTokEq(t, w){
+  if(t === w) return true;
+  if(w.length < 4 || t.length < 3) return false;
+  if(t.length >= 4 && t.indexOf(w) === 0) return true;
+  if(t.length >= 5 && w.indexOf(t) === 0) return true;
+  if(w.length >= 5 && coLev(t.slice(0, w.length), w) <= 1) return true;
+  return w.length >= 5 && coLev(t, w) <= (w.length >= 9 ? 2 : 1);
+}
+var CO_SYN = {bankdrukken: ['bench', 'press'], bank: ['bench'], borstpers: ['chest', 'press'], schouderpers: ['shoulder', 'press'], opdrukken: ['pushups', 'push'], optrekken: ['pull', 'pullup'], optrekstang: ['pullup'], kniebuiging: ['squat'], kniebuigingen: ['squat'], roeien: ['row'], triceps: ['tricep'], biceps: ['bicep', 'curl'], beenpers: ['leg', 'press'], rug: ['back'], buik: ['core', 'ab']};
+function coTokens(q){
+  var t = coNorm(q).replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean), out = t.slice();
+  t.forEach(function(w){ if(CO_SYN[w]) out = out.concat(CO_SYN[w]); });
+  return out;
+}
+function coHas(toks, stems){ return stems.some(function(w){ return toks.some(function(t){ return coTokEq(t, w); }); }); }
 function coFindEx(q){
-  var all = Object.keys(exAll()), best = null;
-  all.forEach(function(n){
-    var words = n.toLowerCase().split(/[^a-z0-9à-ÿ]+/).filter(function(w){ return w.length >= 3; }), sc = 0;
-    if(q.indexOf(n.toLowerCase()) >= 0) sc = 100 + n.length;
-    else words.forEach(function(w){ if(q.indexOf(w) >= 0) sc += w.length; });
-    if(sc >= 4 && (!best || sc > best.sc)) best = {n: n, sc: sc};
+  var toks = coTokens(q), all = exAll(), best = null;
+  Object.keys(all).forEach(function(n){
+    var words = coNorm(n).split(/[^a-z0-9]+/).filter(function(w){ return w.length >= 3; }), hit = 0, tot = 0;
+    words.forEach(function(w){ tot += w.length; if(toks.some(function(t){ return coTokEq(t, w) || (w.length >= 5 && t.length >= 5 && w.indexOf(t) === 0); })) hit += w.length; });
+    if(!hit) return;
+    var sc = hit - 0.5 * (tot - hit) + (coNorm(q).indexOf(coNorm(n)) >= 0 ? 50 : 0) + all[n].length * 0.01;
+    if(hit >= 4 && (!best || sc > best.sc)) best = {n: n, sc: sc};
   });
   return best ? best.n : null;
 }
-function coWeekTxt(){
-  var c = weekSessions(0), p = weekSessions(1);
+function coWeekTxt(off){
+  var c = weekSessions(off || 0), p = weekSessions((off || 0) + 1);
   function agg(l){ var d = {}, sets = 0, vol = 0; l.forEach(function(s){ var n = sessSets(s); if(!n) return; d[s.rawDate] = 1; sets += n; vol += sesVol(s); }); return {n: Object.keys(d).length, sets: sets, vol: vol}; }
-  var a = agg(c), b = agg(p), prs = 0, all = computePRs();
+  var a = agg(c), b = agg(p), prs = 0, all = computePRs(), lbl = off ? 'Vorige week' : 'Deze week';
   c.forEach(function(s){ prs += (all[s.id] || []).length; });
-  if(!a.n) return 'Deze week nog geen training. Vorige week: ' + b.n + ' ' + (b.n === 1 ? 'training' : 'trainingen') + ', ' + b.sets + ' sets.';
+  if(!a.n) return lbl + ' geen training' + (off ? '' : ' (nog)') + '. De week ervoor: ' + b.n + ' ' + (b.n === 1 ? 'training' : 'trainingen') + ', ' + b.sets + ' sets.';
   var tg = weekTargets(), wk = setsByCat(c), low = Object.keys(tg).filter(function(k){ return (wk[k] || 0) < tg[k].min; });
-  return 'Deze week: <b>' + a.n + (a.n === 1 ? ' training' : ' trainingen') + '</b>, ' + a.sets + ' sets, ' + fmtTon(a.vol) + ' ton' + (prs ? ', ' + prs + (prs === 1 ? ' record' : ' records') : '') + '.<br>Vorige week: ' + b.n + ', ' + b.sets + ' sets, ' + fmtTon(b.vol) + ' ton.'
+  return lbl + ': <b>' + a.n + (a.n === 1 ? ' training' : ' trainingen') + '</b>, ' + a.sets + ' sets, ' + fmtTon(a.vol) + ' ton' + (prs ? ', ' + prs + (prs === 1 ? ' record' : ' records') : '') + '.<br>' + (off ? 'De week ervoor' : 'Vorige week') + ': ' + b.n + ', ' + b.sets + ' sets, ' + fmtTon(b.vol) + ' ton.'
     + (low.length ? '<br>Onder je weekdoel: ' + esc(coCatList(low.slice(0, 4))) + '.' : '<br>Alle weekdoelen gehaald.');
 }
 function coPlanTxt(){
   var pl = coPlan(); if(!pl.slots.length) return 'Log eerst een paar trainingen; dan maak ik een weekplan.';
   return 'Plan voor de komende 7 dagen (' + pl.f + '× per week):<br>' + pl.slots.map(function(s){ return '• ' + esc(s.label) + ': <b>' + esc(s.name) + '</b>' + (s.done ? ' (gedaan)' : ''); }).join('<br>');
 }
+function coRecent(n){
+  var all = exAll(), l = Object.keys(all).map(function(k){ return {n: k, d: all[k][all[k].length - 1].d, c: all[k].length}; });
+  l.sort(function(a, b){ return a.d < b.d ? 1 : a.d > b.d ? -1 : b.c - a.c; });
+  return l.slice(0, n).map(function(x){ return x.n; });
+}
+var CO_EXI = {stuck: 1, next: 1, predict: 0, stronger: 0};   // 1 = oefening nodig, 0 = optioneel
 function coAnswer(raw){
-  var q = String(raw || '').toLowerCase(), ex = coFindEx(q), light = !!detectDeload();
-  if(/stagn|plateau|vast\b|stilstand|geen progress|komt niet|wil niet omhoog/.test(q)){
-    if(ex) return coStuck(ex);
-    var sl = coStuckList();
-    return sl.length ? 'Op dit moment stilstaand: ' + sl.slice(0, 4).map(function(x){ return '<b>' + esc(niceEx(x.n)) + '</b> (' + x.since + ' sessies)'; }).join(', ') + '. Vraag me gerust "waarom stagneert ' + esc(niceEx(sl[0].n).toLowerCase()) + '".' : 'Ik zie geen oefening die stilstaat. Je records groeien nog.';
+  var q = String(raw || ''), nq = coNorm(q), toks = coTokens(q), light = !!detectDeload(), ctx = CO.ctx = CO.ctx || {ex: null, intent: null};
+  var pm = nq.match(/(\d+)\s*(maanden|maand|mnd|weken|week|jaar|kwartaal)/), win = 28, off = 0;
+  if(pm){ var k = parseInt(pm[1]); win = /jaar/.test(pm[2]) ? 180 : /week|weken/.test(pm[2]) ? Math.max(14, k * 7) : k === 1 ? 28 : k === 2 ? 56 : k === 3 ? 90 : k * 30; }
+  else if(/kwartaal/.test(nq)) win = 90; else if(/halfjaar|half jaar|6 maand/.test(nq)) win = 180;
+  if(/vorige week|afgelopen week|laatste week/.test(nq)) off = 1;
+  var qn = pm ? nq.replace(pm[0], ' ') : nq, nm = qn.match(/(\d+(?:[.,]\d+)?)/), num = nm ? parseFloat(nm[1].replace(',', '.')) : null; if(num != null && (num > 1000 || num <= 0)) num = null;
+  var ex = coFindEx(q), has = function(w){ return coHas(toks, w); }, intent = null;
+  if(has(['pijn', 'blessure', 'geblesseerd', 'kneus', 'scheur', 'zeer', 'duizelig', 'bloed'])) intent = 'pain';
+  else if(has(['stagn', 'plateau', 'stilstand', 'stilstaan', 'hapert', 'vast', 'vastgelopen'])) intent = 'stuck';
+  else if(has(['wanneer', 'halen', 'haal', 'bereik', 'voorspel', 'verwacht', 'prognose', 'mijlpaal', 'binnen'])) intent = 'predict';
+  else if(has(['sterker', 'zwakker', 'vooruit', 'vooruitgang', 'achteruit', 'verbeter', 'verbeterd', 'groei', 'beter'])) intent = 'stronger';
+  else if(has(['rust', 'deload', 'moe', 'herstel', 'overtrain', 'uitgeput', 'vermoeid'])) intent = 'rest';
+  else if(has(['verwaarloos', 'achter', 'spiergroep', 'tekort', 'ontbreek', 'vergeet', 'mis'])) intent = 'lag';
+  else if(has(['record', 'sterkst', 'beste', 'zwaarst', 'pb', 'pr'])) intent = 'records';
+  else if(has(['volume', 'belasting', 'trainingsvolume']) || (has(['sets']) && has(['week']))) intent = 'volume';
+  else if(has(['plan', 'schema', 'rooster', 'komende', 'planning']) || /volgende week/.test(nq)) intent = 'plan';
+  else if(has(['week', 'samenvatting', 'samenvat', 'hoe ging', 'gaat'])) intent = 'week';
+  else if(ex && has(['volgende', 'hoeveel', 'zwaarder', 'gewicht', 'opbouw', 'omhoog', 'progress', 'kg'])) intent = 'next';
+  else if(has(['vandaag', 'trainen', 'voorstel', 'training', 'wat moet'])) intent = 'today';
+  else if(ex) intent = 'ex';
+  var short = toks.length <= 6, lead = /^(en|ook|maar|dan|of)\b/.test(nq.trim()), pron = /\b(die|dat|daar|hem|hij|deze|diezelfde)\b/.test(nq), usedCtx = false;
+  // vervolgvraag: alleen een oefening ("en squat?") of alleen een periode ("en 2 maanden?") neemt het vorige onderwerp over
+  if(short && ctx.intent && ((!intent && (lead || pm || pron)) || (intent === 'ex' && ctx.intent in CO_EXI))) intent = ctx.intent;
+  if(!ex && ctx.ex && intent in CO_EXI && !/\bwelke\b/.test(nq) && (CO_EXI[intent] === 1 || lead || pron)){ ex = ctx.ex; usedCtx = true; }
+  if(!intent) return 'Dat begrijp ik niet. Ik kan antwoord geven over je training van vandaag, je week, je plan, achterblijvende spiergroepen, herstel, records, stilstand, trends en voorspellingen ("wanneer haal ik 100 kg bench?"), of je volgende gewicht per oefening.';
+  var pre = usedCtx && ex ? '<i>(' + esc(niceEx(ex)) + ')</i> ' : '', out;
+  if(intent === 'pain') return 'Bij pijn, een blessure of klachten kan ik niet helpen: stop met die oefening en laat het nakijken door een huisarts of fysiotherapeut. Ik kan alleen naar je trainingsdata kijken.';
+  if(intent === 'stuck' && !ex && /\bwelke\b/.test(nq)){
+    var sl0 = coStuckList();
+    return sl0.length ? 'Op dit moment stilstaand: ' + sl0.slice(0, 4).map(function(x){ return '<b>' + esc(niceEx(x.n)) + '</b> (' + x.since + ' sessies)'; }).join(', ') + '. Vraag me gerust "waarom stagneert ' + esc(niceEx(sl0[0].n).toLowerCase()) + '".' : 'Ik zie geen oefening die stilstaat. Je records groeien nog.';
   }
-  if(/pijn|blessure|geblesseerd|duizel|bloed|ziek/.test(q)) return 'Bij pijn, een blessure of klachten kan ik niet helpen: stop met die oefening en laat het nakijken door een huisarts of fysiotherapeut. Ik kan alleen naar je trainingsdata kijken.';
-  if(/rust|deload|moe\b|moe |herstel|overtrain|uitgeput/.test(q)){
-    return coSignals().map(function(s){ return '• <b>' + esc(s.t) + '</b>: ' + esc(s.s); }).join('<br>');
+  if(CO_EXI[intent] === 1 && !ex){
+    var rc = coRecent(3).map(function(n){ return esc(niceEx(n)); });
+    return 'Van welke oefening?' + (rc.length ? ' Bijvoorbeeld: ' + rc.join(', ') + '.' : '');
   }
-  if(/verwaarloos|achter|spiergroep|tekort|ontbreek|mis ik|vergeet/.test(q)){
-    var tg = weekTargets(), wk = setsByCat(weekSessions(0)), cl = catLast(), low = Object.keys(tg).map(function(c){ return {c: c, g: tg[c].min - (wk[c] || 0), d: cl[c] ? daysAgo(cl[c]) : null}; }).filter(function(x){ return x.g > 0; }).sort(function(a, b){ return b.g - a.g; });
-    return low.length ? 'Onder je weekdoel:<br>' + low.slice(0, 5).map(function(x){ return '• <b>' + esc(x.c) + '</b>: nog ' + x.g + ' sets' + (x.d != null ? ', laatst ' + agoTxt(x.d) : ''); }).join('<br>') : 'Alle spiergroepen zitten op of boven je weekdoel. 💪';
+  if(ex) ctx.ex = ex; ctx.intent = intent === 'ex' ? ctx.intent : intent;
+  switch(intent){
+    case 'stuck':
+      return pre + coStuck(ex);
+    case 'predict':
+      if(ex){ var m = coMilestone(ex, num); return m ? pre + coMsTxt(m) : pre + 'Van ' + esc(niceEx(ex)) + ' kan ik geen voorspelling maken (te weinig sessies of geen vaste maat).'; }
+      var ms = coMilestones(3);
+      return ms.length ? 'Volgende mijlpalen volgens je trend:<br>' + ms.map(function(x){ return '• ' + coMsTxt(x); }).join('<br>') : 'Ik zie nog geen stijgende trend om een voorspelling op te baseren. Daarvoor heb ik minstens 4 sessies van dezelfde oefening in de laatste 4 maanden nodig.';
+    case 'stronger':
+      if(ex){
+        var L = exAll()[ex], sr = coSeries(L), fit = coFit(sr.pts);
+        if(!fit) return pre + '<b>' + esc(niceEx(ex)) + '</b>: te weinig sessies in de laatste 4 maanden voor een trend.';
+        var pw = fit.b * 7, lab = sr.md === 'reps' ? 'reps' : sr.md === 'set' ? 'kg beste set' : 'kg 1RM';
+        return pre + '<b>' + esc(niceEx(ex)) + '</b>: ' + (pw > 0.05 ? 'je wordt sterker, ' : pw < -0.05 ? 'je gaat achteruit, ' : 'je blijft gelijk, ') + (pw >= 0 ? '+' : '−') + nl(Math.abs(Math.round(pw * 10) / 10)) + ' ' + lab + ' per week (' + fit.n + ' sessies' + (fit.r2 < 0.4 ? ', wisselend' : '') + ').';
+      }
+      return coStrongTxt(win);
+    case 'rest': return coSignals().map(function(s){ return '• <b>' + esc(s.t) + '</b>: ' + esc(s.s); }).join('<br>');
+    case 'lag':
+      var tg = weekTargets(), wk = setsByCat(weekSessions(0)), cl = catLast(), low = Object.keys(tg).map(function(c){ return {c: c, g: tg[c].min - (wk[c] || 0), d: cl[c] ? daysAgo(cl[c]) : null}; }).filter(function(x){ return x.g > 0; }).sort(function(a, b){ return b.g - a.g; });
+      return low.length ? 'Onder je weekdoel:<br>' + low.slice(0, 5).map(function(x){ return '• <b>' + esc(x.c) + '</b>: nog ' + x.g + ' sets' + (x.d != null ? ', laatst ' + agoTxt(x.d) : ''); }).join('<br>') : 'Alle spiergroepen zitten op of boven je weekdoel. 💪';
+    case 'records':
+      var all = exAll(), rs = [];
+      Object.keys(all).forEach(function(n){ var r = exRecord(all[n]); if(r) rs.push({n: n, r: r}); });
+      rs.sort(function(a, b){ return (b.r.o || b.r.w * b.r.r) - (a.r.o || a.r.w * a.r.r); });
+      return rs.length ? 'Je sterkste lifts:<br>' + rs.slice(0, 3).map(function(x){ return '• <b>' + esc(niceEx(x.n)) + '</b>: ' + (x.r.bw ? x.r.r + ' reps' : nl(x.r.w) + ' kg × ' + x.r.r) + (x.r.o ? ' (≈ ' + Math.round(x.r.o) + ' kg 1RM)' : ''); }).join('<br>') : 'Nog geen records gelogd.';
+    case 'volume': return coVolTxt();
+    case 'plan': return coPlanTxt();
+    case 'week': return coWeekTxt(off);
+    case 'next':
+      var p = coProg(ex, light); return pre + (p ? '<b>' + esc(niceEx(ex)) + '</b>: laatst ' + esc(p.cur) + ', volgende keer <b>' + esc(p.nxt) + '</b> (' + esc(p.why) + ').' : 'Van ' + esc(niceEx(ex)) + ' heb ik geen eerdere sets.');
+    case 'today':
+      if(!sessions.some(function(s){ return sessSets(s) > 0; })) return 'Log eerst een training; dan kan ik een voorstel doen.';
+      var sg = suggestWorkout(); return 'Ik stel <b>' + esc(sg.name) + '</b> voor. ' + esc(coWhy(sg)) + ' Laatst ' + agoTxt(sg.days) + '.';
+    default:
+      var pg = coProg(ex, light), ps = exPlateau(exAll()[ex]);
+      return '<b>' + esc(niceEx(ex)) + '</b>' + (pg ? ': laatst ' + esc(pg.cur) + ', volgende keer <b>' + esc(pg.nxt) + '</b> (' + esc(pg.why) + ').' : '.') + (ps ? '<br>Let op: ' + ps.since + ' sessies zonder record. Vraag "waarom stagneert ' + esc(niceEx(ex).toLowerCase()) + '".' : '');
   }
-  if(/record|\bpr\b|sterkst|beste|zwaarst/.test(q)){
-    var all = exAll(), rs = [];
-    Object.keys(all).forEach(function(n){ var r = exRecord(all[n]); if(r) rs.push({n: n, r: r}); });
-    rs.sort(function(a, b){ return (b.r.o || b.r.w * b.r.r) - (a.r.o || a.r.w * a.r.r); });
-    return rs.length ? 'Je sterkste lifts:<br>' + rs.slice(0, 3).map(function(x){ return '• <b>' + esc(niceEx(x.n)) + '</b>: ' + (x.r.bw ? x.r.r + ' reps' : nl(x.r.w) + ' kg × ' + x.r.r) + (x.r.o ? ' (≈ ' + Math.round(x.r.o) + ' kg 1RM)' : ''); }).join('<br>') : 'Nog geen records gelogd.';
-  }
-  if(/week|samenvat|hoe ging|hoe gaat/.test(q) && !/plan|schema|volgende week/.test(q)) return coWeekTxt();
-  if(/plan|schema|volgende week|komende dagen|rooster/.test(q)) return coPlanTxt();
-  if(/volgende|hoeveel|zwaarder|gewicht|opbouw|progress|omhoog/.test(q) && ex){
-    var p = coProg(ex, light); return p ? '<b>' + esc(niceEx(ex)) + '</b>: laatst ' + esc(p.cur) + ', volgende keer <b>' + esc(p.nxt) + '</b> (' + esc(p.why) + ').' : 'Van ' + esc(niceEx(ex)) + ' heb ik geen eerdere sets.';
-  }
-  if(/vandaag|nu trainen|moet ik trainen|voorstel|welke training|wat trainen|training doen/.test(q)){
-    if(!sessions.some(function(s){ return sessSets(s) > 0; })) return 'Log eerst een training; dan kan ik een voorstel doen.';
-    var sg = suggestWorkout(); return 'Ik stel <b>' + esc(sg.name) + '</b> voor. ' + esc(coWhy(sg)) + ' Laatst ' + agoTxt(sg.days) + '.';
-  }
-  if(ex){
-    var pg = coProg(ex, light), ps = exPlateau(exAll()[ex]);
-    return '<b>' + esc(niceEx(ex)) + '</b>' + (pg ? ': laatst ' + esc(pg.cur) + ', volgende keer <b>' + esc(pg.nxt) + '</b> (' + esc(pg.why) + ').' : '.') + (ps ? '<br>Let op: ' + ps.since + ' sessies zonder record. Vraag "waarom stagneert ' + esc(niceEx(ex).toLowerCase()) + '".' : '');
-  }
-  return 'Dat begrijp ik niet. Ik kan antwoord geven over je training van vandaag, je week, je plan, achterblijvende spiergroepen, herstel, records, stilstand en je volgende gewicht per oefening (noem de oefening erbij).';
 }
 
 // ── feedback na een training (klaar-scherm) ──
@@ -9920,6 +10078,13 @@ function renderCoachCard(){
 function coRow(x){
   return '<div class="ins ' + x.tone + '"><span class="ins-i">' + ic(x.ic, 20, 2.2) + '</span><span class="ins-t"><b>' + esc(x.t) + '</b>' + (x.s ? '<small>' + esc(x.s) + '</small>' : '') + '</span></div>';
 }
+function coTrendCard(){
+  var st = coStronger(28), wk = coWeekSets(), ms = coMilestones(1)[0], rows = [];
+  if(st.tot) rows.push('<div class="co-pr"><div class="co-pn">Kracht<small>laatste 4 weken tegenover de 4 daarvoor</small></div><div class="co-pv"><b>' + st.up.length + ' sterker</b><span>' + st.dn.length + ' zwakker · ' + st.eq + ' gelijk</span></div></div>');
+  if(wk.some(function(x){ return x > 0; })) rows.push('<div class="co-pr"><div class="co-pn">Sets per week<small>laatste 8 weken</small></div><div class="co-pv"><b class="co-sp" aria-label="' + esc(wk.join(', ')) + '">' + coSpark(wk) + '</b></div></div>');
+  if(ms) rows.push('<div class="co-pr"><div class="co-pn">Volgende mijlpaal<small>' + esc(niceEx(ms.name)) + (ms.sure ? '' : ' · onzeker') + '</small></div><div class="co-pv"><b>' + nl(ms.target) + (ms.md === 'reps' ? ' reps' : ' kg') + '</b><span>≈ ' + (ms.days > 84 ? Math.round(ms.days / 30) + ' mnd' : Math.max(1, Math.round(ms.days / 7)) + ' wkn') + '</span></div></div>');
+  return rows.length ? '<div class="co-sec">Trends</div><div class="gc co-prog">' + rows.join('') + '</div>' : '';
+}
 function coTabOv(){
   var h = '', hasAny = sessions.some(function(s){ return sessSets(s) > 0; });
   if(!hasAny) return '<div class="ksub">Log een paar trainingen; dan krijg je hier een voorstel, een weekplan en advies.</div>';
@@ -9928,6 +10093,7 @@ function coTabOv(){
     + '<div class="ksub">' + esc(coWhy(sg)) + '</div>'
     + '<button class="kb main" data-a="costart" data-id="' + esc(String(sg.session.id)) + '">Start ' + esc(sg.name) + (m ? ' · ±' + m + ' min' : '') + '</button></div>';
   h += '<div class="co-sec">Signalen</div><div class="ins-l">' + coSignals().map(coRow).join('') + '</div>';
+  h += coTrendCard();
   var rows = sg.session.exercises.filter(function(e){ return e.sets.length; }).slice(0, 6).map(function(e){ return coProg(e.name.toUpperCase(), light); }).filter(Boolean);
   if(rows.length){
     h += '<div class="co-sec">Volgende keer in ' + esc(sg.name) + '</div><div class="gc co-prog">'
@@ -9947,7 +10113,7 @@ function coTabPlan(){
   return h + '</div><div class="ksub" style="margin-top:10px">De overige dagen zijn rustdagen.</div>';
 }
 function coChips(){
-  var c = ['Wat moet ik vandaag trainen?', 'Hoe ging mijn week?', 'Welke spiergroep verwaarloos ik?', 'Moet ik rusten?', 'Wat zijn mijn records?'];
+  var c = ['Wat moet ik vandaag trainen?', 'Word ik sterker?', 'Wanneer haal ik mijn volgende record?', 'Hoe ging mijn week?', 'Welke spiergroep verwaarloos ik?', 'Moet ik rusten?', 'Wat zijn mijn records?'];
   var sl = coStuckList()[0]; if(sl) c.splice(1, 0, 'Waarom stagneert ' + niceEx(sl.n).toLowerCase() + '?');
   return c;
 }
