@@ -2142,6 +2142,11 @@ body.lt{--tlc:rgba(79,70,229,.42)}
 .coi{color:var(--ac3);display:flex}
 .co-sp{font-size:20px;letter-spacing:.06em;color:var(--ac3)!important;font-weight:400!important}
 
+.srow{padding-right:58px}
+.smore{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:transparent;color:var(--sub);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;transition:opacity .15s}
+.smore:active{background:var(--glass2,rgba(128,128,128,.18))}
+.swp.open .smore,.swp.drag .smore{opacity:0;pointer-events:none}
+
 </style>
 </head>
 <body>
@@ -3430,8 +3435,8 @@ var LIB_DEFAULT = {
   'Core':      ['PLANK','CRUNCHES','LEG RAISES','RUSSIAN TWIST','AB WHEEL']
 };
 
-var APP_VERSION = '1.7.0';
-var APP_BUILD = '2026.12.15e';
+var APP_VERSION = '1.8.0';
+var APP_BUILD = '2026.12.18a';
 
 var sessions  = [];
 var library   = {};
@@ -8049,6 +8054,7 @@ ACT.sessmenu = function(){
   var s = wkSession(); if(!s) return;
   openSheet(s.name, [
     {ic: 'copy', label: 'Kopieer naar vandaag', fn: function(){ closeWorkout(); startFrom(s.id); }},
+    {ic: 'plus', label: 'Opslaan als template', sub: 'Hergebruik deze oefeningen later', fn: function(){ saveSessAsTemplate(s.id); }},
     {ic: 'share', label: 'Deel', fn: function(){ shareSession(s.id); }},
     {ic: 'play', label: 'Starttijd aanpassen', sub: tlStart(s) ? tlHM(tlStart(s)) : 'Nog niet ingesteld', fn: function(){ tlTimeSheet(s.id, ''); }},
     {ic: 'clock', label: 'Duur aanpassen', sub: s.duration ? Math.round(s.duration / 60000) + ' min' : 'Nog niet ingesteld', fn: function(){ editSessDuration(s.id); }},
@@ -8331,7 +8337,8 @@ function renderSessions(){
         + '<button class="a-rm" data-a="swdel" data-id="' + id + '">' + ic('trash', 20) + 'Verwijder</button></div>'
         + '<button class="gc srow" data-a="opensess" data-id="' + id + '"><div class="sdate"><b>' + d.getDate() + '</b><span>' + DOW_SHORT[d.getDay()] + '</span></div>'
         + '<div class="st"><div class="sn">' + esc(s.name) + '</div><div class="ss">' + exN + ' oef · ' + sessSets(s) + ' sets · ' + volTxt(s) + (tlStart(s) ? ' · ' + tlHM(tlStart(s)) : '') + (live ? ' · <span class="live">bezig</span>' : '') + '</div></div>'
-        + (p ? '<span class="pill pr">' + p + ' PR</span>' : '') + '<span class="chev">' + ic('chev', 20) + '</span></button></div>';
+        + (p ? '<span class="pill pr">' + p + ' PR</span>' : '') + '</button>'
+        + '<button type="button" class="smore" data-a="swmore" data-id="' + id + '" aria-label="Opties voor ' + esc(s.name) + '">' + ic('more', 22) + '</button></div>';
     });
   });
   list.innerHTML = h || '<div class="empty"><div class="kt2">Niets gevonden</div><div class="ksub">Geen sessies met deze spiergroep.</div></div>';
@@ -8342,6 +8349,36 @@ ACT.weektog = function(el){
   SS.open[k] = !now; renderSessions();
 };
 ACT.swcopy = function(el){ startFrom(el.getAttribute('data-id')); };
+ACT.swmore = function(el){ sessActions(el.getAttribute('data-id')); };
+
+// ── hergebruik: oude training naar vandaag kopiëren of als template bewaren ──
+function sessActions(id){
+  var s = getSess(id); if(!s) return;
+  var n = s.exercises.filter(function(e){ return e.sets.length; }).length, live = isLive(s);
+  var d = capFirst(dateLabel(s.rawDate, {weekday: 'short', day: 'numeric', month: 'short'}));
+  var items = [];
+  if(!live) items.push({ic: 'copy', label: 'Kopieer naar vandaag', sub: n ? n + (n === 1 ? ' oefening, sets leeg' : ' oefeningen, sets leeg') : '', fn: function(){ startFrom(s.id); }});
+  if(n) items.push({ic: 'plus', label: 'Opslaan als template', sub: 'Hergebruik deze oefeningen later', fn: function(){ saveSessAsTemplate(s.id); }});
+  items.push({ic: 'share', label: 'Deel', fn: function(){ shareSession(s.id); }});
+  items.push({ic: 'trash', cls: 'bad', label: 'Verwijder training', fn: function(){ deleteSession(s.id); }});
+  openSheet(s.name + ' · ' + d, items);
+}
+function saveSessAsTemplate(id){
+  var s = getSess(id); if(!s) return;
+  var exs = s.exercises.filter(function(e){ return e.sets.length; }).map(function(e){ return {name: String(e.name).toUpperCase(), sets: e.sets.length}; });
+  if(!exs.length){ toast('Geen oefeningen om op te slaan'); return; }
+  doInput('Naam van de template', s.name, function(v){
+    if(v === null) return;
+    var nm = String(v).trim().toUpperCase();
+    if(!nm){ toast('Geef een naam op'); return; }
+    if(templates.some(function(t){ return String(t.name).toUpperCase() === nm; })){ toast('Er is al een template met deze naam'); return; }
+    var t = {id: Date.now(), name: nm, emoji: '💪', exercises: exs};
+    templates.push(t); save(); renderTmplList(); renderWeekPlan(); checkAch();
+    toast('Template opgeslagen ✓', {label: 'Ongedaan maken', fn: function(){
+      templates = templates.filter(function(x){ return x !== t; }); save(); renderTmplList(); renderWeekPlan();
+    }});
+  });
+}
 ACT.swdel = function(el){ deleteSession(el.getAttribute('data-id')); };
 
 function deleteSession(id){
