@@ -2146,6 +2146,7 @@ body.lt{--tlc:rgba(79,70,229,.42)}
 .smore{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:transparent;color:var(--sub);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;transition:opacity .15s}
 .smore:active{background:var(--glass2,rgba(128,128,128,.18))}
 .swp.open .smore,.swp.drag .smore{opacity:0;pointer-events:none}
+.hero-sched{font-size:13px;font-weight:600;color:var(--sub);margin:-2px 0 10px}
 
 </style>
 </head>
@@ -3435,8 +3436,8 @@ var LIB_DEFAULT = {
   'Core':      ['PLANK','CRUNCHES','LEG RAISES','RUSSIAN TWIST','AB WHEEL']
 };
 
-var APP_VERSION = '1.8.0';
-var APP_BUILD = '2026.12.18a';
+var APP_VERSION = '1.8.1';
+var APP_BUILD = '2026.12.18b';
 
 var sessions  = [];
 var library   = {};
@@ -7556,7 +7557,28 @@ function computePRs(){
 function weekTargets(){ return getVolumeTargets(); }
 function targetRange(t){ return t.min + '–' + t.max; }
 
-// ── voorstel: welke eerdere training dekt het grootste tekort aan sets deze week? ──
+// ── vast weekschema (p = hoofdfocus, s = "beetje"), maandag = 0; aanpasbaar via user.focusPlan ──
+var FOCUS_DEFAULT = [
+  {rest: 1},
+  {p: ['Triceps'], s: ['Borst']},
+  {p: ['Biceps'], s: ['Rug']},
+  {maybe: 1, p: ['Schouders'], s: ['Benen']},
+  {p: ['Borst'], s: ['Triceps']},
+  {p: ['Rug'], s: ['Biceps']},
+  {p: ['Schouders'], s: ['Benen']}];
+var FOCUS_DAY = ['maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag', 'zondag'];
+function focusDay(off){
+  var d = new Date(); d.setDate(d.getDate() + off);
+  var i = (d.getDay() + 6) % 7, f = (user.focusPlan && user.focusPlan[i]) || FOCUS_DEFAULT[i];
+  return {i: i, off: off, f: f, day: FOCUS_DAY[i]};
+}
+function focusTxt(f){
+  if(!f || f.rest) return 'rust';
+  var lc = function(a){ return (a || []).map(function(c){ return c.toLowerCase(); }).join(' + '); };
+  return (f.p || []).join(' + ') + ((f.s || []).length ? ', beetje ' + lc(f.s) : '');
+}
+
+// ── voorstel: past bij het weekschema van vandaag (of morgen), daarna tekort aan sets deze week ──
 function suggestWorkout(){
   var tg = weekTargets(), cats = Object.keys(tg), wk = setsByCat(weekSessions(0)), def = {};
   cats.forEach(function(c){ def[c] = Math.max(0, tg[c].min - (wk[c] || 0)); });
@@ -7568,13 +7590,20 @@ function suggestWorkout(){
   var names = Object.keys(latest), todayK = dayKey();
   var pool = names.filter(function(n){ return latest[n].rawDate !== todayK; });
   if(!pool.length) pool = names;
-  var best = null;
+  var trainedToday = sessions.some(function(s){ return s.rawDate === todayK && sessSets(s) > 0; });
+  var fd = focusDay(trainedToday ? 1 : 0), rest = false, maybe = false, base = fd;
+  if(fd.f.rest){ rest = true; for(var k = 1; k < 7 && fd.f.rest; k++) fd = focusDay(fd.off + 1); }
+  else if(fd.f.maybe) maybe = true;
+  var P = fd.f.p || [], S = fd.f.s || [], best = null;
   pool.forEach(function(n){
-    var s = latest[n], sc = setsByCat([s]), cover = 0;
+    var s = latest[n], sc = setsByCat([s]), cover = 0, tot = 0, fit = 0;
     cats.forEach(function(c){ cover += Math.min(def[c], sc[c] || 0); });
-    var cand = {name: n, session: s, cover: cover, days: daysAgo(s.rawDate), sc: sc, wk: wk};
-    if(!best || cand.cover > best.cover || (cand.cover === best.cover && cand.days > best.days)) best = cand;
+    Object.keys(sc).forEach(function(c){ tot += sc[c]; fit += sc[c] * (P.indexOf(c) >= 0 ? 3 : S.indexOf(c) >= 0 ? 1 : -0.6); });
+    var score = tot ? fit / tot + 0.3 * cover / tot : 0;
+    var cand = {name: n, session: s, cover: cover, days: daysAgo(s.rawDate), sc: sc, wk: wk, score: score};
+    if(!best || cand.score > best.score + 1e-9 || (Math.abs(cand.score - best.score) < 1e-9 && cand.days > best.days)) best = cand;
   });
+  if(best){ best.focus = fd.f; best.focusOff = fd.off; best.focusDay = fd.day; best.rest = rest; best.maybe = maybe; best.restDay = base.day; }
   return best;
 }
 function estMin(name){
@@ -7710,17 +7739,21 @@ function renderHeroCard(){
   } else {
     var sg = suggestWorkout(), todayK = dayKey();
     var trainedToday = sessions.some(function(s){ return s.rawDate === todayK && sessSets(s) > 0; });
-    var tg = weekTargets(), cats = Object.keys(sg.sc).filter(function(c){ return tg[c]; })
-      .sort(function(a, b){ return sg.sc[b] - sg.sc[a]; }).slice(0, 3);
+    var tg = weekTargets(), fc = ((sg.focus.p || []).concat(sg.focus.s || [])).filter(function(c){ return tg[c]; });
+    var cats = fc.length ? fc : Object.keys(sg.sc).filter(function(c){ return tg[c]; }).sort(function(a, b){ return sg.sc[b] - sg.sc[a]; }).slice(0, 3);
     var chips = cats.map(function(c){
       var n = sg.wk[c] || 0, low = n < tg[c].min;
       return '<span class="hchip' + (low ? ' low' : '') + '">' + esc(c) + ' ' + n + '/' + targetRange(tg[c]) + ' sets</span>';
     }).join('');
+    var when = sg.focusOff === 0 ? 'Vandaag' : sg.focusOff === 1 ? 'Morgen' : capFirst(sg.focusDay);
+    var kl = sg.rest ? 'Rustdag volgens je schema' : trainedToday ? 'Volgende training' : sg.maybe ? 'Optioneel vandaag' : 'Voorstel voor vandaag';
+    var sched = (sg.rest ? 'Rust vandaag · ' + when.toLowerCase() + ': ' : sg.maybe ? 'Schema: rust of ' : 'Schema ' + when.toLowerCase() + ': ') + focusTxt(sg.focus);
     var m = estMin(sg.name), n = sg.session.exercises.length;
-    h = '<div class="hero"><div class="hero-top"><span class="kl">' + (trainedToday ? 'Volgende training' : 'Voorstel voor vandaag') + '</span>'
+    h = '<div class="hero"><div class="hero-top"><span class="kl">' + kl + '</span>'
       + '<span class="ksub">laatst ' + agoTxt(sg.days) + '</span></div>'
       + '<div class="hero-name">' + esc(sg.name) + '</div>'
       + '<div class="hero-sub">' + n + (n === 1 ? ' oefening' : ' oefeningen') + (m ? ' · ±' + m + ' min' : '') + '</div>'
+      + '<div class="hero-sched">' + esc(sched) + '</div>'
       + (chips ? '<div class="hchips">' + chips + '</div>' : '')
       + '<button class="kb main" data-a="start" data-id="' + esc(String(sg.session.id)) + '">Start ' + esc(sg.name) + '</button>'
       + '<div class="hero-btns"><button class="kb g" data-a="copylast">Kopieer laatste</button><button class="kb g" data-a="empty">Lege training</button></div></div>';
@@ -9817,11 +9850,11 @@ function coPlan(){
 
 // waarom past deze training nu? (welk tekort dekt hij)
 function coWhy(sg){
-  var tg = weekTargets(), parts = [];
+  var tg = weekTargets(), parts = [], pre = sg.focus && !sg.focus.rest ? 'Past bij je schema (' + sg.focusDay + ': ' + focusTxt(sg.focus) + '). ' : '';
   Object.keys(sg.sc).forEach(function(c){ if(!tg[c]) return; var gap = tg[c].min - (sg.wk[c] || 0); if(gap > 0) parts.push({c: c, g: gap}); });
   parts.sort(function(a, b){ return b.g - a.g; });
-  if(!parts.length) return 'Je weekdoelen zijn gehaald. Dit is de training die het langst geleden is.';
-  return 'Dekt je tekort aan ' + coCatList(parts.slice(0, 2).map(function(x){ return x.c + ' (nog ' + x.g + ' sets)'; })) + '.';
+  if(!parts.length) return pre + 'Je weekdoelen zijn gehaald.';
+  return pre + 'Dekt je tekort aan ' + coCatList(parts.slice(0, 2).map(function(x){ return x.c + ' (nog ' + x.g + ' sets)'; })) + '.';
 }
 
 // ── waarom stagneert een oefening? ──
