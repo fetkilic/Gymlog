@@ -2147,6 +2147,7 @@ body.lt{--tlc:rgba(79,70,229,.42)}
 .smore:active{background:var(--glass2,rgba(128,128,128,.18))}
 .swp.open .smore,.swp.drag .smore{opacity:0;pointer-events:none}
 .hero-sched{font-size:13px;font-weight:600;color:var(--sub);margin:-2px 0 10px}
+#tmpl-modal .tmpl-ex-count-badge{min-width:44px;min-height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px!important}
 
 </style>
 </head>
@@ -2492,7 +2493,7 @@ body.lt{--tlc:rgba(79,70,229,.42)}
 <!-- TEMPLATE MODAL -->
 <div id="tmpl-modal">
   <div class="tm-hdr">
-    <div class="D" style="font-size:21px">TEMPLATE <em style="color:var(--ac)">AANMAKEN</em></div>
+    <div class="D" id="tmpl-title" style="font-size:21px">TEMPLATE <em style="color:var(--ac)">AANMAKEN</em></div>
     <button class="btn btn-icon" onclick="closeTmplModal()">✕</button>
   </div>
 
@@ -3436,8 +3437,8 @@ var LIB_DEFAULT = {
   'Core':      ['PLANK','CRUNCHES','LEG RAISES','RUSSIAN TWIST','AB WHEEL']
 };
 
-var APP_VERSION = '1.8.1';
-var APP_BUILD = '2026.12.18b';
+var APP_VERSION = '1.8.2';
+var APP_BUILD = '2026.12.20a';
 
 var sessions  = [];
 var library   = {};
@@ -6464,10 +6465,11 @@ function renderTmplList(){
     var stl=(t.exercises||[]).reduce(function(a,e){return a+(e.sets||3);},0);
     return '<div class="tc-card">'
       +'<div class="tc-icon">'+(t.emoji||'💪')+'</div>'
-      +'<div class="tc-info"><div class="tc-name">'+esc(t.name)+'</div>'
+      +'<div class="tc-info" onclick="openTmplModal('+t.id+')" style="cursor:pointer"><div class="tc-name">'+esc(t.name)+'</div>'
       +'<div class="tc-sub">'+exl+' oef &middot; '+stl+' sets</div></div>'
       +'<div class="tc-acts">'
       +'<button class="ab ab-g" onclick="startFromTmpl('+t.id+')">Start</button>'
+      +'<button class="ab" aria-label="Template bewerken" onclick="openTmplModal('+t.id+')">&#9998;</button>'
       +'<button class="ab ab-r" onclick="deleteTmpl('+t.id+')">&#x2715;</button>'
       +'</div></div>';
   }).join('');
@@ -6475,13 +6477,17 @@ function renderTmplList(){
 
 var tmplSelSets = 3;
 var tmplCurCat  = null;
+var tmplEditId  = null;
 
-function openTmplModal(){
-  tmplExList   = [];
+function openTmplModal(id){
+  var t = (id != null && id !== '') ? getTmpl(id) : null;
+  tmplEditId   = t ? t.id : null;
+  tmplExList   = t ? (t.exercises || []).map(function(e){ return {name: String(e.name).toUpperCase(), sets: e.sets || 3}; }) : [];
   tmplSelSets  = 3;
   tmplCurCat   = null;
-  var el = document.getElementById('tmpl-name'); if(el){el.value=''; el.focus();}
-  var em = document.getElementById('tmpl-emoji'); if(em) em.value='';
+  var h = document.getElementById('tmpl-title'); if(h) h.innerHTML = t ? 'TEMPLATE <em style="color:var(--ac)">BEWERKEN</em>' : 'TEMPLATE <em style="color:var(--ac)">AANMAKEN</em>';
+  var el = document.getElementById('tmpl-name'); if(el){el.value = t ? t.name : ''; if(!t) el.focus();}
+  var em = document.getElementById('tmpl-emoji'); if(em) em.value = t ? (t.emoji || '') : '';
   refreshTmplEx();
   renderTmplCatTabs();
   renderTmplExGrid();
@@ -6574,6 +6580,8 @@ function refreshTmplEx(){
     st.className = 'tmpl-ex-count-badge';
     st.style.cssText = 'font-size:10px;color:var(--mu);padding:2px 7px';
     st.textContent = e.sets + 'x';
+    st.style.cursor = 'pointer'; st.setAttribute('role', 'button'); st.setAttribute('aria-label', 'Aantal sets van ' + e.name + ': ' + e.sets + ', tik om te wijzigen');
+    st.onclick = (function(idx){ return function(){ tmplExList[idx].sets = tmplExList[idx].sets >= 6 ? 1 : tmplExList[idx].sets + 1; refreshTmplEx(); }; })(i);
     var btn = document.createElement('button');
     btn.style.cssText = 'background:none;border:none;color:#f87171;cursor:pointer;font-size:18px;line-height:1;padding:0';
     btn.innerHTML = '&#x2715;';
@@ -6594,12 +6602,16 @@ function saveTemplate(){
   var emoji = document.getElementById('tmpl-emoji').value.trim() || '💪';
   if(!name){ toast('Geef een naam op.'); return; }
   if(!tmplExList.length){ toast('Voeg minstens 1 oefening toe.'); return; }
-  templates.push({ id: Date.now(), name: name.toUpperCase(), emoji: emoji, exercises: tmplExList.slice() });
+  var nmU = name.toUpperCase(), cur = tmplEditId != null ? getTmpl(tmplEditId) : null;
+  if(templates.some(function(x){ return x !== cur && String(x.name).toUpperCase() === nmU; })){ toast('Er is al een template met deze naam'); return; }
+  if(cur){ cur.name = nmU; cur.emoji = emoji; cur.exercises = tmplExList.map(function(e){ return {name: e.name, sets: e.sets}; }); }
+  else templates.push({ id: Date.now(), name: nmU, emoji: emoji, exercises: tmplExList.slice() });
+  tmplEditId = null;
   save();
   closeTmplModal();
   renderTmplList();
   renderWeekPlan();
-  toast('Template opgeslagen ✓');
+  toast(cur ? 'Template bijgewerkt ✓' : 'Template opgeslagen ✓');
   checkAch();
 }
 
