@@ -2149,6 +2149,57 @@ body.lt{--tlc:rgba(79,70,229,.42)}
 .hero-sched{font-size:13px;font-weight:600;color:var(--sub);margin:-2px 0 10px}
 #tmpl-modal .tmpl-ex-count-badge{min-width:44px;min-height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px!important}
 
+/* weekfocus (Plan-tab): gepland tegenover gedaan + dag-editor */
+.wf-sub{margin:-2px 0 8px}
+.wf-l{display:flex;flex-direction:column}
+.wf-r{display:flex;align-items:center;gap:10px;width:100%;min-height:60px;padding:8px;margin:0;background:none;border:0;border-top:1px solid var(--hl);color:var(--tx);font:inherit;text-align:left;cursor:pointer;border-radius:0}
+.wf-r:first-child{border-top:0}
+.wf-r.today{background:rgba(99,102,241,.14);border-radius:14px;border-top-color:transparent}
+.wf-r.today + .wf-r{border-top-color:transparent}
+.wf-r:active{background:var(--fld)}
+.wf-d{flex:0 0 28px;font-size:13px;font-weight:800;color:var(--ac3)}
+.wf-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.wf-t b{font-size:16px;font-weight:800;line-height:1.25}
+.wf-r.rest .wf-t b{color:var(--sub);font-weight:700}
+.wf-t small{font-size:12px;font-weight:600;color:var(--sub);line-height:1.3}
+.wf-t small.wf-det{color:var(--mu)}
+.wf-s{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--mu)}
+.wf-c{flex:0 0 10px;font-size:22px;line-height:1;color:var(--mu)}
+.wf-reset{width:100%;margin-top:10px}
+.fe-pv{font:900 italic 26px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;padding:0 10px 12px;min-height:30px}
+.fe-note{padding:4px 10px 12px}
+.fe-lg{font-size:12px;font-weight:700;color:var(--mu);padding:2px 10px 8px}
+.fe-chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 4px 8px}
+.fe-c{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:50px;padding:0 16px;border-radius:16px;border:1.5px solid var(--hl);background:var(--fld);color:var(--tx);font:700 15px 'DM Sans',sans-serif;cursor:pointer;text-align:left}
+.fe-c i{font-style:normal;font-size:12px;font-weight:800;color:var(--mu)}
+.fe-c.p{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 6px 16px -8px rgba(99,102,241,.85)}
+.fe-c.p i{color:#fff}
+.fe-c.s{background:rgba(99,102,241,.16);border-color:rgba(129,140,248,.6)}
+.fe-c.s i{color:var(--ac3)}
+.fe-warn{padding:2px 10px 10px;color:var(--warn)}
+.fe-nav{display:flex;gap:8px;margin:10px 0 8px}
+.fe-nav .kb{flex:1;min-height:46px;padding:0 10px;font-size:14px}
+.fe-def{width:100%;margin-bottom:8px;min-height:46px;font-size:13px}
+.fe-ok{width:100%}
+#wk.awake .wk-meta b::after{content:"\2600\FE0E";margin-left:6px;font-size:12px;color:var(--warn)}
+
+/* ═════ 1.10 — gemiste dag inhalen ═════ */
+.cu{border-color:rgba(251,191,36,.42)}
+.cu .gc-h{margin-bottom:6px}
+.cu-f{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:0 0 6px}
+.cu-f b{font:900 italic 26px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.cu-f small{font-size:13px;font-weight:600;color:var(--sub)}
+.cu-why{margin:0 0 12px;line-height:1.45}
+.cu .hchips{margin-bottom:12px}
+.cu > .kb.main{width:100%}
+.cu-g{margin-top:10px}
+.cu-g.one{grid-template-columns:1fr}
+.cu-g:empty{display:none}
+.hero-cu{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:9px 12px;border-radius:14px;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.4);color:var(--warn);font-size:13px;font-weight:700;line-height:1.3}
+.hero-cu svg{flex:0 0 auto}
+.wf-r.skip .wf-t b,.wf-r.moved .wf-t b{color:var(--sub);font-weight:700}
+.cu-g .kb{padding:0 12px}
+
 </style>
 </head>
 <body>
@@ -2573,6 +2624,7 @@ body.lt{--tlc:rgba(79,70,229,.42)}
         <div id="greeting" class="greet"></div>
         <div id="yw-banner"></div>
         <div id="td-week"></div>
+        <div id="td-catch"></div>
         <div id="td-hero"></div>
         <div id="td-day"></div>
         <div id="td-coach"></div>
@@ -2695,8 +2747,9 @@ body.lt{--tlc:rgba(79,70,229,.42)}
       <!-- ═══ PLAN ═══ -->
       <section id="view-plan" class="hidden">
         <div class="vh"><div class="kt">PLAN</div></div>
+        <div class="gc" id="week-focus"></div>
         <div class="gc">
-          <div class="gc-h"><div class="kt2">Weekschema</div><button class="kb sm g" onclick="applyPlanToday()">Vandaag trainen</button></div>
+          <div class="gc-h"><div class="kt2">Templates per dag</div><button class="kb sm g" onclick="applyPlanToday()">Vandaag trainen</button></div>
           <div id="week-plan"></div>
         </div>
         <div class="gc">
@@ -2743,6 +2796,8 @@ body.lt{--tlc:rgba(79,70,229,.42)}
           <button class="theme-btn" onclick="editInactivityTimeout()"><span>💤</span><span id="inactivity-lbl">Auto-stop sessie na 30 min</span></button>
           <button class="theme-btn" onclick="toggleNotifications()"><span id="notif-ico">🔔</span><span id="notif-lbl">Notificaties inschakelen</span></button>
           <div id="notif-sub" class="ksub pad"></div>
+          <button class="theme-btn" data-a="keepawake"><span id="awake-ico">☀️</span><span id="awake-lbl">Scherm blijft aan tijdens training</span></button>
+          <div id="awake-sub" class="ksub pad"></div>
         </div>
 
         <div class="gc">
@@ -3437,8 +3492,8 @@ var LIB_DEFAULT = {
   'Core':      ['PLANK','CRUNCHES','LEG RAISES','RUSSIAN TWIST','AB WHEEL']
 };
 
-var APP_VERSION = '1.8.2';
-var APP_BUILD = '2026.12.20a';
+var APP_VERSION = '1.10.0';
+var APP_BUILD = '2026.12.23b';
 
 var sessions  = [];
 var library   = {};
@@ -7579,10 +7634,13 @@ var FOCUS_DEFAULT = [
   {p: ['Rug'], s: ['Biceps']},
   {p: ['Schouders'], s: ['Benen']}];
 var FOCUS_DAY = ['maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag', 'zondag'];
+// geldig = rustdag, of minstens één hoofdfocus; alles wat afwijkt (oude back-up, handmatig bewerkt) valt terug op het standaardschema
+function focusOk(f){ return !!f && typeof f === 'object' && !!(f.rest || (Array.isArray(f.p) && f.p.length > 0)); }
+function focusAt(i){ var f = user.focusPlan && user.focusPlan[i]; return focusOk(f) ? f : FOCUS_DEFAULT[i]; }
 function focusDay(off){
   var d = new Date(); d.setDate(d.getDate() + off);
-  var i = (d.getDay() + 6) % 7, f = (user.focusPlan && user.focusPlan[i]) || FOCUS_DEFAULT[i];
-  return {i: i, off: off, f: f, day: FOCUS_DAY[i]};
+  var i = (d.getDay() + 6) % 7, k = dayKey(d), ov = user.focusOv && user.focusOv[k];
+  return {i: i, off: off, k: k, f: focusAt(i), day: FOCUS_DAY[i], cu: ov && ov.cu ? ov.cu : null};
 }
 function focusTxt(f){
   if(!f || f.rest) return 'rust';
@@ -7679,12 +7737,20 @@ function makeSession(name, exercises, startLive){
   if(startLive){ s.startedAt = Date.now(); s.lastActivityAt = s.startedAt; }
   return s;
 }
-function startFrom(srcId){
+function startFrom(srcId, withCu){
   var act = getActiveSession();
   if(act){ toast('Er loopt al een training'); openWorkout(act.id, 'live'); return; }
   var src = getSess(srcId); if(!src) return;
   var exs = src.exercises.filter(function(ex){ return ex.sets.length; }).map(function(ex){ return newEx(ex.name, ex.sets.length); });
-  var s = makeSession(src.name, exs, true);
+  var nm = src.name;
+  if(withCu){
+    var tt = byId('toast'); if(tt) tt.classList.remove('on');   // de "Ongedaan"-melding van de keuze hoort niet over de training te hangen   // inhaalblok (v1.10): extra oefeningen achter de geplande training, gemarkeerd met cu
+    var have = {}; exs.forEach(function(e){ have[e.name] = 1; });
+    var blk = cuBlock(withCu, have);
+    blk.forEach(function(b){ var e = newEx(b.name, b.n); e.cu = 1; exs.push(e); });
+    if(blk.length) nm = src.name + ' + ' + Object.keys(withCu).join(' + ');
+  }
+  var s = makeSession(nm, exs, true);
   sessions.unshift(s);
   if(exs.length) activeEx[s.id] = exs[0].id;
   save(); checkAch(); renderAll(); openWorkout(s.id, 'live');
@@ -7698,7 +7764,7 @@ function startEmpty(name){
   openExModal(s.id);
 }
 function cloneSession(id){ startFrom(id); }
-ACT.start = function(el){ startFrom(el.getAttribute('data-id')); };
+ACT.start = function(el){ startFrom(el.getAttribute('data-id'), el.getAttribute('data-cu') ? cuToday() : null); };
 ACT.copylast = function(){ var l = lastSession(); if(l) startFrom(l.id); else toast('Nog geen training om te kopiëren'); };
 ACT.empty = function(){ startEmpty(); };
 ACT.resume = function(){ var a = getActiveSession(); if(a) openWorkout(a.id, 'live'); };
@@ -7718,7 +7784,7 @@ function renderToday(){
     + '<div class="greet-h">' + gr + (user.name ? ', <b>' + esc(user.name) + '</b>' : '') + '</div>';
   var st = streak();
   byId('td-streak').innerHTML = st > 0 ? '<span class="pill warn">' + ic('flame', 16, 2) + st + (st === 1 ? ' week' : ' weken') + '</span>' : '';
-  renderWeekCard(); renderHeroCard(); renderDayCard(); renderCoachCard(); renderLastRow();
+  renderWeekCard(); renderCatchup(); renderHeroCard(); renderDayCard(); renderCoachCard(); renderLastRow();
   renderYwEntry();
 }
 function renderWeekCard(){
@@ -7760,15 +7826,16 @@ function renderHeroCard(){
     var when = sg.focusOff === 0 ? 'Vandaag' : sg.focusOff === 1 ? 'Morgen' : capFirst(sg.focusDay);
     var kl = sg.rest ? 'Rustdag volgens je schema' : trainedToday ? 'Volgende training' : sg.maybe ? 'Optioneel vandaag' : 'Voorstel voor vandaag';
     var sched = (sg.rest ? 'Rust vandaag · ' + when.toLowerCase() + ': ' : sg.maybe ? 'Schema: rust of ' : 'Schema ' + when.toLowerCase() + ': ') + focusTxt(sg.focus);
-    var m = estMin(sg.name), n = sg.session.exercises.length;
+    var m = estMin(sg.name), n = sg.session.exercises.length, cuT = sg.focusOff === 0 ? cuToday() : null, sid = esc(String(sg.session.id));
     h = '<div class="hero"><div class="hero-top"><span class="kl">' + kl + '</span>'
       + '<span class="ksub">laatst ' + agoTxt(sg.days) + '</span></div>'
       + '<div class="hero-name">' + esc(sg.name) + '</div>'
       + '<div class="hero-sub">' + n + (n === 1 ? ' oefening' : ' oefeningen') + (m ? ' · ±' + m + ' min' : '') + '</div>'
       + '<div class="hero-sched">' + esc(sched) + '</div>'
       + (chips ? '<div class="hchips">' + chips + '</div>' : '')
-      + '<button class="kb main" data-a="start" data-id="' + esc(String(sg.session.id)) + '">Start ' + esc(sg.name) + '</button>'
-      + '<div class="hero-btns"><button class="kb g" data-a="copylast">Kopieer laatste</button><button class="kb g" data-a="empty">Lege training</button></div></div>';
+      + (cuT ? '<div class="hero-cu">' + ic('bolt', 16, 2.2) + '<span>Inhaalblok: ' + esc(cuCats(cuT)) + ' +' + cuSum(cuT) + ' sets · +' + cuMin(cuSum(cuT)) + ' min</span></div>' : '')
+      + '<button class="kb main" data-a="start" data-id="' + sid + '"' + (cuT ? ' data-cu="1"' : '') + '>' + (cuT ? 'Start combi' : 'Start ' + esc(sg.name)) + '</button>'
+      + '<div class="hero-btns">' + (cuT ? '<button class="kb g" data-a="start" data-id="' + sid + '">Zonder inhaalblok</button>' : '<button class="kb g" data-a="copylast">Kopieer laatste</button>') + '<button class="kb g" data-a="empty">Lege training</button></div></div>';
   }
   el.innerHTML = h;
 }
@@ -7848,6 +7915,7 @@ function openWorkout(id, mode){
   try{ if(WK.mode === 'live') localStorage.setItem('gl_wk', String(s.id)); else localStorage.removeItem('gl_wk'); }catch(e){}
   renderWorkout();
   syncRestPanel();
+  wlSync();
   var b = byId('wk-body'); if(b) b.scrollTop = 0;
 }
 function closeWorkout(){
@@ -7855,8 +7923,52 @@ function closeWorkout(){
   byId('wk').classList.add('hidden');
   document.body.classList.remove('wk-on');
   try{ localStorage.removeItem('gl_wk'); }catch(e){}
+  wlSync();
   renderAll();
 }
+
+// ── scherm aan tijdens een lopende training (Screen Wake Lock) ──
+// aanvragen zodra een live training openstaat, loslaten bij sluiten of klaar; verlaat je de app, dan laat de browser zelf los en vragen we opnieuw als je terug bent
+var WL = {lock: null, busy: false};
+function wlSupported(){ return !!(navigator.wakeLock && navigator.wakeLock.request); }
+function wlWanted(){
+  var s = wkSession();
+  return wlSupported() && user.keepAwake !== false && !!s && WK.mode === 'live' && isLive(s) && document.visibilityState === 'visible';
+}
+function wlUI(){ var w = byId('wk'); if(w) w.classList.toggle('awake', !!WL.lock); }
+function wlSync(){
+  if(wlWanted()){
+    if(WL.lock || WL.busy) return;
+    var p; WL.busy = true;
+    try{ p = navigator.wakeLock.request('screen'); }catch(e){ WL.busy = false; return; }
+    p.then(function(l){
+      WL.busy = false;
+      if(!wlWanted()){ try{ l.release(); }catch(e){} return; }   // ondertussen gesloten
+      WL.lock = l; wlUI();
+      l.addEventListener('release', function(){ if(WL.lock === l){ WL.lock = null; wlUI(); } });
+    }, function(){ WL.busy = false; });   // geweigerd (bijvoorbeeld door batterijbesparing): bij de volgende tik proberen we opnieuw
+  } else if(WL.lock){
+    var l = WL.lock; WL.lock = null; wlUI();
+    try{ l.release(); }catch(e){}
+  }
+}
+document.addEventListener('visibilitychange', wlSync);
+document.addEventListener('pointerdown', function(){ if(!WL.lock && !WL.busy) wlSync(); }, true);
+function setAwakeUI(){
+  var on = user.keepAwake !== false, sup = wlSupported();
+  var ico = byId('awake-ico'), lbl = byId('awake-lbl'), sub = byId('awake-sub'), btn = ico && ico.parentNode;
+  if(ico) ico.textContent = on && sup ? '☀️' : '🌙';
+  if(lbl) lbl.textContent = on ? 'Scherm blijft aan tijdens training' : 'Scherm mag doven tijdens training';
+  if(sub) sub.textContent = !sup ? 'Niet ondersteund op dit toestel of in deze app-versie: je scherm dooft dan zoals normaal.'
+    : on ? 'Zolang een training open staat blijft je scherm aan, zodat je rusttimer en sets in beeld blijven.' : 'Je scherm dooft tijdens een training zoals normaal.';
+  if(btn) btn.setAttribute('aria-pressed', on && sup ? 'true' : 'false');
+}
+ACT.keepawake = function(){
+  if(!wlSupported()){ toast('Niet ondersteund op dit toestel'); return; }
+  user.keepAwake = user.keepAwake === false;
+  save(); setAwakeUI(); wlSync();
+  toast(user.keepAwake === false ? 'Scherm mag doven tijdens training' : 'Scherm blijft aan tijdens training');
+};
 function wkMetaTxt(s){ var n = sessSets(s); return ' · ' + n + (n === 1 ? ' set' : ' sets') + ' · ' + volTxt(s); }
 function updateWkMeta(){
   var s = wkSession(), el = byId('wk-sets-ton');
@@ -7868,7 +7980,7 @@ function renderWorkout(){
   var s = getSess(WK.sid);
   if(!s){ closeWorkout(); return; }
   var live = WK.mode === 'live' && isLive(s);
-  if(WK.mode === 'live' && !live) WK.mode = 'edit';
+  if(WK.mode === 'live' && !live){ WK.mode = 'edit'; wlSync(); }
   pickActiveEx(s);
   var ai = curExIndex(s), ex = ai >= 0 ? s.exercises[ai] : null;
 
@@ -7904,7 +8016,7 @@ function renderWorkout(){
 function exerciseCard(s, ex, ai, live){
   var bw = isBodyweight(ex.name), prev = prevExSets(s, ex.name), act = firstPending(ex, bw);
   var sid = esc(String(s.id)), eid = esc(String(ex.id));
-  var h = '<div class="gc exc"><div class="exc-h"><div style="min-width:0"><div class="exc-n">OEFENING ' + (ai + 1) + ' VAN ' + s.exercises.length + '</div>'
+  var h = '<div class="gc exc"><div class="exc-h"><div style="min-width:0"><div class="exc-n">OEFENING ' + (ai + 1) + ' VAN ' + s.exercises.length + (ex.cu ? ' · INHAAL' : '') + '</div>'
     + '<div class="exc-nm">' + esc(ex.name) + '</div></div>'
     + '<div class="exc-btns"><button class="ibtn" data-a="exinfo" data-e="' + eid + '" aria-label="Uitleg">' + ic('info', 22) + '</button>'
     + '<button class="ibtn' + (ex.note ? ' on' : '') + '" data-a="exmenu" data-e="' + eid + '" aria-label="Meer opties">' + ic('more', 22) + '</button></div></div>';
@@ -8281,6 +8393,7 @@ function finishWorkout(){
   resetTimer(); save(); checkAch();
   WK.open = false; byId('wk').classList.add('hidden'); document.body.classList.remove('wk-on');
   try{ localStorage.removeItem('gl_wk'); }catch(e){}
+  wlSync();
   renderAll(); showDone(s.id);
 }
 function bestRecord(s){
@@ -9830,6 +9943,8 @@ function coPlan(){
   var list = Object.keys(names); if(!list.length) return {slots: [], f: f, light: false};
   var def = {}, todaySets = done ? setsByCat(sessions.filter(function(s){ return s.rawDate === tk; })) : {};
   cats.forEach(function(c){ def[c] = Math.max(0, tg[c].min - (todaySets[c] || 0)); });
+  var sched = coSchedPlan(names, list, done, tk, tg, cats, def);   // heeft je weekfocus trainingsdagen, dan volgt het plan die
+  if(sched){ sched.light = !!detectDeload(); return sched; }
   var days = coDays(), lastK = Object.keys(days).sort().pop(), gap = lastK ? daysAgo(lastK) : 99;
   var start = done ? 1 : (gap === 1 && f <= 3 ? 1 : 0), n = Math.max(0, f - (done ? 1 : 0)), picked = [], used = {};
   for(var i = 0; i < n; i++){
@@ -9858,6 +9973,36 @@ function coPlan(){
     slots.push({off: off, k: k, label: off === 0 ? 'Vandaag' : off === 1 ? 'Morgen' : dateLabel(k, {weekday: 'short', day: 'numeric', month: 'short'}), name: p.name, id: s.id, cats: cs, ex: s.exercises.length, min: estMin(p.name)});
   });
   return {slots: slots, f: f, light: !!detectDeload()};
+}
+// weekplan volgens je weekfocus (Plan-tab): elke trainingsdag krijgt de training die het best bij de focus van die dag past.
+// Vandaag = precies het voorstel op Vandaag; een training komt pas een tweede keer voor als er geen andere meer is.
+function coSchedPlan(names, list, done, tk, tg, cats, def){
+  var n = 0, opt = 0, slots = [], used = {};
+  for(var i = 0; i < 7; i++){ var f0 = focusAt(i); if(f0.rest) continue; if(f0.maybe) opt++; else n++; }
+  if(!n && !opt) return null;
+  if(done){
+    var ts = sessions.filter(function(s){ return s.rawDate === tk && sessSets(s) > 0; });
+    slots.push({off: 0, k: tk, label: 'Vandaag', name: ts[0].name, done: true, cats: Object.keys(setsByCat(ts)).slice(0, 3), ex: ts[0].exercises.length});
+  }
+  for(var off = done ? 1 : 0; off < 7; off++){
+    var fdv = focusDay(off), f = fdv.f; if(f.rest) continue;
+    var P = f.p || [], S = f.s || [], best = null, pool = list.filter(function(nm){ return !used[nm]; }), sg = off === 0 ? suggestWorkout() : null;
+    if(!pool.length) pool = list;
+    if(sg && sg.focusOff === 0 && names[sg.name]) best = {name: sg.name, sc: sg.sc};
+    else pool.forEach(function(nm){
+      var sc = setsByCat([names[nm]]), cover = 0, tot = 0, fit = 0;
+      cats.forEach(function(c){ cover += Math.min(def[c], sc[c] || 0); });
+      Object.keys(sc).forEach(function(c){ tot += sc[c]; fit += sc[c] * (P.indexOf(c) >= 0 ? 3 : S.indexOf(c) >= 0 ? 1 : -0.6); });
+      var score = tot ? fit / tot + 0.3 * cover / tot : 0, dg = daysAgo(names[nm].rawDate);
+      if(!best || score > best.score + 1e-9 || (Math.abs(score - best.score) < 1e-9 && dg > best.days)) best = {name: nm, score: score, days: dg, sc: sc};
+    });
+    used[best.name] = 1;
+    var sc2 = best.sc; cats.forEach(function(c){ def[c] = Math.max(0, def[c] - (sc2[c] || 0)); });
+    var s = names[best.name], d = new Date(); d.setDate(d.getDate() + off);
+    var k = dayKey(d), cs = Object.keys(sc2).filter(function(c){ return tg[c]; }).sort(function(a, b){ return sc2[b] - sc2[a]; }).slice(0, 3);
+    slots.push({off: off, k: k, label: off === 0 ? 'Vandaag' : off === 1 ? 'Morgen' : dateLabel(k, {weekday: 'short', day: 'numeric', month: 'short'}), name: best.name, id: s.id, cats: cs, ex: s.exercises.length, min: estMin(best.name), focus: focusTxt(f), maybe: !!f.maybe, sc: sc2, cu: fdv.cu});
+  }
+  return {slots: slots, f: n || opt, opt: n ? opt : 0, sched: true};
 }
 
 // waarom past deze training nu? (welk tekort dekt hij)
@@ -10037,7 +10182,7 @@ function coWeekTxt(off){
 }
 function coPlanTxt(){
   var pl = coPlan(); if(!pl.slots.length) return 'Log eerst een paar trainingen; dan maak ik een weekplan.';
-  return 'Plan voor de komende 7 dagen (' + pl.f + '× per week):<br>' + pl.slots.map(function(s){ return '• ' + esc(s.label) + ': <b>' + esc(s.name) + '</b>' + (s.done ? ' (gedaan)' : ''); }).join('<br>');
+  return 'Plan voor de komende 7 dagen (' + pl.f + '× per week):<br>' + pl.slots.map(function(s){ return '• ' + esc(s.label) + ': <b>' + esc(s.name) + '</b>' + (s.done ? ' (gedaan)' : s.maybe ? ' (optioneel)' : '') + (s.cu ? ' + inhaal ' + esc(cuCats(s.cu)) : ''); }).join('<br>');
 }
 function coRecent(n){
   var all = exAll(), l = Object.keys(all).map(function(k){ return {n: k, d: all[k][all[k].length - 1].d, c: all[k].length}; });
@@ -10148,8 +10293,8 @@ function renderCoachCard(){
   var sg = coSignals().filter(function(x){ return x.tone === 'warn'; })[0], t, sub;
   if(sg){ t = sg.t; sub = sg.s; }
   else {
-    var pl = coPlan(), nx = pl.slots.filter(function(x){ return !x.done; })[0], wn = Object.keys(coDays()).filter(function(k){ return k >= dayKey(weekStart(new Date())); }).length;
-    t = 'Deze week ' + wn + ' van ' + pl.f + ' trainingen'; sub = nx ? 'Volgende: ' + nx.name + ' · ' + nx.label.toLowerCase() : 'Je weekplan is gehaald. 💪';
+    var pl = coPlan(), nx = pl.slots.filter(function(x){ return !x.done && !x.maybe; })[0] || pl.slots.filter(function(x){ return !x.done; })[0], wn = Object.keys(coDays()).filter(function(k){ return k >= dayKey(weekStart(new Date())); }).length;
+    t = wn > pl.f ? 'Deze week ' + wn + ' trainingen' : 'Deze week ' + wn + ' van ' + pl.f + ' trainingen'; sub = nx ? 'Volgende: ' + nx.name + ' · ' + nx.label.toLowerCase() : 'Je weekplan is gehaald. 💪';
   }
   el.innerHTML = '<button type="button" class="gc coc' + (sg ? ' warn' : '') + '" data-a="coach" aria-label="Coach openen: ' + esc(t) + '">'
     + '<span class="coc-i">' + ic('coach', 22, 2) + '</span><span class="coc-t"><span class="coc-k">COACH</span><b>' + esc(t) + '</b><small>' + esc(sub) + '</small></span>'
@@ -10170,10 +10315,11 @@ function coTrendCard(){
 function coTabOv(){
   var h = '', hasAny = sessions.some(function(s){ return sessSets(s) > 0; });
   if(!hasAny) return '<div class="ksub">Log een paar trainingen; dan krijg je hier een voorstel, een weekplan en advies.</div>';
-  var sg = suggestWorkout(), light = !!detectDeload(), m = estMin(sg.name);
+  var sg = suggestWorkout(), light = !!detectDeload(), m = estMin(sg.name), cuT = sg.focusOff === 0 && !coTodayDone() ? cuToday() : null;
   h += '<div class="gc co-hero"><div class="kl">' + (coTodayDone() ? 'Volgende training' : 'Voorstel voor vandaag') + '</div><div class="co-n">' + esc(sg.name) + '</div>'
     + '<div class="ksub">' + esc(coWhy(sg)) + '</div>'
-    + '<button class="kb main" data-a="costart" data-id="' + esc(String(sg.session.id)) + '">Start ' + esc(sg.name) + (m ? ' · ±' + m + ' min' : '') + '</button></div>';
+    + (cuT ? '<div class="ksub">Inhaalblok: ' + esc(cuCats(cuT)) + ' +' + cuSum(cuT) + ' sets (+' + cuMin(cuSum(cuT)) + ' min)</div>' : '')
+    + '<button class="kb main" data-a="costart" data-id="' + esc(String(sg.session.id)) + '"' + (cuT ? ' data-cu="1"' : '') + '>' + (cuT ? 'Start combi' : 'Start ' + esc(sg.name) + (m ? ' · ±' + m + ' min' : '')) + '</button></div>';
   h += '<div class="co-sec">Signalen</div><div class="ins-l">' + coSignals().map(coRow).join('') + '</div>';
   h += coTrendCard();
   var rows = sg.session.exercises.filter(function(e){ return e.sets.length; }).slice(0, 6).map(function(e){ return coProg(e.name.toUpperCase(), light); }).filter(Boolean);
@@ -10186,11 +10332,15 @@ function coTabOv(){
 function coTabPlan(){
   var pl = coPlan();
   if(!pl.slots.length) return '<div class="ksub">Log een paar trainingen; dan maak ik een weekplan.</div>';
-  var h = '<div class="ksub" style="margin-bottom:10px">Gebaseerd op je ritme van ' + pl.f + '× per week en je weekdoelen per spiergroep.' + (pl.light ? ' Deload aanbevolen: train deze week ±10% lichter.' : '') + '</div><div class="co-plan">';
+  var basis = pl.sched ? 'je weekfocus (' + pl.f + '× per week' + (pl.opt ? ', ' + pl.opt + ' optioneel' : '') + ')' : 'je ritme van ' + pl.f + '× per week';
+  var h = '<div class="ksub" style="margin-bottom:10px">Gebaseerd op ' + basis + ' en je weekdoelen per spiergroep.' + (pl.light ? ' Deload aanbevolen: train deze week ±10% lichter.' : '') + '</div><div class="co-plan">';
   pl.slots.forEach(function(s){
+    var lead = s.focus ? s.focus + (s.maybe ? ', optioneel' : '') : s.cats.join(' · ');
+    if(s.cu) lead += ' + inhaal ' + cuCats(s.cu);
+    var cuT = s.off === 0 && !s.done ? cuToday() : null;
     h += '<div class="gc co-slot' + (s.done ? ' done' : '') + '"><div class="co-d">' + esc(s.label) + '</div><div class="co-b"><b>' + esc(s.name) + '</b>'
-      + '<small>' + (s.cats.length ? esc(s.cats.join(' · ')) + ' · ' : '') + s.ex + (s.ex === 1 ? ' oefening' : ' oefeningen') + (s.min ? ' · ±' + s.min + ' min' : '') + '</small></div>'
-      + (s.done ? '<span class="pill ok">Gedaan</span>' : s.off === 0 ? '<button class="kb main co-go" data-a="costart" data-id="' + esc(String(s.id)) + '">Start</button>' : '') + '</div>';
+      + '<small>' + (lead ? esc(lead) + ' · ' : '') + s.ex + (s.ex === 1 ? ' oefening' : ' oefeningen') + (s.min ? ' · ±' + s.min + ' min' : '') + '</small></div>'
+      + (s.done ? '<span class="pill ok">Gedaan</span>' : s.off === 0 ? '<button class="kb main co-go" data-a="costart" data-id="' + esc(String(s.id)) + '"' + (cuT ? ' data-cu="1"' : '') + '>' + (cuT ? 'Start combi' : 'Start') + '</button>' : '') + '</div>';
   });
   return h + '</div><div class="ksub" style="margin-top:10px">De overige dagen zijn rustdagen.</div>';
 }
@@ -10219,7 +10369,7 @@ function renderCoach(keepScroll){
 }
 ACT.coach = function(){ CO.tab = 'ov'; renderCoach(); };
 ACT.cotab = function(el){ CO.tab = el.getAttribute('data-t') || 'ov'; renderCoach(); };
-ACT.costart = function(el){ var id = el.getAttribute('data-id'); asClose(); startFrom(id); };
+ACT.costart = function(el){ var id = el.getAttribute('data-id'); asClose(); startFrom(id, el.getAttribute('data-cu') ? cuToday() : null); };
 function coSend(q){
   q = String(q || '').trim(); if(!q) return;
   CO.msgs.push({r: 'u', h: esc(q)}); CO.msgs.push({r: 'c', h: coAnswer(q)});
@@ -10231,6 +10381,406 @@ ACT.coask = function(){ var i = byId('co-q'); if(i) coSend(i.value); };
 document.addEventListener('keydown', function(e){
   if(e.key === 'Enter' && e.target && e.target.id === 'co-q'){ e.preventDefault(); coSend(e.target.value); }
 });
+
+// ═══════════════════════════════════════════════════
+// WEEKFOCUS (v1.9) — eigen weekschema per dag, gepland tegenover gedaan, editor
+// opslag: user.focusPlan = lijst van 7 (maandag = 0): null = standaard (FOCUS_DEFAULT), anders {rest:1} of {p:[…], s:[…], maybe:1}
+// de rest van de app leest het schema via focusAt()/focusDay() (Vandaag, Coach, weekplan)
+// ═══════════════════════════════════════════════════
+var FD_SHORT = ['Ma', 'Di', 'Wo', 'Do', 'Vr', 'Za', 'Zo'];
+var FOCUS_MIN = 3;   // zoveel sets op de hoofdfocus telt als "gedaan"
+
+function focusKey(f){
+  if(!f) return '';
+  var j = function(a){ return (a || []).slice().sort().join(','); };
+  return f.rest ? 'R' : (f.maybe ? 'M' : 'T') + ':' + j(f.p) + ':' + j(f.s);
+}
+function focusCustom(){ return Array.isArray(user.focusPlan) && user.focusPlan.some(focusOk); }
+function focusIsCustom(i){ return Array.isArray(user.focusPlan) && focusOk(user.focusPlan[i]); }
+// f = nieuwe focus voor dag i; gelijk aan de standaard (of null) wist de aanpassing; geen aanpassingen meer = geen focusPlan
+function focusSet(i, f){
+  var a = Array.isArray(user.focusPlan) && user.focusPlan.length === 7 ? user.focusPlan.slice() : [null, null, null, null, null, null, null];
+  a[i] = f && focusKey(f) !== focusKey(FOCUS_DEFAULT[i]) ? f : null;
+  if(a.some(focusOk)) user.focusPlan = a; else delete user.focusPlan;
+}
+// {main, sub} voor weergave: "Triceps" + "beetje borst · optioneel"
+function focusParts(f){
+  if(!f || f.rest) return {main: 'Rust', sub: ''};
+  var lc = (f.s || []).map(function(c){ return c.toLowerCase(); }).join(' + ');
+  return {main: (f.p || []).join(' + '), sub: (lc ? 'beetje ' + lc : '') + (f.maybe ? (lc ? ' · ' : '') + 'optioneel' : '')};
+}
+
+// ── gepland tegenover gedaan: de lopende kalenderweek (ma–zo) ──
+// st: done (hoofdfocus ≥ FOCUS_MIN sets) · part (1–2 sets) · other (getraind, maar niet de geplande spiergroep) · missed (voorbij, niets gelogd)
+//     extra (getraind op een rustdag) · rest (rust, of optionele dag overgeslagen) · today (nog te doen) · next (komt nog)
+//     skip / moved (gemiste dag bewust overgeslagen of verplaatst, zie catchup.js)
+function focusWeek(){
+  var w0 = weekStart(new Date()), tk = dayKey(), out = [];
+  for(var i = 0; i < 7; i++){
+    var k = dayKey(new Date(w0.getFullYear(), w0.getMonth(), w0.getDate() + i)), f = focusAt(i);
+    var ss = sessions.filter(function(s){ return s.rawDate === k && sessSets(s) > 0; });
+    var sc = setsByCat(ss), cats = Object.keys(sc).sort(function(a, b){ return sc[b] - sc[a]; }), main = 0;
+    (f.p || []).forEach(function(c){ main += sc[c] || 0; });
+    var trained = ss.length > 0, past = k < tk, today = k === tk, st, ov = ovAt(k), cu = ov && ov.cu ? ov.cu : null;
+    if(f.rest) st = trained ? 'extra' : 'rest';
+    else if(trained) st = main >= FOCUS_MIN ? 'done' : main > 0 ? 'part' : 'other';
+    else if(f.maybe) st = past ? 'rest' : today ? 'today' : 'next';
+    else if(past && ov && ov.h) st = ov.h === 'skip' ? 'skip' : 'moved';
+    else st = past ? 'missed' : today ? 'today' : 'next';
+    out.push({i: i, k: k, f: f, st: st, today: today, trained: trained, main: main, cats: cats.slice(0, 2), ov: ov, cu: cu, cuDone: !!(cu && trained && cuDone(k, cu))});
+  }
+  return out;
+}
+var FW_ST = {done: ['Gedaan', 'ok'], part: ['Deels', 'warn'], other: ['Anders', 'warn'], missed: ['Gemist', 'warn'], extra: ['Extra', ''],
+  rest: ['Rust', 't'], today: ['Vandaag', 't'], next: ['Komt nog', 't'], skip: ['Overgeslagen', 't'], moved: ['Verplaatst', 't']};
+
+function renderWeekFocus(){
+  var el = byId('week-focus'); if(!el) return;
+  var wk = focusWeek(), plan = wk.filter(function(x){ return !x.f.rest && !x.f.maybe && x.st !== 'skip' && x.st !== 'moved'; });
+  var done = plan.filter(function(x){ return x.st === 'done'; }).length;
+  var rows = wk.map(function(x){
+    var q = focusParts(x.f), lbl = FW_ST[x.st], det = '', rt = lbl[0];
+    if(x.st === 'part' || x.st === 'other' || x.st === 'extra') det = 'Getraind: ' + (x.cats.length ? x.cats.map(function(c){ return c.toLowerCase(); }).join(', ') : 'andere oefeningen');
+    if(x.st === 'moved' && x.ov && x.ov.to) det = 'Naar ' + (x.ov.to === dayKey() ? 'vandaag' : FOCUS_DAY[cuDow(x.ov.to)]);
+    if(x.cu) q.sub += (q.sub ? ' · ' : '') + 'inhaal ' + cuCats(x.cu) + (x.cuDone ? ' ✓' : '');
+    if(x.st === 'rest') rt = x.f.rest ? (x.today ? 'Vandaag' : '') : 'Rust';
+    var right = !rt ? '' : lbl[1] === 't' ? '<span class="wf-s">' + rt + '</span>' : '<span class="pill' + (lbl[1] ? ' ' + lbl[1] : '') + '">' + rt + '</span>';
+    var aria = (x.today ? 'Vandaag, ' : '') + capFirst(FOCUS_DAY[x.i]) + ': ' + q.main + (q.sub ? ', ' + q.sub : '') + (rt ? '. ' + rt : '') + (det ? '. ' + det : '') + '. Tik om aan te passen';
+    return '<button type="button" class="wf-r' + (x.today ? ' today' : '') + ' ' + x.st + '" data-a="feopen" data-d="' + x.i + '" aria-label="' + esc(aria) + '">'
+      + '<span class="wf-d">' + FD_SHORT[x.i] + '</span>'
+      + '<span class="wf-t"><b>' + esc(q.main) + '</b>' + (q.sub ? '<small>' + esc(q.sub) + '</small>' : '') + (det ? '<small class="wf-det">' + esc(det) + '</small>' : '') + '</span>'
+      + right + '<span class="wf-c" aria-hidden="true">›</span></button>';
+  }).join('');
+  el.innerHTML = '<div class="gc-h"><div class="kt2">Weekfocus</div><span class="pill' + (plan.length && done === plan.length ? ' ok' : '') + '">' + done + ' van ' + plan.length + ' gedaan</span></div>'
+    + '<div class="ksub wf-sub">Gepland tegenover gedaan, deze week. Tik op een dag om hem aan te passen.</div>'
+    + '<div class="wf-l">' + rows + '</div>'
+    + (focusCustom() ? '<button type="button" class="kb g sm wf-reset" data-a="fereset">Standaardschema herstellen</button>' : '');
+}
+ACT.fereset = function(){
+  var old = user.focusPlan; delete user.focusPlan; save(); renderAll();
+  toast('Standaardschema hersteld', {label: 'Ongedaan', fn: function(){ user.focusPlan = old; save(); renderAll(); }});
+};
+
+// ── editor: één dag per keer, opslaan gebeurt direct ──
+// FE = wat er in het blad staat; alleen een geldige keuze (rust, of minstens één hoofdfocus) komt in user.focusPlan
+var FE = {d: 0, mode: 'train', p: [], s: []};
+function feCats(){ return Object.keys(weekTargets()); }
+function feLoad(d){
+  var f = focusAt(d);
+  FE.d = d; FE.mode = f.rest ? 'rest' : f.maybe ? 'maybe' : 'train'; FE.p = (f.p || []).slice(); FE.s = (f.s || []).slice();
+  if(f.rest && !FOCUS_DEFAULT[d].rest){ FE.p = (FOCUS_DEFAULT[d].p || []).slice(); FE.s = (FOCUS_DEFAULT[d].s || []).slice(); }   // terugschakelen naar training: begin bij de standaard
+}
+function feState(c){ return FE.p.indexOf(c) >= 0 ? 'p' : FE.s.indexOf(c) >= 0 ? 's' : ''; }
+function feValid(){ return FE.mode === 'rest' || FE.p.length > 0; }
+function feFocus(){
+  if(FE.mode === 'rest') return {rest: 1};
+  var f = {p: FE.p.slice(), s: FE.s.slice()}; if(FE.mode === 'maybe') f.maybe = 1;
+  return f;
+}
+function feSave(){ if(!feValid()) return; focusSet(FE.d, feFocus()); save(); renderAll(); }
+function feRender(fid){
+  var d = FE.d, el0 = byId('as'), sc = el0 ? el0.scrollTop : 0, cats = feCats(), ok = feValid();
+  var modes = [['train', 'Training'], ['maybe', 'Optioneel'], ['rest', 'Rust']];
+  var q = ok ? focusParts(feFocus()) : null, pv = !ok ? 'Kies een hoofdfocus' : q.main + (q.sub ? ' · ' + q.sub : '');
+  var tags = {p: 'hoofd', s: 'beetje', '': 'uit'}, speak = {p: 'hoofdfocus', s: 'beetje', '': 'uit'};
+  var df = FOCUS_DEFAULT[d], dq = focusParts(df), ovd = ovAt(cuWeekKey(d));
+  var h = '<div class="xd-hd"><div class="as-t">' + esc(capFirst(FOCUS_DAY[d])) + '</div><button type="button" class="xd-x" data-a="asclose" aria-label="Sluiten">' + ic('close', 20, 2.2) + '</button></div>'
+    + '<div class="fe-pv" role="status" aria-live="polite">' + esc(pv) + '</div>'
+    + '<div class="seg" role="radiogroup" aria-label="Soort dag">' + modes.map(function(m){
+        return '<button type="button" role="radio" aria-checked="' + (FE.mode === m[0]) + '" class="' + (FE.mode === m[0] ? 'on' : '') + '" data-a="femode" data-m="' + m[0] + '">' + m[1] + '</button>';
+      }).join('') + '</div>';
+  if(FE.mode === 'rest') h += '<div class="ksub fe-note">Rustdag: de Coach plant hier geen training.</div>';
+  else {
+    h += '<div class="fe-lg">Tik een spiergroep: hoofd, dan beetje, dan uit</div><div class="fe-chips">'
+      + cats.map(function(c){
+          var st = feState(c);
+          return '<button type="button" class="fe-c' + (st ? ' ' + st : '') + '" data-a="fecat" data-c="' + esc(c) + '" aria-label="' + esc(c) + ': ' + speak[st] + '"><span>' + esc(c) + '</span><i>' + tags[st] + '</i></button>';
+        }).join('') + '</div>';
+    if(!ok) h += '<div class="ksub fe-warn">Nog geen hoofdfocus: deze dag blijft zoals hij was tot je er een kiest.</div>';
+  }
+  h += '<div class="fe-nav"><button type="button" class="kb g" data-a="fenav" data-s="-1">‹ ' + esc(capFirst(FOCUS_DAY[(d + 6) % 7])) + '</button>'
+    + '<button type="button" class="kb g" data-a="fenav" data-s="1">' + esc(capFirst(FOCUS_DAY[(d + 1) % 7])) + ' ›</button></div>'
+    + (focusIsCustom(d) ? '<button type="button" class="kb g fe-def" data-a="feday0">Terug naar standaard: ' + esc(dq.main + (dq.sub ? ', ' + dq.sub : '')) + '</button>' : '')
+    + (ovd && ovd.h ? '<button type="button" class="kb g fe-def" data-a="cureset" data-d="' + d + '">Terugzetten als gemist (nu: ' + (ovd.h === 'skip' ? 'overgeslagen' : 'verplaatst') + ')</button>' : '')
+    + (ovd && ovd.cu ? '<button type="button" class="kb g fe-def" data-a="cureset" data-d="' + d + '">Inhaalblok van deze dag verwijderen</button>' : '')
+    + '<button type="button" class="kb main fe-ok" data-a="asclose">Klaar</button>';
+  showSheetHtml(h);
+  var el = byId('as'); if(el) el.scrollTop = sc;
+  if(fid && el){ var t = el.querySelector(fid.charAt(0) === 'm' ? '[data-m="' + fid.slice(1) + '"]' : '[data-c="' + fid.slice(1) + '"]'); if(t) t.focus(); }
+}
+ACT.feopen = function(el){ feLoad(+el.getAttribute('data-d')); feRender(); };
+ACT.femode = function(el){
+  var m = el.getAttribute('data-m'); if(m === FE.mode) return;
+  FE.mode = m; feSave(); feRender('m' + m);
+};
+ACT.fecat = function(el){
+  var c = el.getAttribute('data-c'), cats = feCats(), st = feState(c);
+  var inP = FE.p.filter(function(x){ return x !== c; }), inS = FE.s.filter(function(x){ return x !== c; });
+  if(st === '') inP.push(c); else if(st === 'p') inS.push(c);   // uit → hoofd → beetje → uit
+  FE.p = cats.filter(function(x){ return inP.indexOf(x) >= 0; }); FE.s = cats.filter(function(x){ return inS.indexOf(x) >= 0; });
+  feSave(); feRender('c' + c);
+};
+ACT.fenav = function(el){ feLoad((FE.d + (+el.getAttribute('data-s')) + 7) % 7); feRender(); };
+ACT.feday0 = function(){ focusSet(FE.d, null); save(); renderAll(); feLoad(FE.d); feRender(); toast('Standaard teruggezet'); };
+
+// ═══════════════════════════════════════════════════
+// GEMISTE DAG INHALEN (v1.10) — slim alternatief voor een combi-dag
+// opslag: user.focusOv = {'JJJJ-MM-DD': {h: 'skip' | 'moved', to: datum, cu: {Spiergroep: sets}, from: datum}}
+//   h  = afgehandelde gemiste dag (overgeslagen, of verplaatst naar datum "to")
+//   cu = inhaalopdracht op die datum: extra sets op een spiergroep, achter de geplande training
+// het weekschema zelf (user.focusPlan) blijft ongewijzigd; focusDay() geeft cu mee, zodat Vandaag, Weekfocus en Coach het zien
+// ═══════════════════════════════════════════════════
+var CU_BACK = 2;   // een gemiste dag kan tot 2 dagen terug nog worden opgevangen (alleen binnen dezelfde kalenderweek)
+var CU_GAP = 3;    // pas vanaf zoveel sets tekort is inhalen de moeite
+var CU_GAP_SUB = 5;   // voor een "beetje"-spiergroep pas vanaf zoveel
+var CU_CAP = 9;    // maximaal zoveel extra sets in één inhaalblok
+var CU_CLASH = 5;  // zoveel (gewogen) sets op een spiergroep de dag ervoor = nog niet hersteld
+// wat een hoofddag van deze groep ook belast (borst drukt ook triceps en schouders, rug trekt ook biceps)
+var CU_LOAD = {Borst: ['Borst', 'Triceps', 'Schouders'], Schouders: ['Schouders', 'Triceps'], Rug: ['Rug', 'Biceps']};
+
+function ovAt(k){ return user.focusOv && user.focusOv[k] || null; }
+function ovSet(k, o){
+  var m = user.focusOv || {}, lim = dayKey(new Date(Date.now() - 35 * 86400000));
+  if(o) m[k] = o; else delete m[k];
+  Object.keys(m).forEach(function(x){ if(x < lim) delete m[x]; });
+  if(Object.keys(m).length) user.focusOv = m; else delete user.focusOv;
+}
+function cuDow(k){ return (parseDay(k).getDay() + 6) % 7; }
+function cuLoads(p, c){ return (p || []).some(function(x){ return (CU_LOAD[x] || [x]).indexOf(c) >= 0; }); }
+function cuSessOn(k){ return sessions.filter(function(s){ return s.rawDate === k && sessSets(s) > 0; }); }
+function cuLogLoad(k, c){
+  var sc = setsByCat(cuSessOn(k)), t = 0;
+  Object.keys(sc).forEach(function(x){ t += sc[x] * (x === c ? 1 : ((CU_LOAD[x] || []).indexOf(c) >= 0 ? 0.5 : 0)); });
+  return t;
+}
+function cuCats(cu){ return Object.keys(cu || {}).map(function(c){ return c.toLowerCase(); }).join(' + '); }
+function cuSum(o){ var t = 0; Object.keys(o || {}).forEach(function(c){ t += o[c]; }); return t; }
+
+// je normale week: mediaan van je laatste volle weken per spiergroep (te weinig historie: midden van je weekdoel)
+function cuBase(){
+  var tg = weekTargets(), wk = [], out = {};
+  for(var o = 1; o <= 6; o++){
+    var ws = weekSessions(o);
+    if(ws.filter(function(s){ return sessSets(s) > 0; }).length >= 2) wk.push(setsByCat(ws));
+  }
+  Object.keys(tg).forEach(function(c){
+    var v = wk.length >= 3 ? medOf(wk.map(function(w){ return w[c] || 0; })) : (tg[c].min + tg[c].max) / 2;
+    out[c] = Math.round(Math.max(tg[c].min, Math.min(tg[c].max, v)));
+  });
+  return out;
+}
+// hoeveel sets je gewoonlijk op een spiergroep doet als die de hoofdfocus van een training is (M) en als het "beetje" is (B), uit je laatste 60 trainingen
+function cuTyp(){
+  var M = {}, B = {}, ms = {}, bs = {};
+  sessions.slice().sort(newestFirst).slice(0, 60).forEach(function(s){
+    if(sessSets(s) === 0) return;
+    var sc = setsByCat([s]), top = null;
+    Object.keys(sc).forEach(function(c){ if(top === null || sc[c] > sc[top]) top = c; });
+    Object.keys(sc).forEach(function(c){ var t = c === top ? ms : bs; (t[c] = t[c] || []).push(sc[c]); });
+  });
+  Object.keys(weekTargets()).forEach(function(c){
+    M[c] = ms[c] && ms[c].length >= 2 ? Math.round(medOf(ms[c])) : 8;
+    B[c] = bs[c] && bs[c].length >= 2 ? Math.round(medOf(bs[c])) : 4;
+  });
+  return {M: M, B: B};
+}
+// verwachte sets deze week: wat je al deed + wat je schema voor de rest van de week nog vraagt (optionele dagen tellen half)
+function cuProj(){
+  var tg = weekTargets(), cats = Object.keys(tg), done = setsByCat(weekSessions(0)), proj = {}, ty = cuTyp();
+  var last = 6 - ((new Date().getDay() + 6) % 7), trained = cuSessOn(dayKey()).length > 0;
+  cats.forEach(function(c){ proj[c] = done[c] || 0; });
+  for(var off = trained ? 1 : 0; off <= last; off++){
+    var fd = focusDay(off); if(fd.f.rest) continue;
+    var w = fd.f.maybe ? 0.5 : 1;
+    (fd.f.p || []).forEach(function(c){ if(proj[c] != null) proj[c] += w * ty.M[c]; });
+    (fd.f.s || []).forEach(function(c){ if(proj[c] != null) proj[c] += w * ty.B[c]; });
+    if(fd.cu) Object.keys(fd.cu).forEach(function(c){ if(proj[c] != null) proj[c] += fd.cu[c]; });
+  }
+  return proj;
+}
+
+// laatste geplande, niet-getrainde dag (tot CU_BACK dagen terug, zelfde kalenderweek) die nog niet is afgehandeld
+function cuMissed(){
+  var wk = focusWeek(), hist = sessions.filter(function(s){ return sessSets(s) > 0; });
+  for(var b = 1; b <= CU_BACK; b++){
+    var d = new Date(); d.setDate(d.getDate() - b);
+    var kd = dayKey(d), x = null;
+    wk.forEach(function(e){ if(e.k === kd) x = e; });
+    if(!x || x.st !== 'missed') continue;
+    var before = hist.filter(function(s){ return s.rawDate < x.k && daysAgo(s.rawDate) <= 35; }).length;
+    if(before < 3) continue;   // nieuwe gebruiker: er valt niets in te halen
+    return {k: x.k, i: x.i, f: x.f, back: b, day: FOCUS_DAY[x.i]};
+  }
+  return null;
+}
+
+// botst een inhaalblok op spiergroep c met de training op dag-offset off? verleden = wat je logde, toekomst = je schema (optionele dagen tellen niet)
+function cuClash(off, c){
+  var fd = focusDay(off), tk = dayKey();
+  if(off < 0 || (off === 0 && cuSessOn(tk).length)) return cuLogLoad(fd.k, c) >= CU_CLASH;
+  if(fd.f.rest || fd.f.maybe) return false;
+  if(cuLoads(fd.f.p, c)) return true;
+  return !!(fd.cu && Object.keys(fd.cu).some(function(x){ return cuLoads([x], c); }));
+}
+// dagen vanaf vandaag (of morgen als je al hebt getraind) t/m zondag waarop het blok past: geen rustdag, genoeg herstel ervoor en erna
+function cuDays(need){
+  var trained = cuSessOn(dayKey()).length > 0, cs = Object.keys(need), out = [], last = 6 - ((new Date().getDay() + 6) % 7);
+  for(var off = trained ? 1 : 0; off <= last; off++){
+    var fd = focusDay(off); if(fd.f.rest) continue;
+    if(cuSum(fd.cu) > 0) continue;   // één inhaalblok per dag: nooit twee blokken op elkaar stapelen
+    var bad = cs.some(function(c){ return cuClash(off - 1, c) || cuClash(off + 1, c); });
+    if(!bad) out.push({off: off, k: fd.k, day: fd.day, maybe: !!fd.f.maybe});
+  }
+  return out;
+}
+
+// het advies: wat mist er, waar past het in, wat raad ik aan
+function cuAdvice(){
+  var m = cuMissed(); if(!m) return null;
+  var tg = weekTargets(), base = cuBase(), proj = cuProj(), f = m.f, gap = {}, need = {}, tot = 0;
+  var cats = (f.p || []).concat(f.s || []).filter(function(c){ return tg[c]; }), left = {};
+  cats.forEach(function(c){ gap[c] = Math.max(0, Math.round(base[c] - proj[c])); });
+  cats.forEach(function(c){
+    if(gap[c] < CU_GAP) return;
+    if((f.p || []).indexOf(c) < 0 && gap[c] < CU_GAP_SUB){ left[c] = gap[c]; return; }
+    var n = Math.min(gap[c], CU_CAP - tot);
+    if(n >= 2){ need[c] = n; tot += n; } else left[c] = gap[c];   // past niet meer in het blok
+  });
+  var fb = !tot;   // geen echt gat: je haalt je week alsnog; inhalen blijft mogelijk als licht blok op de hoofdfocus
+  if(fb){ var c0 = (f.p || []).filter(function(c){ return tg[c]; })[0]; if(c0) need[c0] = 4; }
+  if(!Object.keys(need).length || !cuBlock(need).length) return null;
+  var days = cuDays(need);
+  var rec = fb || !days.length ? 'skip' : days[0].off === 0 ? 'combi' : 'later';
+  return {miss: m, base: base, proj: proj, gap: gap, need: need, left: left, fb: fb, days: days, rec: rec, cats: cats};
+}
+
+// het blok zelf: oefeningen uit je eigen historie voor die spiergroep (de training waar je er het meest op deed), max 3, 2–5 sets per oefening
+function cuBlock(need, skip){
+  var map = e2cat(), latest = {}, use = {}, out = [];
+  skip = skip || {};
+  sessions.slice().sort(newestFirst).forEach(function(s){
+    if(sessSets(s) === 0) return;
+    if(!latest[s.name]) latest[s.name] = s;
+    s.exercises.forEach(function(ex){ var n = ex.name.toUpperCase(); if(map[n] && ex.sets.some(setHasData)) use[n] = (use[n] || 0) + 1; });
+  });
+  Object.keys(need).forEach(function(c){
+    var pick = null, best = 0, exs = [], seen = {}, blk = [];
+    var add = function(name){
+      name = String(name).toUpperCase();
+      if(seen[name] || skip[name] || !map[name] || catKey(map[name]) !== c) return;
+      seen[name] = 1; exs.push(name);
+    };
+    Object.keys(latest).forEach(function(nm){ var n = setsByCat([latest[nm]])[c] || 0; if(n > best){ best = n; pick = latest[nm]; } });
+    if(pick) pick.exercises.forEach(function(ex){ if(ex.sets.some(setHasData)) add(ex.name); });
+    Object.keys(use).sort(function(a, b){ return use[b] - use[a]; }).forEach(add);
+    if(!exs.length) Object.keys(map).forEach(function(nm){ if(exs.length < 2) add(nm); });   // nog nooit getraind: de eerste oefeningen uit je bibliotheek
+    var k = Math.min(exs.length, 3, Math.max(1, Math.round(need[c] / 3))), q = k ? Math.floor(need[c] / k) : 0, r = k ? need[c] - q * k : 0;
+    for(var i = 0; i < k; i++) blk.push({name: exs[i], n: Math.min(5, q + (i < r ? 1 : 0)), cat: c});
+    blk.forEach(function(b){ out.push(b); });
+  });
+  return out;
+}
+function cuSets(blk){ var t = 0; blk.forEach(function(b){ t += b.n; }); return t; }
+function cuMinPerSet(){
+  var v = [];
+  sessions.forEach(function(s){ if(s.duration > 600000 && s.duration < 10800000){ var n = sessSets(s); if(n >= 6) v.push(s.duration / 60000 / n); } });
+  return Math.max(1.5, Math.min(4, v.length >= 3 ? medOf(v) : 2.7));
+}
+function cuMin(sets){ return Math.max(5, Math.round(sets * cuMinPerSet() / 5) * 5); }
+
+// opdracht die vandaag nog open staat (alleen zolang je vandaag nog niet hebt getraind)
+function cuToday(){
+  var o = ovAt(dayKey());
+  if(!o || !o.cu || cuSessOn(dayKey()).length) return null;
+  var left = {}, any = false;
+  Object.keys(o.cu).forEach(function(c){ if(o.cu[c] > 0){ left[c] = o.cu[c]; any = true; } });
+  return any ? left : null;
+}
+// sets op de inhaalspiergroep die op datum k zijn gedaan, voor het vinkje in Weekfocus
+function cuDone(k, cu){
+  var ss = cuSessOn(k), sc = setsByCat(ss), fl = {};
+  ss.forEach(function(s){
+    var map = e2cat();
+    s.exercises.forEach(function(ex){
+      if(!ex.cu) return; var c = map[ex.name.toUpperCase()]; if(!c) return; c = catKey(c);
+      ex.sets.forEach(function(st){ if(setHasData(st)) fl[c] = (fl[c] || 0) + 1; });
+    });
+  });
+  return Object.keys(cu).every(function(c){ return (fl[c] || 0) >= Math.ceil(cu[c] * 0.6) || (sc[c] || 0) >= cu[c]; });
+}
+
+// ── acties ──
+function cuSnap(){ return user.focusOv ? JSON.stringify(user.focusOv) : ''; }
+function cuUndo(snap){ if(snap) user.focusOv = JSON.parse(snap); else delete user.focusOv; save(); renderAll(); }
+function cuApply(kind, tk){
+  var ad = cuAdvice(); if(!ad) return;
+  var snap = cuSnap(), mk = ad.miss.k, dn = capFirst(ad.miss.day), t = null, msg;
+  if(kind === 'skip'){ ovSet(mk, {h: 'skip'}); msg = dn + ' overgeslagen'; }
+  else {
+    t = kind === 'combi' ? dayKey() : tk;
+    var dd = null; ad.days.forEach(function(d){ if(d.k === t) dd = d; });
+    if(!dd) return;
+    var cur = ovAt(t) || {}, cu = {};
+    Object.keys(cur.cu || {}).forEach(function(c){ cu[c] = cur.cu[c]; });
+    Object.keys(ad.need).forEach(function(c){ cu[c] = (cu[c] || 0) + ad.need[c]; });
+    cur.cu = cu; cur.from = mk; ovSet(t, cur);
+    ovSet(mk, {h: 'moved', to: t});
+    msg = kind === 'combi' ? 'Combi staat klaar voor vandaag' : 'Inhaalblok staat op ' + dd.day;
+  }
+  save(); renderAll();
+  toast(msg, {label: 'Ongedaan', fn: function(){ cuUndo(snap); }});
+}
+// terugzetten vanuit de weekfocus-editor: een afgehandelde dag wordt weer "gemist", een inhaalblok verdwijnt (met de verwijzing ernaar)
+function cuReset(k){
+  var o = ovAt(k); if(!o) return;
+  var all = user.focusOv || {};
+  if(o.h === 'moved' && o.to){ var t = ovAt(o.to); if(t && t.from === k){ delete t.cu; delete t.from; ovSet(o.to, Object.keys(t).length ? t : null); } }
+  if(o.cu) Object.keys(all).forEach(function(x){ if(all[x] && all[x].h === 'moved' && all[x].to === k) ovSet(x, null); });
+  ovSet(k, o.h ? null : (delete o.cu, delete o.from, Object.keys(o).length ? o : null));
+  save(); renderAll();
+}
+ACT.cucombi = function(){ cuApply('combi'); };
+ACT.culater = function(el){ cuApply('later', el.getAttribute('data-k')); };
+ACT.cuskip = function(){ cuApply('skip'); };
+ACT.cureset = function(el){ var d = +el.getAttribute('data-d'); cuReset(cuWeekKey(d)); feRender(); toast('Teruggezet'); };
+function cuWeekKey(i){ var w0 = weekStart(new Date()); return dayKey(new Date(w0.getFullYear(), w0.getMonth(), w0.getDate() + i)); }
+
+// ── kaart op Vandaag ──
+function cuWhy(ad){
+  var parts = [], cov = [], rec = {combi: 'combi vandaag', later: 'inhalen op ' + (ad.days[0] ? ad.days[0].day : ''), skip: 'overslaan'}[ad.rec];
+  if(ad.fb){
+    return 'Je haalt je normale week alsnog (' + ad.cats.map(function(c){ return c.toLowerCase(); }).join(', ') + '). Advies: overslaan.';
+  }
+  var lf = Object.keys(ad.left || {});
+  ad.cats.forEach(function(c){
+    if(ad.need[c]) parts.push(c + ' mist ±' + ad.gap[c] + ' sets van je normale week'); else if(!ad.left[c]) cov.push(c.toLowerCase());
+  });
+  return parts.join(', ') + '.' + (cov.length ? ' ' + capFirst(cov.join(' en ')) + ' haal je alsnog.' : '')
+    + (lf.length ? ' ' + capFirst(lf.map(function(c){ return c.toLowerCase() + ' ±' + ad.left[c]; }).join(', ')) + ' laat ik liggen.' : '')
+    + (ad.days.length ? '' : ' Geen dag met genoeg herstel.') + ' Advies: ' + rec + '.';
+}
+function renderCatchup(){
+  var el = byId('td-catch'); if(!el) return;
+  var ad = getActiveSession() ? null : cuAdvice();
+  if(!ad){ el.innerHTML = ''; return; }
+  var m = ad.miss, q = focusParts(m.f), blk = cuBlock(ad.need), sets = cuSets(blk), min = cuMin(sets);
+  var opt = function(d){ return d.off === 0 ? {a: 'cucombi', k: '', t: 'Combi vandaag'} : {a: 'culater', k: d.k, t: 'Inhalen op ' + d.day}; };
+  var o1 = ad.days[0] ? opt(ad.days[0]) : null, o2 = ad.days[1] ? opt(ad.days[1]) : null;
+  var btn = function(o, cls){ return '<button type="button" class="kb ' + cls + '" data-a="' + o.a + '"' + (o.k ? ' data-k="' + o.k + '"' : '') + '>' + esc(o.t) + '</button>'; };
+  var skipO = {a: 'cuskip', k: '', t: 'Overslaan'}, prim, ghost = [];
+  if(ad.rec === 'skip'){ prim = btn(skipO, 'main'); if(o1) ghost.push(btn(o1, 'g')); if(o2) ghost.push(btn(o2, 'g')); }
+  else { prim = btn(o1, 'main'); if(o2) ghost.push(btn(o2, 'g')); ghost.push(btn(skipO, 'g')); }
+  var sg = ad.rec === 'combi' ? suggestWorkout() : null, bm = sg ? estMin(sg.name) : 0;
+  var chips = ad.rec === 'skip' ? '' : '<div class="hchips">'
+    + '<span class="hchip">' + esc(cuCats(ad.need)) + ' +' + cuSum(ad.need) + ' sets</span>'
+    + '<span class="hchip">+' + min + ' min</span>' + (bm ? '<span class="hchip">≈ ' + (bm + min) + ' min totaal</span>' : '') + '</div>';
+  var head = m.back === 1 ? 'Gisteren gemist' : capFirst(m.day) + ' gemist';
+  el.innerHTML = '<div class="gc cu" role="group" aria-label="' + esc(head + ': ' + q.main) + '">'
+    + '<div class="gc-h"><div class="kt2">' + esc(head) + '</div><span class="pill warn">' + esc(capFirst(m.day)) + '</span></div>'
+    + '<div class="cu-f"><b>' + esc(q.main) + '</b>' + (q.sub ? '<small>' + esc(q.sub) + '</small>' : '') + '</div>'
+    + '<div class="ksub cu-why">' + esc(cuWhy(ad)) + '</div>' + chips + prim
+    + '<div class="hero-btns cu-g' + (ghost.length === 1 ? ' one' : '') + '">' + ghost.join('') + '</div></div>';
+}
 
 // ═══════════════════════════════════════════════════
 // VOORTGANG (één periode-filter, 4 segmenten) + JIJ
@@ -10365,7 +10915,7 @@ function renderMe(){
   if(nm && document.activeElement !== nm) nm.value = user.name || '';
   var av = byId('me-av'); if(av) av.textContent = (user.name || '?').trim().charAt(0).toUpperCase() || '?';
   renderXP(); renderAch(); renderChal(); renderBackup();
-  setAutoTimerUI(); setGlassUI(); setNotifUI(); setSmartTimerUI(); setNavLightUI(document.body.classList.contains('nav-lt'));
+  setAutoTimerUI(); setGlassUI(); setNotifUI(); setSmartTimerUI(); setAwakeUI(); setNavLightUI(document.body.classList.contains('nav-lt'));
   var vEl = byId('app-version');
   if(vEl){
     var swOn = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
@@ -10376,7 +10926,7 @@ function renderMe(){
 // ═══════════════════════════════════════════════════
 // PLAN, WEEKDOELEN, BACK-UP (kleine vervangers van oude functies)
 // ═══════════════════════════════════════════════════
-function renderPlan(){ renderWeekPlan(); renderTmplList(); }
+function renderPlan(){ renderWeekFocus(); renderWeekPlan(); renderTmplList(); }
 
 function startFromTmpl(id){
   var t = getTmpl(id); if(!t) return;
