@@ -9190,7 +9190,9 @@ function buildInsights(inf, cur, prev, A, B){
   }
   // 4. spiergroep die achterblijft: sterk teruggelopen t.o.v. vorige periode, of lang niet getraind
   var mc = setsByCat(cur), mp = prev ? setsByCat(prev) : null, low = null, stale = null, cl = catLast();
-  if(mp) Object.keys(mp).forEach(function(c){ var p = mp[c] || 0, v = mc[c] || 0; if(p >= 8 && v < p * 0.75 && (!low || p - v > low.p - low.v)) low = {c: c, v: v, p: p}; });
+  // alleen "achter" als je ook onder je weekdoel zit (sets per week over de periode); minder dan vorige periode maar nog binnen je doel is geen probleem
+  var tgI = weekTargets(), perWk = 7 / Math.max(7, dayDiff(a, b) + 1);
+  if(mp) Object.keys(mp).forEach(function(c){ var p = mp[c] || 0, v = mc[c] || 0, t = tgI[c]; if(p >= 8 && v < p * 0.75 && (!t || v * perWk < t.min) && (!low || p - v > low.p - low.v)) low = {c: c, v: v, p: p}; });
   Object.keys(cl).forEach(function(c){ var n = dayDiff(cl[c], today); if(n >= 10 && (!stale || n > stale.n)) stale = {c: c, n: n, d: cl[c]}; });
   if(low){
     var nd = cl[low.c] ? dayDiff(cl[low.c], today) : 0, pc = Math.round((low.v - low.p) / low.p * 100);
