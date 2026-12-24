@@ -2199,6 +2199,8 @@ body.lt{--tlc:rgba(79,70,229,.42)}
 .hero-cu svg{flex:0 0 auto}
 .wf-r.skip .wf-t b,.wf-r.moved .wf-t b{color:var(--sub);font-weight:700}
 .cu-g .kb{padding:0 12px}
+.ro-add{width:100%;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px}
+.ro-add + .ro-ok{margin-top:8px}
 
 </style>
 </head>
@@ -7341,6 +7343,7 @@ function openReorder(cfg){
     + '<div class="ro-hint">Sleep aan de greep of gebruik de pijlen.</div>'
     + '<div class="ro-list" id="ro-list" role="list"></div>'
     + '<div class="sr-only" id="ro-live" role="status" aria-live="polite"></div>'
+    + (cfg.add ? '<button type="button" class="kb g ro-add" data-a="roadd">' + ic('plus', 20, 2.4) + ' ' + esc(cfg.addLabel || 'Oefening toevoegen') + '</button>' : '')
     + '<button class="kb ro-ok" data-a="asclose">Klaar</button>');
   RO_CFG = cfg;
   renderReorder();
@@ -7377,6 +7380,7 @@ function roStep(i, d, btn){
   RO_CFG.move(i, to);
   roAfterMove(i, to, btn);
 }
+ACT.roadd = function(){ var f = RO_CFG && RO_CFG.add; if(!f) return; asClose(); setTimeout(f, 0); };
 ACT.roup = function(el){ roStep(+el.getAttribute('data-i'), -1, 'roup'); };
 ACT.rodn = function(el){ roStep(+el.getAttribute('data-i'), 1, 'rodn'); };
 
@@ -8135,6 +8139,8 @@ function moveExTo(sId, from, to){
   return true;
 }
 function moveEx(sId, xi, dir){ if(moveExTo(sId, xi, xi + dir)) renderWorkout(); }
+// na "Oefening toevoegen" in het volgorde-blad komt het blad terug (met de nieuwe oefening onderaan); de actieve oefening blijft zoals hij was
+var RO_BACK = null;
 // volgorde-blad voor de lopende/geopende training
 ACT.reorder = function(){
   var s = wkSession(); if(!s || s.exercises.length < 2) return;
@@ -8149,7 +8155,8 @@ ACT.reorder = function(){
           sub: exDone(e) ? 'Klaar · ' + n + (n === 1 ? ' set' : ' sets') : d ? d + ' van ' + n + ' sets' : n + (n === 1 ? ' set' : ' sets')};
       });
     },
-    move: function(from, to){ if(moveExTo(sid, from, to)) renderWorkout(); }
+    move: function(from, to){ if(moveExTo(sid, from, to)) renderWorkout(); },
+    add: function(){ RO_BACK = {sid: sid, ae: activeEx[sid]}; swapExId = null; openExModal(sid); }
   });
 };
 // volgorde-blad voor de template-bouwer (tmplExList is de lijst die straks de template wordt)
@@ -8640,7 +8647,7 @@ function openExModal(sId){
   renderCatTabs(); renderExGrid();
   var g = byId('ex-grid'); if(g && g.parentNode) g.parentNode.scrollTop = 0;
 }
-function closeExModal(){ byId('ex-modal').classList.remove('on'); swapExId = null; }
+function closeExModal(){ byId('ex-modal').classList.remove('on'); swapExId = null; RO_BACK = null; }
 function renderCatTabs(){
   var row = byId('cat-row'), total = 0, h = '';
   Object.keys(library).forEach(function(c){ total += library[c].length; });
@@ -8685,17 +8692,19 @@ function delLibEx(cat, ex){
 }
 function selectEx(name){
   var s = getSess(targetSess); if(!s) return;
+  var back = RO_BACK && RO_BACK.sid === s.id && !swapExId ? RO_BACK : null; RO_BACK = null;
   name = name.toUpperCase();
   if(swapExId){
     var ex = getEx(s, swapExId); if(ex) ex.name = name;
     swapExId = null; clearBwCache();
   } else {
     var prev = prevExSets(s, name), ne = newEx(name, prev && prev.length ? prev.length : 3);
-    s.exercises.push(ne); activeEx[s.id] = ne.id;
+    s.exercises.push(ne); activeEx[s.id] = back && back.ae ? back.ae : ne.id;
   }
   if(isLive(s)) markActivity(s);
   save(); closeExModal(); renderAll();
-  var b = byId('wk-body'); if(b) b.scrollTop = 0;
+  var b = byId('wk-body'); if(b && !back) b.scrollTop = 0;
+  if(back) setTimeout(function(){ ACT.reorder(); }, 0);
 }
 function promptCustomEx(){
   doInput('Naam van de oefening:', '', function(n){
