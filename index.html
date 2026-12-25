@@ -7664,6 +7664,10 @@ function suggestWorkout(){
   var names = Object.keys(latest), todayK = dayKey();
   var pool = names.filter(function(n){ return latest[n].rawDate !== todayK; });
   if(!pool.length) pool = names;
+  // een mini-sessie (bijv. alleen pushups) is geen voorstel voor een trainingsdag: kleine sessies vallen af zolang er volwaardige zijn
+  var szs = sessions.slice().sort(newestFirst).filter(function(x){ return sessSets(x) > 0; }).slice(0, 40).map(sessSets).sort(function(a, b){ return a - b; });
+  var szMed = szs.length ? szs[Math.floor(szs.length / 2)] : 0, full = pool.filter(function(n){ return sessSets(latest[n]) >= Math.max(6, szMed * 0.5); });
+  if(full.length) pool = full;
   var trainedToday = sessions.some(function(s){ return s.rawDate === todayK && sessSets(s) > 0; });
   var fd = focusDay(trainedToday ? 1 : 0), rest = false, maybe = false, base = fd;
   if(fd.f.rest){ rest = true; for(var k = 1; k < 7 && fd.f.rest; k++) fd = focusDay(fd.off + 1); }
