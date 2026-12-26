@@ -2341,6 +2341,64 @@ body.lt .bm-ch .cur.b-acc{stroke:#6366f1}
 .xd-subt small{font-size:12px;color:var(--mu);font-weight:600}
 .xs-sp{display:block;flex:0 0 22px;width:22px;height:22px}
 
+/* onboarding (nieuwe start, of Jij → Intro opnieuw bekijken) */
+body.ob-pre #app{visibility:hidden}
+#ob{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:1000;background:var(--bg);color:var(--tx)}
+body.glass #ob{background:radial-gradient(at 20% 8%,rgba(99,102,241,.30) 0%,transparent 45%),radial-gradient(at 85% 28%,rgba(139,92,246,.24) 0%,transparent 50%),linear-gradient(160deg,#050510 0%,#0f0a25 100%)}
+body.glass.lt #ob{background:radial-gradient(at 20% 8%,rgba(99,102,241,.2) 0%,transparent 45%),linear-gradient(160deg,#f5f7ff 0%,#ffeaf5 100%)}
+#ob.hidden{display:none!important}
+#ob-in{height:100%;display:flex;flex-direction:column}
+body.ob-on #scroll{overflow:hidden}
+body.ob-on #toast{z-index:1001;bottom:calc(150px + env(safe-area-inset-bottom))}
+.ob-top{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:max(8px,env(safe-area-inset-top)) 12px 0}
+.ob-bk{width:44px;height:44px;border-radius:50%;border:1px solid var(--hl);background:var(--fld);color:var(--tx);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex-shrink:0}
+.ob-bk:active{transform:scale(.94)}
+.ob-bk:disabled,.ob-skip:disabled{visibility:hidden}
+.ob-dots{display:flex;align-items:center;gap:6px}
+.ob-dots i{display:block;width:8px;height:8px;border-radius:99px;background:var(--hl)}
+.ob-dots i.dn{background:var(--ac3)}
+.ob-dots i.on{width:26px;background:var(--grad)}
+.ob-skip{min-height:44px;min-width:44px;padding:0 12px;border:0;border-radius:12px;background:none;color:var(--sub);font:700 14px 'DM Sans',sans-serif;cursor:pointer}
+.ob-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:10px 20px 18px}
+.ob-bar{flex:0 0 auto;display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:10px 20px calc(12px + env(safe-area-inset-bottom))}
+.ob-bar .kb{width:100%;min-height:54px;font-size:21px}
+.ob-lk{min-height:44px;border:0;border-radius:12px;background:none;color:var(--ac3);font:700 14px 'DM Sans',sans-serif;cursor:pointer}
+.ob-hero{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding-top:14px}
+.ob-logo img{display:block;width:64px;height:64px;border-radius:18px;box-shadow:0 14px 30px -12px rgba(99,102,241,.85)}
+.ob-h{margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-style:italic;font-size:46px;line-height:1;text-transform:uppercase;outline:none}
+.ob-h.sm{font-size:38px}
+.ob-h em{color:var(--ac);font-style:normal}
+.ob-lead{margin:10px 0 0;font-size:16px;line-height:1.45;color:var(--sub)}
+.ob-hero .ob-lead{margin:0}
+.ob-pts{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.ob-pt{display:flex;align-items:flex-start;gap:14px;padding:14px;border-radius:20px;background:var(--fld);border:1px solid var(--hl)}
+.ob-pi{flex:0 0 auto;width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:rgba(99,102,241,.18);color:var(--ac2)}
+body.lt .ob-pi{background:rgba(99,102,241,.12);color:var(--ac3)}
+.ob-pt > span:last-child{flex:1;min-width:0}
+.ob-pt b{display:block;font-size:15px;font-weight:800;line-height:1.3}
+.ob-pt b + span{display:block;margin-top:2px;font-size:13px;line-height:1.45;color:var(--sub)}
+.ob-card{margin:16px 0 0}
+.ob-card + .ob-card{margin-top:12px}
+.ob-lb{display:flex;align-items:center;min-height:24px;margin-bottom:8px;font-size:13px;font-weight:800}
+.ob-in{display:block;width:100%;box-sizing:border-box;min-height:50px;padding:0 14px;border-radius:14px;border:1px solid var(--hl);background:var(--fld);color:var(--tx);font:700 18px 'DM Sans',sans-serif;outline:none}
+.ob-in::placeholder{color:var(--mu);font-weight:500}
+.ob-in:focus{border-color:var(--ac2);box-shadow:0 0 0 3px rgba(129,140,248,.28)}
+.ob-hint{margin-top:8px;font-size:12px;line-height:1.45;color:var(--mu)}
+.ob-seg{display:flex;flex-wrap:wrap;gap:8px}
+.ob-ch{flex:1 1 0;min-width:64px;min-height:48px;padding:0 10px;border-radius:14px;border:1px solid var(--hl);background:var(--fld);color:var(--sub);font:700 15px 'DM Sans',sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.ob-ch.on{border-color:var(--ac2);background:rgba(99,102,241,.24);color:var(--tx);box-shadow:inset 0 0 0 1px var(--ac2)}
+body.lt .ob-ch.on{background:rgba(99,102,241,.16);border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}
+@media (max-height:700px){
+  .ob-hero{gap:8px;padding-top:4px}
+  .ob-logo img{width:52px;height:52px;border-radius:15px}
+  .ob-h{font-size:40px}.ob-h.sm{font-size:34px}
+  .ob-pts{margin-top:14px;gap:8px}
+  .ob-pt{padding:11px 12px}
+  .ob-card{margin-top:10px;padding:13px}
+  .ob-card + .ob-card{margin-top:10px}
+  .ob-bar .kb{min-height:50px}
+}
+
 </style>
 </head>
 <body>
@@ -2359,6 +2417,8 @@ body.lt .bm-ch .cur.b-acc{stroke:#6366f1}
     if(u.glassV !== 2 || u.glass !== false) b.classList.add('glass');
     if(u.theme === 'lt') b.classList.add('lt');
     if(u.navLight === true) b.classList.add('nav-lt');
+    var ob = localStorage.getItem('gl_ob');
+    if(ob === 'open' || (ob === null && ['gl_s','gl_u','gl_l','gl_wp','gl_t'].every(function(k){ return localStorage.getItem(k) === null; }))) b.classList.add('ob-pre');
   }catch(e){
     document.body.classList.add('glass');
   }
@@ -2948,6 +3008,7 @@ body.lt .bm-ch .cur.b-acc{stroke:#6366f1}
         <div class="gc">
           <div class="kt2" style="margin-bottom:6px">Over</div>
           <div class="ksub" style="line-height:1.6">GymLog is een lokale app: al je data staat op dit toestel en wordt niet naar servers gestuurd. Maak daarom regelmatig een back-up.</div>
+          <button type="button" class="kb g sm" data-a="obreplay" style="margin-top:12px">Intro opnieuw bekijken</button>
           <input type="file" id="imp-file" class="hidden" accept=".json" onchange="importData(event)">
         </div>
         <div class="foot"><span id="app-version"></span></div>
@@ -3001,6 +3062,12 @@ body.lt .bm-ch .cur.b-acc{stroke:#6366f1}
 <!-- ═══ ACTIEBLAD ═══ -->
 <div id="as-bg" class="hidden" data-a="asclose"></div>
 <div id="as" class="hidden" role="dialog" aria-modal="true"></div>
+
+<!-- ═══ ONBOARDING (alleen nieuwe start, of via Jij → Intro opnieuw bekijken) ═══ -->
+<div id="ob" class="hidden" role="dialog" aria-modal="true" aria-labelledby="ob-h">
+  <div id="ob-in"></div>
+  <input type="file" id="ob-file" class="hidden" accept=".json" onchange="importData(event)" tabindex="-1" aria-hidden="true">
+</div>
 
 <script>
 
@@ -3637,8 +3704,8 @@ var LIB_DEFAULT = {
   'Core':      ['PLANK','CRUNCHES','LEG RAISES','RUSSIAN TWIST','AB WHEEL']
 };
 
-var APP_VERSION = '1.15.0';
-var APP_BUILD = '2026.12.26a';
+var APP_VERSION = '1.16.0';
+var APP_BUILD = '2026.12.26b';
 
 var sessions  = [];
 var library   = {};
@@ -5926,6 +5993,7 @@ function retireOldServiceWorker(){
 
 function init() {
   retireOldServiceWorker();
+  obBoot();
   sessions  = JSON.parse(localStorage.getItem('gl_s')  || '[]');
   user      = JSON.parse(localStorage.getItem('gl_u')  || JSON.stringify(user));
   library   = JSON.parse(localStorage.getItem('gl_l')  || JSON.stringify(LIB_DEFAULT));
@@ -5966,6 +6034,7 @@ function init() {
     if(ws && isLive(ws)) openWorkout(ws.id, 'live'); else localStorage.removeItem('gl_wk');
   }catch(e){}
   restoreTimerState();
+  obShowIfOpen();
 }
 
 // ═══════════════════════════════════════════════════
@@ -7353,6 +7422,7 @@ function importData(ev){
       clearBwCache();
       save();
       renderAll();
+      obAfterImport();
 
       var overig = (library['Overig']||[]).length;
       var cats = Object.keys(library).filter(function(c){ return library[c].length>0 && c!=='Overig'; }).length;
@@ -11689,6 +11759,202 @@ function exportData(){
   save(); renderBackup();
   toast('Back-up opgeslagen');
 }
+
+// ═══════════════════════════════════════════════════
+// ONBOARDING — intro voor een echt nieuwe start
+// ═══════════════════════════════════════════════════
+// Alleen nieuwe gebruikers: de intro opent uitsluitend als er bij de start GEEN enkele GymLog-sleutel in localStorage staat
+// (geen sessies, profiel, bibliotheek, weekplan of templates) en er ook nog geen markering gl_ob is.
+// Wie al data heeft (ook een lege installatie van vroeger) krijgt bij de eerste start 'bestaand' en ziet de intro nooit.
+// Dat moet vóór de eerste save() beslist worden, want save() schrijft al die sleutels. Daarom draait obBoot() als eerste in init().
+// gl_ob staat los van user, dus niet in back-ups. 'open' = intro nog te tonen; 'klaar' | 'skip' | 'hersteld' | 'bestaand' = nooit (meer).
+// Opnieuw bekijken kan altijd via Jij → Intro opnieuw bekijken (modus 'replay'): dat raakt gl_ob niet en wijzigt alleen wat je zelf kiest.
+// GymLog heeft geen accounts: de "gebruikersnaam" is user.name, een weergavenaam die alleen op dit toestel staat.
+var OB_KEY = 'gl_ob', OB_DATA = ['gl_s', 'gl_u', 'gl_l', 'gl_wp', 'gl_t'], OB_STEPS = 3;
+var OB = {on: false, mode: 'new', step: 0, back: null, nameDirty: false};
+
+IC.bars = '<path stroke-linecap="round" stroke-linejoin="round" d="M18 20V10M12 20V4M6 20v-6"/>';
+IC.lock = '<rect x="5" y="11" width="14" height="10" rx="2.5"/><path stroke-linecap="round" d="M8 11V8a4 4 0 018 0v3"/>';
+IC.moon = '<path stroke-linecap="round" stroke-linejoin="round" d="M20 14.5A8.5 8.5 0 119.5 4a7 7 0 0010.5 10.5z"/>';
+IC.sun = '<circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/>';
+IC.user = '<circle cx="12" cy="8" r="4"/><path stroke-linecap="round" d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>';
+
+// ── opslag en detectie ──
+function obGet(){ try{ return localStorage.getItem(OB_KEY); }catch(e){ return null; } }
+function obSet(v){ try{ localStorage.setItem(OB_KEY, v); return localStorage.getItem(OB_KEY) === v; }catch(e){ return false; } }
+function obHasData(){
+  try{
+    for(var i = 0; i < OB_DATA.length; i++) if(localStorage.getItem(OB_DATA[i]) !== null) return true;
+    return false;
+  }catch(e){ return true; }
+}
+// Beslist de status en onthoudt die. Bij twijfel (opslag werkt niet, of er is al data) 'bestaand': liever geen intro dan een intro voor een bestaande gebruiker.
+function obBoot(){
+  var v = obGet();
+  if(v === null){
+    v = obHasData() ? 'bestaand' : 'open';
+    if(!obSet(v)) v = 'bestaand';
+  }
+  return v;
+}
+// Einde van init(): opent de intro alleen als de status 'open' is én er nog geen enkele training is gelogd.
+function obShowIfOpen(){
+  try{
+    if(obGet() !== 'open') return;
+    if(sessions.length){ obSet('bestaand'); return; }
+    obOpen('new');
+  }finally{
+    document.body.classList.remove('ob-pre');
+  }
+}
+
+// ── open / sluit ──
+function obOpen(mode){
+  var el = byId('ob'); if(!el) return;
+  OB.on = true; OB.mode = mode; OB.step = 0; OB.nameDirty = false;
+  OB.back = mode === 'replay' ? document.activeElement : null;
+  document.body.classList.add('ob-on');
+  var app = byId('app');
+  if(app){ app.setAttribute('aria-hidden', 'true'); if('inert' in app) app.inert = true; }
+  el.classList.remove('hidden');
+  obRender();
+}
+// state: wat in gl_ob komt ('klaar' | 'skip' | 'hersteld'); null bij 'replay'. quiet: de aanroeper rendert al zelf (terugzetten).
+function obClose(state, quiet){
+  if(!OB.on) return;
+  obName();
+  OB.on = false;
+  var el = byId('ob'), app = byId('app'), back = OB.back;
+  el.classList.add('hidden'); byId('ob-in').innerHTML = '';
+  document.body.classList.remove('ob-on');
+  if(app){ app.removeAttribute('aria-hidden'); if('inert' in app) app.inert = false; }
+  if(OB.mode === 'new'){
+    if(state) obSet(state);
+    var sc = byId('scroll'); if(sc) sc.scrollTop = 0;
+  }
+  if(!quiet) renderAll();
+  if(OB.mode === 'replay' && back && back.focus && document.body.contains(back)) back.focus();
+}
+function obAfterImport(){ if(OB.on && OB.mode === 'new') obClose('hersteld', true); }
+
+// ── naam, thema, rust ──
+function obName(){
+  var inp = byId('ob-name');
+  if(!inp || !OB.nameDirty) return;
+  OB.nameDirty = false;
+  user.name = inp.value.replace(/\s+/g, ' ').trim();
+  save();
+}
+function obTheme(lt){
+  document.body.classList.toggle('lt', lt);
+  user.theme = lt ? 'lt' : 'dark';
+  setThemeUI(lt); save();
+}
+function obRestSet(sec){ user.restDefault = sec; save(); setAutoTimerUI(); }
+function obMs(sec){ return Math.floor(sec / 60) + ':' + ('0' + (sec % 60)).slice(-2); }
+// zet de gekozen knop aan en de rest van dezelfde groep uit (zonder de stap opnieuw op te bouwen: naamveld en focus blijven staan)
+function obPress(el){
+  var sib = el.parentNode.children, i;
+  for(i = 0; i < sib.length; i++){ var on = sib[i] === el; sib[i].classList.toggle('on', on); sib[i].setAttribute('aria-pressed', on ? 'true' : 'false'); }
+}
+
+// ── stappen ──
+function obPoint(ico, t, s){ return '<li class="ob-pt"><span class="ob-pi">' + ic(ico, 22) + '</span><span><b>' + esc(t) + '</b><span>' + esc(s) + '</span></span></li>'; }
+function obStepWelcome(){
+  return '<div class="ob-hero"><span class="ob-logo" id="ob-logo" aria-hidden="true"></span>'
+    + '<h1 class="ob-h" id="ob-h" tabindex="-1">Welkom bij GYM<em>LOG</em></h1>'
+    + '<p class="ob-lead">Je krachttraining bijhouden, zonder gedoe.</p></div>'
+    + '<ul class="ob-pts">'
+    + obPoint('bolt', 'Snel loggen', 'Gewicht en herhalingen invullen, set afvinken, klaar.')
+    + obPoint('bars', 'Zie je vooruitgang', 'Records, volume per week en per spiergroep.')
+    + obPoint('lock', 'Alles blijft bij jou', 'Geen account of cloud: je data staat alleen op dit toestel.')
+    + '</ul>';
+}
+function obStepYou(){
+  var lt = user.theme === 'lt', cur = Math.max(10, parseInt(user.restDefault) || 90), list = [60, 90, 120, 180], rs = '', i;
+  if(list.indexOf(cur) < 0){ list.push(cur); list.sort(function(a, b){ return a - b; }); }
+  for(i = 0; i < list.length; i++){
+    rs += '<button type="button" class="ob-ch' + (list[i] === cur ? ' on' : '') + '" data-a="obrest" data-s="' + list[i] + '" aria-pressed="' + (list[i] === cur) + '">' + obMs(list[i]) + '</button>';
+  }
+  return '<h1 class="ob-h sm" id="ob-h" tabindex="-1">Jouw GymLog</h1>'
+    + '<p class="ob-lead">Drie keuzes. Je past ze altijd aan onder Jij.</p>'
+    + '<div class="gc ob-card"><label class="ob-lb" for="ob-name">Hoe mag ik je noemen?</label>'
+    + '<input id="ob-name" class="ob-in" type="text" maxlength="24" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Je naam" value="' + esc(user.name || '') + '">'
+    + '<div class="ob-hint">Optioneel. Je naam staat in je begroeting op Vandaag. GymLog heeft geen accounts of inlog: de naam blijft op dit toestel.</div></div>'
+    + '<div class="gc ob-card"><div class="ob-lb" id="ob-lb-th">Uiterlijk</div><div class="ob-seg" role="group" aria-labelledby="ob-lb-th">'
+    + '<button type="button" class="ob-ch' + (lt ? '' : ' on') + '" data-a="obtheme" data-v="dark" aria-pressed="' + (!lt) + '">' + ic('moon', 18) + 'Donker</button>'
+    + '<button type="button" class="ob-ch' + (lt ? ' on' : '') + '" data-a="obtheme" data-v="lt" aria-pressed="' + lt + '">' + ic('sun', 18) + 'Licht</button></div></div>'
+    + '<div class="gc ob-card"><div class="ob-lb" id="ob-lb-rs">Rust tussen sets</div><div class="ob-seg" role="group" aria-labelledby="ob-lb-rs">' + rs + '</div>'
+    + '<div class="ob-hint">De standaard voor de rusttimer. Aan te passen onder Jij, bij Training.</div></div>';
+}
+function obRow(ico, t, s){ return '<li class="ob-pt"><span class="ob-pi">' + ic(ico, 22) + '</span><span><b>' + esc(t) + '</b><span>' + esc(s) + '</span></span></li>'; }
+function obStepHow(){
+  return '<h1 class="ob-h sm" id="ob-h" tabindex="-1">Zo werkt het</h1>'
+    + '<p class="ob-lead">Vier tabs onderin. Dit doet elk ervan.</p>'
+    + '<ul class="ob-pts">'
+    + obRow('bolt', 'Vandaag', 'Start een training, vul gewicht en herhalingen in en vink elke set af. De rusttimer start vanzelf.')
+    + obRow('cal', 'Plan', 'Maak templates en kies per dag wat je traint, dan start je met één tik.')
+    + obRow('bars', 'Voortgang', 'Volume per week, records per oefening en de Spierkaart: tik een spier en zie hoe die ervoor staat.')
+    + obRow('user', 'Jij', 'Je naam, prestaties en instellingen. Maak hier ook je back-up: je data staat alleen op dit toestel.')
+    + '</ul>';
+}
+function obBar(n){
+  var replay = OB.mode === 'replay';
+  if(n === 0) return '<button type="button" class="kb" data-a="obnext">' + (replay ? 'Volgende' : 'Beginnen') + '</button>'
+    + (replay ? '' : '<button type="button" class="ob-lk" data-a="obrestore">Ik heb al een back-up</button>');
+  return '<button type="button" class="kb" data-a="obnext">' + (n === OB_STEPS - 1 ? (replay ? 'Klaar' : 'Aan de slag') : 'Volgende') + '</button>';
+}
+function obRender(){
+  var n = OB.step, last = n === OB_STEPS - 1, replay = OB.mode === 'replay', dots = '', i;
+  for(i = 0; i < OB_STEPS; i++) dots += '<i' + (i === n ? ' class="on"' : i < n ? ' class="dn"' : '') + '></i>';
+  byId('ob-in').innerHTML = '<div class="ob-top">'
+    + '<button type="button" class="ob-bk" data-a="obback" aria-label="Vorige stap"' + (n ? '' : ' disabled') + '>' + ic('back', 22, 2.2) + '</button>'
+    + '<div class="ob-dots" role="img" aria-label="Stap ' + (n + 1) + ' van ' + OB_STEPS + '">' + dots + '</div>'
+    + '<button type="button" class="ob-skip" data-a="obskip"' + (last && !replay ? ' disabled' : '') + '>' + (replay ? 'Sluiten' : 'Overslaan') + '</button></div>'
+    + '<div class="ob-body" id="ob-body">' + [obStepWelcome, obStepYou, obStepHow][n]() + '</div>'
+    + '<div class="ob-bar">' + obBar(n) + '</div>';
+  var lg = document.querySelector('.brand img'), slot = byId('ob-logo');
+  if(lg && slot){ var c = lg.cloneNode(false); c.alt = ''; slot.appendChild(c); }
+  var hh = byId('ob-h'); if(hh) hh.focus({preventScroll: true});
+}
+function obNext(){
+  obName();
+  if(OB.step < OB_STEPS - 1){ OB.step++; obRender(); }
+  else obClose(OB.mode === 'new' ? 'klaar' : null);
+}
+function obBack(){
+  obName();
+  if(OB.step > 0){ OB.step--; obRender(); }
+}
+
+ACT.obnext = function(){ obNext(); };
+ACT.obback = function(){ obBack(); };
+ACT.obskip = function(){ obClose(OB.mode === 'new' ? 'skip' : null); };
+ACT.obrestore = function(){ var f = byId('ob-file'); if(f) f.click(); };
+ACT.obtheme = function(el){ obTheme(el.getAttribute('data-v') === 'lt'); obPress(el); };
+ACT.obrest = function(el){ obRestSet(+el.getAttribute('data-s')); obPress(el); };
+ACT.obreplay = function(){ obOpen('replay'); };
+
+document.addEventListener('input', function(e){
+  if(!OB.on || !e.target || e.target.id !== 'ob-name') return;
+  OB.nameDirty = true;
+  if(OB.mode === 'new') obName();   // bij een nieuwe start staat er weinig data: direct bewaren, zodat een herstart van de pagina de naam niet kwijtraakt
+});
+// Tab blijft binnen de intro: na de laatste knop weer naar de eerste, en andersom
+function obFocusables(){
+  var all = byId('ob').querySelectorAll('button, input:not([type="file"])'), out = [], i;
+  for(i = 0; i < all.length; i++) if(!all[i].disabled && all[i].offsetParent !== null && getComputedStyle(all[i]).visibility !== 'hidden') out.push(all[i]);
+  return out;
+}
+document.addEventListener('keydown', function(e){
+  if(!OB.on) return;
+  if(e.key === 'Escape'){ e.preventDefault(); ACT.obskip(); return; }
+  if(e.key === 'Enter' && e.target && e.target.id === 'ob-name' && !e.isComposing){ e.preventDefault(); obNext(); return; }
+  if(e.key === 'Tab'){
+    var f = obFocusables(), a = document.activeElement, inside = byId('ob').contains(a);
+    if(f.length && (e.shiftKey ? (a === f[0] || !inside) : (a === f[f.length - 1] || !inside))){ e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
+  }
+});
 
 // ═══════════════════════════════════════════════════
 // START
