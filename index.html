@@ -3704,8 +3704,8 @@ var LIB_DEFAULT = {
   'Core':      ['PLANK','CRUNCHES','LEG RAISES','RUSSIAN TWIST','AB WHEEL']
 };
 
-var APP_VERSION = '1.16.0';
-var APP_BUILD = '2026.12.26b';
+var APP_VERSION = '1.16.1';
+var APP_BUILD = '2026.12.26c';
 
 var sessions  = [];
 var library   = {};
@@ -7787,13 +7787,24 @@ function workSets(sets){
   sets.forEach(function(s){ if(s.w > top) top = s.w; });
   return sets.filter(function(s){ return s.w > 0 && s.r > 0 && s.w >= top * 0.8; });
 }
-// beste werkset op gewicht × reps
-function bestWork(sets){
-  var best = null;
-  workSets(sets).forEach(function(s){ var v = s.w * s.r; if(!best || v > best.v || (v === best.v && s.w > best.w)) best = {w: s.w, r: s.r, v: v}; });
+// geschatte max van één set (kg): Brzycki tot ORM_MAX reps (= orm), daarboven rustig doorlopend met de helling van Epley (+1/30 van het gewicht per extra rep).
+// Zo telt een zwaardere set met minder reps ook als beter (64 kg × 14 is meer dan 45 kg × 20), en geven veel reps geen onzin zoals bij Brzycki.
+function setEst(w, r){
+  var wf = w2f(w), ri = parseInt(r) || 0;
+  if(!(wf > 0) || ri < 1) return 0;
+  if(ri <= ORM_MAX) return orm(wf, ri);
+  return Math.max(orm(wf, ORM_MAX), Math.round(wf * (36 / (37 - ORM_MAX) + (ri - ORM_MAX) / 30) * 10) / 10);   // max(): door afronden nooit lager dan de waarde bij ORM_MAX reps
+}
+// beste set van één training op geschatte max: elke set tot ORM_MAX reps telt; daarboven alleen werksets (een lichte warming-up met veel reps is nooit een record); gelijk → zwaarder, dan meer reps
+function bestEst(sets){
+  var best = null, ws = workSets(sets);
+  sets.forEach(function(s){
+    var v = s.r <= ORM_MAX ? orm(s.w, s.r) : ws.indexOf(s) >= 0 ? setEst(s.w, s.r) : 0;
+    if(v > 0 && (!best || v > best.v || (v === best.v && (s.w > best.w || (s.w === best.w && s.r > best.r))))) best = {w: s.w, r: s.r, v: v};
+  });
   return best;
 }
-// soort oefening uit alle trainingen (groups = lijst set-lijsten): 'reps' = nooit een gewicht gelogd, 'set' = werksets zitten meestal boven ORM_MAX reps (dan telt de beste werkset), anders 'orm'
+// soort oefening uit alle trainingen (groups = lijst set-lijsten): 'reps' = nooit een gewicht gelogd, 'set' = werksets zitten meestal boven ORM_MAX reps (dan heet de maat "geschatte max" en is er geen 1RM-regel), anders 'orm'
 function kindOfGroups(groups){
   var anyW = false, rs = [];
   groups.forEach(function(g){
@@ -7815,25 +7826,24 @@ function exKinds(){
   return out;
 }
 
-// ── records: beste 1RM-schatting (tot ORM_MAX reps), bij veel reps de beste werkset (gewicht × reps), bij bodyweight de meeste reps; per oefening chronologisch ──
+// ── records: beste geschatte max van een set (zie setEst), bij bodyweight de meeste reps; per oefening chronologisch ──
 function computePRs(){
   var asc = sessions.slice().sort(function(a, b){ return -newestFirst(a, b); });
-  var best = {}, out = {}, kinds = exKinds();
+  var best = {}, bestSet = {}, out = {}, kinds = exKinds();
   asc.forEach(function(s){
     var list = [];
     s.exercises.forEach(function(ex){
       var n = ex.name.toUpperCase(), bw = isBodyweight(n), hi = !bw && kinds[n] === 'set', top = 0, tw = 0, tr = 0;
-      if(hi){
-        var bk = bestWork(ex.sets.map(function(st){ return {w: w2f(st.w), r: parseInt(st.r) || 0}; }));
-        if(bk){ top = Math.round(bk.v * 10) / 10; tw = bk.w; tr = bk.r; }
-      } else ex.sets.forEach(function(st){
-        var r = parseInt(st.r) || 0, v = bw ? r : orm(st.w, st.r);
-        if(v > top){ top = v; tw = w2f(st.w); tr = r; }
-      });
+      if(bw){
+        ex.sets.forEach(function(st){ var r = parseInt(st.r) || 0; if(r > top){ top = r; tw = w2f(st.w); tr = r; } });
+      } else {
+        var bk = bestEst(ex.sets.map(function(st){ return {w: w2f(st.w), r: parseInt(st.r) || 0}; }));
+        if(bk){ top = bk.v; tw = bk.w; tr = bk.r; }
+      }
       if(!top) return;
-      var prev = best[n] || 0;
-      if(prev && top > prev) list.push({name: n, bw: bw, hi: hi, val: top, prev: prev, w: tw, r: tr});
-      if(top > prev) best[n] = top;
+      var prev = best[n] || 0, ps = bestSet[n];
+      if(prev && top > prev) list.push({name: n, bw: bw, hi: hi, val: top, prev: prev, w: tw, r: tr, pw: ps ? ps.w : 0, pr: ps ? ps.r : 0});
+      if(top > prev){ best[n] = top; bestSet[n] = {w: tw, r: tr}; }
     });
     out[s.id] = list;
   });
@@ -8641,7 +8651,7 @@ function showDone(id){
   if(rec){
     recH = '<div class="gc rec"><div class="rec-ico">' + ic('trophy', 24, 2) + '</div><div style="min-width:0"><div class="k1">NIEUW RECORD</div>'
       + '<div class="k2">' + esc(rec.name) + ' · ' + (rec.bw ? rec.val + ' reps' : nl(rec.w) + ' kg × ' + rec.r) + '</div>'
-      + '<div class="k3">' + (rec.bw ? 'was ' + rec.prev + ' reps' : rec.hi ? 'beste set ' + nl(rec.val) + ' kg (was ' + nl(rec.prev) + ')' : 'geschat 1RM ≈ ' + rec.val + ' kg (was ' + rec.prev + ')') + '</div></div></div>';
+      + '<div class="k3">' + (rec.bw ? 'was ' + rec.prev + ' reps' : rec.hi ? 'beste set, was ' + nl(rec.pw) + ' kg × ' + rec.pr : 'geschat 1RM ≈ ' + Math.round(rec.val) + ' kg (was ' + Math.round(rec.prev) + ')') + '</div></div></div>';
   }
   var tg = weekTargets(), wk = setsByCat(weekSessions(0)), mine = setsByCat([s]);
   var cats = Object.keys(tg).filter(function(c){ return mine[c]; }).sort(function(a, b){ return mine[b] - mine[a]; }).slice(0, 4);
@@ -9143,9 +9153,9 @@ IC.target = '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><pa
 var NEW_DAYS = 14;
 var CAT_ORDER = ['Borst', 'Rug', 'Schouders', 'Biceps', 'Triceps', 'Benen', 'Core'];
 var RNGS = [[90, '3 mnd'], [180, '6 mnd'], [365, '1 jaar'], [9999, 'Alles']];
-var MODE_NL = {weight: 'Gewicht', orm: '1RM', set: 'Beste set', volume: 'Volume', reps: 'Reps'};
-var MODE_LBL = {weight: 'Max gewicht', orm: 'Geschatte 1RM', set: 'Beste set (gewicht × reps)', volume: 'Volume', reps: 'Max reps'};
-var BEST_LBL = {weight: 'Zwaarst', orm: 'Beste 1RM', set: 'Beste set', volume: 'Beste sessie', reps: 'Beste'};
+var MODE_NL = {weight: 'Gewicht', orm: '1RM', set: 'Geschatte max', volume: 'Volume', reps: 'Reps'};
+var MODE_LBL = {weight: 'Max gewicht', orm: 'Geschatte 1RM', set: 'Geschatte max van je beste set', volume: 'Volume', reps: 'Max reps'};
+var BEST_LBL = {weight: 'Zwaarst', orm: 'Beste 1RM', set: 'Beste max', volume: 'Beste sessie', reps: 'Beste'};
 var PROG = {name: '', mode: 'weight', rng: 9999};
 var XD = {name: '', mode: 'weight', rng: 9999};
 var HM = {weeks: 10, sel: null};   // 10 weken: cellen blijven ≥ 24 px breed, ook op een smal scherm (360 px)
@@ -9183,16 +9193,16 @@ function exAll(){
   return map;
 }
 function exMetrics(e){
-  var vol = 0, o = 0, reps = 0, tw = null, bk = bestWork(e.sets);
+  var vol = 0, reps = 0, tw = null, bk = bestEst(e.sets);
   e.sets.forEach(function(s){
     vol += s.w * s.r; if(s.r > reps) reps = s.r;
-    var so = orm(s.w, s.r); if(so > o) o = so;
     if(!tw || s.w > tw.w || (s.w === tw.w && s.r > tw.r)) tw = s;
   });
-  e.top = tw ? tw.w : 0; e.vol = Math.round(vol * 10) / 10; e.orm = o; e.reps = reps; e.setv = bk ? Math.round(bk.v * 10) / 10 : 0; e.sb = bk ? {w: bk.w, r: bk.r} : null;
+  // orm (soort 'orm') en setv (soort 'set') zijn dezelfde geschatte max van de beste set; alleen de naam in de app verschilt
+  e.top = tw ? tw.w : 0; e.vol = Math.round(vol * 10) / 10; e.orm = bk ? bk.v : 0; e.reps = reps; e.setv = e.orm; e.sb = bk ? {w: bk.w, r: bk.r} : null;
 }
 function exBw(L){ return L.kind === 'reps'; }
-// hoofdmaat voor records/plateau: bodyweight → reps, veel reps → beste werkset (gewicht × reps), anders geschatte 1RM
+// hoofdmaat voor records/plateau: bodyweight → reps, anders de geschatte max van de beste set (veel reps heet 'geschatte max', anders '1RM')
 function exPrimary(L){ return L.kind === 'reps' ? 'reps' : L.kind === 'set' ? 'set' : 'orm'; }
 function exModeFor(L, mode){
   if(L.kind === 'reps') return mode === 'volume' ? 'volume' : 'reps';
@@ -9202,31 +9212,30 @@ function exModeFor(L, mode){
 function exVal(e, mode){ return mode === 'weight' ? e.top : mode === 'orm' ? e.orm : mode === 'set' ? e.setv : mode === 'volume' ? e.vol : e.reps; }
 // record = strikt beter dan alles daarvoor (de eerste sessie is de nulmeting, dus geen record)
 function exPRs(vals){ var best = 0; return vals.map(function(v){ var pr = best > 0 && v > best; if(v > best) best = v; return pr; }); }
-function fmtVal(v, mode){ return mode === 'reps' ? Math.round(v) + ' reps' : mode === 'volume' || mode === 'set' ? Math.round(v).toLocaleString('nl-NL') + ' kg' : nlNum(v, 1) + ' kg'; }
+function fmtVal(v, mode){ return mode === 'reps' ? Math.round(v) + ' reps' : mode === 'volume' ? Math.round(v).toLocaleString('nl-NL') + ' kg' : nlNum(v, 1) + ' kg'; }
 function exSets(sets){
   var g = [];
   sets.forEach(function(s){ var l = g[g.length - 1]; if(l && l.w === s.w && l.r === s.r) l.n++; else g.push({w: s.w, r: s.r, n: 1}); });
   return g.map(function(x){ return x.n + '×' + x.r + (x.w > 0 ? ' @ ' + nlNum(x.w, 1) + ' kg' : ''); }).join(' · ');
 }
-// record = beste set op geschatte 1RM (zelfde begrip als de PR-viering na een training); bodyweight: meeste reps; veel reps: hoogste gewicht × reps
+// record = beste set op geschatte max (zelfde begrip als de PR-viering na een training); bodyweight: meeste reps. Een zwaardere set met minder reps kan dus ook een record zijn (64 kg × 14 > 45 kg × 20)
 function exRecord(L){
   var k = L.kind;
   function best(kind){
     var rec = null;
     L.forEach(function(e){
-      var sets = kind === 'set' ? [bestWork(e.sets)].filter(Boolean) : e.sets;
+      var sets = kind === 'reps' ? e.sets : [bestEst(e.sets)].filter(Boolean);
       sets.forEach(function(s){
-        var v = kind === 'reps' ? s.r : kind === 'set' ? s.w * s.r : orm(s.w, s.r);
+        var v = kind === 'reps' ? s.r : s.v;
         if(v > 0 && (!rec || v > rec.v || (v === rec.v && kind !== 'reps' && s.w > rec.w))) rec = {w: s.w, r: s.r, d: e.d, v: v};
       });
     });
     return rec;
   }
   var rec = best(k);
-  if(!rec && k === 'orm'){ k = 'set'; rec = best(k); }   // alleen sets boven ORM_MAX reps met gewicht: dan telt de beste set
-  return rec ? {w: rec.w, r: rec.r, d: rec.d, o: k === 'orm' ? rec.v : 0, bw: k === 'reps', k: k} : null;
+  return rec ? {w: rec.w, r: rec.r, d: rec.d, o: k === 'orm' ? Math.round(rec.v) : 0, bw: k === 'reps', k: k} : null;
 }
-// plateau: ≥4 sessies achter elkaar én ≥3 weken zonder nieuw record op de hoofdmaat (1RM, beste set of reps)
+// plateau: ≥4 sessies achter elkaar én ≥3 weken zonder nieuw record op de hoofdmaat (geschatte max of reps)
 function exPlateau(L0){
   var md = exPrimary(L0), L = L0.filter(function(e){ return exVal(e, md) > 0; });
   if(L.length < 6) return null;
@@ -9280,7 +9289,7 @@ function exView(name, mode, rng, cid){
 }
 function deltaTxt(s){
   if(!s || s.n < 2) return '–';
-  var big = s.md === 'volume' || s.md === 'set', d = Math.abs(s.delta), r = s.md === 'reps' || big ? Math.round(d) : Math.round(d * 10) / 10;
+  var big = s.md === 'volume', d = Math.abs(s.delta), r = s.md === 'reps' || big ? Math.round(d) : Math.round(d * 10) / 10;
   if(r === 0) return 'gelijk';
   var t = s.md === 'reps' ? r + ' reps' : big ? r.toLocaleString('nl-NL') + ' kg' : nlNum(r, 1) + ' kg';
   return (s.delta > 0 ? '+' : '\u2212') + t;
@@ -9292,7 +9301,7 @@ function deltaCls(s){
 function chipsHtml(list, cur, act, key){
   return list.map(function(x){ return '<button type="button" class="fp' + (x[0] === cur ? ' on' : '') + '" data-a="' + act + '" data-' + key + '="' + x[0] + '" aria-pressed="' + (x[0] === cur) + '">' + esc(x[1]) + '</button>'; }).join('');
 }
-function modeChips(kind){ return kind === 'reps' ? [['reps', 'Reps'], ['volume', 'Volume']] : kind === 'set' ? [['weight', 'Gewicht'], ['set', 'Beste set'], ['volume', 'Volume']] : [['weight', 'Gewicht'], ['orm', '1RM'], ['volume', 'Volume']]; }
+function modeChips(kind){ return kind === 'reps' ? [['reps', 'Reps'], ['volume', 'Volume']] : kind === 'set' ? [['weight', 'Gewicht'], ['set', 'Geschatte max'], ['volume', 'Volume']] : [['weight', 'Gewicht'], ['orm', '1RM'], ['volume', 'Volume']]; }
 
 // ── Progressie-kaart (tab Oefeningen) ──
 function populateProg(){
@@ -9379,7 +9388,7 @@ function buildInsights(inf, cur, prev, A, B){
   var rows = [];
   if(sessions.length < 3) return rows;
   var all = exAll(), names = Object.keys(all), today = dayKey(), a = inf.a, b = inf.b;
-  // 1. nieuwe records in de periode (nieuwe beste geschatte 1RM; veel reps: beste set; bodyweight: reps)
+  // 1. nieuwe records in de periode (nieuwe beste geschatte max van een set; bodyweight: reps)
   var rec = [];
   names.forEach(function(n){
     var L = all[n], md = exPrimary(L), pr = exPRs(L.map(function(e){ return exVal(e, md); })), last = null;
@@ -10478,7 +10487,7 @@ function coAnswer(raw){
       if(ex){
         var L = exAll()[ex], sr = coSeries(L), fit = coFit(sr.pts);
         if(!fit) return pre + '<b>' + esc(niceEx(ex)) + '</b>: te weinig sessies in de laatste 4 maanden voor een trend.';
-        var pw = fit.b * 7, lab = sr.md === 'reps' ? 'reps' : sr.md === 'set' ? 'kg beste set' : 'kg 1RM';
+        var pw = fit.b * 7, lab = sr.md === 'reps' ? 'reps' : sr.md === 'set' ? 'kg geschatte max' : 'kg 1RM';
         return pre + '<b>' + esc(niceEx(ex)) + '</b>: ' + (pw > 0.05 ? 'je wordt sterker, ' : pw < -0.05 ? 'je gaat achteruit, ' : 'je blijft gelijk, ') + (pw >= 0 ? '+' : '−') + nl(Math.abs(Math.round(pw * 10) / 10)) + ' ' + lab + ' per week (' + fit.n + ' sessies' + (fit.r2 < 0.4 ? ', wisselend' : '') + ').';
       }
       return coStrongTxt(win);
@@ -11187,7 +11196,7 @@ var BM_ST = {none: 'Niet getraind', low: 'Te weinig', opt: 'Optimaal', high: 'Te
 var BM_REC = {r0: 'Vers belast', r1: 'Herstellend', r2: 'Hersteld', r3: 'Lang geleden', none: 'Niet getraind'};
 var BM_RECHINT = {r0: 'Net getraind \u2014 geef deze spier rust.', r1: 'Nog aan het herstellen.', r2: 'Hersteld \u2014 klaar voor de volgende training.', r3: 'Al een tijd niet getraind.', none: 'Nog niet getraind.'};
 var BM_DIFF = {up: 'Meer', eq: 'Gelijk', dn: 'Minder', none: 'Geen'};
-var BM_RECLBL = {orm: 'geschatte 1RM', set: 'beste set', reps: 'meeste reps', weight: 'zwaarste', volume: 'volume'};
+var BM_RECLBL = {orm: 'geschatte 1RM', set: 'geschatte max', reps: 'meeste reps', weight: 'zwaarste', volume: 'volume'};
 var BM_MODES = [['wk', 'Weekdoel'], ['rec', 'Herstel'], ['diff', 'Verschil'], ['vol', 'Volume']];
 // fijne spieren, van boven naar beneden (= volgorde van chips en ‹ ›): [id, naam]
 var BM_MU = [
