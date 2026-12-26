@@ -2291,15 +2291,19 @@ button.bm-row{grid-template-columns:minmax(0,1fr) auto 16px;cursor:pointer}
 .bm-ramp .bm-dot:last-of-type{margin-right:3px}
 .bm-selbar{box-sizing:border-box;padding:2px 5px 9px 12px;border-radius:14px;background:rgba(255,59,87,.12);border:1px solid rgba(255,59,87,.5);margin-bottom:10px}
 body.lt .bm-selbar{background:rgba(225,29,72,.08);border-color:rgba(225,29,72,.45)}
-.bm-selbar .bm-dot{width:12px;height:12px}
-.bm-sbh{display:flex;align-items:center;gap:10px;min-height:44px}
-.bm-sbn{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;font-weight:800;font-size:14px;color:var(--tx)}
+.bm-selbar .bm-dot{width:12px;height:12px;margin-right:6px}
+.bm-sbh{display:flex;flex-wrap:wrap;align-items:center;gap:0 4px;min-height:44px}
+.bm-sbn{flex:1 1 90px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;font-weight:800;font-size:14px;color:var(--tx)}
 .bm-par{font-weight:700;font-size:12px;line-height:1.25;color:var(--sub);white-space:nowrap;max-width:100%}
 .bm-selbar small{display:block;font-size:12px;line-height:1.3;color:var(--sub);padding:0 8px 0 22px}
 .bm-selbar small span{white-space:nowrap}
-.bm-sb{min-height:44px;padding:0 14px;border:1px solid var(--hl);border-radius:12px;background:var(--fld);color:var(--tx);font:700 13px 'DM Sans',sans-serif;cursor:pointer}
-.bm-sx{width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:var(--sub);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
-@media (max-width:339px){.bm-sbh{gap:6px}.bm-sb{padding:0 10px}.bm-sx{width:40px}}
+.bm-sbc{display:flex;align-items:center;gap:4px;flex:0 0 auto;margin-left:auto}
+.bm-sns{display:flex;align-items:center;flex:0 0 auto}
+.bm-sb{min-height:44px;padding:0 9px;border:1px solid var(--hl);border-radius:12px;background:var(--fld);color:var(--tx);font:700 13px 'DM Sans',sans-serif;cursor:pointer}
+.bm-sx{width:36px;height:44px;border:0;border-radius:12px;background:transparent;color:var(--sub);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.bm-sn{width:32px;height:44px;padding:0;border:0;border-radius:12px;background:transparent;color:var(--sub);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+@media (max-width:389px){.bm-selbar .bm-dot{display:none}.bm-selbar small{padding-left:0}}
+@media (min-width:400px){.bm-sbh{gap:0 8px}.bm-selbar .bm-dot{margin-right:2px}.bm-sbc{gap:8px}.bm-sn{width:36px}.bm-sb{padding:0 12px}.bm-sx{width:40px}}
 .bm-kids{margin:0 0 10px 6px;padding:2px 0 0 12px;border-left:2px solid rgba(255,59,87,.5)}
 body.lt .bm-kids{border-left-color:rgba(225,29,72,.45)}
 .bm-kl{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);margin:0 0 6px}
@@ -3633,8 +3637,8 @@ var LIB_DEFAULT = {
   'Core':      ['PLANK','CRUNCHES','LEG RAISES','RUSSIAN TWIST','AB WHEEL']
 };
 
-var APP_VERSION = '1.14.0';
-var APP_BUILD = '2026.12.25d';
+var APP_VERSION = '1.15.0';
+var APP_BUILD = '2026.12.26a';
 
 var sessions  = [];
 var library   = {};
@@ -11175,7 +11179,7 @@ function bmInit(){
   if(BM.ready) return;
   BM.ready = true;
   var v = user && user.bmv;
-  if(v && (v.lv === 'g' || v.lv === 'm')) BM.lv = v.lv;
+  // het niveau Spieren (BM.lv 'm') heeft sinds v1.15 geen schakelaar meer: een eerder bewaard niveau telt niet mee, anders zat je vast op een scherm zonder terugweg
   if(v && BM_MODES.some(function(m){ return m[0] === v.mode; })) BM.mode = v.mode;
 }
 function bmSave(){ user.bmv = {lv: BM.lv, mode: BM.mode}; save(); }
@@ -11335,13 +11339,22 @@ function bmLegend(C){
 }
 // bereik "10\u201320" blijft op één regel (de statusregel mag verder wel afbreken)
 function bmNb(t){ return esc(String(t)).replace(/(\d+\u2013\d+)/g, '<span>$1</span>'); }
+// zolang er een groep gekozen is, vervangen ‹ › in de selectiebalk de rij groepschips (die vulde bijna een derde van de kaart); zonder selectie staan de chips er gewoon
+function bmChipsHidden(){ return BM.lv === 'g' && !!BM.sel; }
+function bmStepBtns(){
+  if(!bmChipsHidden()) return '';
+  return '<span class="bm-sns">'
+    + '<button type="button" class="bm-sn bm-prev" data-a="bmstep" data-d="-1" aria-label="Vorige spiergroep">' + ic('chev', 18, 2.4) + '</button>'
+    + '<button type="button" class="bm-sn" data-a="bmstep" data-d="1" aria-label="Volgende spiergroep">' + ic('chev', 18, 2.4) + '</button></span>';
+}
 // selectiebalk: hoofdspier \u203a subspier, status, Details en wissen. C = cijfers van het huidige niveau, CK = cijfers van de subspieren (alleen onder een groep)
 function bmSelBar(C, CK){
   var f = bmFocus(), nm = bmUName(f.id, f.lv), par = f.lv === 'm' && f.grp !== nm ? f.grp : '', c = (BM.lv === 'g' && BM.sub ? CK : C).U[f.id];
   return '<div class="bm-selbar" role="group" aria-label="Geselecteerd: ' + esc((par ? par + ', ' : '') + nm) + '">'
     + '<div class="bm-sbh"><i class="bm-dot on" aria-hidden="true"></i><span class="bm-sbn">' + (par ? '<span class="bm-par">' + esc(par) + ' \u203a</span>' : '') + '<b>' + esc(nm) + '</b></span>'
+    + '<span class="bm-sbc">' + bmStepBtns()
     + '<button type="button" class="bm-sb" data-a="bmopen">Details</button>'
-    + '<button type="button" class="bm-sx" data-a="bmclear" aria-label="Selectie wissen">' + ic('close', 18, 2.4) + '</button></div>'
+    + '<button type="button" class="bm-sx" data-a="bmclear" aria-label="Selectie wissen">' + ic('close', 18, 2.4) + '</button></span></div>'
     + '<small>' + bmNb(c ? c.txt : '') + '</small></div>';
 }
 function bmChip(u, C, act, on){
@@ -11366,12 +11379,10 @@ function renderBodyMap(){
   var svg = '<svg class="bm-svg" viewBox="0 0 ' + (cw * 2 + gap) + ' ' + ch + '" aria-hidden="true" focusable="false" data-a="bmclear">'
     + bmFigure(BM_FRONT, 0, C, BM_FD) + bmFigure(BM_BACK, cw + gap, C, BM_BD) + '</svg>';
   chips = '<div class="fp-row bm-chips" role="group" aria-label="' + (BM.lv === 'm' ? 'Spier' : 'Spiergroep') + ' kiezen">' + units.map(function(u){ return bmChip(u, C, 'bmsel', u.id === BM.sel); }).join('') + '</div>';
-  el.innerHTML = '<div class="seg bm-seg" role="group" aria-label="Detailniveau">'
-    + [['g', 'Groepen'], ['m', 'Spieren']].map(function(x){ return '<button type="button" class="' + (BM.lv === x[0] ? 'on' : '') + '" data-a="bmlv" data-v="' + x[0] + '" aria-pressed="' + (BM.lv === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>'
-    + '<div class="fp-row bm-modes" role="group" aria-label="Weergave">' + chipsHtml(bmModes(), BM.mode, 'bmmode', 'v') + '</div>'
+  el.innerHTML = '<div class="fp-row bm-modes" role="group" aria-label="Weergave">' + chipsHtml(bmModes(), BM.mode, 'bmmode', 'v') + '</div>'
     + '<div class="bm-fig' + (BM.sel ? ' sel' : '') + '" id="bm-fig">' + svg + '</div>'
     + '<div class="bm-lab" aria-hidden="true"><span>Voor</span><span>Achter</span></div>'
-    + '<div class="bm-info">' + (BM.sel ? bmSelBar(C, CK) + bmKidsRow(CK) : bmLegend(C)) + '</div>' + chips;
+    + '<div class="bm-info">' + (BM.sel ? bmSelBar(C, CK) + bmKidsRow(CK) : bmLegend(C)) + '</div>' + (bmChipsHidden() ? '' : chips);
 }
 
 // ── cijfers voor het detailblad ──
@@ -11570,6 +11581,14 @@ ACT.bmnav = function(el){   // ‹ ›: volgende groep/spier; met een gekozen su
   var nx = L[(i + (+el.getAttribute('data-d')) + L.length) % L.length];
   if(sub){ BM.sub = nx; renderBodyMap(); bmSheet(); bmReveal(); } else bmOpen(nx);
 };
+ACT.bmstep = function(el){   // ‹ › in de selectiebalk: vorige/volgende groep kiezen zonder het detailblad te openen (daar blijft Details voor); een gekozen subspier vervalt
+  var L = bmUnits().map(function(u){ return u.id; }), i = L.indexOf(BM.sel), d = el.getAttribute('data-d'), kb = document.activeElement === el; if(i < 0 || !L.length) return;
+  BM.sel = L[(i + (+d) + L.length) % L.length]; BM.sub = null;
+  renderBodyMap();
+  if(kb){ var nb = document.querySelector('.bm-selbar .bm-sn[data-d="' + d + '"]'); if(nb) nb.focus({preventScroll: true}); }   // de kaart wordt opnieuw opgebouwd: met toetsenbord of schermlezer blijft de knop gewoon de actieve, zodat je door de groepen kunt blijven stappen
+  bmReveal();
+};
+// let op: het niveau Spieren heeft sinds v1.15 geen schakelaar meer in de kaart (niets roept dit nog aan); de code blijft staan zodat terugzetten één regel markup is
 ACT.bmlv = function(el){   // een gekozen subspier blijft gekozen bij het wisselen van niveau (en andersom blijft de spier gekozen met haar hoofdspier)
   var v = el.getAttribute('data-v') === 'm' ? 'm' : 'g'; if(v === BM.lv) return;
   var sel = BM.sel, sub = BM.sub;
