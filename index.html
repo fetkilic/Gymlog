@@ -3822,8 +3822,8 @@ var LIB_DEFAULT = {
   'Core':      ['PLANK','CRUNCHES','LEG RAISES','RUSSIAN TWIST','AB WHEEL']
 };
 
-var APP_VERSION = '1.21.0';
-var APP_BUILD = '2026.12.27e';
+var APP_VERSION = '1.21.1';
+var APP_BUILD = '2026.12.27f';
 
 var sessions  = [];
 var library   = {};
@@ -10365,7 +10365,7 @@ function coRecOf(d, cls){
 }
 // "Hoe staat mijn borst ervoor?": herstel, sets deze week tegenover het doel, de bijbehorende maten en een advies
 function coMuscleTxt(mu){
-  var g = mu.lv === 'g', id = mu.id, nm = bmUName(id, mu.lv), last = bmLastBy(mu.lv, true)[id] || null, d = last ? dayDiff(last, dayKey()) : null, cls = bmRecCls(d);
+  var g = mu.lv === 'g', id = mu.id, nm = bmUName(id, mu.lv), last = bmLastBy(mu.lv)[id] || null, d = last ? dayDiff(last, dayKey()) : null, cls = bmRecCls(d);
   var wn = (bmAgg(weekSessions(0), mu.lv)[id] || {}).n || 0, tg = g ? weekTargets()[id] : null, st = tg ? bmStatus(wn, tg) : null, out = [], lo = nm.toLowerCase();
   out.push('<b>' + esc(nm) + '</b>: ' + esc(coRecOf(d, cls)) + '.');
   if(tg) out.push(st === 'none' ? 'Deze week nog niet getraind (doel ' + tg.min + '\u2013' + tg.max + ' sets).' : 'Deze week <b>' + wn + '</b> van ' + tg.min + '\u2013' + tg.max + ' sets. ' + esc(bmHint(wn, st, tg).replace(' \u00b7 ', ', ')) + '.');
@@ -11525,7 +11525,8 @@ function bmMuscle(nm, cat){ return bmMuscleSrc(nm, cat).id; }
 // ── meespelende spieren (v1.20) ──
 // Een compound-oefening belast meer dan één spier. Naast de hoofdspier (hierboven) heeft een oefening 0 tot 3 meespelende subspieren, ook in andere groepen
 // (bankdrukken: Middenborst, met Voorste schouder en Triceps). De hoofdspier telt een hele set, een meespelende spier een halve (BM_HALF).
-// Het weekdoel telt alleen hele sets (zoals overal in de app); Herstel, Verschil en Volume tellen meespelende spieren mee.
+// Het weekdoel telt alleen hele sets (zoals overal in de app); Verschil en Volume tellen meespelende spieren mee.
+// Herstel ("Vers belast") kijkt alleen naar de hoofdspier (v1.21.1): wie bankdrukt heeft zijn triceps niet "getraind". Het detailblad noemt wel wanneer een spier voor het laatst meespeelde.
 // user.bmMix === 0 zet alles rond meespelende spieren uit (terugval naar v1.19; de testsuites van v1.19 draaien zo).
 var BM_HALF = 0.5;
 function bmMixOn(){ return !(typeof user !== 'undefined' && user && user.bmMix === 0); }
@@ -11693,7 +11694,7 @@ function bmCalc(lv, m){
     sub = 'Deze week \u00b7 tik op een spier voor details';
     ['low', 'opt', 'high', 'none'].forEach(function(k){ leg.push([k, BM_ST[k], cnt[k] || 0]); });
   } else if(m === 'rec'){
-    last = bmLastBy(lv, true); today = dayKey();
+    last = bmLastBy(lv); today = dayKey();   // alleen de hoofdspier: een meespelende spier is niet "vers belast"
     units.forEach(function(u){
       var l = last[u.id], d = l ? dayDiff(l, today) : null, st = bmRecCls(d);
       put(u.id, st, d == null ? '\u2013' : d + 'd', d == null ? 'nog niet getraind' : 'laatst getraind ' + agoTxt(d) + ', ' + BM_REC[st].toLowerCase(), BM_REC[st] + (d == null ? '' : ' \u00b7 ' + agoTxt(d)));
@@ -11831,9 +11832,9 @@ function bmStats(id, lv){
   var inf = perInfo(), map = e2cat();
   var cur = sessions.filter(function(s){ return inRange(s, inf.a, inf.b); });
   var prev = inf.pa ? sessions.filter(function(s){ return inRange(s, inf.pa, inf.pb); }) : null;
-  var mix = bmMixOn();   // v1.20: meespelende spieren tellen een halve set mee (cijfers van de periode, herstel, oefeningen, trainingen)
+  var mix = bmMixOn();   // v1.20: meespelende spieren tellen een halve set mee (cijfers van de periode, oefeningen, trainingen). Herstel (last) blijft op de hoofdspier; lastAny = ook meespelend
   var a = bmAgg(cur, lv, mix)[id] || {n: 0, vol: 0, ns: 0}, pa = prev ? (bmAgg(prev, lv, mix)[id] || {n: 0, vol: 0}) : null;
-  var r = {inf: inf, n: a.n, vol: a.vol, ns: a.ns, pn: pa ? pa.n : null, pvol: pa ? pa.vol : null, last: bmLastBy(lv, mix)[id] || null, ex: [], rec: []};
+  var r = {inf: inf, n: a.n, vol: a.vol, ns: a.ns, pn: pa ? pa.n : null, pvol: pa ? pa.vol : null, last: bmLastBy(lv)[id] || null, lastAny: bmLastBy(lv, mix)[id] || null, ex: [], rec: []};
   r.mn = mix ? Math.round((a.n - (bmAgg(cur, lv)[id] || {n: 0}).n) * 10) / 10 : 0;   // waarvan meespelend
   var by = {};
   cur.forEach(function(s){
@@ -11860,8 +11861,8 @@ function bmStats(id, lv){
   r.rec.sort(function(x, y){ return x.d < y.d ? 1 : x.d > y.d ? -1 : x.name < y.name ? -1 : 1; });
   r.recN = r.rec.length; r.rec = r.rec.slice(0, 5);
   if(lv === 'g' && bmSplit(id)){   // verdeling over de subspieren: telt altijd op tot de sets van de hoofdspier
-    var ak = bmAgg(cur, 'm', mix), lk = bmLastBy('m', mix);
-    r.kids = bmKids(id).map(function(m, i){ return {id: m[0], name: m[1], n: (ak[m[0]] || {}).n || 0, last: lk[m[0]] || null, i: i}; })
+    var ak = bmAgg(cur, 'm', mix), lk = bmLastBy('m'), la = bmLastBy('m', mix);
+    r.kids = bmKids(id).map(function(m, i){ return {id: m[0], name: m[1], n: (ak[m[0]] || {}).n || 0, last: lk[m[0]] || null, lastAny: la[m[0]] || null, i: i}; })
       .sort(function(x, y){ return y.n - x.n || x.i - y.i; });
   }
   r.ses = sessions.filter(function(s){ return s.rawDate && ((bmAgg([s], lv, mix)[id] || {}).n || 0) > 0; }).sort(newestFirst).slice(0, 5).map(function(s){ return {s: s, n: bmAgg([s], lv, mix)[id].n}; });
@@ -11942,19 +11943,20 @@ function bmSheet(keepScroll){
     + '<button type="button" class="xd-x" data-a="asclose" aria-label="Sluiten">' + ic('close', 22, 2.4) + '</button></div>'
     + up + '<div class="bm-top">' + bmMini() + '<div class="bm-tx">' + top + '</div></div>';
   var maat = bmMaatHtml(lv, id);   // v1.18: lichaamsmaten die bij deze spier horen
-  if(!S.last){
+  if(!S.lastAny){
     h += '<div class="xd-bd bm-none-msg">' + ic('alert', 18, 2.2) + '<span>' + (fine ? 'Nog geen sets gekoppeld aan ' + esc(name.toLowerCase()) + '. Oefeningen horen op naam bij een spier.' : 'Nog geen trainingen met ' + esc(name.toLowerCase()) + '. Zodra je er sets voor logt, zie je hier de voortgang.') + '</span></div>' + maat;
   } else {
     var vTxt = S.vol > 0 ? fmtTon(S.vol) + ' ton' : '\u2013', wk = bmWeeks(), fq = S.ns / wk;
     h += '<div class="xd-h">Periode</div><div class="fp-row xd-chips" role="group" aria-label="Periode">' + chipsHtml(PERIODS.map(function(x){ return [x.d, x.l]; }), PER.d, 'bmper', 'd') + '</div><div class="xd-tiles">'
-      + '<div class="xd-t"><span>Laatst getraind</span><b>' + esc(agoTxt(dayDiff(S.last, dayKey()))) + '</b><small>' + esc(fmtDayShort(S.last)) + '</small></div>'
+      + '<div class="xd-t"><span>Laatst getraind</span><b>' + (S.last ? esc(agoTxt(dayDiff(S.last, dayKey()))) : '\u2013') + '</b><small>' + (S.last ? esc(fmtDayShort(S.last)) : 'alleen meespelend') + '</small></div>'
       + '<div class="xd-t"><span>Sets</span><b>' + bmN(S.n) + '</b><small class="' + bmDeltaCls(S.n, S.pn) + '">' + esc(bmDelta(S.n, S.pn) || (S.n ? nlNum(S.n / wk, 1) + ' per week' : 'geen in deze periode')) + '</small></div>'
       + '<div class="xd-t"><span>Volume</span><b>' + vTxt + '</b><small class="' + bmDeltaCls(S.vol, S.pvol) + '">' + esc(S.vol > 0 ? (bmDelta(S.vol, S.pvol) || 'gewicht \u00d7 herhalingen') : 'geen gewicht gelogd') + '</small></div>'
       + '<div class="xd-t"><span>Frequentie</span><b>' + (S.ns ? nlNum(fq, fq < 1 ? 2 : 1) + '\u00d7' : '\u2013') + '</b><small>' + (S.ns ? 'per week \u00b7 ' + S.ns + (S.ns === 1 ? ' training' : ' trainingen') : 'geen training in deze periode') + '</small></div></div>'
-      + (S.mn > 0 ? '<div class="bm-hint bm-mixn">Waarvan ' + esc(bmN(S.mn)) + ' sets meespelend: een meespelende spier telt een halve set per set.</div>' : '');
+      + (S.mn > 0 ? '<div class="bm-hint bm-mixn">Waarvan ' + esc(bmN(S.mn)) + ' sets meespelend: een meespelende spier telt een halve set per set.'
+        + (S.lastAny && (!S.last || S.lastAny > S.last) ? ' Laatst meegespeeld: ' + esc(agoTxt(dayDiff(S.lastAny, dayKey()))) + '.' : '') + '</div>' : '');
     if(S.kids){
       h += '<div class="xd-h">Subspieren \u00b7 ' + esc(per) + '</div><div class="bm-rows">' + S.kids.map(function(k){
-        return bmRow(k.name, k.last ? 'laatst ' + agoTxt(dayDiff(k.last, dayKey())) : 'nog niet getraind', bmN(k.n) + (k.n === 1 ? ' set' : ' sets'), 'bmkid', 'data-m="' + esc(k.id) + '"');
+        return bmRow(k.name, k.last ? 'laatst ' + agoTxt(dayDiff(k.last, dayKey())) : k.lastAny ? 'alleen meespelend' : 'nog niet getraind', bmN(k.n) + (k.n === 1 ? ' set' : ' sets'), 'bmkid', 'data-m="' + esc(k.id) + '"');
       }).join('') + '</div>';
     }
     h += '<div class="xd-h">Sets per week' + (tg ? ' <small>doel ' + tg.min + '\u2013' + tg.max + '</small>' : '') + '</div>' + bmChart(id, tg, lv) + maat;
@@ -12161,7 +12163,7 @@ ACT.xdmixset = function(el){
 // ═══════════════════════════════════════════════════
 // herstelstand per hoofdgroep, nu of over `off` dagen: [{id, d (dagen sinds de laatste training, null = nooit), cls (r0 … none), last}]
 function bmRecGroups(off){
-  var last = bmLastBy('g', true), today = dayKey();
+  var last = bmLastBy('g'), today = dayKey();   // alleen de hoofdspier (v1.21.1)
   return bmGroups().map(function(g){
     var d = last[g] ? dayDiff(last[g], today) + (off || 0) : null;
     return {id: g, d: d, cls: bmRecCls(d), last: last[g] || null};
