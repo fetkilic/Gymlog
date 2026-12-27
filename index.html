@@ -2415,6 +2415,62 @@ body.lt .ob-ch.on{background:rgba(99,102,241,.16);border-color:var(--ac);box-sha
 .xd-mg + .xd-mg{margin-top:8px}
 .xd-mg svg{margin-right:6px;vertical-align:-3px}
 
+/* ── Spierkaart 3D (v1.19.0): knop op de kaart en het beeldvullende scherm ── */
+.bm-3d{position:absolute;top:10px;right:12px;display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 11px 0 9px;border-radius:999px;border:1px solid rgba(165,180,252,.45);background:rgba(99,102,241,.16);color:var(--ac3);font:800 12.5px 'DM Sans',sans-serif;cursor:pointer}   /* in de hoek van de kaart, buiten de kop: de ondertitel houdt zijn volle breedte en de kaart wordt in geen enkele weergave hoger */
+.bm-3d[hidden]{display:none}
+.bm-3d svg{width:14px;height:14px;flex:none}
+.bm-3d::after{content:'';position:absolute;inset:-9px}   /* tikvlak 44 px hoog */
+body.lt .bm-3d{border-color:rgba(67,56,202,.4);background:rgba(79,70,229,.1)}
+#b3{position:fixed;top:0;right:0;bottom:0;left:0;z-index:1050;display:flex;flex-direction:column;color:#ecebff;font:14px/1.35 'DM Sans',-apple-system,system-ui,sans-serif;background:radial-gradient(120% 85% at 50% 32%,#2a2468 0%,#16133f 52%,#0b0a22 100%);-webkit-user-select:none;user-select:none;touch-action:none;overscroll-behavior:none}
+#b3.hidden{display:none!important}
+#b3 [hidden]{display:none!important}
+#b3 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body.b3-on{overflow:hidden}
+body.b3-on #toast{z-index:1060;bottom:auto;top:calc(max(8px,env(safe-area-inset-top)) + 58px)}   /* meldingen boven het 3D-scherm, uit de buurt van de knoppen */
+.b3-modes{flex:none;display:flex;gap:6px;width:100%;max-width:560px;margin:0 auto;padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 4px max(12px,env(safe-area-inset-left));overflow-x:auto;scrollbar-width:none;touch-action:pan-x}
+.b3-modes::-webkit-scrollbar,.b3-gch::-webkit-scrollbar,.b3-kids::-webkit-scrollbar{display:none}
+.b3-stage{position:relative;flex:1 1 auto;min-height:0}
+.b3-cv{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.b3-lab{position:absolute;left:max(12px,env(safe-area-inset-left));top:6px;max-width:calc(100% - 92px);min-height:44px;display:flex;align-items:center;gap:6px;padding:5px 8px 5px 12px;border-radius:14px;border:1px solid #3a3680;background:rgba(13,11,36,.86);color:#ecebff;text-align:left;font:inherit;cursor:pointer}
+.b3-lx{min-width:0;display:flex;flex-direction:column}
+.b3-ln{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.b3-ln s{text-decoration:none;color:#b9b4f0}
+.b3-lt{font-size:12px;color:#c9c5f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.b3-lab svg{flex:none;color:#b9b4f0}
+.b3-x{position:absolute;right:max(10px,env(safe-area-inset-right));top:6px;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0;border-radius:999px;border:1px solid #3a3680;background:rgba(13,11,36,.86);color:#d9d6ff;cursor:pointer}
+.b3-hint{position:absolute;left:0;right:0;bottom:8px;text-align:center;color:#b3aee6;font-size:12px;pointer-events:none;transition:opacity .5s}
+.b3-hint.gone{opacity:0}
+.b3-busy{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;color:#c9c5f5;font-size:14px;pointer-events:none}
+.b3-panel{flex:none;display:flex;flex-direction:column;gap:6px;width:100%;max-width:560px;margin:0 auto;padding:4px max(12px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.b3-gch,.b3-row2,.b3-views{display:flex;align-items:center;gap:6px;min-height:38px}
+.b3-gch,.b3-kids{position:relative;overflow-x:auto;scrollbar-width:none;touch-action:pan-x}
+.b3-kids{display:flex;gap:6px;width:100%}
+.b3-m{color:#a9a4e0;font-size:13px;padding:0 4px}
+.b3-ch{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 13px;border-radius:999px;border:1px solid #3a3680;background:#221f52;color:#d9d6ff;font:700 13px 'DM Sans',sans-serif;white-space:nowrap;cursor:pointer}
+.b3-ch.on{background:#6355e8;border-color:#aaa0ff;color:#fff}
+.b3-ch i{display:inline-block;width:10px;height:10px;border-radius:3px;flex:none}
+.b3-ch b{font-weight:800;opacity:.85}
+.b3-modes .b3-ch{flex:1 1 auto}
+.b3-views .b3-ch{flex:1 1 0;padding:0 6px}
+.b3-leg{display:flex;flex-wrap:wrap;gap:2px 12px;min-height:20px;align-items:center;font-size:12px;color:#c9c5f5}
+.b3-leg span{display:inline-flex;align-items:center;white-space:nowrap}
+.b3-leg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px}
+.b3-leg i + i{margin-left:-2px}
+.b3-leg b{margin-left:5px;font-weight:800}
+.b3-leg .z{opacity:.7}
+.b3-gch,.b3-kids{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent)}   /* de rij schuift: rechts vervaagt hij */
+.b3-gch::after,.b3-kids::after{content:'';flex:none;width:28px}
+#b3 button:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+@media (max-height:700px){.b3-ch,.b3-gch,.b3-row2,.b3-views{min-height:36px}}
+@media (orientation:landscape) and (max-height:560px){
+  #b3{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:auto minmax(0,1fr)}
+  .b3-stage{grid-column:1;grid-row:1 / span 2}
+  .b3-modes{grid-column:2;grid-row:1;max-width:none;margin:0}
+  .b3-panel{grid-column:2;grid-row:2;max-width:none;margin:0;overflow-y:auto;justify-content:flex-start;touch-action:pan-y}
+  .b3-hint{display:none}
+}
+@media (prefers-reduced-motion:reduce){.b3-hint{transition:none}}
+
 </style>
 </head>
 <body>
@@ -2881,7 +2937,7 @@ body.lt .ob-ch.on{background:rgba(99,102,241,.16);border-color:var(--ac);box-sha
 
         <div id="pg-sp" class="hidden">
           <div class="gc bm-card" id="bm-card">
-            <div class="gc-h"><div><div class="kt2">Spierkaart</div><div class="ksub" id="bm-sub">Deze week · tik op een spier voor details</div></div></div>
+            <div class="gc-h"><div><div class="kt2">Spierkaart</div><div class="ksub" id="bm-sub">Deze week · tik op een spier voor details</div></div><button type="button" class="bm-3d" id="bm-3d" data-a="b3open" aria-label="Spierkaart in 3D bekijken" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2.5l8.5 4.5v10L12 21.5 3.5 17V7z"/><path d="M3.5 7L12 11.5 20.5 7M12 11.5v10"/></svg>3D</button></div>
             <div id="bm-body"></div>
           </div>
           <div class="gc">
@@ -3720,8 +3776,8 @@ var LIB_DEFAULT = {
   'Core':      ['PLANK','CRUNCHES','LEG RAISES','RUSSIAN TWIST','AB WHEEL']
 };
 
-var APP_VERSION = '1.18.0';
-var APP_BUILD = '2026.12.27b';
+var APP_VERSION = '1.19.0';
+var APP_BUILD = '2026.12.27c';
 
 var sessions  = [];
 var library   = {};
@@ -8112,6 +8168,7 @@ function renderLastRow(){
 // ═══════════════════════════════════════════════════
 var VIEW_ALIAS = {train: 'train', today: 'train', sessions: 'sessions', stats: 'stats', progress: 'stats', plan: 'plan', profile: 'profile', settings: 'profile', me: 'profile'};
 function showView(v){
+  if(typeof b3Close === 'function') b3Close();   // het 3D-scherm van de Spierkaart ligt boven de navigatie
   v = VIEW_ALIAS[v] || 'train';
   activeView = v;
   ['train', 'sessions', 'stats', 'plan', 'profile'].forEach(function(n){
@@ -8160,6 +8217,7 @@ function pickActiveEx(s){
 function openWorkout(id, mode){
   var s = getSess(id); if(!s) return;
   WK.open = true; WK.sid = s.id; WK.mode = mode || 'live';
+  if(typeof b3Close === 'function') b3Close();
   pickActiveEx(s);
   document.body.classList.add('wk-on');
   byId('wk').classList.remove('hidden');
@@ -11591,6 +11649,7 @@ function renderBodyMap(){
     + '<div class="bm-lab" aria-hidden="true"><span>Voor</span><span>Achter</span></div>'
     + bmFreshHtml()
     + '<div class="bm-info">' + (BM.sel ? bmSelBar(C, CK) + bmKidsRow(CK) : bmLegend(C)) + '</div>' + (bmChipsHidden() ? '' : chips);
+  b3Sync();   // de 3D-knop op de kaart en (als het 3D-scherm openstaat) de kleuren en keuze daarin
 }
 
 // ── cijfers voor het detailblad ──
@@ -11928,6 +11987,1097 @@ ACT.bmcoach = function(el){   // het blad sluit en de Coach beantwoordt "Hoe sta
   var nm = String(el.getAttribute('data-n') || '').toLowerCase(); if(!nm) return;
   coSend('Hoe staat mijn ' + nm + ' ervoor?');
 };
+
+/* Spierkaart 3D, kern (v1.19.0): van de 2D-figuur (BM_*, bodypaths.js) naar hoogtekaarten en een net. Wordt pas aangeroepen als je op "3D" tikt (bm3d.js).
+   ES5-stijl (var/function), geen DOM nodig: draait in de browser en in Node (tests). */
+var G3 = (function () {
+  var BX = 12, BY = 2, BW = 216, BH = 480, CX = 120, CY = 242;   // BM_BOX en middelpunt van de figuur
+  var SUBS = ['bovb', 'borst', 'onb', 'dvoor', 'dzij', 'dach', 'trap', 'lats', 'onder', 'bic', 'tri', 'onda', 'abs', 'obl', 'quad', 'bil', 'ham', 'kuit'];
+  var SUBIX = {};   // subspier -> id in de kaart (0 = buiten, 1 = huid/basis)
+  SUBS.forEach(function (s, i) { SUBIX[s] = i + 2; });
+
+  // spierbulten (tekeneenheden; 1 eenheid ≈ 0,4 cm). Spieren van één familie vormen samen één bult (borst, schouder, rug);
+  // AS = kleine plooi per spierdeel, zodat de deelgrenzen zichtbaar blijven
+  var FAM_F = { bovb: 'chest', borst: 'chest', onb: 'chest', dvoor: 'delt', dzij: 'delt' };
+  var FAM_B = { lats: 'back', trap: 'back', dach: 'delt', dzij: 'delt' };
+  var AF_F = { chest: 7.6, delt: 6.9, trap: 3.4, bic: 6.9, onda: 4.4, abs: 0, obl: 2.6, quad: 8.4, kuit: 3.4 };
+  var AS_F = { def: 0.7, bovb: 0.8, borst: 1.3, onb: 1.0, abs: 2.6, obl: 0.8, quad: 1.0 };
+  var AF_B = { back: 6.1, delt: 6.9, onder: 3.2, tri: 6.9, onda: 4.4, bil: 3.5, ham: 5.6, kuit: 7.4 };
+  var AS_B = { def: 0.7, lats: 1.4, trap: 1.2, bil: 0.8 };
+
+  // diepteprofielen (tekeneenheid y -> halve diepte in het midden van het deel): kop, handen, voeten krijgen een eigen vorm
+  // ei-vorm: halve diepte per hoogte (R = grootste halve diepte, yc = hoogte daarvan, a1/a2 = afstand tot boven- en onderkant, p = hoe vol de vorm is)
+  function ovoid(R, yc, a1, a2, p, y0, y1) {
+    var t = [], y, v;
+    for (y = y0; y <= y1; y++) { v = Math.abs((y - yc) / (y < yc ? a1 : a2)); if (v > 1) v = 1; t.push([y, R * Math.pow(Math.max(0, 1 - Math.pow(v, p)), 1 / p)]); }
+    return t;
+  }
+  var HEAD_F = ovoid(26.5, 30, 24, 36, 2.2, 6, 66), HEAD_B = ovoid(28, 30, 24, 36, 2.2, 6, 66);
+  var HAND_P = [[250, 4.2], [262, 5], [276, 5.6], [286, 4.6], [296, 3.2], [304, 2]];
+  var FOOT_F = [[437, 8], [446, 11], [454, 18], [462, 32], [468, 46], [474, 54], [477, 54]];
+  var FOOT_B = [[437, 9], [446, 14], [454, 11], [462, 6], [470, 4], [477, 4]];
+  // verschuiving van het middenvlak (voor/achter) per hoogte: de romp krijgt een zachte S-lijn, buik en billen steken verschillend uit
+  var CENTER = [[0, 0], [80, 0], [100, 0.5], [130, 0.8], [170, 1.2], [210, 1.5], [235, -0.5], [265, -3.2], [295, -1.5], [335, 0.2], [365, -1.8], [405, -3], [432, -1.5], [440, 0], [480, 0]];
+
+  // beeldhouwwerk: [type, ...]  'b' = bult/kuil [x, y, rx, ry, amp, rot]; 'l' = rug/groef [x1, y1, x2, y2, halve breedte, amp]. Alleen de linkerhelft (x < 120): rechts wordt gespiegeld.
+  var SCULPT_F = [
+    ['l', 120, 99, 120, 146, 2.3, -2.2],            // borstbeenfuik
+    ['l', 118, 98, 84, 94, 2.0, 1.4],               // sleutelbeen
+    ['l', 94, 232, 96, 330, 3.6, 2.0],              // rectus femoris
+    ['b', 79, 282, 6, 38, 2.6, 0],                  // vastus lateralis
+    ['b', 107, 322, 7, 15, 3.6, 0],                 // vastus medialis (druppel)
+    ['b', 99, 346, 7, 6.5, 2.2, 0],                 // knieschijf
+    ['l', 100, 362, 100, 425, 2.0, 1.2],            // scheenbeenrand
+    ['b', 53, 163, 7, 15, 2.6, 0],                  // biceps-piek
+    ['b', 50, 206, 6.5, 14, 2.0, 0],                // onderarm
+    ['b', 58, 219, 3.4, 14, 1.2, 0],                // onderarm, buigers
+    ['b', 44, 222, 3.2, 12, 1.0, 0],                // onderarm, strekkers
+    ['b', 95, 389, 3.2, 17, 1.3, 0],                // scheenspier (tibialis)
+    ['l', 79, 150, 88, 156, 1.3, -0.9],             // zaagspier
+    ['l', 78, 160, 87, 167, 1.3, -0.9],
+    ['l', 78, 170, 86, 177, 1.3, -0.9],
+    ['l', 108, 64, 117, 92, 2.0, 1.3]               // kopknikker
+  ];
+  var SCULPT_B = [
+    ['l', 120, 100, 120, 262, 2.3, -2.4],           // ruggengraatgroef
+    ['l', 111, 162, 109, 236, 4.2, 2.6],            // rugstrekkers
+    ['b', 96, 127, 13, 17, 3.5, -0.2],              // schouderblad
+    ['b', 78, 170, 11, 32, 3.5, 0],                 // lats-vleugel
+    ['b', 100, 84, 20, 9, 2.5, 0],                  // bovenste trap
+    ['b', 97, 248, 30, 32, 8.5, 0],                 // bil: één zachte, ronde bult
+    ['b', 96, 275, 26, 7, 3.0, 0],                  // vult de plooi onder de bil, zodat er geen richel ontstaat
+    ['l', 120, 252, 120, 276, 3.0, -3.4],           // bilnaad
+    ['l', 76, 268, 118, 275, 2.2, -0.7],            // bilplooi
+    ['l', 96, 290, 98, 336, 2.0, -1.6],             // hamstring-scheiding
+    ['b', 106, 372, 8, 17, 3.5, 0],                 // kuit, binnenkop
+    ['b', 92, 368, 7, 14, 2.5, 0],                  // kuit, buitenkop
+    ['b', 47, 160, 6, 17, 2.5, 0],                  // triceps, buitenkop
+    ['b', 61, 158, 6, 18, 2.5, 0],                  // triceps, lange kop
+    ['b', 86, 146, 6.5, 4.5, 1.8, 0.3],             // grote ronde spier
+    ['b', 86, 306, 6, 24, 1.6, 0],                  // hamstring, buitenste kop
+    ['b', 105, 306, 6, 24, 1.8, 0]                  // hamstring, binnenste kop
+  ];
+  // gezicht (alleen voorkant; na het vervagen erbij, anders verdwijnen de details). Hele figuur: x absoluut, beide helften apart
+  var FACE = [
+    ['b', 111, 30.6, 9, 2.4, 2.4, 0.10], ['b', 129, 30.6, 9, 2.4, 2.4, -0.10],      // wenkbrauwboog
+    ['b', 110.5, 35.8, 5, 3, -2.3, 0], ['b', 129.5, 35.8, 5, 3, -2.3, 0],           // oogkassen
+    ['l', 120, 32, 120, 40.5, 2.7, 2.2],                                            // neusrug
+    ['b', 120, 41.8, 4.8, 4.0, 3.3, 0],                                             // neuspunt
+    ['b', 115.8, 43.2, 2.8, 2.4, 1.5, 0], ['b', 124.2, 43.2, 2.8, 2.4, 1.5, 0],     // neusvleugels
+    ['b', 120, 46.2, 3, 1.6, -1.3, 0],                                              // filtrum
+    ['b', 120, 49.6, 6.4, 1.7, 1.15, 0], ['b', 120, 52.6, 6, 1.9, 1.3, 0],          // lippen
+    ['l', 113.8, 51.0, 126.2, 51.0, 0.9, -0.9],                                     // mondspleet
+    ['b', 120, 55.6, 5.5, 1.3, -1.1, 0], ['b', 120, 59.6, 7, 4, 2.2, 0],            // kinkuiltje en kin
+    ['b', 107, 41, 5, 4.5, 1.6, 0], ['b', 133, 41, 5, 4.5, 1.6, 0]                  // jukbeenderen
+  ];
+
+  function nums(s) { return (s.match(/-?\d+(?:\.\d+)?/g) || []).map(Number); }
+  function rings(d) { var out = [], p = d.split('M'); for (var i = 1; i < p.length; i++) out.push(nums(p[i])); return out; }
+
+  // vult het binnenste (even-oneven) van een of meer ringen in buf (breedte W, S px per eenheid), bemonsterd in pixelmiddens
+  function fill(rs, S, W, H, buf, val) {
+    var edges = [], r, i, n, p, j;
+    for (r = 0; r < rs.length; r++) {
+      p = rs[r]; n = p.length / 2;
+      for (i = 0; i < n; i++) { j = (i + 1) % n; edges.push([(p[2 * i] - BX) * S, (p[2 * i + 1] - BY) * S, (p[2 * j] - BX) * S, (p[2 * j + 1] - BY) * S]); }
+    }
+    var ymin = 1e9, ymax = -1e9;
+    for (i = 0; i < edges.length; i++) { ymin = Math.min(ymin, edges[i][1], edges[i][3]); ymax = Math.max(ymax, edges[i][1], edges[i][3]); }
+    var r0 = Math.max(0, Math.floor(ymin - 1)), r1 = Math.min(H - 1, Math.ceil(ymax + 1));
+    for (var row = r0; row <= r1; row++) {
+      var y = row + 0.5, xs = [];
+      for (var e = 0; e < edges.length; e++) {
+        var E = edges[e], y1 = E[1], y2 = E[3];
+        if ((y1 <= y && y2 > y) || (y2 <= y && y1 > y)) xs.push(E[0] + (y - y1) / (y2 - y1) * (E[2] - E[0]));
+      }
+      xs.sort(function (a, b) { return a - b; });
+      for (var k = 0; k + 1 < xs.length; k += 2) {
+        var c0 = Math.ceil(xs[k] - 0.5), c1 = Math.ceil(xs[k + 1] - 0.5);
+        if (c0 < 0) c0 = 0; if (c1 > W) c1 = W;
+        for (var c = c0; c < c1; c++) buf[row * W + c] = val;
+      }
+    }
+  }
+
+  // exacte Euclidische afstand (in pixels) tot de dichtstbijzijnde nul in mask (Felzenszwalb-Huttenlocher)
+  function edt1(f, n, d, v, z) {
+    var k = 0, q, s, p;
+    v[0] = 0; z[0] = -1e30; z[1] = 1e30;
+    for (q = 1; q < n; q++) {
+      p = v[k]; s = ((f[q] + q * q) - (f[p] + p * p)) / (2 * q - 2 * p);
+      while (s <= z[k]) { k--; p = v[k]; s = ((f[q] + q * q) - (f[p] + p * p)) / (2 * q - 2 * p); }
+      k++; v[k] = q; z[k] = s; z[k + 1] = 1e30;
+    }
+    k = 0;
+    for (q = 0; q < n; q++) { while (z[k + 1] < q) k++; p = v[k]; d[q] = (q - p) * (q - p) + f[p]; }
+  }
+  function dist(mask, W, H) {
+    var INF = 1e12, out = new Float32Array(W * H), n = Math.max(W, H), f = new Float64Array(n), d = new Float64Array(n), v = new Int32Array(n), z = new Float64Array(n + 1), x, y;
+    var g = new Float64Array(W * H);
+    for (x = 0; x < W; x++) {
+      for (y = 0; y < H; y++) f[y] = mask[y * W + x] ? INF : 0;
+      edt1(f, H, d, v, z);
+      for (y = 0; y < H; y++) g[y * W + x] = d[y];
+    }
+    for (y = 0; y < H; y++) {
+      for (x = 0; x < W; x++) f[x] = g[y * W + x];
+      edt1(f, W, d, v, z);
+      for (x = 0; x < W; x++) out[y * W + x] = Math.sqrt(d[x]);
+    }
+    return out;
+  }
+
+  // exacte afstand van elk maskerpixel (midden) tot de dichtstbijzijnde polygoonrand; rs = ringen (tekeneenheden), 1 pixel = 1 eenheid
+  function segDist(rs, W, H, mask) {
+    var sg = [], r, i, n, p, j;
+    for (r = 0; r < rs.length; r++) {
+      p = rs[r]; n = p.length / 2;
+      for (i = 0; i < n; i++) {
+        j = (i + 1) % n;
+        var x1 = p[2 * i] - BX, y1 = p[2 * i + 1] - BY, dx = p[2 * j] - BX - x1, dy = p[2 * j + 1] - BY - y1, l2 = dx * dx + dy * dy;
+        if (l2 > 1e-12) sg.push(x1, y1, dx, dy, l2);
+      }
+    }
+    var out = new Float32Array(W * H), x, y, s, ns = sg.length;
+    for (y = 0; y < H; y++) for (x = 0; x < W; x++) {
+      if (!mask[y * W + x]) continue;
+      var px = x + 0.5, py = y + 0.5, best = 1e18;
+      for (s = 0; s < ns; s += 5) {
+        var t = ((px - sg[s]) * sg[s + 2] + (py - sg[s + 1]) * sg[s + 3]) / sg[s + 4];
+        t = t < 0 ? 0 : t > 1 ? 1 : t;
+        var ex = sg[s] + t * sg[s + 2] - px, ey = sg[s + 1] + t * sg[s + 3] - py, d2 = ex * ex + ey * ey;
+        if (d2 < best) best = d2;
+      }
+      out[y * W + x] = Math.sqrt(best);
+    }
+    return out;
+  }
+
+  // lokale dikte: straal van de grootste cirkel in het vlak die dit punt bedekt (schijven vanaf de ruggengraat)
+  function thickness(D, W, H) {
+    var T = new Float32Array(W * H), x, y;
+    for (y = 1; y < H - 1; y++) for (x = 1; x < W - 1; x++) {
+      var i = y * W + x, d = D[i];
+      if (d < 1.5) continue;
+      if (D[i - 1] > d || D[i + 1] > d || D[i - W] > d || D[i + W] > d || D[i - W - 1] > d || D[i - W + 1] > d || D[i + W - 1] > d || D[i + W + 1] > d) continue;
+      var r = d, ri = Math.ceil(r);
+      for (var dy = -ri; dy <= ri; dy++) {
+        var yy = y + dy; if (yy < 0 || yy >= H) continue;
+        var w = Math.sqrt(Math.max(r * r - dy * dy, 0)), x0 = Math.max(0, Math.ceil(x - w)), x1 = Math.min(W - 1, Math.floor(x + w));
+        for (var xx = x0; xx <= x1; xx++) { var j = yy * W + xx; if (T[j] < r) T[j] = r; }
+      }
+    }
+    for (i = 0; i < W * H; i++) if (T[i] < D[i]) T[i] = D[i];
+    return T;
+  }
+
+  // zet spier-id's een paar texels over de rand heen door (voor de zachte overgang aan de rand en de kleur op de zijkant)
+  function dilateIds(a, W, H, n) {
+    var N = W * H, d = new Uint8Array(N), x, y, q, c;
+    for (q = 0; q < N; q++) d[q] = a[q] ? 0 : 255;
+    for (y = 0; y < H; y++) for (x = 0; x < W; x++) {
+      q = y * W + x; c = d[q]; if (!c) continue;
+      if (x > 0 && d[q - 1] < 254 && d[q - 1] + 1 < c) { c = d[q - 1] + 1; d[q] = c; a[q] = a[q - 1]; }
+      if (y > 0 && d[q - W] < 254 && d[q - W] + 1 < c) { c = d[q - W] + 1; d[q] = c; a[q] = a[q - W]; }
+    }
+    for (y = H - 1; y >= 0; y--) for (x = W - 1; x >= 0; x--) {
+      q = y * W + x; c = d[q]; if (!c) continue;
+      if (x < W - 1 && d[q + 1] < 254 && d[q + 1] + 1 < c) { c = d[q + 1] + 1; d[q] = c; a[q] = a[q + 1]; }
+      if (y < H - 1 && d[q + W] < 254 && d[q + W] + 1 < c) { c = d[q + W] + 1; d[q] = c; a[q] = a[q + W]; }
+    }
+    for (q = 0; q < N; q++) if (d[q] > n) a[q] = 0;
+  }
+  function smooth(t) { return t * t * (3 - 2 * t); }
+  function clamp01(t) { return t < 0 ? 0 : t > 1 ? 1 : t; }
+  // verhouding diepte/breedte: slanke delen (armen, benen, nek) zijn rond, de romp is platter
+  function kT(T, P) { return P.kThin + (P.kWide - P.kThin) * smooth(clamp01((T - P.t0) / (P.t1 - P.t0))); }
+
+  function blur(a, W, H, mask) {   // [1 4 6 4 1]/16, horizontaal en verticaal
+    var t = new Float32Array(W * H), o = new Float32Array(W * H), x, y, K = [1, 4, 6, 4, 1];
+    for (y = 0; y < H; y++) for (x = 0; x < W; x++) {
+      var s = 0; for (var k = -2; k <= 2; k++) { var xx = Math.min(W - 1, Math.max(0, x + k)); s += K[k + 2] * a[y * W + xx]; }
+      t[y * W + x] = s / 16;
+    }
+    for (y = 0; y < H; y++) for (x = 0; x < W; x++) {
+      var s2 = 0; for (var k2 = -2; k2 <= 2; k2++) { var yy = Math.min(H - 1, Math.max(0, y + k2)); s2 += K[k2 + 2] * t[yy * W + x]; }
+      o[y * W + x] = s2 / 16;
+    }
+    return o;
+  }
+
+  // vervaging binnen een masker (genormaliseerd), r = halve breedte van de doos; n passes: benadert een Gauss
+  function boxPass(a, W, H, r, horiz, out) {
+    var n = horiz ? W : H, m = horiz ? H : W, st = horiz ? 1 : W, ln = horiz ? W : 1, i, j;
+    for (j = 0; j < m; j++) {
+      var base = j * ln, s = 0;
+      for (i = -r; i <= r; i++) { var ii = Math.min(n - 1, Math.max(0, i)); s += a[base + ii * st]; }
+      for (i = 0; i < n; i++) {
+        out[base + i * st] = s / (2 * r + 1);
+        var add = Math.min(n - 1, i + r + 1), sub = Math.max(0, i - r);
+        s += a[base + add * st] - a[base + sub * st];
+      }
+    }
+  }
+  function maskedBlur(a, mask, W, H, r, passes) {
+    var N = W * H, v = new Float32Array(N), w = new Float32Array(N), t = new Float32Array(N), i, p;
+    for (i = 0; i < N; i++) { v[i] = mask[i] ? a[i] : 0; w[i] = mask[i] ? 1 : 0; }
+    for (p = 0; p < passes; p++) { boxPass(v, W, H, r, true, t); boxPass(t, W, H, r, false, v); boxPass(w, W, H, r, true, t); boxPass(t, W, H, r, false, w); }
+    var o = new Float32Array(N);
+    for (i = 0; i < N; i++) o[i] = mask[i] && w[i] > 1e-4 ? v[i] / w[i] : 0;
+    return o;
+  }
+
+  var P = { kThin: 0.9, kWide: 0.54, t0: 26, t1: 50, bump: 8, crease: 3.2, blur: 2, tr: 4, tp: 3, wedge: 3.2 };
+
+  // vloeiende kromme door [y, waarde]-punten, bemonsterd per hele tekeneenheid
+  function curve(tab) {
+    var N = BY + BH + 2, a = new Float32Array(N), i, k = 0;
+    for (i = 0; i < N; i++) {
+      while (k < tab.length - 2 && i > tab[k + 1][0]) k++;
+      var p = tab[k], q = tab[k + 1], t = (i - p[0]) / (q[0] - p[0]); t = t < 0 ? 0 : t > 1 ? 1 : t;
+      a[i] = p[1] + (q[1] - p[1]) * t;
+    }
+    for (var pass = 0; pass < 2; pass++) {
+      var b = new Float32Array(N);
+      for (i = 0; i < N; i++) { var s2 = 0, c = 0; for (var d = -3; d <= 3; d++) { var j = i + d; if (j >= 0 && j < N) { s2 += a[j]; c++; } } b[i] = s2 / c; }
+      a = b;
+    }
+    return a;
+  }
+
+  // bult of groef bij de hoogtekaart optellen (tekeneenheden; flip = spiegelen om de middenlijn)
+  function addFeat(h, f, GW, GH, sil2, flip) {
+    var x, y, p;
+    if (f[0] === 'b') {
+      var cx = (flip ? 2 * CX - f[1] : f[1]) - BX, cy = f[2] - BY, rx = f[3], ry = f[4], amp = f[5], rot = (flip ? -f[6] : f[6]) || 0, cs = Math.cos(rot), sn = Math.sin(rot), R = Math.max(rx, ry) + 1;
+      for (y = Math.max(0, Math.floor(cy - R)); y <= Math.min(GH - 1, Math.ceil(cy + R)); y++) for (x = Math.max(0, Math.floor(cx - R)); x <= Math.min(GW - 1, Math.ceil(cx + R)); x++) {
+        p = y * GW + x; if (!sil2[p]) continue;
+        var dx = x + 0.5 - cx, dy = y + 0.5 - cy, u = (dx * cs + dy * sn) / rx, v = (-dx * sn + dy * cs) / ry, q = u * u + v * v;
+        if (q < 1) { var w = 1 - q; h[p] += amp * w * w; }
+      }
+    } else {
+      var x1 = (flip ? 2 * CX - f[1] : f[1]) - BX, y1 = f[2] - BY, x2 = (flip ? 2 * CX - f[3] : f[3]) - BX, y2 = f[4] - BY, hw = f[5], am = f[6];
+      var ex = x2 - x1, ey = y2 - y1, l2 = ex * ex + ey * ey || 1;
+      for (y = Math.max(0, Math.floor(Math.min(y1, y2) - hw - 1)); y <= Math.min(GH - 1, Math.ceil(Math.max(y1, y2) + hw + 1)); y++) for (x = Math.max(0, Math.floor(Math.min(x1, x2) - hw - 1)); x <= Math.min(GW - 1, Math.ceil(Math.max(x1, x2) + hw + 1)); x++) {
+        p = y * GW + x; if (!sil2[p]) continue;
+        var px = x + 0.5, py = y + 0.5, t = ((px - x1) * ex + (py - y1) * ey) / l2; t = t < 0 ? 0 : t > 1 ? 1 : t;
+        var ddx = x1 + t * ex - px, ddy = y1 + t * ey - py, ds = Math.sqrt(ddx * ddx + ddy * ddy);
+        if (ds < hw) { var tt = ds / hw, w2 = 1 - tt * tt; h[p] += am * w2 * w2; }
+      }
+    }
+  }
+  function addFeats(h, list, GW, GH, sil2, mirror) {
+    list.forEach(function (f) {
+      addFeat(h, f, GW, GH, sil2, false);
+      if (mirror) { var mid = f[0] === 'b' ? Math.abs(f[1] - CX) < 0.5 : (Math.abs(f[1] - CX) < 0.5 && Math.abs(f[3] - CX) < 0.5); if (!mid) addFeat(h, f, GW, GH, sil2, true); }
+    });
+  }
+
+  // haargrens: > 0 = haar (afstand in eenheden boven de haarlijn); dx = x - middenlijn, y in tekeneenheden
+  function hairD(front, dx, y) {
+    var a = Math.abs(dx); if (a > 21.2) return -9;
+    if (front) { var hl = 19.5 + 4 * (a / 20) * (a / 20) + 17 * smooth(clamp01((a - 13) / 8)); return hl - y; }
+    return 52 - 7 * smooth(clamp01((a - 4) / 16)) - y;
+  }
+  function ell(dx, dy, rx, ry, rot) { var c = Math.cos(rot), s = Math.sin(rot), u = (dx * c + dy * s) / rx, v = (-dx * s + dy * c) / ry; return u * u + v * v; }
+
+  // de oren komen uit earMesh(); de omtrek van de kop zelf loopt recht langs de schedel
+  function noEars(ring) {
+    var n = ring.length / 2, out = [], i;
+    for (i = 0; i < n; i++) { if ((i >= 10 && i <= 20) || (i >= 36 && i <= 46)) continue; out.push(ring[2 * i], ring[2 * i + 1]); }
+    return out;
+  }
+  var FOOT_TOP = 428;
+  // de voetring begint onderaan het been; trek de bovenrand omhoog (binnen het been), zodat been en voet in elkaar overlopen
+  function extendFoot(ring) {
+    var n = ring.length / 2, top = [], i;
+    for (i = 0; i < n; i++) if (ring[2 * i + 1] <= 438.01) top.push(i);
+    if (top.length !== 2) return ring;
+    var p = top[0], q = top[1];
+    if (!(q === p + 1)) { var t = p; p = q; q = t; }          // p, q = de bovenrand in ringvolgorde (kan om de hoek van het begin lopen)
+    var out = [];
+    for (i = 0; i < n; i++) {
+      var x = ring[2 * i], y = ring[2 * i + 1];
+      if (i === p) out.push(x, y, x, FOOT_TOP);
+      else if (i === q) out.push(x, FOOT_TOP, x, y);
+      else out.push(x, y);
+    }
+    return out;
+  }
+
+  function build(D, opt) {
+    opt = opt || {}; var PP = {}, k; for (k in P) PP[k] = opt[k] != null ? opt[k] : P[k];
+    var S1 = 1, GW = BW, GH = BH, N = GW * GH, ST = opt.tex || 2, TW = BW * ST, TH = BH * ST;
+    var base = D.BM_BASE.map(rings), front = D.BM_FRONT.map(function (p) { return { sub: p[1], grp: p[0], rs: rings(p[2]) }; }), back = D.BM_BACK.map(function (p) { return { sub: p[1], grp: p[0], rs: rings(p[2]) }; });
+    base[6] = base[6].map(extendFoot);
+    base[0] = base[0].map(noEars);
+    var cHF = curve(HEAD_F), cHB = curve(HEAD_B), cHA = curve(HAND_P), cFF = curve(FOOT_F), cFB = curve(FOOT_B), cC = curve(CENTER);
+    // 1) bovenaanzicht van de delen: kop, nek, romp+benen, armen+schouders, handen, voeten
+    var PARTS = [{ ix: 0, f: cHF, b: cHB, cap: 1.7, ex: 0.85, w: 5.5 }, { ix: 1, k: 1 }, { ix: 2, k: 1 }, { ix: 3, k: 1 }, { ix: 4, k: 1 }, { ix: 5, f: cHA, b: cHA, cap: 1.1, ex: 1 }, { ix: 6, f: cFF, b: cFB, cap: 7, ex: 1 }];
+    var EXT = 6, CW = PP.wedge, zF = new Float32Array(N), zB = new Float32Array(N), sil = new Uint8Array(N), i, j, x, y;
+    var sdU = new Float32Array(N); for (i = 0; i < N; i++) { zF[i] = -1e9; zB[i] = -1e9; sdU[i] = -99; }
+    PARTS.forEach(function (pt) {
+      var m = new Uint8Array(N), rs = base[pt.ix]; fill(rs, S1, GW, GH, m, 1);
+      for (i = 0; i < N; i++) if (m[i]) sil[i] = 1;
+      // buitenrand (EXT cellen rond het onderdeel) voor het getekende stuk buiten de rand: z gaat daar lineair onder nul, zodat de voor- en achterkant exact op de rand door nul gaan
+      var e1 = new Uint8Array(N), ex = new Uint8Array(N), k;
+      for (y = 0; y < GH; y++) for (x = 0; x < GW; x++) { var hit = 0; for (k = -EXT; k <= EXT && !hit; k++) { var xx = x + k; if (xx >= 0 && xx < GW && m[y * GW + xx]) hit = 1; } e1[y * GW + x] = hit; }
+      for (y = 0; y < GH; y++) for (x = 0; x < GW; x++) { var hit2 = 0; for (k = -EXT; k <= EXT && !hit2; k++) { var yy = y + k; if (yy >= 0 && yy < GH && e1[yy * GW + x]) hit2 = 1; } ex[y * GW + x] = (hit2 && !m[y * GW + x]) ? 1 : 0; }
+      var Dm = segDist(rs, GW, GH, m), Do = segDist(rs, GW, GH, ex), T = thickness(Dm, GW, GH);
+      T = maskedBlur(T, m, GW, GH, PP.tr, PP.tp);
+      for (i = 0; i < N; i++) if (m[i] && T[i] < Dm[i]) T[i] = Dm[i];
+      var cw = pt.w || CW;
+      for (i = 0; i < N; i++) {
+        var zf, zb, sv = m[i] ? Dm[i] : ex[i] ? -Do[i] : -99; if (sv > sdU[i]) sdU[i] = sv;
+        if (m[i]) {
+          var d = Math.min(Dm[i], T[i]), circ = Math.sqrt(Math.max(d * (2 * T[i] - d), 0));
+          if (pt.f) {
+            var cy2 = Math.floor(i / GW) + BY, r = Math.pow(circ / T[i], pt.ex), cp = pt.cap;
+            if (pt.ix === 0 && T[i] < 4.5 && cy2 > 27 && cy2 < 48) cp = 0.4;   // oorlob: een dunne plaat; de vorm komt van earMesh()
+            zf = Math.min(pt.f[cy2], cp * T[i]) * r; zb = Math.min(pt.b[cy2], cp * T[i]) * r;
+          }
+          else zf = zb = pt.k * kT(T[i], PP) * circ;
+          zf = Math.min(cw * Dm[i], zf); zb = Math.min(cw * Dm[i], zb);
+        } else if (ex[i]) zf = zb = -cw * Do[i];
+        else continue;
+        if (zf > zF[i]) zF[i] = zf; if (zb > zB[i]) zB[i] = zb;
+      }
+    });
+    for (i = 0; i < N; i++) { if (zF[i] < -1e8) zF[i] = -CW * (EXT + 1); if (zB[i] < -1e8) zB[i] = -CW * (EXT + 1); }
+    for (i = 0; i < N; i++) if (sdU[i] < -90) sdU[i] = -(EXT + 1);
+    var sdIn = sdU;   // exacte afstand tot de rand van het silhouet (binnen +, buiten -)
+    // basis in texelresolutie (voor de randreparatie van de kleuren)
+    var inBase = new Uint8Array(TW * TH); base.forEach(function (rs) { fill(rs, ST, TW, TH, inBase, 1); });
+    var nearEdge = new Uint8Array(TW * TH), edgeList;
+    (function () {
+      var R = Math.round(1.5 * ST) + 1, N2 = TW * TH, a = new Uint8Array(N2), Lc = new Uint16Array(N2), Rc = new Uint16Array(N2), xx, yy, q, cnt = 0;
+      for (yy = 0; yy < TH; yy++) {
+        var run = 0, o = yy * TW;
+        for (xx = 0; xx < TW; xx++) { run = inBase[o + xx] ? run + 1 : 0; Lc[o + xx] = run; }
+        run = 0;
+        for (xx = TW - 1; xx >= 0; xx--) { run = inBase[o + xx] ? run + 1 : 0; Rc[o + xx] = run; }
+        for (xx = 0; xx < TW; xx++) a[o + xx] = Lc[o + xx] >= R && Rc[o + xx] >= R ? 1 : 0;
+      }
+      for (q = 0; q < N2; q++) Lc[q] = Rc[q] = 0;
+      for (yy = 0; yy < TH; yy++) for (xx = 0; xx < TW; xx++) { q = yy * TW + xx; Lc[q] = a[q] ? (yy > 0 ? Lc[q - TW] : 0) + 1 : 0; }
+      for (yy = TH - 1; yy >= 0; yy--) for (xx = 0; xx < TW; xx++) { q = yy * TW + xx; Rc[q] = a[q] ? (yy < TH - 1 ? Rc[q + TW] : 0) + 1 : 0; }
+      for (q = 0; q < N2; q++) { var keep = a[q] && Lc[q] >= R && Rc[q] >= R; if (inBase[q] && !keep) { nearEdge[q] = 1; cnt++; } }
+      edgeList = new Int32Array(cnt); cnt = 0;
+      for (q = 0; q < N2; q++) if (nearEdge[q]) edgeList[cnt++] = q;
+    })();
+    // 2) per kant: spier-id, ring-id, familie-id (voor de bulten) en de bulthoogte
+    function side(list, FAM, AF, AS, zmac, SC, isFront) {
+      var subG = new Uint8Array(N), ringG = new Uint8Array(N), famG = new Uint8Array(N), subT = new Uint8Array(TW * TH), ri = 0, fnames = {}, fcount = 1, x, y, q, p;
+      base.forEach(function (rs) { fill(rs, S1, GW, GH, subG, 1); fill(rs, ST, TW, TH, subT, 1); });
+      list.forEach(function (r) {
+        var id = SUBIX[r.sub], fn = FAM[r.sub] || r.sub;
+        if (!fnames[fn]) fnames[fn] = ++fcount;
+        fill(r.rs, S1, GW, GH, subG, id); fill(r.rs, ST, TW, TH, subT, id);
+        r.rs.forEach(function (one) { ri++; fill([one], S1, GW, GH, ringG, ri); fill([one], S1, GW, GH, famG, fnames[fn]); });
+      });
+      // dunne huidranden langs het silhouet (spierpolygonen liggen net binnen de basis) krijgen de kleur van de spier ernaast
+      for (var it = 0; it < Math.round(1.5 * ST); it++) {
+        var chg = [];
+        for (var k = 0; k < edgeList.length; k++) {
+          q = edgeList[k]; if (subT[q] !== 1) continue;
+          x = q % TW; y = (q - x) / TW;
+          var v = 0; if (x > 0 && subT[q - 1] > 1) v = subT[q - 1]; else if (x < TW - 1 && subT[q + 1] > 1) v = subT[q + 1]; else if (y > 0 && subT[q - TW] > 1) v = subT[q - TW]; else if (y < TH - 1 && subT[q + TW] > 1) v = subT[q + TW];
+          if (v) chg.push(q, v);
+        }
+        for (var m = 0; m < chg.length; m += 2) subT[chg[m]] = chg[m + 1];
+      }
+      // gaatjes van 1 tot 2 texels tussen aangrenzende spiergebieden (afrondfout op schuine randen) krijgen de kleur van de buur
+      var gap = [];
+      for (y = 2; y < TH - 2; y++) for (x = 2; x < TW - 2; x++) {
+        q = y * TW + x; if (subT[q] !== 1) continue;
+        var l1 = subT[q - 1], r1 = subT[q + 1], u1 = subT[q - TW], d1 = subT[q + TW], gv = 0;
+        if (l1 > 1 && r1 > 1) gv = l1; else if (u1 > 1 && d1 > 1) gv = u1;
+        else if (l1 > 1 && subT[q + 2] > 1) gv = l1; else if (r1 > 1 && subT[q - 2] > 1) gv = r1;
+        else if (u1 > 1 && subT[q + 2 * TW] > 1) gv = u1; else if (d1 > 1 && subT[q - 2 * TW] > 1) gv = d1;
+        if (gv) gap.push(q, gv);
+      }
+      for (var gi = 0; gi < gap.length; gi += 2) subT[gap[gi]] = gap[gi + 1];
+      var sil2 = new Uint8Array(N);
+      for (p = 0; p < N; p++) {
+        sil2[p] = sil[p] ? 1 : 0;
+        if (!subG[p] && sil2[p]) subG[p] = 1;
+        if (!famG[p] && sil2[p]) famG[p] = 1;      // huid zonder spier
+      }
+      // randen: ring-rand (voor de kleine plooien) en familie-rand (voor de grote bult)
+      var bR = new Uint8Array(N), bF = new Uint8Array(N);
+      for (y = 0; y < GH; y++) for (x = 0; x < GW; x++) {
+        q = y * GW + x;
+        var rk = ringG[q] || (subG[q] ? 255 : 0), fk = famG[q];
+        var nb = [x > 0 ? q - 1 : -1, x < GW - 1 ? q + 1 : -1, y > 0 ? q - GW : -1, y < GH - 1 ? q + GW : -1], edgeR = 1, edgeF = 1;
+        for (var k = 0; k < 4; k++) {
+          var o = nb[k]; var rk2 = o < 0 ? 0 : (ringG[o] || (subG[o] ? 255 : 0)), fk2 = o < 0 ? 0 : famG[o];
+          if (rk2 !== rk) edgeR = 0;
+          if (fk2 !== fk) edgeF = 0;
+        }
+        bR[q] = edgeR; bF[q] = edgeF;
+      }
+      var DR = dist(bR, GW, GH), DF = dist(bF, GW, GH), TF = thickness(DF, GW, GH), h = new Float32Array(N), add = new Float32Array(N), fade = new Float32Array(N);
+      // alles wat bovenop de basisvorm komt (spierbulten, beeldhouwwerk, gezicht, haar) verdwijnt naar de rand toe,
+      // zodat voor- en achterkant op de rand exact op elkaar aansluiten (geen spleet in het zijaanzicht)
+      for (p = 0; p < N; p++) fade[p] = sil2[p] ? smooth(clamp01((sdIn[p] - 1.2) / 2.8)) : 0;
+      for (p = 0; p < N; p++) {
+        if (!sil2[p]) continue;
+        var sn = SUBS[subG[p] - 2], bump = 0;
+        if (sn) {
+          var fn2 = FAM[sn] || sn, tc = Math.min(15, Math.max(6, TF[p])), tt = clamp01((DF[p] - 0.5) / tc);
+          var dome = smooth(tt) * (1 + 0.25 * tt * (1 - tt));
+          bump = (AF[fn2] || 0) * dome + (AS[sn] != null ? AS[sn] : AS.def) * smooth(clamp01((DR[p] - 0.5) / PP.crease));
+        }
+        add[p] = bump;
+      }
+      addFeats(add, SC, GW, GH, sil2, true);
+      h = zmac; for (var pass = 0; pass < (PP.blur | 0); pass++) { h = blur(h, GW, GH); add = blur(add, GW, GH); }
+      for (p = 0; p < N; p++) h[p] += add[p] * fade[p];
+      // gezicht en haar komen na het vervagen erbij
+      var hairT = 1.5, top = new Float32Array(N);
+      if (isFront && opt.face) addFeats(top, FACE, GW, GH, sil2, false);
+      for (y = 4; y < 66; y++) for (x = 80; x < 160; x++) {
+        if (!opt.face) break;
+        p = y * GW + x; if (!sil2[p]) continue;
+        var sd = hairD(isFront, x + BX + 0.5 - CX, y + BY + 0.5);
+        if (sd > -1.5) top[p] += hairT * smooth(clamp01((sd + 0.2) / 1.4));
+      }
+      for (p = 0; p < N; p++) h[p] += top[p] * fade[p];
+      // kleur van haar, wenkbrauwen en ogen in de id-kaart
+      for (y = 0; y < 66 * ST; y++) for (x = 70 * ST; x < 170 * ST; x++) {
+        if (!opt.face) break;
+        q = y * TW + x; if (subT[q] !== 1) continue;
+        var xc = BX + (x + 0.5) / ST - CX, yc = BY + (y + 0.5) / ST;
+        if (yc > 66) continue;
+        if (hairD(isFront, xc, yc) > 0) { subT[q] = 20; continue; }
+        if (isFront) {
+          var ax = Math.abs(xc), sg = xc < 0 ? -1 : 1;
+          if (ell(ax - 9.9, yc - 30.2, 6.4, 1.25, -0.12) < 1 && ax > 3.2) subT[q] = 20;           // wenkbrauw
+          else if (ell(ax - 9.4, yc - 35.6, 3.3, 1.3, 0) < 1) subT[q] = 21;                      // oog
+        }
+      }
+      dilateIds(subT, TW, TH, 3 * ST);
+      // omgevingsschaduw uit de hoogtekaart: groeven en kuilen worden donkerder
+      var b1 = maskedBlur(h, sil2, GW, GH, 4, 2), b2 = maskedBlur(h, sil2, GW, GH, 11, 2), ao = new Uint8Array(N);
+      for (p = 0; p < N; p++) {
+        if (!sil2[p]) { ao[p] = 255; continue; }
+        var a1 = 1 - Math.min(0.55, Math.max(0, 0.16 * (b1[p] - h[p]))), a2 = 1 - Math.min(0.34, Math.max(0, 0.022 * (b2[p] - h[p])));
+        var fadeIn = smooth(clamp01(Math.max(0, sdIn[p]) / 5)), av = 1 - (1 - a1 * a2) * fadeIn;
+        ao[p] = Math.round(255 * av);
+      }
+      return { sub: subT, h: h, sil: sil2, ao: ao, rings: ri, fams: fcount };
+    }
+    return { GW: GW, GH: GH, TW: TW, TH: TH, ST: ST, front: side(front, FAM_F, AF_F, AS_F, zF, SCULPT_F, true), back: side(back, FAM_B, AF_B, AS_B, zB, SCULPT_B, false), zF: zF, zB: zB, sil: sil, sdIn: sdIn, cC: cC, base: base, subs: SUBS };
+  }
+
+  // net uit een hoogtekaart: x rechts, y omhoog, z naar de kijker (voorkant +z); eenheden = tekeneenheden, oorsprong = middelpunt van de figuur.
+  // De achterkant is getekend zoals je hem van achteren ziet, dus daar wordt x gespiegeld (mirror). Punt = x,y,z, nx,ny,nz, u,v, afstand tot de rand (9 getallen).
+  // cC = verschuiving van het middenvlak per hoogte; sdIn = afstand tot de rand: dicht bij de rand kantelt de normaal naar het vlak, zodat voor- en achterkant glad in elkaar overgaan
+  function mesh(side, GW, GH, mirror, cC, sdIn) {
+    var h = side.h, sign = mirror ? -1 : 1, dom = new Uint8Array(GW * GH), x, y, q, id = new Int32Array(GW * GH), n = 0;
+    for (y = 0; y < GH; y++) for (x = 0; x < GW; x++) if (side.sil[y * GW + x]) {
+      for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) { var xx = x + dx, yy = y + dy; if (xx >= 0 && yy >= 0 && xx < GW && yy < GH) dom[yy * GW + xx] = 1; }
+    }
+    for (q = 0; q < GW * GH; q++) { if (dom[q]) id[q] = n++; else id[q] = -1; }
+    var vtx = new Float32Array(n * 9), tri = [];
+    function H(xx, yy) { xx = xx < 0 ? 0 : xx > GW - 1 ? GW - 1 : xx; yy = yy < 0 ? 0 : yy > GH - 1 ? GH - 1 : yy; return h[yy * GW + xx]; }
+    function C(yy) { var k = Math.floor(BY + yy + 0.5); k = k < 1 ? 1 : k > cC.length - 2 ? cC.length - 2 : k; return cC[k]; }
+    for (y = 0; y < GH; y++) for (x = 0; x < GW; x++) {
+      q = y * GW + x; if (id[q] < 0) continue;
+      var hx = ((H(x + 1, y - 1) + 2 * H(x + 1, y) + H(x + 1, y + 1)) - (H(x - 1, y - 1) + 2 * H(x - 1, y) + H(x - 1, y + 1))) / 8,
+          hy = ((H(x - 1, y + 1) + 2 * H(x, y + 1) + H(x + 1, y + 1)) - (H(x - 1, y - 1) + 2 * H(x, y - 1) + H(x + 1, y - 1))) / 8,
+          cy = (C(y + 1) - C(y - 1)) / 2, tilt = smooth(clamp01((sdIn ? sdIn[q] : 9) / 3.5)),
+          nxv = mirror ? hx : -hx, nyv = mirror ? hy - cy : hy + cy, nzv = sign * tilt,
+          nl = Math.sqrt(nxv * nxv + nyv * nyv + nzv * nzv) || 1, o = id[q] * 9, xd = BX + x + 0.5 - CX;
+      vtx[o] = mirror ? -xd : xd; vtx[o + 1] = CY - (BY + y + 0.5); vtx[o + 2] = C(y) + sign * h[q];
+      vtx[o + 3] = nxv / nl; vtx[o + 4] = nyv / nl; vtx[o + 5] = nzv / nl;
+      vtx[o + 6] = (x + 0.5) / GW; vtx[o + 7] = (y + 0.5) / GH; vtx[o + 8] = sdIn ? sdIn[q] : 1;
+      if (x < GW - 1 && y < GH - 1) {
+        var a = id[q], b = id[q + 1], c = id[q + GW], d = id[q + GW + 1];
+        if (a >= 0 && b >= 0 && c >= 0 && d >= 0) tri.push(a, c, b, b, c, d);
+      }
+    }
+    // randdriehoeken: alleen daar kan de zachte rand (doorgang 1) pixels geven
+    var ied = [], t3;
+    for (t3 = 0; t3 < tri.length; t3 += 3) {
+      if (vtx[tri[t3] * 9 + 8] < 0 || vtx[tri[t3 + 1] * 9 + 8] < 0 || vtx[tri[t3 + 2] * 9 + 8] < 0) ied.push(tri[t3], tri[t3 + 1], tri[t3 + 2]);
+    }
+    return { vtx: vtx, idx: new Uint16Array(tri), ied: new Uint16Array(ied), n: n };
+  }
+
+  // oren: twee afgeplatte ellipsoïden aan de zijkant van het hoofd (een hoogteveld kan geen zijwaarts uitstekend oor tonen)
+  function earMesh() {
+    var vtx = [], idx = [], NU = 20, NV = 12, side, i, j;
+    for (side = -1; side <= 1; side += 2) {
+      var cx = side * 21.8, cy = CY - 36.5, cz = -2.0, rx = 2.3, ry = 8.2, rz = 4.6,
+          u = (CX + side * 21.9 - BX) / BW, v = (42.0 - BY) / BH,    // een huidplek in het oor zelf: kleur en schaduw kloppen
+          base = vtx.length / 9;
+      for (j = 0; j <= NV; j++) {
+        var th = Math.PI * j / NV, st = Math.sin(th), ct = Math.cos(th);
+        for (i = 0; i <= NU; i++) {
+          var ph = 2 * Math.PI * i / NU, nx = st * Math.cos(ph), ny = ct, nz = st * Math.sin(ph),
+              gx = nx / rx, gy = ny / ry, gz = nz / rz, gl = Math.sqrt(gx * gx + gy * gy + gz * gz);
+          vtx.push(cx + rx * nx, cy + ry * ny, cz + rz * nz, gx / gl, gy / gl, gz / gl, u, v, 50);
+        }
+      }
+      for (j = 0; j < NV; j++) for (i = 0; i < NU; i++) {
+        var a = base + j * (NU + 1) + i, c = a + NU + 1;
+        idx.push(a, c, a + 1, a + 1, c, c + 1);
+      }
+    }
+    return { vtx: new Float32Array(vtx), idx: new Uint16Array(idx), n: vtx.length / 9 };
+  }
+  function addMesh(M, E) {
+    var v = new Float32Array(M.vtx.length + E.vtx.length), ix = new Uint16Array(M.idx.length + E.idx.length), i;
+    v.set(M.vtx); v.set(E.vtx, M.vtx.length); ix.set(M.idx);
+    for (i = 0; i < E.idx.length; i++) ix[M.idx.length + i] = E.idx[i] + M.n;
+    return { vtx: v, idx: ix, ied: M.ied, n: M.n + E.n };
+  }
+
+  return { BX: BX, BY: BY, BW: BW, BH: BH, CX: CX, CY: CY, SUBS: SUBS, SUBIX: SUBIX, P: P, rings: rings, fill: fill, dist: dist, thickness: thickness, build: build, mesh: mesh, blur: blur, curve: curve, earMesh: earMesh, addMesh: addMesh };
+})();
+
+/* ═══════════════════════════════════════════════════
+   SPIERKAART 3D (v1.19.0)
+   Beeldvullend scherm met een draaibare mannequin (WebGL 1). De figuur wordt uit dezelfde paden gebouwd als de 2D-kaart (bodypaths.js → g3.js).
+   Alles wordt pas gebouwd bij de eerste tik op "3D" (daarna blijft het in het geheugen); zonder WebGL blijft de knop weg en werkt de 2D-kaart gewoon.
+   Selectie en weergave zijn die van de 2D-kaart (BM): kleuren komen uit bmCalc(), een tik op een spier kiest zoals in 2D, "Details" opent hetzelfde blad.
+   ═══════════════════════════════════════════════════ */
+var B3 = (function(){
+  var X = {open: false, ready: false, fail: false, err: '', T: null};
+  var BX = G3.BX, BY = G3.BY, BW = G3.BW, BH = G3.BH;
+
+  /* ---------- kleuren: dezelfde betekenis als in de 2D-kaart, afgestemd op de donkere 3D-scène ---------- */
+  var COL = {low: '#f87171', opt: '#4ade80', high: '#fbbf24', none: '#6a64b0', acc: '#8b7cf8',
+    r0: '#f472b6', r1: '#fb923c', r2: '#4ade80', r3: '#38bdf8',
+    up: '#2dd4bf', eq: '#a5b4fc', dn: '#fb923c',
+    v1: '#0e7490', v2: '#0891b2', v3: '#22d3ee', v4: '#a5f3fc',
+    skin: '#4b4788', hair: '#1b1848', eye: '#0f0d2e', sel: '#ff3b57', dim: '#3b3779'};
+  function hex(h){ return [parseInt(h.substr(1, 2), 16), parseInt(h.substr(3, 2), 16), parseInt(h.substr(5, 2), 16)]; }
+  function mixc(a, b, t){ return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
+  function dotCol(cls){ return COL[cls] || COL.none; }
+
+  /* ---------- toestand ---------- */
+  // auto: 0 = uit, 1 = één ronde bij het openen (daarna weer voorkant), 2 = doorlopend ("Draai")
+  var S = {yaw: 0, pitch: 0.06, zoom: 1, tx: 0, ty: 0, auto: 0, spun: 0, anim: null, dirty: true, w: 0, h: 0, dpr: 1};
+  var root = null, cv = null, stage = null, ro = null, gl = null, glOk = false, building = false, loseExt = null;
+  var B = null, MF = null, MB = null, SIDEN = null, TW = 0, TH = 0, T_BUILD = 0;
+  var PB = null, PP = null, PF = null, GF = null, GBK = null, FLOORQ = null;
+  var tIdF = null, tIdB = null, tAoF = null, tAoB = null, tPal = null, tLineF = null, tLineB = null, tGrF = null, tGrB = null, FB = null;
+  var LS = 3, LW = BW * LS, LH = BH * LS, lcv = null, PAL = new Uint8Array(32 * 2 * 4);
+  var palKey = '', lineKey = '', lastSel = null, turnNext = true, calm = false, lastFocus = null, hintTimer = 0;
+  var raf = 0, last = 0, np = 0, ptr = {}, tapInfo = null, pinch = null;
+  var STAT = {frames: 0, fps: 0, ms: 0, t0: 0};
+
+  /* ---------- WebGL-hulpjes ---------- */
+  function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) + '\n' + src.slice(0, 60)); return s; }
+  function prog(vs, fs, attrs) { var p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs)); attrs.forEach(function (a, i) { gl.bindAttribLocation(p, i, a); }); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); var u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); for (var i = 0; i < n; i++) { var info = gl.getActiveUniform(p, i); u[info.name] = gl.getUniformLocation(p, info.name); } return { p: p, u: u }; }
+  function buf(type, data) { var b = gl.createBuffer(); gl.bindBuffer(type, b); gl.bufferData(type, data, gl.STATIC_DRAW); return b; }
+  function tex(unitFilter) { var t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, unitFilter); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, unitFilter); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); return t; }
+
+  /* ---------- geometrie (CPU), eenmalig ---------- */
+  function build(){
+    var t0 = performance.now();
+    B = G3.build({BM_BASE: BM_BASE, BM_FRONT: BM_FRONT, BM_BACK: BM_BACK, BM_FD: BM_FD, BM_BD: BM_BD}, {tex: 4});
+    MF = G3.addMesh(G3.mesh(B.front, B.GW, B.GH, false, B.cC, B.sdIn), G3.earMesh());
+    MB = G3.mesh(B.back, B.GW, B.GH, true, B.cC, B.sdIn);
+    TW = B.TW; TH = B.TH;
+    SIDEN = (function () {   // per groep: hoeveel vlak op de voor- en achterkant (voor het automatisch omdraaien)
+      var o = {}; [[B.front.sub, 0], [B.back.sub, 1]].forEach(function (a) { var arr = a[0]; for (var i = 0; i < arr.length; i += 3) { var s = G3.SUBS[arr[i] - 2]; if (s) { var g = BM_PAR[s]; (o[g] = o[g] || [0, 0])[a[1]]++; } } });
+      return o;
+    })();
+    T_BUILD = performance.now() - t0;
+  }
+
+  /* ---------- GPU-bronnen: eenmalig, en opnieuw na een verloren context ---------- */
+  function glInit(){
+    glOk = false; FB = null;
+    if(!lcv){ lcv = document.createElement('canvas'); lcv.width = LW; lcv.height = LH; }
+    gl = cv.getContext('webgl', {antialias: true, alpha: true, premultipliedAlpha: true, depth: true});
+    if(!gl) throw new Error('geen WebGL');
+    var PREC = '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n';
+    var DERIV = gl.getExtension('OES_standard_derivatives');
+    var EXT_D = DERIV ? '#extension GL_OES_standard_derivatives : enable\n' : '';
+    var VS = 'attribute vec3 aPos; attribute vec3 aNor; attribute vec2 aUV; attribute float aSD; uniform mat4 uVP; varying vec3 vN; varying vec3 vP; varying vec2 vUV; varying float vSD;\n' +
+      'void main(){ vN = aNor; vP = aPos; vUV = aUV; vSD = aSD; gl_Position = uVP * vec4(aPos, 1.0); }';
+    // dekking uit de exacte afstand tot de rand: precies 1 pixel zacht, ook waar het oppervlak steil staat (zijaanzicht)
+    var COVER = '  float fw = 0.4;\n#ifdef GL_OES_standard_derivatives\n  fw = min(max(fwidth(vSD), 0.0005), 1.15 * uPx);\n#endif\n  float a = clamp(vSD / fw + 1.0, 0.0, 1.0);\n';
+    var FS = EXT_D + PREC +
+      'varying vec3 vN; varying vec3 vP; varying vec2 vUV; varying float vSD;\n' +
+      'uniform sampler2D uId; uniform sampler2D uLine; uniform sampler2D uPal; uniform sampler2D uAo;\n' +
+      'uniform sampler2D uGr; uniform float uMir; uniform vec2 uGrT; uniform float uPx; uniform vec2 uIdSize; uniform vec3 uEye; uniform vec3 uKey; uniform vec3 uFill; uniform vec3 uRim; uniform float uAmb; uniform float uPass;\n' +
+      'float idAt(vec2 uv){ return floor(texture2D(uId, uv).r * 255.0 + 0.5); }\n' +
+      'vec4 pc(float id){ return texture2D(uPal, vec2((id + 0.5) / 32.0, 0.25)); }\n' +
+      'vec2 pg(float id){ return texture2D(uPal, vec2((id + 0.5) / 32.0, 0.75)).rg; }\n' +
+      'void main(){\n' + COVER +
+      '  if (a < 0.01) discard;\n' +
+      '  if (uPass < 0.5) { if (a < 0.995) discard; } else { if (a >= 0.995) discard; }\n' +
+      '  vec2 f = vUV * uIdSize - 0.5; vec2 i0 = floor(f); vec2 w = f - i0; vec2 t = 1.0 / uIdSize; vec2 c0 = (i0 + 0.5) * t;\n' +
+      '  float i00 = idAt(c0); float i10 = idAt(c0 + vec2(t.x, 0.0)); float i01 = idAt(c0 + vec2(0.0, t.y)); float i11 = idAt(c0 + t);\n' +
+      '  vec3 alb = mix(mix(pc(i00).rgb, pc(i10).rgb, w.x), mix(pc(i01).rgb, pc(i11).rgb, w.x), w.y);\n' +
+      '  vec2 gs = mix(mix(pg(i00), pg(i10), w.x), mix(pg(i01), pg(i11), w.x), w.y); float glow = gs.x; float spec = gs.y * 4.0;\n' +
+      '  float ao = texture2D(uAo, vUV).r;\n' +
+      '  vec3 N = normalize(vN); vec3 V = normalize(uEye - vP);\n' +
+      '  float nz0 = abs(N.z);\n' +
+      '  float gf = smoothstep(1.3, 0.5, uPx) * smoothstep(0.30, 0.65, nz0);\n' +
+      '  if (gf > 0.0) {\n' +
+      '    vec2 ge = uGrT * 1.5;\n' +
+      '    float gx = texture2D(uGr, vUV + vec2(ge.x, 0.0)).r - texture2D(uGr, vUV - vec2(ge.x, 0.0)).r;\n' +
+      '    float gy = texture2D(uGr, vUV + vec2(0.0, ge.y)).r - texture2D(uGr, vUV - vec2(0.0, ge.y)).r;\n' +
+      '    N = normalize(N + 0.85 * gf * vec3(uMir * gx, -gy, 0.0));\n' +
+      '  }\n' +
+      '  float nv = clamp(dot(N, V), 0.0, 1.0);\n' +
+      '  float dk = max(dot(N, uKey), 0.0); float df = max(dot(N, uFill), 0.0); float dr = max(dot(N, uRim), 0.0);\n' +
+      '  vec3 hemi = mix(vec3(0.16, 0.14, 0.30), vec3(0.46, 0.48, 0.66), N.y * 0.5 + 0.5) * uAmb * ao;\n' +
+      '  vec3 light = hemi + vec3(1.0, 0.95, 0.88) * dk * 0.92 * (0.55 + 0.45 * ao) + vec3(0.42, 0.56, 1.0) * df * 0.34 * (0.6 + 0.4 * ao);\n' +
+      '  vec3 c = alb * light;\n' +
+      '  vec3 Hh = normalize(uKey + V); float sp = pow(max(dot(N, Hh), 0.0), 34.0) * 0.26 * spec * (0.35 + 0.65 * dk) * ao * ao;\n' +
+      '  c += vec3(1.0, 0.97, 0.93) * sp;\n' +
+      '  float rim = pow(1.0 - nv, 2.4);\n' +
+      '  c += vec3(0.50, 0.56, 1.0) * rim * (0.22 + 0.78 * dr) * 0.55;\n' +
+      '  c *= mix(0.62, 1.0, smoothstep(0.0, 0.42, nv));\n' +
+      '  c += vec3(1.0, 0.20, 0.32) * glow * 0.20;\n' +
+      '  vec4 ln = texture2D(uLine, vUV);\n' +
+      '  float facing = smoothstep(0.50, 0.80, nz0);\n' +
+      '  c = mix(c, ln.rgb * (0.35 + 0.65 * clamp(light.r, 0.0, 1.0)), ln.a * facing);\n' +
+      '  gl_FragColor = vec4(c * a, a);\n' +
+      '}';
+    var FSP = PREC + 'varying vec3 vN; varying vec3 vP; varying vec2 vUV; varying float vSD; uniform sampler2D uId; uniform float uPx;\n' +
+      'void main(){ if (vSD < 0.0) discard; float id = floor(texture2D(uId, vUV).r * 255.0 + 0.5); gl_FragColor = vec4(id / 255.0, 0.0, 0.0, 1.0); }';
+    var VSF = 'attribute vec2 aP; uniform mat4 uVP; uniform float uR; uniform float uY; varying vec2 vQ; void main(){ vQ = aP; gl_Position = uVP * vec4(aP.x * uR, uY, aP.y * uR, 1.0); }';
+    var FSF = PREC + 'varying vec2 vQ; void main(){ float r = length(vQ); float a = 1.0 - smoothstep(0.15, 1.0, r); a = a * a * 0.62; gl_FragColor = vec4(0.0, 0.0, 0.0, a); }';
+    PB = prog(VS, FS, ['aPos', 'aNor', 'aUV', 'aSD']); PP = prog(VS, FSP, ['aPos', 'aNor', 'aUV', 'aSD']); PF = prog(VSF, FSF, ['aP']);
+    GF = { v: buf(gl.ARRAY_BUFFER, MF.vtx), i: buf(gl.ELEMENT_ARRAY_BUFFER, MF.idx), n: MF.idx.length, ie: buf(gl.ELEMENT_ARRAY_BUFFER, MF.ied), ne: MF.ied.length };
+    GBK = { v: buf(gl.ARRAY_BUFFER, MB.vtx), i: buf(gl.ELEMENT_ARRAY_BUFFER, MB.idx), n: MB.idx.length, ie: buf(gl.ELEMENT_ARRAY_BUFFER, MB.ied), ne: MB.ied.length };
+    FLOORQ = buf(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, -1, 1, 1, -1, 1]));
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+    tIdF = tex(gl.NEAREST); gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, TW, TH, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, B.front.sub);
+    tIdB = tex(gl.NEAREST); gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, TW, TH, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, B.back.sub);
+    tPal = tex(gl.NEAREST); tLineF = tex(gl.LINEAR); tLineB = tex(gl.LINEAR);
+    tAoF = tex(gl.LINEAR); gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, B.GW, B.GH, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, B.front.ao);
+    tAoB = tex(gl.LINEAR); gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, B.GW, B.GH, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, B.back.ao);
+    tGrF = tex(gl.LINEAR); tGrB = tex(gl.LINEAR);
+    bakeGroove(BM_FRONT, BM_FD, tGrF); bakeGroove(BM_BACK, BM_BD, tGrB);
+    palKey = ''; lineKey = '';
+    glOk = true;
+  }
+
+  /* lijntextuur per kant: spiergrenzen, vezels, en de witte rand om de keuze */
+  function levelOf(sub){   // 2 = gekozen, 1 = rest van de groep, 0 = overig
+    if(!BM.sel || BM_PAR[sub] !== BM.sel) return 0;
+    return !BM.sub || BM.sub === sub ? 2 : 1;
+  }
+  function drawLines(list, fib, tex2) {
+    var x = lcv.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, LW, LH);
+    x.setTransform(LS, 0, 0, LS, -BX * LS, -BY * LS); x.lineJoin = 'round'; x.lineCap = 'round';
+    x.strokeStyle = 'rgba(10,8,32,0.30)'; x.lineWidth = 1; fib.forEach(function (d) { x.stroke(new Path2D(d)); });
+    x.save(); x.clip(new Path2D(BM_BASE[5])); x.strokeStyle = 'rgba(10,8,32,0.40)'; x.lineWidth = 0.75; [40.3, 43.5, 46.7].forEach(function (fx) { [fx, 240 - fx].forEach(function (xx) { x.beginPath(); x.moveTo(xx, 284); x.lineTo(xx + (xx < 120 ? 0.3 : -0.3), 304); x.stroke(); }); }); x.restore();
+    x.strokeStyle = 'rgba(10,8,32,0.72)'; x.lineWidth = 1.2; list.forEach(function (r) { x.stroke(new Path2D(r[2])); });
+    list.forEach(function (r) { if (levelOf(r[1]) === 2) { x.strokeStyle = 'rgba(255,59,87,0.55)'; x.lineWidth = 4.2; x.stroke(new Path2D(r[2])); } });
+    list.forEach(function (r) { if (levelOf(r[1]) === 2) { x.strokeStyle = 'rgba(255,255,255,0.95)'; x.lineWidth = 1.5; x.stroke(new Path2D(r[2])); } });
+    gl.bindTexture(gl.TEXTURE_2D, tex2); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, lcv);
+  }
+  function refreshLines() { drawLines(BM_FRONT, BM_FD, tLineF); drawLines(BM_BACK, BM_BD, tLineB); }
+
+  /* groeven: spiergrenzen en vezels als fijne inkepingen in de normalen (eenmalig; zachte doorsnede uit drie lagen) */
+  function bakeGroove(list, fib, tex2) {
+    var x = lcv.getContext('2d'), L = [[2.8, 0.30], [1.8, 0.34], [1.0, 0.42]];
+    x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = '#000'; x.fillRect(0, 0, LW, LH);
+    x.setTransform(LS, 0, 0, LS, -BX * LS, -BY * LS); x.lineJoin = 'round'; x.lineCap = 'round';
+    L.forEach(function (p) { x.strokeStyle = 'rgba(255,255,255,' + (p[1] * 0.52) + ')'; x.lineWidth = 0.95 * p[0]; fib.forEach(function (d) { x.stroke(new Path2D(d)); }); });
+    L.forEach(function (p) { x.strokeStyle = 'rgba(255,255,255,' + p[1] + ')'; x.lineWidth = 1.25 * p[0]; list.forEach(function (r) { x.stroke(new Path2D(r[2])); }); });
+    gl.bindTexture(gl.TEXTURE_2D, tex2); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, lcv);
+  }
+
+  /* palet: per spier-id een kleur (rij 1) en een gloed (rij 2); C = bmCalc('g', modus): de kleur van een spier is die van haar hoofdspier */
+  function refreshPalette(C){
+    var i, sk = hex(COL.skin);
+    function put(id, c, glow, spec){ PAL[id * 4] = Math.round(c[0]); PAL[id * 4 + 1] = Math.round(c[1]); PAL[id * 4 + 2] = Math.round(c[2]); PAL[id * 4 + 3] = 255; PAL[(32 + id) * 4] = Math.round(255 * glow); PAL[(32 + id) * 4 + 1] = Math.round(64 * (spec == null ? 1 : spec)); PAL[(32 + id) * 4 + 3] = 255; }
+    put(0, sk, 0); put(1, sk, 0); put(20, hex(COL.hair), 0, 2.4); put(21, hex(COL.eye), 0, 2.0);
+    for(i = 0; i < BM_MU.length; i++){
+      var sub = BM_MU[i][0], lv = levelOf(sub), u = C.U[BM_PAR[sub]], c = hex(COL[u ? u.st : 'none'] || COL.none), gl2 = 0;
+      if(BM.sel){
+        if(lv === 2){ c = hex(COL.sel); gl2 = 1; }
+        else if(lv === 1) c = mixc(c, hex(COL.dim), 0.38);
+        else c = mixc(hex(COL.dim), c, 0.16);
+      }
+      put(G3.SUBIX[sub], c, gl2, 1.15);
+    }
+    gl.bindTexture(gl.TEXTURE_2D, tPal); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 32, 2, 0, gl.RGBA, gl.UNSIGNED_BYTE, PAL);
+  }
+
+  /* ---------- camera ---------- */
+  var FOV = 30 * Math.PI / 180, BASE = 1;
+  function perspective(fy, asp, n, f) { var t = 1 / Math.tan(fy / 2), m = new Float32Array(16); m[0] = t / asp; m[5] = t; m[10] = (f + n) / (n - f); m[11] = -1; m[14] = 2 * f * n / (n - f); return m; }
+  function norm(v) { var l = Math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; }
+  function cross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+  function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+  function lookAt(e, c, u) { var f = norm([c[0] - e[0], c[1] - e[1], c[2] - e[2]]), s = norm(cross(f, u)), v = cross(s, f), m = new Float32Array(16); m[0] = s[0]; m[4] = s[1]; m[8] = s[2]; m[1] = v[0]; m[5] = v[1]; m[9] = v[2]; m[2] = -f[0]; m[6] = -f[1]; m[10] = -f[2]; m[12] = -dot(s, e); m[13] = -dot(v, e); m[14] = dot(f, e); m[15] = 1; return { m: m, f: f, r: s, u: v }; }
+  function mul(a, b) { var o = new Float32Array(16); for (var i = 0; i < 4; i++) for (var j = 0; j < 4; j++) { var s = 0; for (var k = 0; k < 4; k++) s += a[k * 4 + j] * b[i * 4 + k]; o[i * 4 + j] = s; } return o; }
+  var CAM = null;
+  function camera() {
+    var asp = S.w / S.h, tf = Math.tan(FOV / 2);
+    BASE = Math.max(540 / (2 * tf), 262 / (2 * tf * asp));
+    var d = BASE / S.zoom, cp = Math.cos(S.pitch), tgt = [S.tx, S.ty, 0];
+    var eye = [tgt[0] + d * Math.sin(S.yaw) * cp, tgt[1] + d * Math.sin(S.pitch), tgt[2] + d * Math.cos(S.yaw) * cp];
+    var lk = lookAt(eye, tgt, [0, 1, 0]), P = perspective(FOV, asp, 60, 4000);
+    CAM = { eye: eye, vp: mul(P, lk.m), f: lk.f, r: lk.r, u: lk.u, d: d };
+    return CAM;
+  }
+  function viewDir(x, y, z) { return norm([CAM.r[0] * x + CAM.u[0] * y - CAM.f[0] * z, CAM.r[1] * x + CAM.u[1] * y - CAM.f[1] * z, CAM.r[2] * x + CAM.u[2] * y - CAM.f[2] * z]); }
+
+  /* ---------- tekenen ---------- */
+  function bindGeom(g, edge) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, g.v); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, edge ? g.ie : g.i);
+    gl.enableVertexAttribArray(0); gl.enableVertexAttribArray(1); gl.enableVertexAttribArray(2); gl.enableVertexAttribArray(3);
+    gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 36, 0); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 36, 12); gl.vertexAttribPointer(2, 2, gl.FLOAT, false, 36, 24); gl.vertexAttribPointer(3, 1, gl.FLOAT, false, 36, 32);
+  }
+  function unit(n, t) { gl.activeTexture(gl.TEXTURE0 + n); gl.bindTexture(gl.TEXTURE_2D, t); }
+  function draw() {
+    var t0 = performance.now();
+    camera();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
+    // vloerschaduw
+    gl.depthMask(false); gl.useProgram(PF.p); gl.uniformMatrix4fv(PF.u.uVP, false, CAM.vp); gl.uniform1f(PF.u.uR, 150); gl.uniform1f(PF.u.uY, G3.CY - 475.5);
+    gl.bindBuffer(gl.ARRAY_BUFFER, FLOORQ); gl.disableVertexAttribArray(1); gl.disableVertexAttribArray(2); gl.disableVertexAttribArray(3); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.drawArrays(gl.TRIANGLES, 0, 6);
+    gl.depthMask(true);
+    // lichaam
+    var P = PB; gl.useProgram(P.p);
+    gl.uniformMatrix4fv(P.u.uVP, false, CAM.vp); gl.uniform3fv(P.u.uEye, CAM.eye); gl.uniform1f(P.u.uPx, 2 * CAM.d * Math.tan(FOV / 2) / cv.height);
+    gl.uniform3fv(P.u.uKey, viewDir(-0.50, 0.62, 0.72)); gl.uniform3fv(P.u.uFill, viewDir(0.78, 0.05, 0.45)); gl.uniform3fv(P.u.uRim, viewDir(0.25, 0.55, -0.85));
+    gl.uniform2f(P.u.uIdSize, TW, TH); gl.uniform1f(P.u.uAmb, 1.0);
+    gl.uniform1i(P.u.uId, 0); gl.uniform1i(P.u.uLine, 1); gl.uniform1i(P.u.uPal, 3);
+    unit(3, tPal);
+    gl.uniform1i(P.u.uAo, 4); gl.uniform1i(P.u.uGr, 5); gl.uniform2f(P.u.uGrT, 1 / LW, 1 / LH);
+    for (var pass = 0; pass < 2; pass++) {
+      // doorgang 0: dekkende pixels (schrijven diepte); doorgang 1: de zachte rand (geen diepte), zodat voor- en achterkant geen donkere naad vormen
+      gl.uniform1f(P.u.uPass, pass); gl.depthMask(pass === 0);
+      unit(0, tIdF); unit(1, tLineF); unit(4, tAoF); unit(5, tGrF); gl.uniform1f(P.u.uMir, 1); bindGeom(GF, pass === 1); gl.drawElements(gl.TRIANGLES, pass === 1 ? GF.ne : GF.n, gl.UNSIGNED_SHORT, 0);
+      unit(0, tIdB); unit(1, tLineB); unit(4, tAoB); unit(5, tGrB); gl.uniform1f(P.u.uMir, -1); bindGeom(GBK, pass === 1); gl.drawElements(gl.TRIANGLES, pass === 1 ? GBK.ne : GBK.n, gl.UNSIGNED_SHORT, 0);
+    }
+    gl.depthMask(true);
+    S.dirty = false;
+    STAT.ms = performance.now() - t0; STAT.frames++;
+  }
+
+  /* ---------- kiezen met de ID-buffer ---------- */
+  var FB = null;
+  function ensureFB() {
+    var w = Math.max(2, cv.width >> 1), h = Math.max(2, cv.height >> 1);
+    if (FB && FB.w === w && FB.h === h) return;
+    if (FB) { gl.deleteFramebuffer(FB.f); gl.deleteTexture(FB.t); gl.deleteRenderbuffer(FB.r); }
+    var t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    var r = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, r); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT16, w, h);
+    var f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, r);
+    FB = { f: f, t: t, r: r, w: w, h: h };
+  }
+  function pick(cssX, cssY) {   // geeft het spier-id (2..19), 1 = huid, 0 = niets
+    ensureFB(); camera();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, FB.f); gl.viewport(0, 0, FB.w, FB.h);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST);
+    var P = PP; gl.useProgram(P.p); gl.uniformMatrix4fv(P.u.uVP, false, CAM.vp); gl.uniform1f(P.u.uPx, 2 * CAM.d * Math.tan(FOV / 2) / cv.height); gl.uniform1i(P.u.uId, 0);
+    unit(0, tIdF); bindGeom(GF); gl.drawElements(gl.TRIANGLES, GF.n, gl.UNSIGNED_SHORT, 0);
+    unit(0, tIdB); bindGeom(GBK); gl.drawElements(gl.TRIANGLES, GBK.n, gl.UNSIGNED_SHORT, 0);
+    var rc = cv.getBoundingClientRect(), px = Math.floor((cssX - rc.left) / rc.width * FB.w), py = FB.h - 1 - Math.floor((cssY - rc.top) / rc.height * FB.h), out = new Uint8Array(4);
+    px = Math.max(0, Math.min(FB.w - 1, px)); py = Math.max(0, Math.min(FB.h - 1, py));
+    gl.readPixels(px, py, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, out);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height); gl.enable(gl.BLEND);
+    return out[3] ? out[0] : 0;
+  }
+  function subOfId(id) { return id >= 2 ? G3.SUBS[id - 2] : null; }
+
+  /* ---------- keuze: dezelfde regels als de 2D-kaart (bmOpen), maar zonder het detailblad ---------- */
+  function clearSel(){ if(BM.sel || BM.sub){ BM.sel = null; BM.sub = null; renderBodyMap(); } }
+  function tapPick(x, y){
+    if(!glOk) return;
+    var sub = subOfId(pick(x, y)), g = sub ? BM_PAR[sub] : null;
+    turnNext = false;   // een tik op de figuur zelf draait niet weg: je ziet hem al
+    if(!g || !bmUnitOk(g)) clearSel();
+    else { BM.sub = BM.sel === g && bmSplit(g) && BM.sub !== sub ? sub : null; BM.sel = g; renderBodyMap(); }
+    turnNext = true;
+  }
+
+  /* ---------- tekst en knoppen in het scherm ---------- */
+  function updAuto(){ var b = byId('b3-auto'); if(b){ b.classList.toggle('on', !!S.auto); b.setAttribute('aria-pressed', S.auto ? 'true' : 'false'); } }
+  function hideHint(){ clearTimeout(hintTimer); var h = byId('b3-hint'); if(h) h.classList.add('gone'); }
+  function chipHtml(act, id, on, label, dot, extra, aria){
+    return '<button type="button" class="b3-ch' + (on ? ' on' : '') + '" data-a="' + act + '" data-m="' + esc(id) + '" aria-pressed="' + (on ? 'true' : 'false') + '"' + (aria ? ' aria-label="' + esc(aria) + '"' : '') + '>'
+      + (dot ? '<i style="background:' + dot + '"></i>' : '') + esc(label) + (extra ? ' <b>' + esc(extra) + '</b>' : '') + '</button>';
+  }
+  function refreshUI(C, CK){
+    var i, h, sel = BM.sel, sub = BM.sub, fa = document.activeElement, fk = null, nm, cc, lab = byId('b3-lab'), mb = root.querySelectorAll('.b3-modes button');
+    if(fa && root.contains(fa) && fa.getAttribute('data-a')) fk = [fa.getAttribute('data-a'), fa.getAttribute('data-m'), fa.getAttribute('data-v')];
+    for(i = 0; i < mb.length; i++){ var on = mb[i].getAttribute('data-v') === BM.mode; mb[i].classList.toggle('on', on); mb[i].setAttribute('aria-pressed', on ? 'true' : 'false'); }
+    // groepen: altijd dezelfde rij (de gekozen groep licht op); dit is ook de bediening zonder aanraking van de figuur
+    h = '';
+    bmUnits().forEach(function(u){ var c = C.U[u.id]; h += chipHtml('b3sel', u.id, u.id === sel, u.l, dotCol(c.st), '', u.l + ', ' + c.aria); });
+    byId('b3-gch').innerHTML = h;
+    // tweede rij: de subspieren van de gekozen groep, of een korte uitleg
+    if(!sel) h = '<span class="b3-m">Tik op een spier of kies een groep.</span>';
+    else if(CK){
+      h = '<div class="b3-kids" role="group" aria-label="Subspieren van ' + esc(sel) + '">' + chipHtml('b3kid', '', !sub, 'Alles', '', '', 'Hele ' + sel.toLowerCase());
+      bmKids(sel).forEach(function(m){ var c = CK.U[m[0]]; h += chipHtml('b3kid', m[0], sub === m[0], m[1], dotCol(c.st), c.chip, m[1] + ', ' + c.aria); });
+      h += '</div>';
+    } else h = '<span class="b3-m">Geen subspieren.</span>';
+    byId('b3-row2').innerHTML = h;
+    // naam en status bovenin; tikken opent het detailblad
+    if(!sel) lab.hidden = true;
+    else {
+      cc = sub && CK ? CK.U[sub] : C.U[sel]; nm = sub ? bmUName(sub, 'm') : sel;
+      lab.hidden = false;
+      lab.innerHTML = '<span class="b3-lx"><span class="b3-ln">' + (sub ? '<s>' + esc(sel) + ' \u203a</s> ' : '') + '<b>' + esc(nm) + '</b></span><span class="b3-lt">' + esc(cc ? cc.txt : '') + '</span></span>' + ic('chev', 18, 2.4);
+      lab.setAttribute('aria-label', 'Details van ' + (sub ? sel + ', ' : '') + nm + ' openen. ' + (cc ? cc.aria : ''));
+    }
+    // legenda
+    byId('b3-leg').innerHTML = C.leg.map(function(x){
+      if(x[0] === 'ramp') return '<span><i style="background:' + COL.v1 + '"></i><i style="background:' + COL.v2 + '"></i><i style="background:' + COL.v3 + '"></i><i style="background:' + COL.v4 + '"></i>' + esc(x[1]) + '</span>';
+      return '<span' + (x[2] ? '' : ' class="z"') + '><i style="background:' + dotCol(x[0]) + '"></i>' + esc(x[1]) + ' <b>' + x[2] + '</b></span>';
+    }).join('');
+    cv.setAttribute('aria-label', '3D-spierkaart, ' + bmModes().filter(function(m){ return m[0] === BM.mode; }).map(function(m){ return m[1].toLowerCase(); }).join('') + '. ' + (sel ? 'Gekozen: ' + (sub ? sel + ', ' : '') + nm + '.' : 'Geen spier gekozen.'));
+    // de gekozen groep in beeld schuiven en de focus terugzetten (de knoppen zijn net opnieuw opgebouwd)
+    var g = byId('b3-gch'), o = g.querySelector('.on');
+    if(o){ var l = o.offsetLeft, r = l + o.offsetWidth; if(l < g.scrollLeft + 8) g.scrollLeft = Math.max(0, l - 8); else if(r > g.scrollLeft + g.clientWidth - 8) g.scrollLeft = r - g.clientWidth + 8; }
+    if(fk){
+      var bs = root.querySelectorAll('[data-a="' + fk[0] + '"]');
+      for(i = 0; i < bs.length; i++) if(bs[i].getAttribute('data-m') === fk[1] && bs[i].getAttribute('data-v') === fk[2]){ if(bs[i] !== document.activeElement) bs[i].focus({preventScroll: true}); break; }
+    }
+  }
+  // alles bijwerken wat van de 2D-toestand afhangt; force = ook als de sleutel niet veranderd is
+  function refresh(force){
+    if(!glOk || !root) return;
+    var C = bmCalc('g', BM.mode), CK = BM.sel && bmSplit(BM.sel) ? bmCalc('m', BM.mode) : null;
+    var pk = BM.mode + '|' + (BM.sel || '') + '|' + (BM.sub || '') + '|' + Object.keys(C.U).map(function(k){ return k + ':' + C.U[k].st; }).join(','), lk = (BM.sel || '') + '|' + (BM.sub || '');
+    if(force || pk !== palKey){ palKey = pk; refreshPalette(C); }
+    if(force || lk !== lineKey){ lineKey = lk; refreshLines(); }
+    refreshUI(C, CK);
+    kick();
+  }
+
+  /* ---------- draaien met de hand, knijpen en tikken ---------- */
+  function resize(){
+    if(!cv) return;
+    var r = cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = Math.max(2, Math.round(r.width * dpr)), h = Math.max(2, Math.round(r.height * dpr));
+    if(cv.width !== w || cv.height !== h){ cv.width = w; cv.height = h; }
+    S.w = w; S.h = h; S.dpr = dpr; S.dirty = true;
+  }
+  function pts(){ var a = [], k; for(k in ptr) a.push(ptr[k]); return a; }
+  function dist2(a, b){ var dx = a.x - b.x, dy = a.y - b.y; return Math.sqrt(dx * dx + dy * dy); }
+  function userTouched(){ if(S.auto){ S.auto = 0; updAuto(); } S.anim = null; hideHint(); }
+  function onDown(e){
+    try{ cv.setPointerCapture(e.pointerId); }catch(err){}
+    ptr[e.pointerId] = {x: e.clientX, y: e.clientY}; np = pts().length;
+    if(np === 1) tapInfo = {x: e.clientX, y: e.clientY, t: performance.now(), moved: false};
+    else { tapInfo = null; var p = pts(); pinch = {d: dist2(p[0], p[1]), z: S.zoom, mx: (p[0].x + p[1].x) / 2, my: (p[0].y + p[1].y) / 2}; }
+    userTouched();
+  }
+  function onMove(e){
+    var o = ptr[e.pointerId]; if(!o) return;
+    var dx = e.clientX - o.x, dy = e.clientY - o.y; o.x = e.clientX; o.y = e.clientY;
+    if(np === 1){
+      if(tapInfo && dist2({x: e.clientX, y: e.clientY}, tapInfo) > 7) tapInfo.moved = true;
+      S.yaw -= dx * 0.0085; S.pitch = Math.max(-0.5, Math.min(0.5, S.pitch + dy * 0.005)); kick();
+    } else if(np === 2 && pinch){
+      var p = pts(), d = dist2(p[0], p[1]), mx = (p[0].x + p[1].x) / 2, my = (p[0].y + p[1].y) / 2;
+      S.zoom = Math.max(0.6, Math.min(3.2, pinch.z * d / pinch.d));
+      var rc = cv.getBoundingClientRect(), wpp = 2 * (BASE / S.zoom) * Math.tan(FOV / 2) / rc.height;    // wereldeenheden per scherm-pixel
+      S.tx = Math.max(-70, Math.min(70, S.tx - (mx - pinch.mx) * wpp * CAM.r[0])); S.ty = Math.max(-200, Math.min(200, S.ty + (my - pinch.my) * wpp));
+      pinch.mx = mx; pinch.my = my; kick();
+    }
+  }
+  function onUp(e){
+    if(!ptr[e.pointerId]) return;
+    var wasTap = np === 1 && tapInfo && !tapInfo.moved && performance.now() - tapInfo.t < 700, ti = tapInfo;
+    delete ptr[e.pointerId]; np = pts().length; pinch = null; if(np === 1) tapInfo = null;
+    if(wasTap && e.type === 'pointerup') tapPick(ti.x, ti.y);
+  }
+  function animateTo(yaw, pitch, zoom, tx, ty){
+    var a = {y0: S.yaw, p0: S.pitch, z0: S.zoom, x0: S.tx, t0: S.ty, y1: yaw, p1: pitch, z1: zoom, x1: tx, t1: ty, s: performance.now(), d: calm ? 1 : 450};
+    var dy = ((a.y1 - a.y0) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI; a.y1 = a.y0 + dy;
+    S.anim = a; S.auto = 0; updAuto(); kick();
+  }
+  function stepAnim(now){
+    if(!S.anim) return;
+    var a = S.anim, t = Math.max(0, Math.min(1, (now - a.s) / a.d)), e = t * t * (3 - 2 * t);
+    S.yaw = a.y0 + (a.y1 - a.y0) * e; S.pitch = a.p0 + (a.p1 - a.p0) * e; S.zoom = a.z0 + (a.z1 - a.z0) * e; S.tx = a.x0 + (a.x1 - a.x0) * e; S.ty = a.t0 + (a.t1 - a.t0) * e; S.dirty = true;
+    if(t >= 1) S.anim = null;
+  }
+  // de gekozen groep zit vooral aan een van beide kanten: draai die kant naar je toe
+  function autoTurn(g, instant){
+    var n = SIDEN && SIDEN[g]; if(!n) return;
+    var front = Math.cos(S.yaw) >= 0, to = null;
+    if(front && n[0] < n[1] * 0.1) to = Math.PI; else if(!front && n[1] < n[0] * 0.1) to = 0;
+    if(to == null) return;
+    if(instant){ S.yaw = to; S.anim = null; S.dirty = true; } else animateTo(to, S.pitch, S.zoom, S.tx, S.ty);
+  }
+
+  /* ---------- beeldlus: alleen tekenen als er iets verandert ---------- */
+  function loop(now){
+    raf = 0;
+    if(!X.open || !glOk) return;
+    var dt = Math.min(0.1, Math.max(0, (now - last) / 1000)); last = now;
+    if(S.auto && np === 0){
+      S.yaw += dt; S.dirty = true;
+      if(S.auto === 1){ S.spun += dt; if(S.spun >= 2 * Math.PI){ S.auto = 0; S.yaw = 0; updAuto(); } }
+    }
+    stepAnim(now);
+    if(S.dirty && S.w > 3 && S.h > 3) draw();
+    if(!STAT.t0) STAT.t0 = now;
+    if(now - STAT.t0 > 1000){ STAT.fps = STAT.frames * 1000 / (now - STAT.t0); STAT.frames = 0; STAT.t0 = now; }
+    if(S.auto || S.anim) raf = requestAnimationFrame(loop);
+  }
+  function kick(){
+    S.dirty = true;
+    if(!raf && X.open && glOk){ last = performance.now(); raf = requestAnimationFrame(loop); }
+  }
+
+  /* ---------- het scherm zelf ---------- */
+  function mkRoot(){
+    if(root) return;
+    root = document.createElement('div'); root.id = 'b3'; root.className = 'b3 hidden';
+    root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Spierkaart in 3D');
+    root.innerHTML = '<div class="b3-modes" role="group" aria-label="Weergave">' + BM_MODES.map(function(m){ return '<button type="button" class="b3-ch" data-a="b3mode" data-v="' + m[0] + '" aria-pressed="false">' + esc(m[1]) + '</button>'; }).join('') + '</div>'
+      + '<div class="b3-stage" id="b3-stage">'
+      + '<canvas class="b3-cv" id="b3-cv" role="img" aria-label="3D-spierkaart"></canvas>'
+      + '<button type="button" class="b3-lab" id="b3-lab" data-a="b3detail" hidden></button>'
+      + '<button type="button" class="b3-x" data-a="b3close" aria-label="3D sluiten">' + ic('close', 22, 2.4) + '</button>'
+      + '<div class="b3-hint" id="b3-hint">Sleep om te draaien \u00b7 knijp om te zoomen \u00b7 tik op een spier</div>'
+      + '<div class="b3-busy" id="b3-busy" role="status" hidden>3D laden\u2026</div></div>'
+      + '<div class="b3-panel">'
+      + '<div class="b3-gch" id="b3-gch" role="group" aria-label="Spiergroep kiezen"></div>'
+      + '<div class="b3-row2" id="b3-row2"></div>'
+      + '<div class="b3-views" role="group" aria-label="Kijkrichting">'
+      + '<button type="button" class="b3-ch" data-a="b3view" data-v="0">Voor</button><button type="button" class="b3-ch" data-a="b3view" data-v="90">Zij</button><button type="button" class="b3-ch" data-a="b3view" data-v="180">Achter</button>'
+      + '<button type="button" class="b3-ch" data-a="b3auto" id="b3-auto" aria-pressed="false">Draai</button><button type="button" class="b3-ch" data-a="b3reset" aria-label="Standaardweergave herstellen">Reset</button></div>'
+      + '<div class="b3-leg" id="b3-leg" aria-hidden="true"></div></div>';
+    document.body.appendChild(root);
+    cv = byId('b3-cv'); stage = byId('b3-stage');
+    cv.addEventListener('pointerdown', onDown); cv.addEventListener('pointermove', onMove); cv.addEventListener('pointerup', onUp); cv.addEventListener('pointercancel', onUp);
+    cv.addEventListener('wheel', function(e){ e.preventDefault(); userTouched(); S.zoom = Math.max(0.6, Math.min(3.2, S.zoom * Math.exp(-e.deltaY * 0.0015))); kick(); }, {passive: false});
+    cv.addEventListener('gesturestart', function(e){ e.preventDefault(); });
+    cv.addEventListener('webglcontextlost', function(e){ e.preventDefault(); glOk = false; if(raf){ cancelAnimationFrame(raf); raf = 0; } if(X.open) byId('b3-busy').hidden = false; });
+    cv.addEventListener('webglcontextrestored', function(){
+      if(!X.ready) return;
+      try{ glInit(); }catch(err){ failed(err); return; }
+      byId('b3-busy').hidden = true;
+      if(X.open){ resize(); refresh(true); }
+    });
+    if(window.ResizeObserver){ ro = new ResizeObserver(function(){ if(X.open){ resize(); kick(); } }); ro.observe(stage); }
+    window.addEventListener('resize', function(){ if(X.open){ resize(); kick(); } });
+  }
+  function failed(err){
+    X.fail = true; X.err = String(err && err.message || err).slice(0, 200); building = false;
+    if(root) byId('b3-busy').hidden = true;
+    X.close(true); X.sync();
+    toast('3D kan niet starten op dit toestel. De 2D-kaart blijft werken.');
+  }
+  function begin(){   // het scherm staat open en alles is gebouwd
+    S.yaw = 0; S.pitch = 0.06; S.zoom = 1; S.tx = 0; S.ty = 0; S.anim = null; S.auto = 0; S.spun = 0;
+    resize(); refresh(true);
+    lastSel = BM.sel;
+    if(BM.sel) autoTurn(BM.sel, true);
+    else if(!calm){ S.auto = 1; }
+    updAuto(); kick();
+  }
+  X.can = function(){ return BM.lv === 'g' && !X.fail && typeof WebGLRenderingContext !== 'undefined'; };
+  X.show = function(){
+    if(X.open) return;
+    if(!X.can()){ toast('3D is niet beschikbaar op dit toestel.'); return; }
+    mkRoot();
+    lastFocus = document.activeElement;
+    calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    X.open = true; root.classList.remove('hidden'); document.body.classList.add('b3-on');
+    byId('b3-hint').classList.remove('gone'); clearTimeout(hintTimer); hintTimer = setTimeout(hideHint, 6000);
+    var xb = root.querySelector('.b3-x'); if(xb) xb.focus({preventScroll: true});
+    if(X.ready){
+      if(!glOk){ try{ glInit(); }catch(err){ failed(err); return; } }
+      begin(); return;
+    }
+    if(building) return;
+    building = true; byId('b3-busy').hidden = false;
+    setTimeout(function(){   // eerst het "3D laden…" laten zien, dan de ±½ s rekenwerk
+      try{ build(); glInit(); }catch(err){ failed(err); return; }
+      building = false; X.ready = true; byId('b3-busy').hidden = true;
+      if(X.open) begin();
+    }, 40);
+  };
+  X.close = function(noFocus){
+    if(!X.open) return;
+    X.open = false; if(raf){ cancelAnimationFrame(raf); raf = 0; }
+    ptr = {}; np = 0; tapInfo = null; pinch = null; clearTimeout(hintTimer);
+    root.classList.add('hidden'); document.body.classList.remove('b3-on');
+    if(!noFocus){
+      var b = byId('bm-3d'), f = b && !b.hidden && b.offsetParent !== null ? b : lastFocus;
+      if(f && f.focus && document.body.contains(f)){ try{ f.focus({preventScroll: true}); }catch(err){} }
+    }
+  };
+  // hangt aan het einde van renderBodyMap(): de knop op de kaart en (als het scherm open staat) alles in het 3D-scherm
+  X.sync = function(){
+    var b = byId('bm-3d'); if(b) b.hidden = !X.can();
+    if(!X.open || !X.ready || !glOk) return;
+    refresh(false);
+    if(BM.sel && BM.sel !== lastSel && turnNext) autoTurn(BM.sel, false);
+    lastSel = BM.sel;
+  };
+  X.view = function(deg){ animateTo(deg * Math.PI / 180, 0.06, S.zoom, S.tx, S.ty); };
+  X.toggleAuto = function(){ S.auto = S.auto ? 0 : 2; S.anim = null; updAuto(); kick(); };
+  X.resetView = function(){ animateTo(0, 0.06, 1, 0, 0); };
+
+  document.addEventListener('keydown', function(e){
+    if(!X.open) return;
+    var sheet = byId('as');
+    if(sheet && !sheet.classList.contains('hidden')) return;   // het detailblad ligt erboven: dat gaat eerst
+    if(e.key === 'Escape'){ e.preventDefault(); X.close(); return; }
+    if(e.key === 'Tab'){   // de focus blijft in het 3D-scherm
+      var fs = root.querySelectorAll('button:not([hidden]):not([disabled])'), list = [], i;
+      for(i = 0; i < fs.length; i++) if(fs[i].offsetParent !== null) list.push(fs[i]);
+      if(!list.length) return;
+      var a = document.activeElement, first = list[0], lastB = list[list.length - 1];
+      if(!root.contains(a)){ e.preventDefault(); first.focus(); }
+      else if(e.shiftKey && a === first){ e.preventDefault(); lastB.focus(); }
+      else if(!e.shiftKey && a === lastB){ e.preventDefault(); first.focus(); }
+    }
+  });
+
+  /* ---------- haakjes voor de tests ---------- */
+  X.T = {
+    S: S, STAT: STAT,
+    info: function(){ return {tBuild: T_BUILD, vF: MF.n, vB: MB.n, triF: GF.n / 3, triB: GBK.n / 3, w: cv.width, h: cv.height, glOk: glOk, building: building}; },
+    gl: function(){ return gl; }, canvas: function(){ return cv; }, root: function(){ return root; }, B: function(){ return B; }, mf: function(){ return MF; }, mb: function(){ return MB; },
+    render: function(){ resize(); draw(); }, pick: pick, tap: tapPick, sub: subOfId, camera: camera, siden: function(){ return SIDEN; },
+    setView: function(yaw, pitch, zoom, tx, ty){ S.anim = null; S.auto = 0; updAuto(); S.yaw = yaw * Math.PI / 180; S.pitch = pitch * Math.PI / 180; S.zoom = zoom == null ? 1 : zoom; S.tx = tx || 0; S.ty = ty || 0; S.dirty = true; },
+    pal: function(sub){ var id = G3.SUBIX[sub]; return [PAL[id * 4], PAL[id * 4 + 1], PAL[id * 4 + 2], PAL[(32 + id) * 4]]; },
+    avg: function(cx, cy, r){ resize(); draw(); var rc = cv.getBoundingClientRect(), x = Math.floor((cx - rc.left) / rc.width * cv.width), y = cv.height - 1 - Math.floor((cy - rc.top) / rc.height * cv.height), n = 2 * r + 1, o = new Uint8Array(n * n * 4), a = [0, 0, 0], i; gl.readPixels(x - r, y - r, n, n, gl.RGBA, gl.UNSIGNED_BYTE, o); for(i = 0; i < o.length; i += 4){ a[0] += o[i]; a[1] += o[i + 1]; a[2] += o[i + 2]; } return [a[0] / (n * n), a[1] / (n * n), a[2] / (n * n)]; },
+    px: function(cx, cy){ resize(); draw(); var rc = cv.getBoundingClientRect(), x = Math.floor((cx - rc.left) / rc.width * cv.width), y = cv.height - 1 - Math.floor((cy - rc.top) / rc.height * cv.height), o = new Uint8Array(4); gl.readPixels(x, y, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, o); return [o[0], o[1], o[2], o[3]]; },
+    loseContext: function(){ loseExt = gl.getExtension('WEBGL_lose_context'); if(loseExt) loseExt.loseContext(); return !!loseExt; },   // de extensie moet je vóór het verlies pakken: een verloren context geeft hem niet meer
+    restoreContext: function(){ if(loseExt) loseExt.restoreContext(); return !!loseExt; },
+    fail: function(){ failed(new Error('test')); },
+    col: COL
+  };
+  return X;
+})();
+function b3Sync(){ if(typeof B3 !== 'undefined') B3.sync(); }
+function b3Close(){ if(typeof B3 !== 'undefined') B3.close(true); }
+ACT.b3open = function(){ B3.show(); };
+ACT.b3close = function(){ B3.close(); };
+ACT.b3mode = function(el){ var m = el.getAttribute('data-v'); if(!BM_MODES.some(function(x){ return x[0] === m; })) return; BM.mode = m; bmFix(); bmSave(); renderBodyMap(); };
+ACT.b3sel = function(el){   // groepschip: de gekozen groep nog eens aantikken = niets gekozen
+  var id = el.getAttribute('data-m'); if(!bmUnitOk(id)) return;
+  BM.sel = BM.sel === id ? null : id; BM.sub = null; renderBodyMap();
+};
+ACT.b3kid = function(el){   // "Alles" (leeg) of een subspier van de gekozen groep; de actieve subspier nog eens = terug naar de hele groep
+  var mu = el.getAttribute('data-m');
+  if(!(BM.lv === 'g' && BM.sel && bmSplit(BM.sel))) return;
+  if(!mu) BM.sub = null; else if(BM_PAR[mu] === BM.sel) BM.sub = BM.sub === mu ? null : mu; else return;
+  renderBodyMap();
+};
+ACT.b3view = function(el){ B3.view(+el.getAttribute('data-v')); };
+ACT.b3auto = function(){ B3.toggleAuto(); };
+ACT.b3reset = function(){ B3.resetView(); };
+ACT.b3detail = function(){ if(BM.sel) bmSheet(); };
 
 // ═══════════════════════════════════════════════════
 // PLAN, WEEKDOELEN, BACK-UP (kleine vervangers van oude functies)
