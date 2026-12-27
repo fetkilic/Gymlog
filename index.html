@@ -2288,10 +2288,11 @@ button.bm-row{grid-template-columns:minmax(0,1fr) auto 16px;cursor:pointer}
 .bm-v1{--c:var(--bm-v1)}.bm-v2{--c:var(--bm-v2)}.bm-v3{--c:var(--bm-v3)}.bm-v4{--c:var(--bm-v4)}
 .bm-seg{margin-bottom:8px}
 .bm-seg button{min-height:40px}
-.bm-modes{gap:5px;margin-bottom:8px}
+.bm-modes{gap:3px;margin-bottom:8px}
 .bm-leg{min-height:54px;align-content:center}
 .bm-modes{flex-wrap:nowrap}
-.bm-modes .fp{flex:1 1 0;min-width:0;justify-content:center;border-radius:999px;padding:0 4px;white-space:nowrap;text-transform:none!important;font-size:12.5px!important;font-weight:700}
+.bm-modes .fp{flex:1 1 0;min-width:0;justify-content:center;border-radius:999px;padding:0 1px;white-space:nowrap;text-transform:none!important;font-size:clamp(10px,2.95vw,12.5px)!important;font-weight:700}   /* vijf weergaven (v1.22): het lettertype schaalt mee met de breedte, zodat "Weekdoel" ook op 360 px past */
+@media (max-width:339px){.bm-modes{overflow-x:auto;scrollbar-width:none}.bm-modes::-webkit-scrollbar{display:none}.bm-modes .fp{flex:0 0 auto;padding:0 10px}}
 .bm-ramp{gap:3px!important}
 .bm-ramp .bm-dot{margin-right:0}
 .bm-ramp .bm-dot:last-of-type{margin-right:3px}
@@ -2428,7 +2429,7 @@ body.lt .bm-3d{border-color:rgba(67,56,202,.4);background:rgba(79,70,229,.1)}
 #b3 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body.b3-on{overflow:hidden}
 body.b3-on #toast{z-index:1060;bottom:auto;top:calc(max(8px,env(safe-area-inset-top)) + 58px)}   /* meldingen boven het 3D-scherm, uit de buurt van de knoppen */
-.b3-modes{flex:none;display:flex;gap:6px;width:100%;max-width:560px;margin:0 auto;padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 4px max(12px,env(safe-area-inset-left));overflow-x:auto;scrollbar-width:none;touch-action:pan-x}
+.b3-modes{position:relative;flex:none;display:flex;gap:6px;width:100%;max-width:560px;margin:0 auto;padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 4px max(12px,env(safe-area-inset-left));overflow-x:auto;scrollbar-width:none;touch-action:pan-x}
 .b3-modes::-webkit-scrollbar,.b3-gch::-webkit-scrollbar,.b3-kids::-webkit-scrollbar{display:none}
 .b3-stage{position:relative;flex:1 1 auto;min-height:0}
 .b3-cv{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
@@ -2501,6 +2502,51 @@ body.b3-on #toast{z-index:1060;bottom:auto;top:calc(max(8px,env(safe-area-inset-
 .cg-src{margin:18px 2px 0;font-size:12px;line-height:1.45;color:var(--mu)}
 body.glass #cg-modal{border:0;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;background:radial-gradient(at 20% 8%,rgba(99,102,241,.30) 0%,transparent 45%),radial-gradient(at 85% 28%,rgba(139,92,246,.24) 0%,transparent 50%),linear-gradient(160deg,#050510 0%,#0f0a25 100%) !important}
 body.glass.lt #cg-modal{border:0;background:radial-gradient(at 20% 8%,rgba(99,102,241,.2) 0%,transparent 45%),linear-gradient(160deg,#f5f7ff 0%,#ffeaf5 100%) !important}
+
+/* ── Tijdlijn (v1.22): paneel op de kaart en rij in het 3D-scherm ── */
+.bm-tl{box-sizing:border-box;margin:0 0 10px;padding:8px 12px 6px;border-radius:16px;background:var(--fld);border:1px solid var(--hl)}
+.bm-tl0{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:64px;padding:12px 14px}
+.bm-tl0 b{font-size:14px;font-weight:800;color:var(--tx)}
+.bm-tl0 small{font-size:12.5px;line-height:1.35;color:var(--sub)}
+.bm-tlh{display:flex;align-items:center;gap:10px}
+.tl-play{flex:0 0 auto;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#5558e8;color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.tl-play:active{opacity:.85}
+.bm-tlt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}
+.bm-tlt b{font-size:15px;line-height:1.25;font-weight:800;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bm-tlt small{font-size:12px;line-height:1.3;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bm-tln{display:flex;flex:0 0 auto}
+.tl-step{width:36px;height:44px;padding:0;border:0;border-radius:12px;background:transparent;color:var(--sub);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.tl-step[aria-disabled=true]{opacity:.35;cursor:default}
+.tl-prev svg{transform:scaleX(-1)}
+.tl-range{--tlf:#7c7ff2;--tlk:rgba(140,136,210,.4);display:block;width:100%;height:36px;margin:2px 0 0;padding:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
+body.lt .tl-range{--tlf:#4f46e5;--tlk:rgba(79,70,229,.24)}
+.tl-range:focus{outline:none}
+.tl-range::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(to right,var(--tlf) calc(var(--f,0) * (100% - 26px) + 13px),var(--tlk) 0)}
+.tl-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#fff;border:3px solid var(--tlf);box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.tl-range::-moz-range-track{height:8px;border-radius:4px;background:var(--tlk)}
+.tl-range::-moz-range-progress{height:8px;border-radius:4px;background:var(--tlf)}
+.tl-range::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--tlf);box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.tl-range:focus-visible::-webkit-slider-thumb{outline:2px solid var(--tx);outline-offset:2px}
+.tl-range:focus-visible::-moz-range-thumb{outline:2px solid var(--tx);outline-offset:2px}
+.bm-tle{display:flex;justify-content:space-between;gap:8px;margin-top:-2px;padding:0 2px;font-size:11px;font-weight:700;color:var(--mu);font-variant-numeric:tabular-nums}
+.bm-tle span{white-space:nowrap}
+.bm-tle .tl-mid{flex:1 1 auto;text-align:center;overflow:hidden;text-overflow:ellipsis}
+.bm-card .bm-r{transition:opacity .15s,fill .2s}
+@media (prefers-reduced-motion:reduce){.bm-card .bm-r{transition:none}}
+.b3-tl{display:flex;align-items:center;gap:10px;min-height:48px}
+.b3-tp{width:44px;height:44px;border:1px solid #aaa0ff;background:#6355e8}
+.b3-tc{flex:1 1 auto;min-width:0}
+#b3 .tl-range{--tlf:#aaa0ff;--tlk:#3a3680;height:30px;margin:0}
+#b3 .tl-range::-webkit-slider-thumb{border-color:#6355e8}
+#b3 .tl-range::-moz-range-thumb{border-color:#6355e8}
+.b3-tt{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#c9c5f5}
+.b3-tt b{min-width:0;font-weight:800;color:#ecebff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.b3-tt span{flex:none;font-variant-numeric:tabular-nums}
+@media (max-height:700px){.b3-tl{min-height:44px}.b3-tp{width:40px;height:40px}}
+/* Tijdlijn met een gekozen spier: de spier houdt de kleur van de week en krijgt de gloed en witte rand (de rode vulling van de andere weergaven zou het afspelen verbergen); de rest wordt licht gedimd, niet uitgewist */
+.bm-fig.tl.sel .bm-r:not(.on){fill:var(--c,var(--bm-none));opacity:.62}
+.bm-fig.tl .bm-r.on{fill:var(--c,var(--bm-none))}
+.bm-fig.tl.sel .bm-r.sib{fill:var(--c,var(--bm-none));opacity:.9}
 
 </style>
 </head>
@@ -3822,8 +3868,8 @@ var LIB_DEFAULT = {
   'Core':      ['PLANK','CRUNCHES','LEG RAISES','RUSSIAN TWIST','AB WHEEL']
 };
 
-var APP_VERSION = '1.21.1';
-var APP_BUILD = '2026.12.27f';
+var APP_VERSION = '1.22.0';
+var APP_BUILD = '2026.12.27g';
 
 var sessions  = [];
 var library   = {};
@@ -11443,17 +11489,17 @@ var BM_BD = ["M47.4 99L46.3 109.8 46.2 118 46.9 126.4 48.8 138M192.6 99L193.7 10
 // Twee niveaus: Groepen (de 7 hoofdspieren van de weekdoelen) en Spieren (18 subspieren; je categorie bepaalt de hoofdspier, de naam van de oefening de subspier daarbinnen).
 // Hoofdspier → subspieren: kies je een groep (bv. Benen), dan staan eronder zijn subspieren (Quadriceps, Billen, Hamstrings, Kuiten); kies je er één, dan wordt alleen die rood
 // en blijft de rest van de groep zacht rood. De sets van de subspieren tellen altijd op tot die van de hoofdspier.
-// Vier weergaven: Weekdoel (alleen groepen), Herstel, Verschil t.o.v. de vorige periode en Volume.
+// Vijf weergaven: Weekdoel (alleen groepen), Herstel, Verschil t.o.v. de vorige periode, Volume en Tijdlijn (v1.22: je hele geschiedenis week voor week afspelen).
 // Tik = selecteren (rood) + detailblad met cijfers over de gekozen periode; de selectie blijft staan tot je hem wist.
 // De chips onder de figuur zijn de toegankelijke variant van dezelfde keuze (de figuur zelf is aria-hidden).
 // ═══════════════════════════════════════════════════
-var BM = {sel: null, sub: null, lv: 'g', mode: 'wk', ready: false};
+var BM = {sel: null, sub: null, lv: 'g', mode: 'wk', ready: false, tw: null};   // tw = gekozen week van de Tijdlijn (maandag, 'YYYY-MM-DD'); null = de laatste
 var BM_ST = {none: 'Niet getraind', low: 'Te weinig', opt: 'Optimaal', high: 'Teveel'};
 var BM_REC = {r0: 'Vers belast', r1: 'Herstellend', r2: 'Hersteld', r3: 'Lang geleden', none: 'Niet getraind'};
 var BM_RECHINT = {r0: 'Net getraind \u2014 geef deze spier rust.', r1: 'Nog aan het herstellen.', r2: 'Hersteld \u2014 klaar voor de volgende training.', r3: 'Al een tijd niet getraind.', none: 'Nog niet getraind.'};
 var BM_DIFF = {up: 'Meer', eq: 'Gelijk', dn: 'Minder', none: 'Geen'};
 var BM_RECLBL = {orm: 'geschatte 1RM', set: 'geschatte max', reps: 'meeste reps', weight: 'zwaarste', volume: 'volume'};
-var BM_MODES = [['wk', 'Weekdoel'], ['rec', 'Herstel'], ['diff', 'Verschil'], ['vol', 'Volume']];
+var BM_MODES = [['wk', 'Weekdoel'], ['rec', 'Herstel'], ['diff', 'Verschil'], ['vol', 'Volume'], ['tl', 'Tijdlijn']];
 // fijne spieren, van boven naar beneden (= volgorde van chips en ‹ ›): [id, naam]
 var BM_MU = [
   ['bovb', 'Bovenborst'], ['borst', 'Middenborst'], ['onb', 'Onderborst'],
@@ -11713,6 +11759,21 @@ function bmCalc(lv, m){
     });
     sub = prev ? (mx2 ? 'Sets in ' + per + ' t.o.v. ervoor \u00b7 meespelend \u00bd' : 'Sets in ' + per + ' t.o.v. de periode ervoor') : 'Kies een periode korter dan \u201cAlles\u201d om te vergelijken';
     ['up', 'eq', 'dn', 'none'].forEach(function(k){ leg.push([k, BM_DIFF[k], cnt[k] || 0]); });
+  } else if(m === 'tl'){   // v1.22: één week uit je geschiedenis, op een vaste schaal (de drukste week van de drukste spier = donkerste kleur)
+    var T = bmTlView(lv);
+    if(!T.n){
+      units.forEach(function(u){ put(u.id, 'none', '\u2013', 'nog geen trainingen', 'Nog geen trainingen'); });
+      sub = 'Nog geen trainingen om af te spelen';
+      leg = [['none', 'Geen', cnt.none || 0]];
+    } else {
+      by = T.L.F[T.i]; per = bmTlRange(T.k);
+      units.forEach(function(u){
+        var n = by[u.id] || 0;
+        put(u.id, bmVolCls(n, T.L.mx), bmN(n), pl(n) + ' in de week van ' + per, pl(n) + ' \u00b7 ' + per);
+      });
+      sub = 'Sets per week' + (mx2 ? ' \u00b7 meespelend \u00bd' : ' \u00b7 tik op een spier om te volgen');
+      leg = [['ramp', 'Weinig \u2192 veel \u00b7 max ' + bmN(T.L.mx), null], ['none', 'Geen', cnt.none || 0]];
+    }
   } else {
     inf = perInfo();
     cur = bmAgg(sessions.filter(function(s){ return inRange(s, inf.a, inf.b); }), lv, true);
@@ -11805,6 +11866,7 @@ function bmKidsRow(CK){
 function renderBodyMap(){
   var el = byId('bm-body'); if(!el) return;
   bmInit(); bmFix();
+  if(BM.mode !== 'tl' && BM_TL.on) bmTlStop();   // afspelen hoort bij de Tijdlijn: een andere weergave kiezen stopt het
   var units = bmUnits();
   if(BM.sel && !bmUnitOk(BM.sel)) BM.sel = null;
   if(!(BM.lv === 'g' && BM.sel && BM.sub && bmSplit(BM.sel) && BM_PAR[BM.sub] === BM.sel)) BM.sub = null;
@@ -11814,10 +11876,12 @@ function renderBodyMap(){
     + bmDefs('f') + bmFigure(BM_FRONT, 0, C, BM_FD) + bmFigure(BM_BACK, cw + gap, C, BM_BD) + '</svg>';
   chips = '<div class="fp-row bm-chips" role="group" aria-label="' + (BM.lv === 'm' ? 'Spier' : 'Spiergroep') + ' kiezen">' + units.map(function(u){ return bmChip(u, C, 'bmsel', u.id === BM.sel); }).join('') + '</div>';
   el.innerHTML = '<div class="fp-row bm-modes" role="group" aria-label="Weergave">' + chipsHtml(bmModes(), BM.mode, 'bmmode', 'v') + '</div>'
-    + '<div class="bm-fig' + (BM.sel ? ' sel' : '') + '" id="bm-fig">' + svg + '</div>'
+    + '<div class="bm-fig' + (BM.sel ? ' sel' : '') + (BM.mode === 'tl' ? ' tl' : '') + '" id="bm-fig">' + svg + '</div>'
     + '<div class="bm-lab" aria-hidden="true"><span>Voor</span><span>Achter</span></div>'
+    + (BM.mode === 'tl' ? bmTlHtml() : '')
     + bmFreshHtml()
     + '<div class="bm-info">' + (BM.sel ? bmSelBar(C, CK) + bmKidsRow(CK) : bmLegend(C)) + '</div>' + (bmChipsHidden() ? '' : chips);
+  if(BM.mode === 'tl') bmTlSync();
   b3Sync();   // de 3D-knop op de kaart en (als het 3D-scherm openstaat) de kleuren en keuze daarin
 }
 
@@ -11916,8 +11980,12 @@ function bmHint(n, st, t){
   if(st === 'high'){ d = n - t.max; return d + (d === 1 ? ' set' : ' sets') + ' boven je maximum (' + t.max + ')'; }
   d = t.max - n; return d === 0 ? 'Precies op je maximum (' + t.max + ')' : 'Binnen je doel \u00b7 nog ' + d + (d === 1 ? ' set' : ' sets') + ' tot het maximum';
 }
+function bmSheetOpen(){ var a = byId('as'); return !!a && !a.classList.contains('hidden'); }
+// een tik op een spier opent het detailblad, behalve in de Tijdlijn (daar blijft het afspelen doorlopen en volg je de spier in de selectiebalk); staat het blad al open, dan blijft het meelopen
+function bmSheetAuto(){ if(BM.mode === 'tl' && !bmSheetOpen()) return; bmSheet(); }
 function bmSheet(keepScroll){
   var f = bmFocus(); if(!f) return;
+  bmTlStop();   // een blad over de kaart: het afspelen wacht
   var lv = f.lv, id = f.id, fine = lv === 'm', tg = fine ? null : weekTargets()[id];
   if(!fine) { if(!tg) return; }
   var S = bmStats(id, lv), per = perLabel(), box = byId('as'), keep = box ? box.scrollTop : 0, name = bmUName(id, lv);
@@ -11996,16 +12064,16 @@ function bmOpen(id, mu){   // id = eenheid op het huidige niveau; mu = (alleen o
   if(!bmUnitOk(id)) return;
   // dezelfde groep nog eens aantikken op een van haar subspieren = dieper (of weer terug naar de hele groep)
   if(BM.lv === 'g') BM.sub = BM.sel === id && mu && bmSplit(id) && BM_PAR[mu] === id && BM.sub !== mu ? mu : null;
-  BM.sel = id; renderBodyMap(); bmSheet(); bmReveal();
+  BM.sel = id; renderBodyMap(); bmSheetAuto(); bmReveal();
 }
 ACT.bmsel = function(el){ bmOpen(el.getAttribute('data-m'), el.getAttribute('data-mu')); };
 ACT.bmkid = function(el){   // subspier kiezen onder de gekozen hoofdspier (chip of rij in het blad); de actieve chip nog eens = terug naar de hele groep
   var mu = el.getAttribute('data-m');
   if(!(BM.lv === 'g' && BM.sel && BM_PAR[mu] === BM.sel && bmSplit(BM.sel))) return;
   BM.sub = BM.sub === mu && el.classList.contains('bm-chip') ? null : mu;
-  renderBodyMap(); bmSheet(); bmReveal();
+  renderBodyMap(); bmSheetAuto(); bmReveal();
 };
-ACT.bmup = function(){ if(BM.lv !== 'g' || !BM.sub) return; BM.sub = null; renderBodyMap(); bmSheet(); bmReveal(); };
+ACT.bmup = function(){ if(BM.lv !== 'g' || !BM.sub) return; BM.sub = null; renderBodyMap(); bmSheetAuto(); bmReveal(); };
 ACT.bmopen = function(){ if(BM.sel) bmSheet(); };
 // dunne delen (zijdelt, schouders) zijn maar ~10 px breed: een tik net ernaast kiest toch die spier (binnen ~10 px)
 function bmNear(x, y){
@@ -12027,7 +12095,7 @@ ACT.bmnav = function(el){   // ‹ ›: volgende groep/spier; met een gekozen su
   var sub = BM.lv === 'g' && BM.sub ? BM.sub : null;
   var L = (sub ? bmKids(BM.sel).map(function(m){ return m[0]; }) : bmUnits().map(function(u){ return u.id; })), i = L.indexOf(sub || BM.sel); if(i < 0 || !L.length) return;
   var nx = L[(i + (+el.getAttribute('data-d')) + L.length) % L.length];
-  if(sub){ BM.sub = nx; renderBodyMap(); bmSheet(); bmReveal(); } else bmOpen(nx);
+  if(sub){ BM.sub = nx; renderBodyMap(); bmSheetAuto(); bmReveal(); } else bmOpen(nx);
 };
 ACT.bmstep = function(el){   // ‹ › in de selectiebalk: vorige/volgende groep kiezen zonder het detailblad te openen (daar blijft Details voor); een gekozen subspier vervalt
   var L = bmUnits().map(function(u){ return u.id; }), i = L.indexOf(BM.sel), d = el.getAttribute('data-d'), kb = document.activeElement === el; if(i < 0 || !L.length) return;
@@ -12045,7 +12113,13 @@ ACT.bmlv = function(el){   // een gekozen subspier blijft gekozen bij het wissel
   else { BM.sel = sel && BM_PAR[sel] ? BM_PAR[sel] : null; BM.sub = BM.sel && bmSplit(BM.sel) ? sel : null; }
   bmSave(); renderBodyMap();
 };
-ACT.bmmode = function(el){ BM.mode = el.getAttribute('data-v'); bmFix(); bmSave(); renderBodyMap(); };
+// naar een andere weergave: de Tijdlijn begint altijd bij de laatste week, een andere weergave stopt het afspelen
+function bmSetMode(m){
+  if(m === 'tl' && BM.mode !== 'tl'){ BM.tw = null; BM_TL.fin = false; }
+  if(m !== 'tl') bmTlStop();
+  BM.mode = m; bmFix(); bmSave(); renderBodyMap();
+}
+ACT.bmmode = function(el){ bmSetMode(el.getAttribute('data-v')); };
 ACT.bmper = function(el){   // periode wisselen binnen het blad: werkt ook de pagina-brede periode bij
   var c = BM.sel; PER.d = +el.getAttribute('data-d'); renderStats();
   if(c) bmSheet(true);
@@ -12170,10 +12244,10 @@ function bmRecGroups(off){
   });
 }
 // regel onder de kaart: welke groepen vers belast zijn (anders: herstellend). Alleen in Weekdoel en Volume: in Herstel staat het al in de legenda en in Verschil is
-// de kaart met uitleg al zo hoog dat een extra regel hem uit het scherm duwt. De regel blijft ook staan als je een groep kiest: zou hij dan verdwijnen,
+// de kaart met uitleg al zo hoog dat een extra regel hem uit het scherm duwt (en in Tijdlijn gaat het om een week uit het verleden, niet om vandaag). De regel blijft ook staan als je een groep kiest: zou hij dan verdwijnen,
 // dan verspringt de pagina eronder. Een tik opent de Herstel-weergave.
 function bmFreshHtml(){
-  if(BM.lv !== 'g' || BM.mode === 'rec' || BM.mode === 'diff') return '';
+  if(BM.lv !== 'g' || BM.mode === 'rec' || BM.mode === 'diff' || BM.mode === 'tl') return '';
   var rs = bmRecGroups(0), cls = 'r0', l = rs.filter(function(x){ return x.cls === 'r0'; });
   if(!l.length){ cls = 'r1'; l = rs.filter(function(x){ return x.cls === 'r1'; }); }
   if(!l.length) return '';
@@ -12220,6 +12294,188 @@ ACT.bmcoach = function(el){   // het blad sluit en de Coach beantwoordt "Hoe sta
   var nm = String(el.getAttribute('data-n') || '').toLowerCase(); if(!nm) return;
   coSend('Hoe staat mijn ' + nm + ' ervoor?');
 };
+
+// ═══════════════════════════════════════════════════
+// FASE 4 (v1.22) — Tijdlijn: de kaart week voor week afspelen
+// Vijfde weergave. Je hele geschiedenis in weken (maandag t/m zondag), van je eerste tot je laatste trainingsweek, op één vaste kleurschaal:
+// de drukste week van de drukste spier is de donkerste kleur en blijft dat in elk beeld, zodat je je lichaam letterlijk ziet "vollopen".
+// Afspelen, schuiven of ‹ › per week; ook in 3D. Meespelende spieren tellen een halve set (zoals Volume).
+// Het hele verloop wordt één keer uitgerekend en onthouden tot er iets in je gegevens verandert (bmTlSig); elk beeld erna is alleen opzoeken en inkleuren.
+// Afspelen is een ketting van setTimeout (geen interval): een nieuwe stap pas na de vorige. Het stopt bij een andere weergave, een geopend blad, een verborgen pagina of tabblad, of het eind.
+// ═══════════════════════════════════════════════════
+IC.tlplay = '<path fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M8.5 5.8v12.4a.8.8 0 001.2.7l10-6.2a.8.8 0 000-1.4l-10-6.2a.8.8 0 00-1.2.7z"/>';
+IC.tlpause = '<g fill="currentColor" stroke="none"><rect x="6.3" y="5" width="4" height="14" rx="1.3"/><rect x="13.7" y="5" width="4" height="14" rx="1.3"/></g>';
+var BM_TL = {c: null, on: false, timer: 0, fin: false};   // fin: het afspelen is zelf tot het eind gekomen (dan heet de knop "Opnieuw afspelen"; bij het openen van de Tijdlijn nog gewoon "Afspelen")
+
+// korte vingerafdruk van alles wat de weekcijfers bepaalt: trainingen (datum, oefeningen, sets met gegevens), bibliotheek, eigen spierkeuzes, meespelend aan/uit en welke groepen er zijn
+function bmTlSig(){
+  var h = 2166136261, add = function(t){ for(var i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619); h = Math.imul(h ^ 124, 16777619); };
+  sessions.forEach(function(s){
+    add(String(s.rawDate || '-'));
+    s.exercises.forEach(function(ex){ var n = 0; ex.sets.forEach(function(st){ if(setHasData(st)) n++; }); add(String(ex.name)); add(String(n)); });
+  });
+  add(JSON.stringify(library)); add(JSON.stringify(user.exSub || 0)); add(JSON.stringify(user.exSec || 0)); add(String(user.bmMix)); add(bmGroups().join()); add(dayKey());   // ook de dag: een training die pas "vandaag" wordt (nu nog in de toekomst) komt dan vanzelf mee
+  return sessions.length + ':' + (h >>> 0);
+}
+// trainingen per week en de lijst weken (maandagen) van de eerste tot de laatste week met een training; alleen trainingen met sets en niet in de toekomst
+function bmTlBuild(){
+  var sig = bmTlSig(), c = BM_TL.c;
+  if(c && c.sig === sig) return c;
+  var by = {}, a = null, z = null, keys = [], k, i, today = dayKey();
+  sessions.forEach(function(s){
+    if(!s.rawDate || !/^\d{4}-\d{2}-\d{2}/.test(s.rawDate) || s.rawDate > today || !sessSets(s)) return;
+    var w = dayKey(weekStart(parseDay(s.rawDate)));
+    (by[w] || (by[w] = [])).push(s);
+    if(a === null || w < a) a = w;
+    if(z === null || w > z) z = w;
+  });
+  if(a !== null) for(k = a, i = 0; k <= z && i < 2000; k = addDays(k, 7), i++) keys.push(k);
+  c = BM_TL.c = {sig: sig, keys: keys, by: by, meta: {}, lv: {}};
+  keys.forEach(function(w){ var l = by[w] || [], n = 0; l.forEach(function(s){ n += sessSets(s); }); c.meta[w] = {s: l.length, n: n}; });
+  return c;
+}
+// sets per eenheid per week op niveau lv (met meespelend): F[i] = {id: sets}, mx = het meeste van één eenheid in één week (de vaste schaal)
+function bmTlLevel(c, lv){
+  if(c.lv[lv]) return c.lv[lv];
+  var units = bmUnits(lv), mx = 0;
+  var F = c.keys.map(function(w){
+    var l = c.by[w], a = l ? bmAgg(l, lv, true) : {}, o = {};
+    units.forEach(function(u){ var n = (a[u.id] || {}).n || 0; if(n){ o[u.id] = n; if(n > mx) mx = n; } });
+    return o;
+  });
+  return (c.lv[lv] = {F: F, mx: mx});
+}
+// de stand: {c, L (cijfers), n (aantal weken), i (gekozen week, 0 = de eerste), k (die week als maandag)}; een bewaarde week die er niet meer is schuift naar de dichtstbijzijnde
+function bmTlView(lv){
+  var c = bmTlBuild(), n = c.keys.length, i = n - 1, j;
+  if(n && BM.tw){ j = c.keys.indexOf(BM.tw); i = j >= 0 ? j : BM.tw < c.keys[0] ? 0 : n - 1; }
+  return {c: c, L: n ? bmTlLevel(c, lv || 'g') : null, n: n, i: i, k: n ? c.keys[i] : null};
+}
+// '2026-11-30' → '30 nov – 6 dec 2026' (zelfde maand: '7 – 13 dec 2026'; over de jaargrens: '28 dec 2026 – 3 jan 2027')
+function bmTlRange(k){
+  var e = addDays(k, 6), a = parseDay(k), b = parseDay(e), same = a.getMonth() === b.getMonth() && a.getFullYear() === b.getFullYear();
+  return (same ? String(a.getDate()) : shortDay(k) + (a.getFullYear() !== b.getFullYear() ? ' ' + a.getFullYear() : '')) + ' \u2013 ' + shortDay(e) + ' ' + b.getFullYear();
+}
+function bmTlDate(k){ return shortDay(k) + ' ' + parseDay(k).getFullYear(); }
+function bmTlSets(m){ return m.n + (m.n === 1 ? ' set' : ' sets'); }
+function bmTlMeta(T){   // '3 trainingen · 41 sets'
+  var m = T.c.meta[T.k];
+  return m.s ? m.s + (m.s === 1 ? ' training' : ' trainingen') + ' \u00b7 ' + bmTlSets(m) : 'geen training';
+}
+function bmTlWeek(T){ return 'week ' + (T.i + 1) + ' van ' + T.n; }
+// pauze tussen twee beelden: het hele verhaal duurt ongeveer 12 s, nooit sneller dan ~6 beelden per seconde en nooit trager dan 0,9 s per beeld
+function bmTlDelay(n){ return Math.max(170, Math.min(900, Math.round(12000 / Math.max(1, n - 1)))); }
+
+// het paneel onder de figuur: afspelen, week en cijfers, vorige/volgende week, schuifbalk; de inhoud zelf vult bmTlSync()
+function bmTlHtml(){
+  var T = bmTlView('g');
+  if(!T.n) return '<div class="bm-tl bm-tl0" id="bm-tl"><b>Nog geen trainingen</b><small>Log een training en je speelt je spierkaart hier week voor week af.</small></div>';
+  if(T.n < 2) return '<div class="bm-tl bm-tl0" id="bm-tl"><b>' + esc(bmTlRange(T.k)) + '</b><small>' + esc(bmTlMeta(T)) + '. Afspelen kan zodra je twee trainingsweken hebt.</small></div>';
+  return '<div class="bm-tl" id="bm-tl" role="group" aria-label="Tijdlijn">'
+    + '<div class="bm-tlh"><button type="button" class="tl-play" data-a="bmtlplay" aria-label="Afspelen"></button>'
+    + '<div class="bm-tlt"><b class="tl-title"></b><small class="tl-meta"></small></div>'
+    + '<span class="bm-tln"><button type="button" class="tl-step tl-prev" data-a="bmtlstep" data-d="-1" aria-label="Vorige week">' + ic('chev', 18, 2.4) + '</button>'
+    + '<button type="button" class="tl-step" data-a="bmtlstep" data-d="1" aria-label="Volgende week">' + ic('chev', 18, 2.4) + '</button></span></div>'
+    + '<input type="range" class="tl-range" min="0" max="' + (T.n - 1) + '" step="1" value="' + T.i + '" aria-label="Week kiezen">'
+    + '<div class="bm-tle" aria-hidden="true"><span class="tl-from"></span><span class="tl-mid"></span><span class="tl-to"></span></div></div>';
+}
+// alle bediening bijwerken (paneel op de kaart en rij in het 3D-scherm): knop, titel, cijfers, schuifbalk, ‹ ›. Maakt niets opnieuw aan: een schuifbalk die je vasthoudt blijft gewoon van jou
+function bmTlSync(){
+  var T = bmTlView('g'), set = function(sel, fn){ var l = document.querySelectorAll(sel), j; for(j = 0; j < l.length; j++) fn(l[j]); };
+  if(!T.n) return;
+  var last = T.n - 1, title = bmTlRange(T.k), meta = bmTlMeta(T), atEnd = T.i >= last, m = T.c.meta[T.k];
+  var txt = function(sel, t){ set(sel, function(e){ if(e.textContent !== t) e.textContent = t; }); };
+  txt('.tl-title', title); txt('.tl-meta', meta); txt('.tl-mid', bmTlWeek(T)); txt('.tl-short', (T.i + 1) + '/' + T.n);
+  txt('.tl-from', bmTlDate(T.c.keys[0])); txt('.tl-to', bmTlDate(T.c.keys[last]));
+  set('.tl-play', function(e){
+    var st = BM_TL.on ? 'p' : atEnd && BM_TL.fin ? 'r' : 'a';
+    if(e.getAttribute('data-st') === st) return;
+    e.setAttribute('data-st', st); e.innerHTML = ic(BM_TL.on ? 'tlpause' : 'tlplay', 22, 2);
+    e.setAttribute('aria-label', st === 'p' ? 'Pauzeren' : st === 'r' ? 'Opnieuw afspelen' : 'Afspelen');
+  });
+  set('.tl-range', function(e){
+    if(+e.max !== last) e.max = String(last);
+    if(+e.value !== T.i) e.value = String(T.i);
+    e.style.setProperty('--f', String(last ? T.i / last : 0));
+    e.setAttribute('aria-valuetext', 'Week ' + (T.i + 1) + ' van ' + T.n + ', ' + title + ', ' + meta);
+  });
+  set('.tl-prev', function(e){ e.setAttribute('aria-disabled', T.i <= 0 ? 'true' : 'false'); });
+  set('.tl-step:not(.tl-prev)', function(e){ e.setAttribute('aria-disabled', atEnd ? 'true' : 'false'); });
+}
+// de kaart (en 3D) naar de gekozen week kleuren zonder iets opnieuw op te bouwen: alleen de kleurklassen, de cijfers op de chips en de tekst in de selectiebalk of legenda
+var BM_STC = ['bm-none', 'bm-v1', 'bm-v2', 'bm-v3', 'bm-v4'];
+function bmTlPaint(){
+  if(BM.mode !== 'tl') return;
+  var el = byId('bm-body'), C = bmCalc(), CK = BM.lv === 'g' && BM.sel && bmSplit(BM.sel) ? bmCalc('m', 'tl') : null, i, k, c, d, b, cl, id, kid;
+  if(el && el.querySelector('.bm-svg')){
+    var rs = el.querySelectorAll('.bm-r[data-m]'), cs = el.querySelectorAll('.bm-chip[data-m]');
+    for(i = 0; i < rs.length; i++){
+      c = C.U[rs[i].getAttribute('data-m')]; if(!c) continue;
+      cl = rs[i].classList;
+      for(k = 0; k < BM_STC.length; k++) if(BM_STC[k] !== 'bm-' + c.st && cl.contains(BM_STC[k])) cl.remove(BM_STC[k]);
+      cl.add('bm-' + c.st);
+    }
+    for(i = 0; i < cs.length; i++){
+      id = cs[i].getAttribute('data-m'); kid = !!cs[i].closest('.bm-kids'); c = kid ? CK && CK.U[id] : C.U[id];
+      if(!c) continue;
+      d = cs[i].querySelector('.bm-dot'); if(d) d.className = 'bm-dot bm-' + c.st;
+      b = cs[i].querySelector('b'); if(b && b.textContent !== c.chip) b.textContent = c.chip;
+      cs[i].setAttribute('aria-label', bmUName(id, kid ? 'm' : BM.lv) + ', ' + c.aria);
+    }
+    if(BM.sel){
+      var f = bmFocus(), sc = f ? (BM.lv === 'g' && BM.sub ? CK : C) : null, sm = el.querySelector('.bm-selbar small');
+      if(sm && sc && sc.U[f.id]) sm.innerHTML = bmNb(sc.U[f.id].txt);
+    } else {
+      var inf = el.querySelector('.bm-info'); if(inf) inf.innerHTML = bmLegend(C);
+    }
+  }
+  bmTlSync();
+  b3Sync();
+}
+function bmTlGo(i, auto){   // auto: de afspeler zelf (een gebruiker die zelf een week kiest, haalt het "Opnieuw afspelen" weg)
+  var T = bmTlView('g'); if(!T.n) return;
+  if(!auto) BM_TL.fin = false;
+  BM.tw = T.c.keys[Math.max(0, Math.min(T.n - 1, i | 0))];
+  bmTlPaint();
+}
+// staat er iets in beeld waar de afspeler voor werkt: de kaart op een zichtbare pagina, of het 3D-scherm
+function bmTlVisible(){
+  var el = byId('bm-body');
+  return !document.hidden && ((!!el && el.offsetParent !== null) || (typeof B3 !== 'undefined' && !!B3.open));
+}
+function bmTlStop(){
+  clearTimeout(BM_TL.timer); BM_TL.timer = 0;
+  if(!BM_TL.on) return;
+  BM_TL.on = false; bmTlSync();
+}
+function bmTlTick(){
+  BM_TL.timer = 0;
+  if(!BM_TL.on) return;
+  var T = bmTlView('g');
+  if(!bmTlVisible() || T.n < 2 || T.i >= T.n - 1 || BM.mode !== 'tl'){ bmTlStop(); return; }
+  bmTlGo(T.i + 1, true);
+  if(T.i + 1 >= T.n - 1){ BM_TL.fin = true; bmTlStop(); return; }   // het laatste beeld blijft staan
+  BM_TL.timer = setTimeout(bmTlTick, bmTlDelay(T.n));
+}
+function bmTlStart(){
+  var T = bmTlView('g'); if(T.n < 2 || BM.mode !== 'tl') return;
+  clearTimeout(BM_TL.timer);
+  if(T.i >= T.n - 1) bmTlGo(0);   // aan het eind: opnieuw vanaf de eerste week
+  BM_TL.on = true; bmTlSync();
+  BM_TL.timer = setTimeout(bmTlTick, bmTlDelay(T.n));
+}
+ACT.bmtlplay = function(){ if(BM_TL.on) bmTlStop(); else bmTlStart(); };
+ACT.bmtlstep = function(el){   // ‹ ›: een week terug of verder (stopt het afspelen); aan het uiteinde doen ze niets en blijft de focus waar hij is
+  if(el.getAttribute('aria-disabled') === 'true') return;
+  bmTlStop(); bmTlGo(bmTlView('g').i + (+el.getAttribute('data-d') || 0));
+};
+document.addEventListener('input', function(e){   // de schuifbalk (kaart en 3D): één week per stap, het afspelen stopt zodra je hem aanraakt
+  var t = e.target;
+  if(!t || !t.classList || !t.classList.contains('tl-range')) return;
+  var v = +t.value;   // eerst lezen: bmTlStop() werkt de schuifbalk bij (naar de week waar het afspelen was) en zou je tik of sleep dan terugzetten
+  bmTlStop(); bmTlGo(v);
+});
+document.addEventListener('visibilitychange', function(){ if(document.hidden) bmTlStop(); });
 
 // ═══════════════════════════════════════════════════
 // CATALOGUS-DATA — gegenereerd door tools/build_catalog.py, niet met de hand wijzigen
@@ -13161,10 +13417,11 @@ var B3 = (function(){
     put(0, sk, 0); put(1, sk, 0); put(20, hex(COL.hair), 0, 2.4); put(21, hex(COL.eye), 0, 2.0);
     for(i = 0; i < BM_MU.length; i++){
       var sub = BM_MU[i][0], lv = levelOf(sub), u = C.U[BM_PAR[sub]], c = hex(COL[u ? u.st : 'none'] || COL.none), gl2 = 0;
-      if(BM.sel){
-        if(lv === 2){ c = hex(COL.sel); gl2 = 1; }
-        else if(lv === 1) c = mixc(c, hex(COL.dim), 0.38);
-        else c = mixc(hex(COL.dim), c, 0.16);
+      if(BM.sel){   // Tijdlijn: de gekozen spier houdt de kleur van de week (de rode gloed en witte rand om hem heen blijven), de rest wordt maar licht gedimd: je blijft het hele lichaam zien veranderen
+        var tl = BM.mode === 'tl';
+        if(lv === 2){ if(!tl) c = hex(COL.sel); gl2 = 1; }
+        else if(lv === 1) c = mixc(c, hex(COL.dim), tl ? 0.2 : 0.38);
+        else c = mixc(hex(COL.dim), c, tl ? 0.62 : 0.16);
       }
       put(G3.SUBIX[sub], c, gl2, 1.15);
     }
@@ -13276,6 +13533,8 @@ var B3 = (function(){
     var i, h, sel = BM.sel, sub = BM.sub, fa = document.activeElement, fk = null, nm, cc, lab = byId('b3-lab'), mb = root.querySelectorAll('.b3-modes button');
     if(fa && root.contains(fa) && fa.getAttribute('data-a')) fk = [fa.getAttribute('data-a'), fa.getAttribute('data-m'), fa.getAttribute('data-v')];
     for(i = 0; i < mb.length; i++){ var on = mb[i].getAttribute('data-v') === BM.mode; mb[i].classList.toggle('on', on); mb[i].setAttribute('aria-pressed', on ? 'true' : 'false'); }
+    var mw = root.querySelector('.b3-modes'), mo = mw && mw.querySelector('.on');   // vijf weergaven: de gekozen schuift in beeld
+    if(mo){ var ml = mo.offsetLeft, mr2 = ml + mo.offsetWidth; if(ml < mw.scrollLeft + 8) mw.scrollLeft = Math.max(0, ml - 8); else if(mr2 > mw.scrollLeft + mw.clientWidth - 8) mw.scrollLeft = mr2 - mw.clientWidth + 8; }
     // groepen: altijd dezelfde rij (de gekozen groep licht op); dit is ook de bediening zonder aanraking van de figuur
     h = '';
     bmUnits().forEach(function(u){ var c = C.U[u.id]; h += chipHtml('b3sel', u.id, u.id === sel, u.l, dotCol(c.st), '', u.l + ', ' + c.aria); });
@@ -13296,6 +13555,8 @@ var B3 = (function(){
       lab.innerHTML = '<span class="b3-lx"><span class="b3-ln">' + (sub ? '<s>' + esc(sel) + ' \u203a</s> ' : '') + '<b>' + esc(nm) + '</b></span><span class="b3-lt">' + esc(cc ? cc.txt : '') + '</span></span>' + ic('chev', 18, 2.4);
       lab.setAttribute('aria-label', 'Details van ' + (sub ? sel + ', ' : '') + nm + ' openen. ' + (cc ? cc.aria : ''));
     }
+    // tijdlijnrij (alleen in Tijdlijn en met minstens twee trainingsweken); de inhoud zelf vult bmTlSync()
+    var tl = byId('b3-tl'); if(tl) tl.hidden = !(BM.mode === 'tl' && bmTlView('g').n >= 2);
     // legenda
     byId('b3-leg').innerHTML = C.leg.map(function(x){
       if(x[0] === 'ramp') return '<span><i style="background:' + COL.v1 + '"></i><i style="background:' + COL.v2 + '"></i><i style="background:' + COL.v3 + '"></i><i style="background:' + COL.v4 + '"></i>' + esc(x[1]) + '</span>';
@@ -13414,6 +13675,9 @@ var B3 = (function(){
       + '<div class="b3-panel">'
       + '<div class="b3-gch" id="b3-gch" role="group" aria-label="Spiergroep kiezen"></div>'
       + '<div class="b3-row2" id="b3-row2"></div>'
+      + '<div class="b3-tl" id="b3-tl" hidden><button type="button" class="tl-play b3-tp" data-a="bmtlplay" aria-label="Afspelen"></button>'
+      + '<div class="b3-tc"><input type="range" class="tl-range" min="0" max="1" step="1" value="0" aria-label="Week kiezen">'
+      + '<div class="b3-tt"><b class="tl-title"></b><span class="tl-short"></span></div></div></div>'
       + '<div class="b3-views" role="group" aria-label="Kijkrichting">'
       + '<button type="button" class="b3-ch" data-a="b3view" data-v="0">Voor</button><button type="button" class="b3-ch" data-a="b3view" data-v="90">Zij</button><button type="button" class="b3-ch" data-a="b3view" data-v="180">Achter</button>'
       + '<button type="button" class="b3-ch" data-a="b3auto" id="b3-auto" aria-pressed="false">Draai</button><button type="button" class="b3-ch" data-a="b3reset" aria-label="Standaardweergave herstellen">Reset</button></div>'
@@ -13442,6 +13706,7 @@ var B3 = (function(){
   function begin(){   // het scherm staat open en alles is gebouwd
     S.yaw = 0; S.pitch = 0.06; S.zoom = 1; S.tx = 0; S.ty = 0; S.anim = null; S.auto = 0; S.spun = 0;
     resize(); refresh(true);
+    if(BM.mode === 'tl') bmTlSync();
     lastSel = BM.sel;
     if(BM.sel) autoTurn(BM.sel, true);
     else if(!calm){ S.auto = 1; }
@@ -13528,7 +13793,7 @@ function b3Sync(){ if(typeof B3 !== 'undefined') B3.sync(); }
 function b3Close(){ if(typeof B3 !== 'undefined') B3.close(true); }
 ACT.b3open = function(){ B3.show(); };
 ACT.b3close = function(){ B3.close(); };
-ACT.b3mode = function(el){ var m = el.getAttribute('data-v'); if(!BM_MODES.some(function(x){ return x[0] === m; })) return; BM.mode = m; bmFix(); bmSave(); renderBodyMap(); };
+ACT.b3mode = function(el){ var m = el.getAttribute('data-v'); if(!BM_MODES.some(function(x){ return x[0] === m; })) return; bmSetMode(m); };
 ACT.b3sel = function(el){   // groepschip: de gekozen groep nog eens aantikken = niets gekozen
   var id = el.getAttribute('data-m'); if(!bmUnitOk(id)) return;
   BM.sel = BM.sel === id ? null : id; BM.sub = null; renderBodyMap();
