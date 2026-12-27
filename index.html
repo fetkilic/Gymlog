@@ -2405,6 +2405,16 @@ body.lt .ob-ch.on{background:rgba(99,102,241,.16);border-color:var(--ac);box-sha
   .ob-bar .kb{min-height:50px}
 }
 
+/* ── v1.18: regel "Vers belast" onder de kaart, herstelregel en Coach-knop in het spierblad ── */
+.bm-fresh{display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;min-height:38px;margin:0 0 8px;padding:4px 8px 4px 12px;border:1px solid var(--hl);border-radius:12px;background:var(--fld);color:var(--tx);font:600 13px 'DM Sans',sans-serif;text-align:left;cursor:pointer}
+.bm-fresh .bm-dot{width:10px;height:10px}
+.bm-ft{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bm-ft b{font-weight:800;margin-right:2px}
+.bm-fresh .ins-c{flex:0 0 auto;display:inline-flex;color:var(--mu)}
+.bm-rcl{margin-top:2px}
+.xd-mg + .xd-mg{margin-top:8px}
+.xd-mg svg{margin-right:6px;vertical-align:-3px}
+
 </style>
 </head>
 <body>
@@ -3710,8 +3720,8 @@ var LIB_DEFAULT = {
   'Core':      ['PLANK','CRUNCHES','LEG RAISES','RUSSIAN TWIST','AB WHEEL']
 };
 
-var APP_VERSION = '1.17.2';
-var APP_BUILD = '2026.12.27a';
+var APP_VERSION = '1.18.0';
+var APP_BUILD = '2026.12.27b';
 
 var sessions  = [];
 var library   = {};
@@ -4002,6 +4012,7 @@ function openMeasureLog(){
 function closeMeasureLog(){
   document.getElementById('mm-bg').style.display = 'none';
   document.getElementById('mm-box').style.display = 'none';
+  if(typeof bmMaatBack === 'function') bmMaatBack();
 }
 
 function saveMeasureLog(){
@@ -10164,12 +10175,90 @@ function coSignals(){
   var avg = (pv[0] + pv[1] + pv[2]) / 3;
   if(avg > 0 && cur >= 20 && cur > avg * 1.3) out.push({tone: 'warn', ic: 'trend', t: 'Volume ligt hoog deze week', s: cur + ' sets, ' + Math.round((cur / avg - 1) * 100) + '% boven je gemiddelde van de 3 weken ervoor. Let op je herstel.'});
   if(gap >= 10) out.push({tone: 'warn', ic: 'cal', t: gap + ' dagen niet getraind', s: 'Begin rustig: ±10% lichter dan je laatste gewichten en bouw in 1–2 trainingen weer op.'});
+  var sg0 = suggestWorkout(), cf = sg0 ? coRecConflict(sg0) : [];   // v1.18: koppeling met de Spierkaart (herstelstand)
+  if(cf.length) out.push({tone: 'warn', ic: 'alert', t: coCatList(cf) + (cf.length > 1 ? ' zijn nog vers belast' : ' is nog vers belast'),
+    s: 'Je voorstel voor ' + coDayTxt(sg0) + ' (' + sg0.name + ') belast ' + (cf.length > 1 ? 'ze' : 'die groep') + ' opnieuw. Wacht een dag of begin met een andere spiergroep.'});
   var cl = catLast(), tg = weekTargets(), lag = [];
   Object.keys(tg).forEach(function(c){ var l = cl[c]; if(l && daysAgo(l) >= 10) lag.push({c: c, d: daysAgo(l)}); });
   lag.sort(function(a, b){ return b.d - a.d; });
   lag.slice(0, 2).forEach(function(x){ out.push({tone: 'warn', ic: 'target', t: x.c + ' blijft achter', s: x.d + ' dagen niet getraind. Zet er deze week een oefening voor in je plan.'}); });
   if(!out.length) out.push({tone: 'ok', ic: 'check', t: 'Herstel ziet er goed uit', s: 'Geen overbelasting of achterstand gesignaleerd. Hou je ritme vast.'});
   return out;
+}
+
+// ── herstel, spieren en maten (v1.18): de Coach gebruikt dezelfde cijfers als de Spierkaart (bodymap.js) ──
+function coDayTxt(sg){ return !sg.focusOff ? 'vandaag' : sg.focusOff === 1 ? 'morgen' : (sg.focusDay || 'later'); }
+// groepen uit het voorstel (minstens een kwart van de sets) die op de dag van dat voorstel nog vers belast zijn (≤ 1 dag geleden getraind)
+function coRecConflict(sg){
+  if(!sg || !sg.sc) return [];
+  var tot = 0, fresh = {};
+  Object.keys(sg.sc).forEach(function(c){ tot += sg.sc[c]; });
+  if(!tot) return [];
+  bmRecGroups(sg.focusOff || 0).forEach(function(x){ if(x.cls === 'r0') fresh[x.id] = 1; });
+  return Object.keys(sg.sc).filter(function(c){ return fresh[c] && sg.sc[c] / tot >= 0.25; }).sort(function(a, b){ return sg.sc[b] - sg.sc[a]; });
+}
+// groepen die nu klaar zijn voor training (hersteld, lang geleden of nog nooit) en onder hun weekminimum zitten; grootste tekort eerst
+function coReadyGroups(skip){
+  var tg = weekTargets(), wk = bmAgg(weekSessions(0), 'g');
+  return bmRecGroups(0).filter(function(x){ return x.id !== skip && (x.cls === 'r2' || x.cls === 'r3' || x.cls === 'none') && tg[x.id] && ((wk[x.id] || {}).n || 0) < tg[x.id].min; })
+    .map(function(x){ return {id: x.id, g: tg[x.id].min - ((wk[x.id] || {}).n || 0)}; }).sort(function(a, b){ return b.g - a.g; });
+}
+// spiernaam in een (genormaliseerde) vraag: lv 'g' = hoofdgroep, 'm' = subspier; specifieke namen eerst
+var CO_MU = [
+  ['m', 'bovb', /\bboven ?borst/], ['m', 'borst', /\bmidden ?borst/], ['m', 'onb', /\bonder ?borst/],
+  ['m', 'dvoor', /\b(voorste|voor) ?(schouder|delt)/], ['m', 'dzij', /\bzij ?delt|\bzijkant van (je |mijn )?schouder/], ['m', 'dach', /\b(achterste|achter) ?(schouder|delt)/],
+  ['m', 'trap', /\btraps?\b|\btrapezius/], ['m', 'lats', /\blats?\b|\blatissimus/], ['m', 'onder', /\bonder ?rug|\blage rug/],
+  ['m', 'onda', /\bonderarm|\bforearm/], ['m', 'quad', /\bquad/], ['m', 'bil', /\bbil(len)?\b|\bglute/], ['m', 'ham', /\bhamstring/], ['m', 'kuit', /\bkuit/],
+  ['m', 'obl', /\bschuine buik|\boblique/], ['m', 'abs', /\bbuikspier|\babs\b/],
+  ['g', 'Borst', /\bborst|\bchest|\bpecs?\b/], ['g', 'Rug', /\brug\b|\brugspier/], ['g', 'Schouders', /\bschouder|\bdelts?\b/],
+  ['g', 'Biceps', /\bbiceps?\b/], ['g', 'Triceps', /\btriceps?\b/], ['g', 'Benen', /\bbeen\b|\bbenen\b|\bbeenspier|\bbovenbeen|\bdij(en)?\b/], ['g', 'Core', /\bcore\b|\bbuik\b|\bromp\b/]
+];
+function coFindMuscle(nq){
+  for(var i = 0; i < CO_MU.length; i++) if(CO_MU[i][2].test(nq)) return {lv: CO_MU[i][0], id: CO_MU[i][1]};
+  return null;
+}
+function coRecOf(d, cls){
+  return cls === 'none' ? 'nog niet getraind' : cls === 'r0' ? 'vers belast (laatst ' + agoTxt(d) + ')' : cls === 'r1' ? 'herstellend (laatst ' + agoTxt(d) + ')'
+    : cls === 'r2' ? 'hersteld (laatst ' + agoTxt(d) + ')' : 'al een tijd niet getraind (laatst ' + agoTxt(d) + ')';
+}
+// "Hoe staat mijn borst ervoor?": herstel, sets deze week tegenover het doel, de bijbehorende maten en een advies
+function coMuscleTxt(mu){
+  var g = mu.lv === 'g', id = mu.id, nm = bmUName(id, mu.lv), last = bmLastBy(mu.lv)[id] || null, d = last ? dayDiff(last, dayKey()) : null, cls = bmRecCls(d);
+  var wn = (bmAgg(weekSessions(0), mu.lv)[id] || {}).n || 0, tg = g ? weekTargets()[id] : null, st = tg ? bmStatus(wn, tg) : null, out = [], lo = nm.toLowerCase();
+  out.push('<b>' + esc(nm) + '</b>: ' + esc(coRecOf(d, cls)) + '.');
+  if(tg) out.push(st === 'none' ? 'Deze week nog niet getraind (doel ' + tg.min + '\u2013' + tg.max + ' sets).' : 'Deze week <b>' + wn + '</b> van ' + tg.min + '\u2013' + tg.max + ' sets. ' + esc(bmHint(wn, st, tg).replace(' \u00b7 ', ', ')) + '.');
+  else out.push('Deze week <b>' + wn + '</b> ' + (wn === 1 ? 'set' : 'sets') + ' (onderdeel van ' + esc(BM_PAR[id]) + ').');
+  var all = bmMaatTypes(mu.lv, id), ms = all.map(bmMaatInfo).filter(function(m){ return m.n; });
+  if(ms.length) out.push(ms.map(function(m){ return esc(BM_MAATN[m.t]) + ' <b>' + nlNum(m.v, 1) + ' cm</b> (' + (m.d != null ? esc(bmMaatDelta(m.d)) + ' sinds ' + esc(fmtDayShort(m.pd)) : 'gemeten ' + esc(fmtDayShort(m.date))) + ')'; }).join('<br>'));
+  else if(all.length) out.push('Nog geen ' + esc(all.map(function(t){ return BM_MAATN[t].toLowerCase(); }).join(' of ')) + ' gelogd (Voortgang \u203a Lichaam).');
+  var ready = coReadyGroups(g ? id : BM_PAR[id]).slice(0, 2).map(function(x){ return x.id; }), adv;
+  if(cls === 'r0') adv = 'Laat ' + esc(lo) + ' vandaag rusten' + (ready.length ? '; train liever ' + esc(coCatList(ready)) : '') + '.';
+  else if(cls === 'r1') adv = 'Bijna hersteld: een lichte training kan, voor zware sets wacht je nog een dag.';
+  else if(g && (st === 'low' || st === 'none')) adv = 'Klaar voor training en onder je weekdoel: zet ' + esc(lo) + ' in je eerstvolgende training.';
+  else if(g && st === 'high') adv = 'Je zit al boven je maximum; extra sets leveren weinig op.';
+  else if(g) adv = 'Op schema: trainen mag, maar hoeft niet.';
+  else adv = cls === 'none' ? 'Nog geen sets gelogd voor deze spier.' : 'Hersteld: je kunt deze spier weer trainen.';
+  out.push('<i>' + adv + '</i>');
+  return out.join('<br>');
+}
+// "Welke spieren zijn vers belast?": alle groepen per herstelstand + wat nu verstandig is
+function coRecTxt(){
+  var rs = bmRecGroups(0), lines = [];
+  if(!rs.length) return 'Ik zie nog geen spiergroepen met een weekdoel om het herstel van te volgen.';
+  ['r0', 'r1', 'r2', 'r3', 'none'].forEach(function(k){
+    var l = rs.filter(function(x){ return x.cls === k; }); if(!l.length) return;
+    lines.push('\u2022 <b>' + BM_REC[k] + '</b>: ' + l.map(function(x){ return esc(x.id) + (x.d == null ? '' : ' (' + esc(agoTxt(x.d)) + ')'); }).join(', '));
+  });
+  var rdy = coReadyGroups(), busy = rs.some(function(x){ return x.cls === 'r0' || x.cls === 'r1'; }), adv;
+  if(rdy.length) adv = 'Voorstel: train ' + esc(coCatList(rdy.slice(0, 2).map(function(x){ return x.id; }))) + ' (klaar voor training en onder je weekdoel).';
+  else if(busy) adv = 'Wat hersteld is zit al op je weekdoel; geef de vers belaste groepen rust.';
+  else adv = 'Alles is hersteld en op je weekdoel: je kunt vrij kiezen.';
+  return 'Herstel per spiergroep:<br>' + lines.join('<br>') + '<br><i>' + adv + '</i>';
+}
+function coMaatTxt(){
+  var rows = BM_MAAT.map(function(x){ return bmMaatInfo(x[0]); }).filter(function(m){ return m.n; });
+  if(!rows.length) return 'Je hebt nog geen maten gelogd. Dat kan onder Voortgang \u203a Lichaam (+ Loggen) of via het blad van een spier.';
+  return 'Je laatste maten:<br>' + rows.map(function(m){ return '\u2022 <b>' + esc(BM_MAATN[m.t]) + '</b>: ' + nlNum(m.v, 1) + ' cm (' + (m.d != null ? esc(bmMaatDelta(m.d)) + ' sinds ' + esc(fmtDayShort(m.pd)) : 'gemeten ' + esc(fmtDayShort(m.date))) + ')'; }).join('<br>');
 }
 
 // ── volgende gewichten (dubbele progressie op basis van hoe de set voelde) ──
@@ -10466,11 +10555,19 @@ function coAnswer(raw){
   else if(ex && has(['volgende', 'hoeveel', 'zwaarder', 'gewicht', 'opbouw', 'omhoog', 'progress', 'kg'])) intent = 'next';
   else if(has(['vandaag', 'trainen', 'voorstel', 'training', 'wat moet'])) intent = 'today';
   else if(ex) intent = 'ex';
+  // v1.18: spieren, herstel en maten (koppeling met de Spierkaart). Een genoemde spier gaat voor, tenzij de vraag een oefening bij naam noemt.
+  var mu = coFindMuscle(nq), recQ = /\b(vers )?belast(e|en)?\b|herstellend|hersteld|uitgerust|spierherstel/.test(nq), maatQ = has(['maat', 'maten', 'omvang', 'omtrek', 'meting', 'metingen', 'taille', 'centimeter', 'cm']),
+    exNamed = !!ex && nq.indexOf(coNorm(ex)) >= 0, SOFT = {ex: 1, rest: 1, lag: 1, volume: 1, today: 1, week: 1};
+  if(intent !== 'pain' && !exNamed){
+    if(mu && (recQ || maatQ || !intent || SOFT[intent])) intent = 'muscle';
+    else if(maatQ && (!intent || SOFT[intent])) intent = 'maten';
+    else if(recQ && (!intent || SOFT[intent] || intent === 'predict')) intent = 'recovery';
+  }
   var short = toks.length <= 6, lead = /^(en|ook|maar|dan|of)\b/.test(nq.trim()), pron = /\b(die|dat|daar|hem|hij|deze|diezelfde)\b/.test(nq), usedCtx = false;
   // vervolgvraag: alleen een oefening ("en squat?") of alleen een periode ("en 2 maanden?") neemt het vorige onderwerp over
   if(short && ctx.intent && ((!intent && (lead || pm || pron)) || (intent === 'ex' && ctx.intent in CO_EXI))) intent = ctx.intent;
   if(!ex && ctx.ex && intent in CO_EXI && !/\bwelke\b/.test(nq) && (CO_EXI[intent] === 1 || lead || pron)){ ex = ctx.ex; usedCtx = true; }
-  if(!intent) return 'Dat begrijp ik niet. Ik kan antwoord geven over je training van vandaag, je week, je plan, achterblijvende spiergroepen, herstel, records, stilstand, trends en voorspellingen ("wanneer haal ik 100 kg bench?"), of je volgende gewicht per oefening.';
+  if(!intent) return 'Dat begrijp ik niet. Ik kan antwoord geven over je training van vandaag, je week, je plan, achterblijvende spiergroepen, herstel ("welke spieren zijn vers belast?"), een spier ("hoe staat mijn borst ervoor?"), je maten, records, stilstand, trends en voorspellingen ("wanneer haal ik 100 kg bench?"), of je volgende gewicht per oefening.';
   var pre = usedCtx && ex ? '<i>(' + esc(niceEx(ex)) + ')</i> ' : '', out;
   if(intent === 'pain') return 'Bij pijn, een blessure of klachten kan ik niet helpen: stop met die oefening en laat het nakijken door een huisarts of fysiotherapeut. Ik kan alleen naar je trainingsdata kijken.';
   if(intent === 'stuck' && !ex && /\bwelke\b/.test(nq)){
@@ -10481,7 +10578,9 @@ function coAnswer(raw){
     var rc = coRecent(3).map(function(n){ return esc(niceEx(n)); });
     return 'Van welke oefening?' + (rc.length ? ' Bijvoorbeeld: ' + rc.join(', ') + '.' : '');
   }
+  if(intent === 'muscle' || intent === 'recovery' || intent === 'maten') ex = null;   // een synoniem als "back" of "core" is hier geen oefening
   if(ex) ctx.ex = ex; ctx.intent = intent === 'ex' ? ctx.intent : intent;
+  if(intent === 'muscle' && mu) ctx.mu = mu;
   switch(intent){
     case 'stuck':
       return pre + coStuck(ex);
@@ -10511,9 +10610,16 @@ function coAnswer(raw){
     case 'week': return coWeekTxt(off);
     case 'next':
       var p = coProg(ex, light); return pre + (p ? '<b>' + esc(niceEx(ex)) + '</b>: laatst ' + esc(p.cur) + ', volgende keer <b>' + esc(p.nxt) + '</b> (' + esc(p.why) + ').' : 'Van ' + esc(niceEx(ex)) + ' heb ik geen eerdere sets.');
+    case 'muscle':
+      var m0 = mu || ctx.mu; if(!m0) return 'Van welke spier? Bijvoorbeeld: borst, rug, schouders, biceps, triceps, benen of core.';
+      return coMuscleTxt(m0);
+    case 'recovery': return coRecTxt();
+    case 'maten': return coMaatTxt();
     case 'today':
       if(!sessions.some(function(s){ return sessSets(s) > 0; })) return 'Log eerst een training; dan kan ik een voorstel doen.';
-      var sg = suggestWorkout(); return 'Ik stel <b>' + esc(sg.name) + '</b> voor. ' + esc(coWhy(sg)) + ' Laatst ' + agoTxt(sg.days) + '.';
+      var sg = suggestWorkout(), cf = coRecConflict(sg);
+      return 'Ik stel <b>' + esc(sg.name) + '</b> voor. ' + esc(coWhy(sg)) + ' Laatst ' + agoTxt(sg.days) + '.'
+        + (cf.length ? '<br>Let op: ' + esc(coCatList(cf)) + (cf.length > 1 ? ' zijn' : ' is') + ' nog vers belast. Wacht een dag of begin met een andere spiergroep.' : '');
     default:
       var pg = coProg(ex, light), ps = exPlateau(exAll()[ex]);
       return '<b>' + esc(niceEx(ex)) + '</b>' + (pg ? ': laatst ' + esc(pg.cur) + ', volgende keer <b>' + esc(pg.nxt) + '</b> (' + esc(pg.why) + ').' : '.') + (ps ? '<br>Let op: ' + ps.since + ' sessies zonder record. Vraag "waarom stagneert ' + esc(niceEx(ex).toLowerCase()) + '".' : '');
@@ -10602,6 +10708,8 @@ function coTabPlan(){
 function coChips(){
   var c = ['Wat moet ik vandaag trainen?', 'Word ik sterker?', 'Wanneer haal ik mijn volgende record?', 'Hoe ging mijn week?', 'Welke spiergroep verwaarloos ik?', 'Moet ik rusten?', 'Wat zijn mijn records?'];
   var sl = coStuckList()[0]; if(sl) c.splice(1, 0, 'Waarom stagneert ' + niceEx(sl.n).toLowerCase() + '?');
+  c.splice(c.length - 1, 0, 'Welke spieren zijn vers belast?', 'Hoe staat mijn borst ervoor?');
+  if((user.measurements || []).length) c.push('Hoe zijn mijn maten?');
   return c;
 }
 function coTabAsk(){
@@ -11481,6 +11589,7 @@ function renderBodyMap(){
   el.innerHTML = '<div class="fp-row bm-modes" role="group" aria-label="Weergave">' + chipsHtml(bmModes(), BM.mode, 'bmmode', 'v') + '</div>'
     + '<div class="bm-fig' + (BM.sel ? ' sel' : '') + '" id="bm-fig">' + svg + '</div>'
     + '<div class="bm-lab" aria-hidden="true"><span>Voor</span><span>Achter</span></div>'
+    + bmFreshHtml()
     + '<div class="bm-info">' + (BM.sel ? bmSelBar(C, CK) + bmKidsRow(CK) : bmLegend(C)) + '</div>' + (bmChipsHidden() ? '' : chips);
 }
 
@@ -11590,6 +11699,10 @@ function bmSheet(keepScroll){
     top = '<div class="ksub xd-sub"><span class="bm-pill bm-' + st + '">' + BM_ST[st] + '</span> Deze week <b>' + wn + '</b> van ' + tg.min + '\u2013' + tg.max + ' sets</div>'
       + '<div class="bm-bar" role="img" aria-label="' + esc(wn + ' van ' + tg.min + ' tot ' + tg.max + ' sets deze week') + '"><i class="fill bm-' + st + '" style="width:' + pct(wn) + '%"></i><i class="band" style="left:' + pct(tg.min) + '%;width:' + (pct(tg.max) - pct(tg.min)) + '%"></i></div>'
       + '<div class="bm-hint">' + esc(bmHint(wn, st, tg)) + '</div>';
+    if(S.last){   // v1.18: ook op groepsniveau zie je hoe hersteld deze groep is (de subspieren hadden dat al)
+      var rg = bmRecCls(dayDiff(S.last, dayKey()));
+      top += '<div class="bm-hint bm-rcl"><span class="bm-pill bm-' + rg + '">' + BM_REC[rg] + '</span> Laatst ' + esc(agoTxt(dayDiff(S.last, dayKey()))) + '</div>';
+    }
   }
   var up = !fine ? '' : BM.lv === 'g' ? '<button type="button" class="bm-upl" data-a="bmup">\u2039 ' + esc(f.grp) + '</button>' : f.grp !== name ? '<div class="bm-upl st">Onderdeel van ' + esc(f.grp) + '</div>' : '';
   var h = '<div class="xd-hd"><div class="as-t">' + esc(name) + '</div>'
@@ -11597,8 +11710,9 @@ function bmSheet(keepScroll){
     + '<button type="button" class="xd-x" data-a="bmnav" data-d="1" aria-label="Volgende ' + what + '">' + ic('chev', 20, 2.4) + '</button>'
     + '<button type="button" class="xd-x" data-a="asclose" aria-label="Sluiten">' + ic('close', 22, 2.4) + '</button></div>'
     + up + '<div class="bm-top">' + bmMini() + '<div class="bm-tx">' + top + '</div></div>';
+  var maat = bmMaatHtml(lv, id);   // v1.18: lichaamsmaten die bij deze spier horen
   if(!S.last){
-    h += '<div class="xd-bd bm-none-msg">' + ic('alert', 18, 2.2) + '<span>' + (fine ? 'Nog geen sets gekoppeld aan ' + esc(name.toLowerCase()) + '. Oefeningen horen op naam bij een spier.' : 'Nog geen trainingen met ' + esc(name.toLowerCase()) + '. Zodra je er sets voor logt, zie je hier de voortgang.') + '</span></div>';
+    h += '<div class="xd-bd bm-none-msg">' + ic('alert', 18, 2.2) + '<span>' + (fine ? 'Nog geen sets gekoppeld aan ' + esc(name.toLowerCase()) + '. Oefeningen horen op naam bij een spier.' : 'Nog geen trainingen met ' + esc(name.toLowerCase()) + '. Zodra je er sets voor logt, zie je hier de voortgang.') + '</span></div>' + maat;
   } else {
     var vTxt = S.vol > 0 ? fmtTon(S.vol) + ' ton' : '\u2013', wk = bmWeeks(), fq = S.ns / wk;
     h += '<div class="xd-h">Periode</div><div class="fp-row xd-chips" role="group" aria-label="Periode">' + chipsHtml(PERIODS.map(function(x){ return [x.d, x.l]; }), PER.d, 'bmper', 'd') + '</div><div class="xd-tiles">'
@@ -11611,7 +11725,7 @@ function bmSheet(keepScroll){
         return bmRow(k.name, k.last ? 'laatst ' + agoTxt(dayDiff(k.last, dayKey())) : 'nog niet getraind', k.n + (k.n === 1 ? ' set' : ' sets'), 'bmkid', 'data-m="' + esc(k.id) + '"');
       }).join('') + '</div>';
     }
-    h += '<div class="xd-h">Sets per week' + (tg ? ' <small>doel ' + tg.min + '\u2013' + tg.max + '</small>' : '') + '</div>' + bmChart(id, tg, lv);
+    h += '<div class="xd-h">Sets per week' + (tg ? ' <small>doel ' + tg.min + '\u2013' + tg.max + '</small>' : '') + '</div>' + bmChart(id, tg, lv) + maat;
     if(S.ex.length){
       h += '<div class="xd-h">Oefeningen \u00b7 ' + esc(per) + '</div><div class="bm-rows">' + S.ex.map(function(x){
         var mu = x.mu, est = mu && mu.src === 'dflt';   // op groepsniveau: onder welke subspier de oefening telt; 'geschat' = naam niet herkend
@@ -11628,6 +11742,7 @@ function bmSheet(keepScroll){
       return bmRow(fmtDayShort(x.s.rawDate) + ' \u00b7 ' + (x.s.name || 'Training'), '', x.n + (x.n === 1 ? ' set' : ' sets'), 'xdopen', 'data-id="' + esc(x.s.id) + '"');
     }).join('') + '</div>';
   }
+  h += '<button type="button" class="kb g xd-mg" data-a="bmcoach" data-n="' + esc(name) + '">' + ic('coach', 18, 2.2) + 'Vraag de Coach</button>';
   if(!fine) h += '<button type="button" class="kb g xd-mg" data-a="bmtarget" data-m="' + esc(id) + '">' + ic('target', 18, 2.2) + 'Weekdoel aanpassen</button>';
   h += '<button type="button" class="kb g xd-ok" data-a="asclose">Sluiten</button>';
   showSheetHtml(h);
@@ -11747,6 +11862,71 @@ ACT.xdsubset = function(el){
   save(); renderBodyMap();
   XD.name = n; renderXD();
   toast(m ? 'Telt nu mee voor ' + bmUName(m, 'm') : 'Automatisch: ' + bmUName(bmMuscleSrc(n, cat).id, 'm'));
+};
+
+// ═══════════════════════════════════════════════════
+// FASE 3 (v1.18) — herstel en lichaamsmaten, gekoppeld aan de Coach
+// De herstelstand per hoofdgroep (Vers belast … Lang geleden) staat nu ook als regel op de kaart en op groepsniveau in het detailblad.
+// Elke lichaamsmaat (Lichaam-tab) hoort bij de spieren die ervoor tellen; de Coach (coach.js) gebruikt dezelfde cijfers voor zijn antwoorden en signalen.
+// ═══════════════════════════════════════════════════
+// herstelstand per hoofdgroep, nu of over `off` dagen: [{id, d (dagen sinds de laatste training, null = nooit), cls (r0 … none), last}]
+function bmRecGroups(off){
+  var last = bmLastBy('g'), today = dayKey();
+  return bmGroups().map(function(g){
+    var d = last[g] ? dayDiff(last[g], today) + (off || 0) : null;
+    return {id: g, d: d, cls: bmRecCls(d), last: last[g] || null};
+  });
+}
+// regel onder de kaart: welke groepen vers belast zijn (anders: herstellend). Alleen in Weekdoel en Volume: in Herstel staat het al in de legenda en in Verschil is
+// de kaart met uitleg al zo hoog dat een extra regel hem uit het scherm duwt. De regel blijft ook staan als je een groep kiest: zou hij dan verdwijnen,
+// dan verspringt de pagina eronder. Een tik opent de Herstel-weergave.
+function bmFreshHtml(){
+  if(BM.lv !== 'g' || BM.mode === 'rec' || BM.mode === 'diff') return '';
+  var rs = bmRecGroups(0), cls = 'r0', l = rs.filter(function(x){ return x.cls === 'r0'; });
+  if(!l.length){ cls = 'r1'; l = rs.filter(function(x){ return x.cls === 'r1'; }); }
+  if(!l.length) return '';
+  var names = l.map(function(x){ return x.id; }), shown = names.length > 3 ? names.slice(0, 2).concat('+' + (names.length - 2)) : names;
+  return '<button type="button" class="bm-fresh" data-a="bmmode" data-v="rec" aria-label="' + esc(BM_REC[cls] + ': ' + names.join(', ') + '. Open de Herstel-weergave') + '">'
+    + '<i class="bm-dot bm-' + cls + '" aria-hidden="true"></i><span class="bm-ft"><b>' + BM_REC[cls] + '</b> ' + esc(shown.join(' \u00b7 ')) + '</span>'
+    + '<span class="ins-c">' + ic('chev', 16, 2.4) + '</span></button>';
+}
+
+// lichaamsmaat → de subspieren die ervoor tellen (Rug heeft geen maat). Een groep krijgt de maten van al zijn subspieren.
+var BM_MAAT = [['chest', ['bovb', 'borst', 'onb']], ['shoulder', ['dvoor', 'dzij', 'dach']], ['neck', ['trap']], ['arm', ['bic', 'tri']],
+  ['waist', ['abs', 'obl']], ['thigh', ['quad', 'ham']], ['hip', ['bil']], ['calf', ['kuit']]];
+var BM_MAATN = {chest: 'Borstmaat', arm: 'Armmaat', waist: 'Taillemaat', thigh: 'Dijmaat', hip: 'Heupmaat', shoulder: 'Schoudermaat', calf: 'Kuitmaat', neck: 'Nekmaat'};
+function bmMaatTypes(lv, id){
+  return BM_MAAT.filter(function(x){ return x[1].some(function(m){ return lv === 'm' ? m === id : BM_PAR[m] === id; }); }).map(function(x){ return x[0]; });
+}
+function bmMaatSeries(t){   // nieuwste eerst: [{date, v}]
+  return (user.measurements || []).filter(function(m){ return m && m.date && m[t] != null && !isNaN(parseFloat(m[t])); })
+    .map(function(m){ return {date: m.date, v: parseFloat(m[t])}; })
+    .sort(function(a, b){ return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+}
+// laatste waarde en verandering t.o.v. de meting daarvoor: {n, v, date, pd, d}
+function bmMaatInfo(t){
+  var s = bmMaatSeries(t); if(!s.length) return {t: t, n: 0};
+  var p = s[1] || null;
+  return {t: t, n: s.length, v: s[0].v, date: s[0].date, pd: p ? p.date : null, d: p ? Math.round((s[0].v - p.v) * 10) / 10 : null};
+}
+function bmMaatDelta(d){ return d == null ? '' : d === 0 ? 'gelijk' : (d > 0 ? '+' : '\u2212') + nlNum(Math.abs(d), 1) + ' cm'; }
+function bmMaatMeta(m){ return !m.n ? 'nog niet gemeten' : m.d == null ? 'gemeten ' + fmtDayShort(m.date) : bmMaatDelta(m.d) + ' sinds ' + fmtDayShort(m.pd); }
+function bmMaatHtml(lv, id){
+  var ts = bmMaatTypes(lv, id); if(!ts.length) return '';
+  return '<div class="xd-h">Maten</div><div class="bm-rows">' + ts.map(function(t){
+    var m = bmMaatInfo(t);
+    return bmRow(BM_MAATN[t], bmMaatMeta(m), m.n ? nlNum(m.v, 1) + ' cm' : '\u2013', '', '');
+  }).join('') + bmRow('Maat loggen', ts.map(function(t){ return MM_LABELS[t]; }).join(' \u00b7 '), '', 'bmmaat', 'data-t="' + ts[0] + '"') + '</div>';
+}
+ACT.bmmaat = function(el){   // maat loggen vanuit het spierblad: het blad gaat dicht en komt terug als het invulscherm sluit
+  var t = el.getAttribute('data-t');
+  BM.back = true; asClose(); openMeasureLog();
+  var i = byId('mm-' + t); if(i){ try{ i.focus(); }catch(e){} }
+};
+function bmMaatBack(){ if(!BM.back) return; BM.back = false; if(BM.sel){ renderBodyMap(); bmSheet(); } }
+ACT.bmcoach = function(el){   // het blad sluit en de Coach beantwoordt "Hoe staat mijn … ervoor?" (herstel, sets deze week, maten, advies)
+  var nm = String(el.getAttribute('data-n') || '').toLowerCase(); if(!nm) return;
+  coSend('Hoe staat mijn ' + nm + ' ervoor?');
 };
 
 // ═══════════════════════════════════════════════════
