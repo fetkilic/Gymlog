@@ -1837,6 +1837,7 @@ body.lt #tmpl-ex-list .tmpl-ex-row button{color:var(--bad)!important}
 #tmpl-modal .tmpl-pick-card.added div{color:#fff!important}
 #tmpl-modal .tmpl-ex-count-badge{font-size:11px!important}
 #tmpl-modal .btn-p{background:linear-gradient(135deg,#4f46e5,#7c3aed)!important}
+#confirm-box .btn-p{background:linear-gradient(135deg,#4f46e5,#7c3aed)!important}   /* v1.21: Bevestigen haalde 4.47:1, nodig 4.5:1 (zelfde oplossing als in het sjabloonblad) */
 
 /* ═════ Voortgang 2: eigen SVG-grafieken, inzichten, oefening-detail, heatmap ═════ */
 :root{--c1:#818cf8;--c2:#34d399;--c3:#fbbf24;--cpr:#fbbf24;--cgl:rgba(255,255,255,.11);--ct:#b8b8cc;
@@ -2470,6 +2471,36 @@ body.b3-on #toast{z-index:1060;bottom:auto;top:calc(max(8px,env(safe-area-inset-
   .b3-hint{display:none}
 }
 @media (prefers-reduced-motion:reduce){.b3-hint{transition:none}}
+/* ── meespelende spieren (v1.20): keuzescherm per spier + rij in het oefeningblad ── */
+.pk-sh{display:flex;align-items:baseline;gap:8px;margin:16px 2px 8px;font:800 12px 'DM Sans',sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--sub)}
+.pk-sh small{font-size:12px;font-weight:700;letter-spacing:0;color:var(--mu)}
+.pk-none{margin:0 2px 8px;font-size:13px;color:var(--mu)}
+.pk-row .ps{display:block}
+.pk-row .ps b{color:var(--tx);font-weight:800}
+.xd-mixr{min-height:44px}
+.bm-mixn{margin-top:8px}
+
+/* ═══ Catalogus (v1.21): krachtoefeningen uit free-exercise-db (publiek domein), per spiergroep en subspier ═══ */
+#cg-modal{display:none;position:fixed;inset:0;max-width:430px;margin:0 auto;z-index:350;background:var(--bg);flex-direction:column;padding:0}
+#cg-modal.on{display:flex}
+#cg-grp.chips,#cg-eq.chips{margin:0;flex-shrink:0}
+#cg-eq.chips{padding-top:0}
+#cg-eq .chip{min-height:36px;padding:0 13px;font-size:13px}
+#cg-scroll{overscroll-behavior:contain}
+.pk-new.pk-cg{display:flex;align-items:center;justify-content:center;gap:9px;border-style:solid;color:var(--ac3);font-weight:800}
+.pk-cgt{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:0 16px;margin:0 0 12px;border-radius:16px;border:1px solid var(--hl);background:var(--fld);color:var(--tx);font:800 15px 'DM Sans',sans-serif;text-align:left;cursor:pointer}
+.pk-cgt svg{flex-shrink:0;color:var(--ac3)}
+.pk-cgt span{flex:1;min-width:0}
+.pk-cgt small{font-size:12px;font-weight:700;color:var(--sub)}
+.pk-new.pk-cg small{font-size:12px;font-weight:700;color:var(--mu)}
+.pk-new.pk-cg svg{flex-shrink:0}
+.cg-row .ps.cg-sec{color:var(--sub)}
+.cg-row .ps.cg-have{color:var(--ok);font-weight:800}
+.cg-row.in{cursor:default}
+.cg-in{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--ok);border:2px solid var(--ok)}
+.cg-src{margin:18px 2px 0;font-size:12px;line-height:1.45;color:var(--mu)}
+body.glass #cg-modal{border:0;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;background:radial-gradient(at 20% 8%,rgba(99,102,241,.30) 0%,transparent 45%),radial-gradient(at 85% 28%,rgba(139,92,246,.24) 0%,transparent 50%),linear-gradient(160deg,#050510 0%,#0f0a25 100%) !important}
+body.glass.lt #cg-modal{border:0;background:radial-gradient(at 20% 8%,rgba(99,102,241,.2) 0%,transparent 45%),linear-gradient(160deg,#f5f7ff 0%,#ffeaf5 100%) !important}
 
 </style>
 </head>
@@ -2534,6 +2565,21 @@ body.b3-on #toast{z-index:1060;bottom:auto;top:calc(max(8px,env(safe-area-inset-
   <div style="flex:1;overflow-y:auto;padding:4px 16px 28px;-webkit-overflow-scrolling:touch">
     <div id="ex-grid"></div>
     <button class="pk-new" onclick="promptCustomEx()">+ Nieuwe oefening maken</button>
+  </div>
+</div>
+
+<!-- CATALOGUS (v1.21): krachtoefeningen uit free-exercise-db, per groep en subspier -->
+<div id="cg-modal" role="dialog" aria-modal="true" aria-label="Catalogus">
+  <div class="pk-hd">
+    <div class="vt"><div class="kt">CATALOGUS</div><div class="ksub" id="cg-for"></div></div>
+    <button class="kback" onclick="cgClose()" aria-label="Sluiten"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="pk-search"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg><input id="cg-q" type="search" placeholder="Zoek in de catalogus" oninput="cgQ()" autocomplete="off" aria-label="Zoek in de catalogus"></div>
+  <div class="chips" id="cg-grp" aria-label="Spiergroep"></div>
+  <div class="chips" id="cg-eq" aria-label="Apparatuur"></div>
+  <div id="cg-scroll" style="flex:1;overflow-y:auto;padding:4px 16px 28px;-webkit-overflow-scrolling:touch">
+    <div id="cg-grid"></div>
+    <div class="cg-src">Bron: free-exercise-db, publiek domein. Rekken en cardio zijn weggelaten: dat zijn geen sets × reps.</div>
   </div>
 </div>
 
@@ -3776,8 +3822,8 @@ var LIB_DEFAULT = {
   'Core':      ['PLANK','CRUNCHES','LEG RAISES','RUSSIAN TWIST','AB WHEEL']
 };
 
-var APP_VERSION = '1.19.0';
-var APP_BUILD = '2026.12.27c';
+var APP_VERSION = '1.21.0';
+var APP_BUILD = '2026.12.27e';
 
 var sessions  = [];
 var library   = {};
@@ -8964,6 +9010,37 @@ function renderCatTabs(){
   row.innerHTML = h;
   var q = byId('pk-q'); if(q) q.placeholder = 'Zoek in ' + total + ' oefeningen';
 }
+// één rij van het keuzescherm; co = meespelend: {p: naam van de hoofdspier}
+function pkRowHtml(n, use, inSess, co){
+  var u = use[n], sub = u ? 'Vorige: ' + (u.last.bw ? u.last.r + ' reps' : nl(u.last.w) + ' kg × ' + u.last.r) + ' · ' + u.n + '× gedaan' : 'Nog niet gedaan';
+  return '<div class="gc pk-row' + (co ? ' co' : '') + '" data-a="' + (PK.edit ? 'noop' : 'pkpick') + '" data-n="' + esc(n) + '" role="button" tabindex="0"><div class="pt"><div class="pn">' + esc(n) + '</div>'
+    + '<div class="ps' + (u || co ? '' : ' none') + '">' + (co ? '<b>Meespelend</b> \u00b7 hoofdspier ' + esc(co.p) : esc(sub)) + (inSess.indexOf(n) >= 0 ? ' · al in deze training' : '') + '</div></div>'
+    + (PK.edit ? '<button class="pk-del" data-a="pkdel" data-n="' + esc(n) + '" aria-label="Verwijder ' + esc(n) + '">' + ic('trash', 20) + '</button>' : '<span class="pk-add">' + ic('plus', 22, 2.6) + '</span>') + '</div>';
+}
+// v1.20: kies je een spiergroep, dan staat de lijst per subspier. Een compound staat onder zijn hoofdspier en ook onder elke subspier waar hij meespeelt (alleen binnen deze groep).
+function pkSections(g, names, use, inSess){
+  var prim = {}, co = {}, seenCo = {}, byUse = function(a, b){ return ((use[b.n || b] ? use[b.n || b].n : 0) - (use[a.n || a] ? use[a.n || a].n : 0)) || (a.n || a).localeCompare(b.n || b); };
+  names.forEach(function(n){ var m = bmMuscleSrc(n, g).id; (prim[m] = prim[m] || []).push(n); });
+  Object.keys(library).forEach(function(c){
+    var cg = catKey(c); if(!BM_FALL[cg]) return;
+    (library[c] || []).forEach(function(e){
+      var n = String(e).toUpperCase(), pm = bmMuscleSrc(n, cg).id;
+      bmSecSrc(n, cg).ids.forEach(function(m){
+        if(BM_PAR[m] !== g || seenCo[m + '|' + n]) return;
+        seenCo[m + '|' + n] = 1; (co[m] = co[m] || []).push({n: n, p: bmUName(pm, 'm')});
+      });
+    });
+  });
+  var h = '', split = bmSplit(g);
+  bmKids(g).forEach(function(k){
+    var P = (prim[k[0]] || []).slice().sort(byUse), C = (co[k[0]] || []).slice().sort(byUse);
+    if(split) h += '<div class="pk-sh"><span>' + esc(k[1]) + '</span><small>' + (P.length + C.length) + '</small></div>' + (P.length + C.length ? '' : '<div class="pk-none">Nog geen oefening</div>');
+    P.forEach(function(n){ h += pkRowHtml(n, use, inSess); });
+    if(!split && C.length) h += '<div class="pk-sh"><span>Meespelend</span><small>' + C.length + '</small></div>';
+    C.forEach(function(x){ h += pkRowHtml(x.n, use, inSess, {p: x.p}); });
+  });
+  return h;
+}
 function renderExGrid(){
   var grid = byId('ex-grid'), qEl = byId('pk-q'), q = (qEl ? qEl.value : '').trim().toUpperCase(), map = e2cat(), use = exUsage(), s = getSess(targetSess);
   var names = [];
@@ -8971,16 +9048,15 @@ function renderExGrid(){
   if(q) names = names.filter(function(n){ return n.indexOf(q) >= 0; });
   var seen = {}; names = names.filter(function(n){ if(seen[n]) return false; seen[n] = 1; return true; });
   names.sort(function(a, b){ return ((use[b] ? use[b].n : 0) - (use[a] ? use[a].n : 0)) || a.localeCompare(b); });
-  var label = q ? 'Resultaten' : (curCat === 'ALL' ? 'Alle oefeningen' : curCat) + ' · vaakst gebruikt eerst';
+  var g = !q && curCat !== 'ALL' && bmMixOn() && BM_FALL[catKey(curCat)] ? catKey(curCat) : '';
+  var label = q ? 'Resultaten' : g ? curCat + ' · per spier' : (curCat === 'ALL' ? 'Alle oefeningen' : curCat) + ' · vaakst gebruikt eerst';
   var h = '<div class="pk-lh"><div class="kl">' + esc(label) + '</div>' + (q ? '' : '<button data-a="pkedit">' + (PK.edit ? 'Klaar' : 'Bewerk') + '</button>') + '</div>';
   var inSess = s ? s.exercises.map(function(e){ return e.name.toUpperCase(); }) : [];
-  names.forEach(function(n){
-    var u = use[n], sub = u ? 'Vorige: ' + (u.last.bw ? u.last.r + ' reps' : nl(u.last.w) + ' kg × ' + u.last.r) + ' · ' + u.n + '× gedaan' : 'Nog niet gedaan';
-    h += '<div class="gc pk-row" data-a="' + (PK.edit ? 'noop' : 'pkpick') + '" data-n="' + esc(n) + '" role="button" tabindex="0"><div class="pt"><div class="pn">' + esc(n) + '</div>'
-      + '<div class="ps' + (u ? '' : ' none') + '">' + esc(sub) + (inSess.indexOf(n) >= 0 ? ' · al in deze training' : '') + '</div></div>'
-      + (PK.edit ? '<button class="pk-del" data-a="pkdel" data-n="' + esc(n) + '" aria-label="Verwijder ' + esc(n) + '">' + ic('trash', 20) + '</button>' : '<span class="pk-add">' + ic('plus', 22, 2.6) + '</span>') + '</div>';
-  });
+  if(!q && !PK.edit) h = '<button class="pk-cgt" data-a="cgopen" data-q="">' + ic('search', 20, 2.2) + '<span>Catalogus doorzoeken</span><small>' + cgN() + ' oefeningen</small>' + ic('chev', 18, 2.4) + '</button>' + h;
+  if(g && names.length) h += pkSections(g, names, use, inSess);
+  else names.forEach(function(n){ h += pkRowHtml(n, use, inSess); });
   if(!names.length) h += '<div class="empty"><div class="kt2">Geen oefening gevonden</div><div class="ksub">Maak hem hieronder zelf aan.</div></div>';
+  if(q){ var cn = cgCount(q); if(cn) h += '<button class="pk-new pk-cg" data-a="cgopen" data-q="' + esc(qEl.value.trim()) + '">' + ic('search', 18) + '<span>Zoek ook in de catalogus</span><small>' + cn + '</small></button>'; }
   grid.innerHTML = h;
 }
 ACT.noop = function(){};
@@ -9576,7 +9652,7 @@ function renderXD(){
   var primary = exPrimary(L), pp = exPRs(L.map(function(e){ return exVal(e, primary); })), lp = pp.lastIndexOf(true), pl = exPlateau(L);
   var h = '<div class="xd-hd"><div class="as-t">' + esc(XD.name) + '</div><button type="button" class="xd-x" data-a="xdmanage" data-n="' + esc(XD.name) + '" aria-label="Oefening hernoemen of samenvoegen">' + ic('edit', 20, 2.2) + '</button><button type="button" class="xd-x" data-a="asclose" aria-label="Sluiten">' + ic('close', 22, 2.4) + '</button></div>'
     + '<div class="ksub xd-sub">' + esc(cat) + ' · ' + L.length + (L.length === 1 ? ' sessie' : ' sessies') + ' · laatst ' + esc(agoTxt(dayDiff(last.d, dayKey()))) + '</div>'
-    + xdSubRow(XD.name)
+    + xdSubRow(XD.name) + xdMixRow(XD.name)
     + '<div class="xd-rec">' + ic('trophy', 18, 2.2) + '<span>Beste set <b>' + (rec.bw ? rec.r + ' reps' : nlNum(rec.w, 1) + ' kg × ' + rec.r) + '</b>' + (!rec.bw && rec.o && rec.r > 1 ? ' · 1RM ≈ ' + rec.o + ' kg' : '') + ' · ' + esc(fmtDayLong(rec.d)) + '</span></div>'
     + '<div class="fp-row xd-chips">' + chipsHtml(modeChips(v.kind), md, 'xdmode', 'm') + '</div>'
     + '<div class="fp-row xd-chips">' + chipsHtml(RNGS, XD.rng, 'xdrng', 'r') + '</div>'
@@ -9810,21 +9886,29 @@ function xmApply(from, to){
     delete xs[from];
     if(!Object.keys(xs).length) delete user.exSub;
   }
+  // idem de meespelende spieren (v1.20)
+  var xc = user.exSec && typeof user.exSec === 'object' ? user.exSec : null;
+  if(xc && has.call(xc, from)){
+    if(!has.call(xc, to)) xc[to] = xc[from];
+    delete xc[from];
+    if(!Object.keys(xc).length) delete user.exSec;
+  }
   return res;
 }
 
 // ── ongedaan maken: een momentopname van vóór de wijziging; alleen geldig zolang er daarna niets anders is veranderd ──
 function xmHash(str){ var h = 5381; for(var i = 0; i < str.length; i++){ h = ((h << 5) + h + str.charCodeAt(i)) | 0; } return h + ':' + str.length; }
-function xmSnap(){ return {s: JSON.stringify(sessions), l: JSON.stringify(library), t: JSON.stringify(templates), a: JSON.stringify(user.exAlias || {}), u: JSON.stringify(user.exSub || {})}; }
-function xmFp(){ var x = xmSnap(); return xmHash(x.s + '|' + x.l + '|' + x.t + '|' + x.a + '|' + x.u); }
+function xmSnap(){ return {s: JSON.stringify(sessions), l: JSON.stringify(library), t: JSON.stringify(templates), a: JSON.stringify(user.exAlias || {}), u: JSON.stringify(user.exSub || {}), x: JSON.stringify(user.exSec || {})}; }
+function xmFp(){ var x = xmSnap(); return xmHash(x.s + '|' + x.l + '|' + x.t + '|' + x.a + '|' + x.u + '|' + x.x); }
 function xmCanUndo(){ return !!(XM.undo && XM.undo.fp === xmFp()); }
 function xmRestore(u){
-  var S = JSON.parse(u.s), L = JSON.parse(u.l), T = JSON.parse(u.t), A = JSON.parse(u.a), U = JSON.parse(u.u || '{}');
+  var S = JSON.parse(u.s), L = JSON.parse(u.l), T = JSON.parse(u.t), A = JSON.parse(u.a), U = JSON.parse(u.u || '{}'), X = JSON.parse(u.x || '{}');
   sessions.length = 0; Array.prototype.push.apply(sessions, S);
   Object.keys(library).forEach(function(k){ delete library[k]; }); Object.keys(L).forEach(function(k){ library[k] = L[k]; });
   templates.length = 0; Array.prototype.push.apply(templates, T);
   if(Object.keys(A).length) user.exAlias = A; else delete user.exAlias;
   if(Object.keys(U).length) user.exSub = U; else delete user.exSub;
+  if(Object.keys(X).length) user.exSec = X; else delete user.exSec;
 }
 function xmAfter(from, to){
   clearBwCache();
@@ -9835,7 +9919,7 @@ function xmAfter(from, to){
 function xmRun(from, to, kind){
   if(xmLive()){ toast('Rond eerst je lopende training af'); return; }
   var snap = xmSnap(), r = xmApply(from, to);
-  XM.undo = {s: snap.s, l: snap.l, t: snap.t, a: snap.a, u: snap.u, from: from, to: to, fp: ''};
+  XM.undo = {s: snap.s, l: snap.l, t: snap.t, a: snap.a, u: snap.u, x: snap.x, from: from, to: to, fp: ''};
   xmAfter(from, to);
   XM.undo.fp = xmFp();
   xmDone(from, to, r, kind);
@@ -10281,7 +10365,7 @@ function coRecOf(d, cls){
 }
 // "Hoe staat mijn borst ervoor?": herstel, sets deze week tegenover het doel, de bijbehorende maten en een advies
 function coMuscleTxt(mu){
-  var g = mu.lv === 'g', id = mu.id, nm = bmUName(id, mu.lv), last = bmLastBy(mu.lv)[id] || null, d = last ? dayDiff(last, dayKey()) : null, cls = bmRecCls(d);
+  var g = mu.lv === 'g', id = mu.id, nm = bmUName(id, mu.lv), last = bmLastBy(mu.lv, true)[id] || null, d = last ? dayDiff(last, dayKey()) : null, cls = bmRecCls(d);
   var wn = (bmAgg(weekSessions(0), mu.lv)[id] || {}).n || 0, tg = g ? weekTargets()[id] : null, st = tg ? bmStatus(wn, tg) : null, out = [], lo = nm.toLowerCase();
   out.push('<b>' + esc(nm) + '</b>: ' + esc(coRecOf(d, cls)) + '.');
   if(tg) out.push(st === 'none' ? 'Deze week nog niet getraind (doel ' + tg.min + '\u2013' + tg.max + ' sets).' : 'Deze week <b>' + wn + '</b> van ' + tg.min + '\u2013' + tg.max + ' sets. ' + esc(bmHint(wn, st, tg).replace(' \u00b7 ', ', ')) + '.');
@@ -11414,18 +11498,83 @@ function bmOwn(nm){
   var m = (typeof user !== 'undefined' && user) ? user.exSub : null;
   return m && typeof m === 'object' && Object.prototype.hasOwnProperty.call(m, nm) && typeof m[nm] === 'string' ? m[nm] : '';
 }
+// subspier op naam (het regexwerk), onthouden per naam + categorie: de regels zijn vast, dus de uitkomst ook
+var BM_NC = {};
+function bmNameSub(nm, cat){
+  var key = cat + '|' + nm, v = BM_NC[key], fb, i, m;
+  if(v !== undefined) return v;
+  fb = BM_FALL[cat] || null; v = '';
+  for(i = 0; i < BM_RULES.length; i++) if(BM_RULES[i][1].test(nm)){
+    m = BM_RULES[i][0];
+    if(!fb || BM_PAR[m] === cat){ v = m; break; }   // categorie zonder hoofdspier: alleen de naam beslist
+  }
+  BM_NC[key] = v;
+  return v;
+}
 // {id, src}: src = 'own' (door jou gekozen), 'name' (herkend op naam) of 'dflt' (naam niet herkend: standaard subspier van de groep); noOwn = eigen keuze negeren
 function bmMuscleSrc(nm, cat, noOwn){
   nm = String(nm).toUpperCase();
-  var fb = BM_FALL[cat] || null, i, m, o = noOwn || !fb ? '' : bmOwn(nm);
+  var fb = BM_FALL[cat] || null, o = noOwn || !fb ? '' : bmOwn(nm), m;
   if(o && BM_PAR[o] === cat) return {id: o, src: 'own'};
-  for(i = 0; i < BM_RULES.length; i++) if(BM_RULES[i][1].test(nm)){
-    m = BM_RULES[i][0];
-    if(!fb || BM_PAR[m] === cat) return {id: m, src: 'name'};   // categorie zonder hoofdspier: alleen de naam beslist
-  }
+  m = bmNameSub(nm, cat);
+  if(m) return {id: m, src: 'name'};
   return {id: fb, src: fb ? 'dflt' : ''};
 }
 function bmMuscle(nm, cat){ return bmMuscleSrc(nm, cat).id; }
+
+// ── meespelende spieren (v1.20) ──
+// Een compound-oefening belast meer dan één spier. Naast de hoofdspier (hierboven) heeft een oefening 0 tot 3 meespelende subspieren, ook in andere groepen
+// (bankdrukken: Middenborst, met Voorste schouder en Triceps). De hoofdspier telt een hele set, een meespelende spier een halve (BM_HALF).
+// Het weekdoel telt alleen hele sets (zoals overal in de app); Herstel, Verschil en Volume tellen meespelende spieren mee.
+// user.bmMix === 0 zet alles rond meespelende spieren uit (terugval naar v1.19; de testsuites van v1.19 draaien zo).
+var BM_HALF = 0.5;
+function bmMixOn(){ return !(typeof user !== 'undefined' && user && user.bmMix === 0); }
+// [hoofdspieren waarvoor de regel geldt, naamregel, meespelende subspieren]; de eerste regel die past wint, geen treffer = geen meespelende spieren (isolatieoefening)
+var BM_SEC = [
+  [['bovb', 'borst', 'onb'], /FLY|FLYE|CROSS.?OVER|PEC.?DECK|PULLOVER/, []],
+  [['bovb', 'borst', 'onb'], /PRESS|BENCH|PUSH.?UPS?|\bDIPS?\b|BANKDRUK|OPDRUK/, ['dvoor', 'tri']],
+  [['dvoor'], /PRESS|ARNOLD|\bOHP\b|MILITARY/, ['dzij', 'tri']],
+  [['dzij'], /UPRIGHT/, ['trap', 'dvoor']],
+  [['dach'], /FACE.?PULL/, ['trap']],
+  [['lats'], /STRAIGHT.?ARM|PULLOVER/, []],
+  [['lats'], /\bROW\b|ROEI|T.?BAR/, ['dach', 'bic', 'trap']],
+  [['lats'], /PULL.?UPS?|CHIN|PULL.?DOWN|LAT PULL|INVERTED/, ['bic', 'dach']],
+  [['onder'], /DEADLIFT/, ['ham', 'bil', 'trap']],
+  [['onder'], /BACK EXT|HYPEREXT|GOOD ?MORNING/, ['bil', 'ham']],
+  [['bic'], /CHIN.?UP/, ['lats', 'onda']],
+  [['bic'], /HAMMER|REVERSE CURL/, ['onda']],
+  [['tri'], /\bDIPS?\b/, ['onb', 'dvoor']],
+  [['tri'], /CLOSE.?GRIP|DIAMOND|PUSH.?UPS?/, ['borst', 'dvoor']],
+  [['quad'], /SISSY|LEG EXT/, []],
+  [['quad'], /SQUAT|LEG PRESS|HACK|LUNGE|STEP.?UP|SPLIT|BELG/, ['bil', 'ham']],
+  [['ham'], /RDL|ROMANIAN|STIFF|DEADLIFT|GOOD ?MORNING/, ['bil', 'onder']],
+  [['bil'], /THRUST|BRIDGE/, ['ham']]
+];
+var BM_SC = {};
+function bmSecAuto(nm, p){
+  if(!p) return [];
+  var key = p + '|' + nm, v = BM_SC[key], i;
+  if(v !== undefined) return v;
+  v = [];
+  for(i = 0; i < BM_SEC.length; i++) if(BM_SEC[i][0].indexOf(p) >= 0 && BM_SEC[i][1].test(nm)){ v = BM_SEC[i][2]; break; }
+  BM_SC[key] = v;
+  return v;
+}
+// eigen keuze per oefening: user.exSec = {NAAM: [subspieren]}; een lege lijst = bewust geen meespelende spieren. null = geen eigen keuze
+function bmOwnSec(nm){
+  var m = (typeof user !== 'undefined' && user) ? user.exSec : null;
+  if(!m || typeof m !== 'object' || !Object.prototype.hasOwnProperty.call(m, nm) || !Array.isArray(m[nm])) return null;
+  return m[nm].filter(function(x, i, a){ return typeof x === 'string' && !!BM_PAR[x] && a.indexOf(x) === i; });
+}
+// {ids, src}: src = 'own' (door jou gekozen), 'name' (afgeleid van de naam) of '' (geen); de hoofdspier zit er nooit tussen. noOwn = eigen keuze negeren
+function bmSecSrc(nm, cat, noOwn){
+  nm = String(nm).toUpperCase();
+  if(!BM_FALL[cat]) return {ids: [], src: ''};
+  var p = bmMuscleSrc(nm, cat).id, o = noOwn ? null : bmOwnSec(nm), a;
+  if(o) return {ids: o.filter(function(m){ return m !== p; }), src: 'own'};
+  a = bmSecAuto(nm, p);
+  return {ids: a, src: a.length ? 'name' : ''};
+}
 
 // ── niveau, weergave, eenheden ──
 function bmInit(){
@@ -11474,33 +11623,52 @@ function bmKey(lv, nm, map){
   c = catKey(c);
   return lv === 'm' ? bmMuscle(nm, c) : c;
 }
-function bmAgg(list, lv){
+// [[eenheid, gewicht]] voor één oefening: de hoofdspier (of -groep) telt 1; met mix ook de meespelende spieren, elk een halve set.
+// Op groepsniveau krijgt een andere groep per set één halve set (de eigen groep telt al volledig).
+function bmKeys(lv, nm, map, mix){
+  var c = map[nm]; if(!c) return [];
+  c = catKey(c);
+  var p = lv === 'm' ? bmMuscle(nm, c) : c, out = p ? [[p, 1]] : [], seen = {};
+  if(!mix || !bmMixOn() || !BM_FALL[c]) return out;
+  bmSecSrc(nm, c).ids.forEach(function(m){
+    var k = lv === 'm' ? m : BM_PAR[m];
+    if(!k || k === c || seen[k]) return;
+    seen[k] = 1; out.push([k, BM_HALF]);
+  });
+  return out;
+}
+// n = (gewogen) sets, vol = (gewogen) volume, ns = trainingen waarin de eenheid meedeed. mix = meespelende spieren tellen een halve set mee
+function bmAgg(list, lv, mix){
   var map = e2cat(), out = {};
   list.forEach(function(s){
     var seen = {};
     s.exercises.forEach(function(ex){
-      var nm = String(ex.name).toUpperCase(), k = bmKey(lv, nm, map); if(!k) return;
+      var nm = String(ex.name).toUpperCase(), ks = bmKeys(lv, nm, map, mix); if(!ks.length) return;
       var n = 0, v = 0;
       ex.sets.forEach(function(st){ if(setHasData(st)) n++; if(setOk(st)) v += w2f(st.w) * (parseInt(st.r) || 0); });
       if(!n) return;
-      var o = out[k] || (out[k] = {n: 0, vol: 0, ns: 0});
-      o.n += n; o.vol += v;
-      if(!seen[k]){ seen[k] = 1; o.ns++; }
+      ks.forEach(function(kw){
+        var k = kw[0], o = out[k] || (out[k] = {n: 0, vol: 0, ns: 0});
+        o.n += n * kw[1]; o.vol += v * kw[1];
+        if(!seen[k]){ seen[k] = 1; o.ns++; }
+      });
     });
   });
   return out;
 }
-function bmLastBy(lv){
+function bmLastBy(lv, mix){
   var map = e2cat(), out = {};
   sessions.forEach(function(s){
     if(!s.rawDate) return;
     s.exercises.forEach(function(ex){
-      var k = bmKey(lv, String(ex.name).toUpperCase(), map); if(!k || !ex.sets.some(setOk)) return;
-      if(!out[k] || s.rawDate > out[k]) out[k] = s.rawDate;
+      var ks = bmKeys(lv, String(ex.name).toUpperCase(), map, mix); if(!ks.length || !ex.sets.some(setOk)) return;
+      ks.forEach(function(kw){ var k = kw[0]; if(!out[k] || s.rawDate > out[k]) out[k] = s.rawDate; });
     });
   });
   return out;
 }
+// aantal sets voor weergave: 12 of 12,5 (meespelende sets geven halve getallen)
+function bmN(n){ n = Math.round(n * 10) / 10; return n === Math.floor(n) ? String(n) : nlNum(n, 1); }
 function bmPct(n, p){ var x = Math.round((n - p) / p * 100); return x === 0 ? '0%' : (x > 0 ? '+' : '\u2212') + Math.abs(x) + '%'; }
 
 // ── kleur per eenheid volgens de gekozen weergave: {U: {id: {st, chip, aria, txt}}, leg, sub} ──
@@ -11508,7 +11676,7 @@ function bmCalc(lv, m){
   lv = lv || BM.lv; m = m || BM.mode;
   var units = bmUnits(lv), U = {}, leg = [], sub = '', per = perLabel(), cnt = {};
   var put = function(id, st, chip, aria, txt){ U[id] = {id: id, st: st, chip: chip, aria: aria, txt: txt}; cnt[st] = (cnt[st] || 0) + 1; };
-  var by, tg, last, today, inf, cur, prev, mx = 0, pl = function(n){ return n + (n === 1 ? ' set' : ' sets'); };
+  var by, tg, last, today, inf, cur, prev, mx = 0, pl = function(n){ return bmN(n) + (n === 1 ? ' set' : ' sets'); }, mx2 = bmMixOn();
   if(m === 'wk' && lv === 'm'){   // subspieren onder een groep: wel de sets van deze week, geen doel (dat bestaat alleen per groep)
     by = bmAgg(weekSessions(0), lv);
     units.forEach(function(u){
@@ -11525,7 +11693,7 @@ function bmCalc(lv, m){
     sub = 'Deze week \u00b7 tik op een spier voor details';
     ['low', 'opt', 'high', 'none'].forEach(function(k){ leg.push([k, BM_ST[k], cnt[k] || 0]); });
   } else if(m === 'rec'){
-    last = bmLastBy(lv); today = dayKey();
+    last = bmLastBy(lv, true); today = dayKey();
     units.forEach(function(u){
       var l = last[u.id], d = l ? dayDiff(l, today) : null, st = bmRecCls(d);
       put(u.id, st, d == null ? '\u2013' : d + 'd', d == null ? 'nog niet getraind' : 'laatst getraind ' + agoTxt(d) + ', ' + BM_REC[st].toLowerCase(), BM_REC[st] + (d == null ? '' : ' \u00b7 ' + agoTxt(d)));
@@ -11534,25 +11702,25 @@ function bmCalc(lv, m){
     ['r0', 'r1', 'r2', 'r3', 'none'].forEach(function(k){ leg.push([k, BM_REC[k], cnt[k] || 0]); });
   } else if(m === 'diff'){
     inf = perInfo();
-    cur = bmAgg(sessions.filter(function(s){ return inRange(s, inf.a, inf.b); }), lv);
-    prev = inf.pa ? bmAgg(sessions.filter(function(s){ return inRange(s, inf.pa, inf.pb); }), lv) : null;
+    cur = bmAgg(sessions.filter(function(s){ return inRange(s, inf.a, inf.b); }), lv, true);
+    prev = inf.pa ? bmAgg(sessions.filter(function(s){ return inRange(s, inf.pa, inf.pb); }), lv, true) : null;
     units.forEach(function(u){
       var n = (cur[u.id] || {}).n || 0;
       if(!prev){ put(u.id, 'none', '\u2013', pl(n) + ' in ' + per + ', geen vergelijking mogelijk', pl(n) + ' \u00b7 ' + per); return; }
       var p = (prev[u.id] || {}).n || 0, st = bmDiffCls(n, p), d = !n && !p ? '' : !p ? 'nieuw t.o.v. vorige periode' : bmDelta(n, p);
       put(u.id, st, !n && !p ? '\u2013' : !p ? 'nieuw' : bmPct(n, p), pl(n) + ' in ' + per + (d ? ', ' + d : ''), pl(n) + ' \u00b7 ' + per + (d ? ' \u00b7 ' + d : ''));
     });
-    sub = prev ? 'Sets in ' + per + ' t.o.v. de periode ervoor' : 'Kies een periode korter dan \u201cAlles\u201d om te vergelijken';
+    sub = prev ? (mx2 ? 'Sets in ' + per + ' t.o.v. ervoor \u00b7 meespelend \u00bd' : 'Sets in ' + per + ' t.o.v. de periode ervoor') : 'Kies een periode korter dan \u201cAlles\u201d om te vergelijken';
     ['up', 'eq', 'dn', 'none'].forEach(function(k){ leg.push([k, BM_DIFF[k], cnt[k] || 0]); });
   } else {
     inf = perInfo();
-    cur = bmAgg(sessions.filter(function(s){ return inRange(s, inf.a, inf.b); }), lv);
+    cur = bmAgg(sessions.filter(function(s){ return inRange(s, inf.a, inf.b); }), lv, true);
     units.forEach(function(u){ mx = Math.max(mx, (cur[u.id] || {}).n || 0); });
     units.forEach(function(u){
       var n = (cur[u.id] || {}).n || 0, st = bmVolCls(n, mx);
-      put(u.id, st, String(n), pl(n) + ' in ' + per, pl(n) + ' \u00b7 ' + per);
+      put(u.id, st, bmN(n), pl(n) + ' in ' + per, pl(n) + ' \u00b7 ' + per);
     });
-    sub = 'Sets in ' + per + ' \u00b7 tik op een spier voor details';
+    sub = mx2 ? 'Sets in ' + per + ' \u00b7 meespelend \u00bd' : 'Sets in ' + per + ' \u00b7 tik op een spier voor details';
     leg = [['ramp', 'Weinig \u2192 veel', null], ['none', 'Geen', cnt.none || 0]];
   }
   return {U: U, leg: leg, sub: sub};
@@ -11663,20 +11831,24 @@ function bmStats(id, lv){
   var inf = perInfo(), map = e2cat();
   var cur = sessions.filter(function(s){ return inRange(s, inf.a, inf.b); });
   var prev = inf.pa ? sessions.filter(function(s){ return inRange(s, inf.pa, inf.pb); }) : null;
-  var a = bmAgg(cur, lv)[id] || {n: 0, vol: 0, ns: 0}, pa = prev ? (bmAgg(prev, lv)[id] || {n: 0, vol: 0}) : null;
-  var r = {inf: inf, n: a.n, vol: a.vol, ns: a.ns, pn: pa ? pa.n : null, pvol: pa ? pa.vol : null, last: bmLastBy(lv)[id] || null, ex: [], rec: []};
+  var mix = bmMixOn();   // v1.20: meespelende spieren tellen een halve set mee (cijfers van de periode, herstel, oefeningen, trainingen)
+  var a = bmAgg(cur, lv, mix)[id] || {n: 0, vol: 0, ns: 0}, pa = prev ? (bmAgg(prev, lv, mix)[id] || {n: 0, vol: 0}) : null;
+  var r = {inf: inf, n: a.n, vol: a.vol, ns: a.ns, pn: pa ? pa.n : null, pvol: pa ? pa.vol : null, last: bmLastBy(lv, mix)[id] || null, ex: [], rec: []};
+  r.mn = mix ? Math.round((a.n - (bmAgg(cur, lv)[id] || {n: 0}).n) * 10) / 10 : 0;   // waarvan meespelend
   var by = {};
   cur.forEach(function(s){
     s.exercises.forEach(function(ex){
-      var nm = String(ex.name).toUpperCase(); if(bmKey(lv, nm, map) !== id) return;
+      var nm = String(ex.name).toUpperCase(), w = 0; bmKeys(lv, nm, map, mix).forEach(function(kw){ if(kw[0] === id) w = kw[1]; });
+      if(!w) return;
       var n = 0; ex.sets.forEach(function(st){ if(setHasData(st)) n++; });
       if(!n) return;
-      by[nm] = by[nm] || {name: nm, n: 0}; by[nm].n += n;
+      by[nm] = by[nm] || {name: nm, n: 0, w: w}; by[nm].n += n;
     });
   });
   var all = exAll();
-  r.ex = Object.keys(by).map(function(k){ return by[k]; }).sort(function(x, y){ return y.n - x.n || (x.name < y.name ? -1 : 1); }).slice(0, 5).map(function(x){
+  r.ex = Object.keys(by).map(function(k){ return by[k]; }).sort(function(x, y){ return y.n * y.w - x.n * x.w || (x.name < y.name ? -1 : 1); }).slice(0, 5).map(function(x){
     var L = all[x.name], g = catKey(map[x.name] || ''); x.rc = L ? exRecord(L) : null;
+    x.co = x.w < 1;   // meespelend: de oefening telt hier een halve set per set
     x.mu = BM_FALL[g] && bmSplit(g) ? bmMuscleSrc(x.name, g) : null;   // onder welke subspier de oefening telt (alleen waar een hoofdspier meerdere subspieren heeft)
     return x;
   });
@@ -11688,11 +11860,11 @@ function bmStats(id, lv){
   r.rec.sort(function(x, y){ return x.d < y.d ? 1 : x.d > y.d ? -1 : x.name < y.name ? -1 : 1; });
   r.recN = r.rec.length; r.rec = r.rec.slice(0, 5);
   if(lv === 'g' && bmSplit(id)){   // verdeling over de subspieren: telt altijd op tot de sets van de hoofdspier
-    var ak = bmAgg(cur, 'm'), lk = bmLastBy('m');
+    var ak = bmAgg(cur, 'm', mix), lk = bmLastBy('m', mix);
     r.kids = bmKids(id).map(function(m, i){ return {id: m[0], name: m[1], n: (ak[m[0]] || {}).n || 0, last: lk[m[0]] || null, i: i}; })
       .sort(function(x, y){ return y.n - x.n || x.i - y.i; });
   }
-  r.ses = sessions.filter(function(s){ return s.rawDate && ((bmAgg([s], lv)[id] || {}).n || 0) > 0; }).sort(newestFirst).slice(0, 5).map(function(s){ return {s: s, n: bmAgg([s], lv)[id].n}; });
+  r.ses = sessions.filter(function(s){ return s.rawDate && ((bmAgg([s], lv, mix)[id] || {}).n || 0) > 0; }).sort(newestFirst).slice(0, 5).map(function(s){ return {s: s, n: bmAgg([s], lv, mix)[id].n}; });
   return r;
 }
 function bmDelta(cur, prev){
@@ -11707,17 +11879,17 @@ function bmDeltaCls(cur, prev){ return prev == null || !prev ? '' : cur > prev ?
 function bmChart(id, t, lv){
   lv = lv || BM.lv;
   var N = 12, vals = [], i;
-  for(i = N - 1; i >= 0; i--) vals.push((bmAgg(weekSessions(i), lv)[id] || {}).n || 0);
+  for(i = N - 1; i >= 0; i--) vals.push((bmAgg(weekSessions(i), lv, !t)[id] || {}).n || 0);   // met doelband: directe sets (het doel telt zo); een subspier heeft geen doel: meespelend telt mee
   var VW = 320, VH = 132, L = 4, R = 4, T = 18, B = 22, bw = (VW - L - R) / N, base = VH - B;
   var max = Math.max(Math.max.apply(null, vals), t ? t.max : 0) * 1.1 || 1;
   var y = function(v){ return base - (base - T) * v / max; };
-  var s = '<svg class="bm-ch" viewBox="0 0 ' + VW + ' ' + VH + '" role="img" aria-label="' + esc('Sets per week voor ' + bmUName(id, lv) + ', laatste 12 weken, oud naar nieuw: ' + vals.join(', ') + '.' + (t ? ' Doel ' + t.min + ' tot ' + t.max + ' sets.' : '')) + '">';
+  var s = '<svg class="bm-ch" viewBox="0 0 ' + VW + ' ' + VH + '" role="img" aria-label="' + esc('Sets per week voor ' + bmUName(id, lv) + ', laatste 12 weken, oud naar nieuw: ' + vals.map(bmN).join(', ') + '.' + (t ? ' Doel ' + t.min + ' tot ' + t.max + ' sets.' : '')) + '">';
   if(t) s += '<rect class="band" x="' + L + '" y="' + r1d(y(t.max)) + '" width="' + (VW - L - R) + '" height="' + r1d(y(t.min) - y(t.max)) + '" rx="3"/>';
   vals.forEach(function(v, k){
     var x = L + k * bw + bw * 0.16, w = bw * 0.68, st = t ? bmStatus(v, t) : 'acc', cur = k === N - 1;
     var h = v ? Math.max(3, base - y(v)) : 2;
     s += '<rect class="b-' + (v || t ? st : 'none') + (cur ? ' cur' : '') + '" x="' + r1d(x) + '" y="' + r1d(base - h) + '" width="' + r1d(w) + '" height="' + r1d(h) + '" rx="3"/>';
-    if(v) s += '<text class="bv" x="' + r1d(x + w / 2) + '" y="' + r1d(base - h - 3) + '" text-anchor="middle">' + v + '</text>';
+    if(v) s += '<text class="bv" x="' + r1d(x + w / 2) + '" y="' + r1d(base - h - 3) + '" text-anchor="middle">' + bmN(v) + '</text>';
   });
   s += '<line class="ax" x1="' + L + '" y1="' + base + '" x2="' + (VW - R) + '" y2="' + base + '"/>';
   [[0, 'start'], [4, 'middle'], [8, 'middle'], [11, 'end']].forEach(function(p){
@@ -11748,10 +11920,10 @@ function bmSheet(keepScroll){
   var lv = f.lv, id = f.id, fine = lv === 'm', tg = fine ? null : weekTargets()[id];
   if(!fine) { if(!tg) return; }
   var S = bmStats(id, lv), per = perLabel(), box = byId('as'), keep = box ? box.scrollTop : 0, name = bmUName(id, lv);
-  var wn = (bmAgg(weekSessions(0), lv)[id] || {}).n || 0, top, what = BM.lv === 'm' ? 'spier' : BM.sub ? 'subspier' : 'spiergroep';
+  var wn = (bmAgg(weekSessions(0), lv, fine && BM.mode !== 'wk')[id] || {}).n || 0, top, what = BM.lv === 'm' ? 'spier' : BM.sub ? 'subspier' : 'spiergroep';
   if(fine){
     var rc = bmRecCls(S.last ? dayDiff(S.last, dayKey()) : null);
-    top = '<div class="ksub xd-sub"><span class="bm-pill bm-' + rc + '">' + BM_REC[rc] + '</span> Deze week <b>' + wn + '</b> ' + (wn === 1 ? 'set' : 'sets') + '</div>'
+    top = '<div class="ksub xd-sub"><span class="bm-pill bm-' + rc + '">' + BM_REC[rc] + '</span> Deze week <b>' + bmN(wn) + '</b> ' + (wn === 1 ? 'set' : 'sets') + '</div>'
       + '<div class="bm-hint">' + esc(BM_RECHINT[rc]) + '</div>';
   } else {
     var st = bmStatus(wn, tg), scale = Math.max(tg.max * 1.25, wn * 1.08, 1), pct = function(v){ return Math.min(100, Math.round(v / scale * 1000) / 10); };
@@ -11776,20 +11948,21 @@ function bmSheet(keepScroll){
     var vTxt = S.vol > 0 ? fmtTon(S.vol) + ' ton' : '\u2013', wk = bmWeeks(), fq = S.ns / wk;
     h += '<div class="xd-h">Periode</div><div class="fp-row xd-chips" role="group" aria-label="Periode">' + chipsHtml(PERIODS.map(function(x){ return [x.d, x.l]; }), PER.d, 'bmper', 'd') + '</div><div class="xd-tiles">'
       + '<div class="xd-t"><span>Laatst getraind</span><b>' + esc(agoTxt(dayDiff(S.last, dayKey()))) + '</b><small>' + esc(fmtDayShort(S.last)) + '</small></div>'
-      + '<div class="xd-t"><span>Sets</span><b>' + S.n + '</b><small class="' + bmDeltaCls(S.n, S.pn) + '">' + esc(bmDelta(S.n, S.pn) || (S.n ? nlNum(S.n / wk, 1) + ' per week' : 'geen in deze periode')) + '</small></div>'
+      + '<div class="xd-t"><span>Sets</span><b>' + bmN(S.n) + '</b><small class="' + bmDeltaCls(S.n, S.pn) + '">' + esc(bmDelta(S.n, S.pn) || (S.n ? nlNum(S.n / wk, 1) + ' per week' : 'geen in deze periode')) + '</small></div>'
       + '<div class="xd-t"><span>Volume</span><b>' + vTxt + '</b><small class="' + bmDeltaCls(S.vol, S.pvol) + '">' + esc(S.vol > 0 ? (bmDelta(S.vol, S.pvol) || 'gewicht \u00d7 herhalingen') : 'geen gewicht gelogd') + '</small></div>'
-      + '<div class="xd-t"><span>Frequentie</span><b>' + (S.ns ? nlNum(fq, fq < 1 ? 2 : 1) + '\u00d7' : '\u2013') + '</b><small>' + (S.ns ? 'per week \u00b7 ' + S.ns + (S.ns === 1 ? ' training' : ' trainingen') : 'geen training in deze periode') + '</small></div></div>';
+      + '<div class="xd-t"><span>Frequentie</span><b>' + (S.ns ? nlNum(fq, fq < 1 ? 2 : 1) + '\u00d7' : '\u2013') + '</b><small>' + (S.ns ? 'per week \u00b7 ' + S.ns + (S.ns === 1 ? ' training' : ' trainingen') : 'geen training in deze periode') + '</small></div></div>'
+      + (S.mn > 0 ? '<div class="bm-hint bm-mixn">Waarvan ' + esc(bmN(S.mn)) + ' sets meespelend: een meespelende spier telt een halve set per set.</div>' : '');
     if(S.kids){
       h += '<div class="xd-h">Subspieren \u00b7 ' + esc(per) + '</div><div class="bm-rows">' + S.kids.map(function(k){
-        return bmRow(k.name, k.last ? 'laatst ' + agoTxt(dayDiff(k.last, dayKey())) : 'nog niet getraind', k.n + (k.n === 1 ? ' set' : ' sets'), 'bmkid', 'data-m="' + esc(k.id) + '"');
+        return bmRow(k.name, k.last ? 'laatst ' + agoTxt(dayDiff(k.last, dayKey())) : 'nog niet getraind', bmN(k.n) + (k.n === 1 ? ' set' : ' sets'), 'bmkid', 'data-m="' + esc(k.id) + '"');
       }).join('') + '</div>';
     }
     h += '<div class="xd-h">Sets per week' + (tg ? ' <small>doel ' + tg.min + '\u2013' + tg.max + '</small>' : '') + '</div>' + bmChart(id, tg, lv) + maat;
     if(S.ex.length){
       h += '<div class="xd-h">Oefeningen \u00b7 ' + esc(per) + '</div><div class="bm-rows">' + S.ex.map(function(x){
         var mu = x.mu, est = mu && mu.src === 'dflt';   // op groepsniveau: onder welke subspier de oefening telt; 'geschat' = naam niet herkend
-        var pre = S.kids && mu && mu.id ? bmUName(mu.id, 'm') + (est ? ' (geschat)' : '') + ' \u00b7 ' : '', post = !S.kids && est ? ' \u00b7 geschat' : '';
-        return bmRow(niceEx(x.name), pre + x.n + (x.n === 1 ? ' set' : ' sets') + (x.rc ? ' \u00b7 beste ' + bmRecTxt(x.rc) : '') + post, '', 'bmex', 'data-n="' + esc(x.name) + '"');
+        var pre = x.co ? 'meespelend \u00b7 ' : S.kids && mu && mu.id ? bmUName(mu.id, 'm') + (est ? ' (geschat)' : '') + ' \u00b7 ' : '', post = !x.co && !S.kids && est ? ' \u00b7 geschat' : '';
+        return bmRow(niceEx(x.name), pre + x.n + (x.n === 1 ? ' set' : ' sets') + (x.co ? ' \u00d7 \u00bd' : '') + (x.rc ? ' \u00b7 beste ' + bmRecTxt(x.rc) : '') + post, '', 'bmex', 'data-n="' + esc(x.name) + '"');
       }).join('') + '</div>';
     }
     if(S.recN){
@@ -11798,7 +11971,7 @@ function bmSheet(keepScroll){
       }).join('') + '</div>';
     }
     h += '<div class="xd-h">Laatste trainingen</div><div class="bm-rows">' + S.ses.map(function(x){
-      return bmRow(fmtDayShort(x.s.rawDate) + ' \u00b7 ' + (x.s.name || 'Training'), '', x.n + (x.n === 1 ? ' set' : ' sets'), 'xdopen', 'data-id="' + esc(x.s.id) + '"');
+      return bmRow(fmtDayShort(x.s.rawDate) + ' \u00b7 ' + (x.s.name || 'Training'), '', bmN(x.n) + (x.n === 1 ? ' set' : ' sets'), 'xdopen', 'data-id="' + esc(x.s.id) + '"');
     }).join('') + '</div>';
   }
   h += '<button type="button" class="kb g xd-mg" data-a="bmcoach" data-n="' + esc(name) + '">' + ic('coach', 18, 2.2) + 'Vraag de Coach</button>';
@@ -11899,7 +12072,8 @@ function openExSub(name){
   var cur = bmMuscleSrc(XS.name, cat), auto = bmMuscleSrc(XS.name, cat, true), own = cur.src === 'own';
   var h = xmHead('Subspier')
     + '<div class="ksub xd-sub"><b class="xm-nm">' + esc(niceEx(XS.name)) + '</b> \u00b7 ' + esc(cat) + '</div>'
-    + '<p class="xm-txt xm-mu">Alle sets van deze oefening tellen mee voor \u00e9\u00e9n subspier van ' + esc(cat) + '. De subspieren blijven samen optellen tot ' + esc(cat) + '.</p>'
+    + (bmMixOn() ? '<p class="xm-txt xm-mu">Dit is de hoofdspier: alle sets van deze oefening tellen als hele set mee voor \u00e9\u00e9n subspier van ' + esc(cat) + '. Welke spieren verder meespelen kies je bij \u201cMeespelend\u201d.</p>'
+      : '<p class="xm-txt xm-mu">Alle sets van deze oefening tellen mee voor \u00e9\u00e9n subspier van ' + esc(cat) + '. De subspieren blijven samen optellen tot ' + esc(cat) + '.</p>')
     + '<button type="button" class="as-i' + (own ? '' : ' on') + '" data-a="xdsubset" data-m="" aria-pressed="' + (own ? 'false' : 'true') + '">' + (own ? '<span class="xs-sp"></span>' : ic('check', 22, 2.6))
     + '<span style="flex:1">Automatisch <small>' + esc(bmUName(auto.id, 'm') + ' \u00b7 ' + bmSrcTxt(auto.src, cat)) + '</small></span></button>';
   bmKids(cat).forEach(function(m){
@@ -11923,6 +12097,63 @@ ACT.xdsubset = function(el){
   toast(m ? 'Telt nu mee voor ' + bmUName(m, 'm') : 'Automatisch: ' + bmUName(bmMuscleSrc(n, cat).id, 'm'));
 };
 
+// ── meespelende spieren per oefening (v1.20) ──
+// Rij in het oefeningblad en een keuzeblad: welke spieren spelen mee (halve set). Zonder eigen keuze komt het uit de naam (BM_SEC); user.exSec bewaart een eigen keuze (mee in je back-up).
+function bmXCat(name){ var c = catKey(e2cat()[String(name).toUpperCase()] || 'Overig'); return BM_FALL[c] ? c : ''; }
+function bmSecTxt(ids){ return ids.length ? ids.map(function(m){ return bmUName(m, 'm'); }).join(', ') : 'geen'; }
+function bmSecWhy(src){ return src === 'own' ? 'Door jou gekozen' : src === 'name' ? 'Afgeleid van de naam' : 'Isolatieoefening of naam niet herkend'; }
+function xdMixRow(name){
+  if(!bmMixOn()) return '';
+  var cat = bmXCat(name); if(!cat) return '';
+  var r = bmSecSrc(name, cat);
+  return '<button type="button" class="xd-subr xd-mixr" data-a="xdmix" data-n="' + esc(name) + '">' + ic('target', 18, 2.2)
+    + '<span class="xd-subt">Meespelend <b>' + esc(bmSecTxt(r.ids)) + '</b> <small>' + esc(bmSecWhy(r.src)) + '</small></span>'
+    + '<span class="ins-c">' + ic('chev', 16, 2.4) + '</span></button>';
+}
+function openExMix(name, keep){
+  XS.name = String(name || '').toUpperCase();
+  var cat = bmXCat(XS.name), box = byId('as'), top = box ? box.scrollTop : 0;
+  if(!cat || !bmMixOn()){ XD.name = XS.name; renderXD(); return; }
+  var r = bmSecSrc(XS.name, cat), a = bmSecSrc(XS.name, cat, true), p = bmMuscleSrc(XS.name, cat).id, own = r.src === 'own';
+  var h = xmHead('Meespelende spieren')
+    + '<div class="ksub xd-sub"><b class="xm-nm">' + esc(niceEx(XS.name)) + '</b> \u00b7 hoofdspier ' + esc(bmUName(p, 'm')) + '</div>'
+    + '<p class="xm-txt xm-mu">Spieren die bij deze oefening meewerken. Elke set telt voor zo\u2019n spier als halve set mee (Herstel, Verschil en Volume). Het weekdoel telt alleen hele sets.</p>'
+    + '<button type="button" class="as-i' + (own ? '' : ' on') + '" data-a="xdmixset" data-m="" aria-pressed="' + (own ? 'false' : 'true') + '">' + (own ? '<span class="xs-sp"></span>' : ic('check', 22, 2.6))
+    + '<span style="flex:1">Automatisch <small>' + esc(bmSecTxt(a.ids) + ' \u00b7 ' + bmSecWhy(a.src).toLowerCase()) + '</small></span></button>';
+  CAT_ORDER.forEach(function(g){
+    var kids = bmKids(g).filter(function(m){ return m[0] !== p; }); if(!kids.length) return;
+    h += '<div class="xd-h">' + esc(g) + '</div>';
+    kids.forEach(function(m){
+      var on = r.ids.indexOf(m[0]) >= 0;
+      h += '<button type="button" class="as-i' + (on ? ' on' : '') + '" data-a="xdmixset" data-m="' + esc(m[0]) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + (on ? ic('check', 22, 2.6) : '<span class="xs-sp"></span>')
+        + '<span style="flex:1">' + esc(m[1]) + '</span></button>';
+    });
+  });
+  h += '<button type="button" class="kb g xd-ok" data-a="xdmixback">Terug</button>';
+  showSheetHtml(h);
+  if(box && keep) box.scrollTop = top;
+}
+ACT.xdmix = function(el){ openExMix(el.getAttribute('data-n') || XD.name); };
+ACT.xdmixback = function(){ XD.name = XS.name; renderXD(); };
+ACT.xdmixset = function(el){
+  var n = XS.name, m = el.getAttribute('data-m') || '', cat = bmXCat(n), msg, cur, i;
+  if(!n || !cat || !bmMixOn() || (m && (!BM_PAR[m] || m === bmMuscleSrc(n, cat).id))) return;
+  if(!m){
+    if(user.exSec && typeof user.exSec === 'object') delete user.exSec[n];
+    msg = 'Automatisch: ' + bmSecTxt(bmSecSrc(n, cat, true).ids);
+  } else {
+    cur = bmSecSrc(n, cat).ids.slice(); i = cur.indexOf(m);
+    if(i >= 0) cur.splice(i, 1); else cur.push(m);
+    if(!user.exSec || typeof user.exSec !== 'object') user.exSec = {};
+    user.exSec[n] = cur;
+    msg = bmUName(m, 'm') + (i >= 0 ? ' speelt niet meer mee' : ' speelt nu mee');
+  }
+  if(user.exSec && !Object.keys(user.exSec).length) delete user.exSec;
+  save(); renderBodyMap();
+  openExMix(n, true);
+  toast(msg);
+};
+
 // ═══════════════════════════════════════════════════
 // FASE 3 (v1.18) — herstel en lichaamsmaten, gekoppeld aan de Coach
 // De herstelstand per hoofdgroep (Vers belast … Lang geleden) staat nu ook als regel op de kaart en op groepsniveau in het detailblad.
@@ -11930,7 +12161,7 @@ ACT.xdsubset = function(el){
 // ═══════════════════════════════════════════════════
 // herstelstand per hoofdgroep, nu of over `off` dagen: [{id, d (dagen sinds de laatste training, null = nooit), cls (r0 … none), last}]
 function bmRecGroups(off){
-  var last = bmLastBy('g'), today = dayKey();
+  var last = bmLastBy('g', true), today = dayKey();
   return bmGroups().map(function(g){
     var d = last[g] ? dayDiff(last[g], today) + (off || 0) : null;
     return {id: g, d: d, cls: bmRecCls(d), last: last[g] || null};
@@ -11986,6 +12217,238 @@ function bmMaatBack(){ if(!BM.back) return; BM.back = false; if(BM.sel){ renderB
 ACT.bmcoach = function(el){   // het blad sluit en de Coach beantwoordt "Hoe staat mijn … ervoor?" (herstel, sets deze week, maten, advies)
   var nm = String(el.getAttribute('data-n') || '').toLowerCase(); if(!nm) return;
   coSend('Hoe staat mijn ' + nm + ' ervoor?');
+};
+
+// ═══════════════════════════════════════════════════
+// CATALOGUS-DATA — gegenereerd door tools/build_catalog.py, niet met de hand wijzigen
+// ═══════════════════════════════════════════════════
+// Bron: free-exercise-db (https://github.com/yuhonas/free-exercise-db), publiek domein (Unlicense).
+// 741 krachtoefeningen (strength, powerlifting, olympic weightlifting, strongman, plyometrics); rekken en cardio zijn weggelaten.
+// Regel: naam|apparatuur|c (compound) of i (isolation)|hoofdspier|tweede spieren. Codes en koppeling aan GymLog-spieren: src/catalog.js.
+var CG_RAW = '3/4 Sit-Up|w|c|abd|\nAb Crunch Machine|m|i|abd|\nAb Roller|o|c|abd|sho\nAdvanced Kettlebell Windmill|k|i|abd|glu,ham,sho\nAir Bike|w|c|abd|\nAlternate Hammer Curl|d|i|bic|for\nAlternate Heel Touchers|w|i|abd|\nAlternate Incline Dumbbell Curl|d|i|bic|for\nAlternate Leg Diagonal Bound|w|c|qua|abu,add,cal,glu,ham\nAlternating Cable Shoulder Press|c|c|sho|tri\nAlternating Deltoid Raise|d|i|sho|\nAlternating Floor Press|k|c|che|abd,sho,tri\nAlternating Hang Clean|k|c|ham|bic,cal,for,glu,low,tra\nAlternating Hanging Knee Raises|w|c|abd|\nAlternating Kettlebell Press|k|c|sho|tri\nAlternating Kettlebell Row|k|i|mid|bic,lat\nAlternating Renegade Row|k|c|mid|abd,bic,che,lat,tri\nAlternating Split Squat Jumps|w|c|ham|cal,glu,qua\nAnti-Gravity Press|b|c|sho|mid,tra,tri\nArnold Dumbbell Press|d|c|sho|tri\nAround The Worlds|d|c|che|sho\nAtlas Stone Trainer|o|c|low|bic,for,glu,ham,qua\nAtlas Stones|o|c|low|abd,add,bic,cal,for,glu,ham,mid,qua,tra\nAxle Deadlift|o|c|low|for,glu,ham,mid,qua,tra\nBack Flyes - With Bands|n|c|sho|mid,tri\nBackward Drag|o|c|qua|cal,for,glu,ham,low\nBackward Medicine Ball Throw|a|c|sho|\nBalance Board|o|c|cal|ham,qua\nBall Leg Curl|x|i|ham|cal,glu\nBand Assisted Pull-Up|o|c|lat|abd,for,mid\nBand Good Morning|n|c|ham|glu,low\nBand Good Morning (Pull Through)|n|c|ham|glu,low\nBand Hip Adductions|n|i|add|\nBand Pull Apart|n|i|sho|mid,tra\nBand Skull Crusher|n|i|tri|\nBarbell Ab Rollout|b|c|abd|low,sho\nBarbell Ab Rollout - On Knees|b|c|abd|low,sho\nBarbell Bench Press - Medium Grip|b|c|che|sho,tri\nBarbell Curl|b|i|bic|for\nBarbell Curls Lying Against An Incline|b|i|bic|\nBarbell Deadlift|b|c|glu|ham,qua,cal,for,lat,low,mid,tra\nBarbell Full Squat|b|c|qua|cal,glu,ham,low\nBarbell Glute Bridge|b|c|glu|cal,ham\nBarbell Guillotine Bench Press|b|c|che|sho,tri\nBarbell Hack Squat|b|c|qua|cal,for,ham\nBarbell Hip Thrust|b|c|glu|cal,ham\nBarbell Incline Bench Press - Medium Grip|b|c|che|sho,tri\nBarbell Incline Shoulder Raise|b|c|sho|che\nBarbell Lunge|b|c|qua|cal,glu,ham\nBarbell Rear Delt Row|b|c|sho|bic,lat,mid\nBarbell Rollout from Bench|b|c|abd|glu,ham,lat,sho\nBarbell Seated Calf Raise|b|i|cal|\nBarbell Shoulder Press|b|c|sho|che,tri\nBarbell Shrug|b|i|tra|\nBarbell Shrug Behind The Back|b|i|tra|for,mid\nBarbell Side Bend|b|i|abd|low\nBarbell Side Split Squat|b|c|qua|cal,ham,low\nBarbell Squat|b|c|qua|cal,glu,ham,low\nBarbell Squat To A Bench|b|c|qua|cal,glu,ham,low\nBarbell Step Ups|b|c|qua|cal,glu,ham\nBarbell Walking Lunge|b|c|qua|cal,glu,ham\nBattling Ropes|o|c|sho|che,for\nBear Crawl Sled Drags|o|c|qua|cal,glu,ham\nBench Dips|w|c|tri|che,sho\nBench Jump|w|c|qua|cal,glu,ham\nBench Press - Powerlifting|b|c|tri|che,for,lat,sho\nBench Press - With Bands|n|c|che|sho,tri\nBench Press with Chains|b|c|tri|che,lat,sho\nBench Sprint|o|c|qua|cal,glu,ham\nBent Over Barbell Row|b|c|mid|bic,lat,sho\nBent Over Dumbbell Rear Delt Raise With Head On Bench|d|i|sho|\nBent Over Low-Pulley Side Lateral|c|i|sho|low,mid,tra\nBent Over One-Arm Long Bar Row|b|c|mid|bic,lat,low,tra\nBent Over Two-Arm Long Bar Row|b|c|mid|bic,lat\nBent Over Two-Dumbbell Row|d|c|mid|bic,lat,sho\nBent Over Two-Dumbbell Row With Palms In|d|c|mid|bic,lat\nBent Press|k|c|abd|glu,ham,low,qua,sho,tri\nBent-Arm Barbell Pullover|b|c|lat|che,sho,tri\nBent-Arm Dumbbell Pullover|d|c|che|lat,sho,tri\nBent-Knee Hip Raise|w|c|abd|\nBoard Press|b|c|tri|che,for,lat,sho\nBody Tricep Press|w|i|tri|\nBody-Up|w|i|tri|abd,for\nBodyweight Flyes|e|i|che|abd,sho,tri\nBodyweight Mid Row|o|c|mid|bic,lat\nBodyweight Squat|w|c|qua|glu,ham\nBodyweight Walking Lunge|w|c|qua|cal,glu,ham\nBosu Ball Cable Crunch With Side Bends|c|i|abd|\nBottoms Up|w|c|abd|\nBottoms-Up Clean From The Hang Position|k|c|for|bic,sho\nBox Jump (Multiple Response)|o|c|ham|abu,add,cal,glu,qua\nBox Skip|o|c|ham|abu,add,cal,glu,qua\nBox Squat|b|c|qua|add,cal,glu,ham,low\nBox Squat with Bands|b|c|qua|abu,add,cal,glu,ham,low\nBox Squat with Chains|b|c|qua|abu,add,cal,glu,ham,low\nBradford/Rocky Presses|b|c|sho|tri\nButt Lift (Bridge)|w|i|glu|ham\nButt-Ups|w|c|abd|\nButterfly|m|i|che|\nCable Chest Press|c|c|che|sho,tri\nCable Crossover|c|i|che|sho\nCable Crunch|c|i|abd|\nCable Deadlifts|c|c|qua|for,glu,ham,low\nCable Hammer Curls - Rope Attachment|c|i|bic|\nCable Hip Adduction|c|i|add|\nCable Incline Pushdown|c|i|lat|\nCable Incline Triceps Extension|c|i|tri|\nCable Internal Rotation|c|c|sho|\nCable Iron Cross|c|i|che|\nCable Judo Flip|c|c|abd|\nCable Lying Triceps Extension|c|i|tri|\nCable One Arm Tricep Extension|c|i|tri|\nCable Preacher Curl|c|i|bic|for\nCable Rear Delt Fly|c|i|sho|\nCable Reverse Crunch|c|i|abd|\nCable Rope Overhead Triceps Extension|c|i|tri|\nCable Rope Rear-Delt Rows|c|c|sho|bic,mid\nCable Russian Twists|c|c|abd|\nCable Seated Crunch|c|i|abd|\nCable Seated Lateral Raise|c|i|sho|mid,tra\nCable Shoulder Press|c|c|sho|tri\nCable Shrugs|c|i|tra|\nCable Wrist Curl|c|i|for|\nCalf Press|m|i|cal|\nCalf Press On The Leg Press Machine|m|i|cal|\nCalf Raise On A Dumbbell|d|i|cal|\nCalf Raises - With Bands|n|i|cal|\nCalf-Machine Shoulder Shrug|m|i|tra|\nCar Deadlift|o|c|qua|for,glu,ham,low,tra\nCar Drivers|b|i|sho|for\nCarioca Quick Step|w|c|add|abd,abu,cal,glu,ham,qua\nCatch and Overhead Throw|a|c|lat|abd,che,sho\nChain Handle Extension|o|i|tri|\nChain Press|o|c|che|sho,tri\nChair Squat|m|c|qua|cal,glu,ham\nChest Push (multiple response)|a|c|che|abd,sho,tri\nChest Push (single response)|a|c|che|abd,sho,tri\nChest Push from 3 point stance|a|c|che|abd,sho,tri\nChest Push with Run Release|a|c|che|abd,sho,tri\nChin-Up|w|c|lat|bic,for,mid\nCircus Bell|o|c|sho|for,glu,ham,low,tra,tri\nClean|b|c|ham|cal,for,glu,low,qua,sho,tra\nClean and Jerk|b|c|sho|abd,glu,ham,low,qua,tra,tri\nClean and Press|b|c|sho|abd,cal,glu,ham,low,mid,qua,tra,tri\nClean Deadlift|b|c|ham|for,glu,low,mid,qua,tra\nClean from Blocks|b|c|qua|cal,glu,ham,sho,tra\nClean Pull|b|c|qua|for,glu,ham,low,tra\nClean Shrug|b|c|tra|for,sho\nClock Push-Up|w|c|che|sho,tri\nClose-Grip Barbell Bench Press|b|c|tri|che,sho\nClose-Grip Dumbbell Press|d|c|tri|che,sho\nClose-Grip EZ Bar Curl|b|i|bic|for\nClose-Grip EZ-Bar Curl with Band|e|i|bic|for\nClose-Grip EZ-Bar Press|e|c|tri|che,sho\nClose-Grip Front Lat Pulldown|c|c|lat|bic,mid,sho\nClose-Grip Push-Up off of a Dumbbell|w|c|tri|abd,che,sho\nClose-Grip Standing Barbell Curl|b|i|bic|for\nCocoons|w|c|abd|\nConan\'s Wheel|o|c|qua|abd,bic,cal,for,low,sho,tra\nConcentration Curls|d|i|bic|for\nCross Body Hammer Curl|d|i|bic|for\nCross Over - With Bands|n|c|che|bic,sho\nCross-Body Crunch|w|c|abd|\nCrucifix|o|i|sho|for\nCrunch - Hands Overhead|w|i|abd|\nCrunch - Legs On Exercise Ball|x|i|abd|\nCrunches|w|i|abd|\nCuban Press|d|c|sho|tra\nDead Bug|w|c|abd|\nDeadlift with Bands|b|c|low|for,glu,ham,mid,qua,tra\nDeadlift with Chains|b|c|low|for,glu,ham,mid,qua,tra\nDecline Barbell Bench Press|b|c|che|sho,tri\nDecline Close-Grip Bench To Skull Crusher|b|c|tri|che,sho\nDecline Crunch|w|i|abd|\nDecline Dumbbell Bench Press|d|c|che|sho,tri\nDecline Dumbbell Flyes|d|c|che|\nDecline Dumbbell Triceps Extension|d|i|tri|\nDecline EZ Bar Triceps Extension|b|i|tri|\nDecline Oblique Crunch|w|c|abd|\nDecline Push-Up|w|c|che|sho,tri\nDecline Reverse Crunch|w|c|abd|\nDecline Smith Press|m|c|che|sho,tri\nDeficit Deadlift|b|c|low|for,glu,ham,mid,qua,tra\nDepth Jump Leap|o|c|qua|abu,add,cal,glu,ham\nDip Machine|m|c|tri|che,sho\nDips - Chest Version|o|c|che|sho,tri\nDips - Triceps Version|w|c|tri|che,sho\nDonkey Calf Raises|o|i|cal|\nDouble Kettlebell Alternating Hang Clean|k|c|ham|bic,cal,for,glu,low,qua,tra\nDouble Kettlebell Jerk|k|c|sho|cal,qua,tri\nDouble Kettlebell Push Press|k|c|sho|cal,qua,tri\nDouble Kettlebell Snatch|k|c|sho|glu,ham,qua\nDouble Kettlebell Windmill|k|c|abd|glu,ham,sho,tri\nDouble Leg Butt Kick|w|c|qua|abu,add,cal,glu,ham\nDownward Facing Balance|x|i|glu|abd,ham\nDrag Curl|b|c|bic|for\nDrop Push|o|c|che|sho,tri\nDumbbell Alternate Bicep Curl|d|i|bic|for\nDumbbell Bench Press|d|c|che|sho,tri\nDumbbell Bench Press with Neutral Grip|d|c|che|sho,tri\nDumbbell Bicep Curl|d|i|bic|for\nDumbbell Clean|d|c|ham|cal,for,glu,low,qua,sho,tra\nDumbbell Floor Press|d|c|tri|che,sho\nDumbbell Flyes|d|i|che|\nDumbbell Incline Row|d|c|mid|bic,for,lat,sho\nDumbbell Incline Shoulder Raise|d|i|sho|tri\nDumbbell Lunges|d|c|qua|cal,glu,ham\nDumbbell Lying One-Arm Rear Lateral Raise|d|i|sho|mid\nDumbbell Lying Pronation|d|i|for|\nDumbbell Lying Rear Lateral Raise|d|i|sho|\nDumbbell Lying Supination|d|i|for|\nDumbbell One-Arm Shoulder Press|d|c|sho|tri\nDumbbell One-Arm Triceps Extension|d|i|tri|\nDumbbell One-Arm Upright Row|d|c|sho|bic,tra\nDumbbell Prone Incline Curl|d|i|bic|\nDumbbell Raise|d|c|sho|bic\nDumbbell Rear Lunge|d|c|qua|cal,glu,ham\nDumbbell Scaption|d|i|sho|tra\nDumbbell Seated Box Jump|d|c|qua|cal,glu,ham\nDumbbell Seated One-Leg Calf Raise|d|i|cal|\nDumbbell Shoulder Press|d|c|sho|tri\nDumbbell Shrug|d|i|tra|\nDumbbell Side Bend|d|i|abd|\nDumbbell Squat|d|c|qua|cal,glu,ham,low\nDumbbell Squat To A Bench|d|c|qua|cal,glu,ham,low\nDumbbell Step Ups|d|c|qua|cal,glu,ham\nDumbbell Tricep Extension -Pronated Grip|d|i|tri|\nElbow to Knee|w|c|abd|\nElevated Back Lunge|b|c|qua|glu,ham\nElevated Cable Rows|c|c|lat|mid,tra\nExercise Ball Crunch|x|i|abd|\nExercise Ball Pull-In|x|c|abd|\nExtended Range One-Arm Kettlebell Floor Press|k|c|che|sho,tri\nExternal Rotation|d|i|sho|\nExternal Rotation with Band|n|c|sho|\nExternal Rotation with Cable|c|i|sho|\nEZ-Bar Curl|e|i|bic|\nEZ-Bar Skullcrusher|e|i|tri|for\nFace Pull|c|c|sho|mid\nFarmer\'s Walk|o|c|for|abd,glu,ham,low,qua,tra\nFast Skipping|w|c|qua|abu,add,cal,glu,ham\nFinger Curls|b|i|for|\nFlat Bench Cable Flyes|c|i|che|\nFlat Bench Leg Pull-In|w|c|abd|\nFlat Bench Lying Leg Raise|w|i|abd|\nFlexor Incline Dumbbell Curls|d|i|bic|\nFloor Glute-Ham Raise|w|i|ham|cal,glu\nFloor Press|b|c|tri|che,sho\nFloor Press with Chains|b|c|tri|che,sho\nFlutter Kicks|w|c|glu|ham\nForward Drag with Press|o|c|che|cal,glu,ham,qua,sho,tri\nFrankenstein Squat|b|c|qua|abd,cal,glu,ham\nFreehand Jump Squat|w|c|qua|cal,glu,ham\nFrog Hops|w|c|qua|cal,glu,ham\nFrog Sit-Ups|w|i|abd|\nFront Barbell Squat|b|c|qua|cal,glu,ham\nFront Barbell Squat To A Bench|b|c|qua|cal,glu,ham\nFront Box Jump|o|c|ham|abu,add,cal,glu,qua\nFront Cable Raise|c|i|sho|\nFront Cone Hops (or hurdle hops)|o|c|qua|abu,add,cal,glu,ham\nFront Dumbbell Raise|d|i|sho|\nFront Incline Dumbbell Raise|d|i|sho|\nFront Plate Raise|o|i|sho|\nFront Raise And Pullover|b|c|che|lat,sho,tri\nFront Squat (Clean Grip)|b|c|qua|abd,glu,ham\nFront Squats With Two Kettlebells|k|c|qua|cal,glu\nFront Two-Dumbbell Raise|d|i|sho|\nFull Range-Of-Motion Lat Pulldown|c|c|lat|bic,mid,sho\nGironda Sternum Chins|o|c|lat|bic,mid\nGlute Ham Raise|m|c|ham|cal,glu\nGlute Kickback|w|c|glu|ham\nGoblet Squat|k|c|qua|cal,glu,ham,sho\nGood Morning|b|c|ham|abd,glu,low\nGood Morning off Pins|b|c|ham|abd,glu,low\nGorilla Chin/Crunch|w|c|abd|bic,lat\nHack Squat|m|c|qua|cal,glu,ham\nHammer Curls|d|i|bic|\nHammer Grip Incline DB Bench Press|d|c|che|sho,tri\nHandstand Push-Ups|w|c|sho|tri\nHang Clean|b|c|qua|cal,for,glu,ham,low,sho,tra\nHang Clean - Below the Knees|b|c|qua|cal,for,glu,ham,low,sho,tra\nHang Snatch|b|c|ham|abd,cal,for,glu,low,qua,sho,tra\nHang Snatch - Below Knees|b|c|ham|abd,cal,for,glu,low,qua,sho,tra\nHanging Bar Good Morning|b|c|ham|abd,glu,low\nHanging Leg Raise|w|i|abd|\nHanging Pike|w|c|abd|\nHeaving Snatch Balance|b|c|qua|abd,for,glu,ham,sho,tri\nHeavy Bag Thrust|o|c|che|abd,sho,tri\nHigh Cable Curls|c|c|bic|\nHip Extension with Bands|n|c|glu|ham\nHip Flexion with Band|n|c|qua|\nHip Lift with Band|n|c|glu|cal,ham\nHurdle Hops|o|c|ham|abu,add,cal,glu\nHyperextensions (Back Extensions)|o|i|low|glu,ham\nHyperextensions With No Hyperextension Bench|w|c|low|glu,ham\nIncline Barbell Triceps Extension|b|i|tri|for\nIncline Bench Pull|b|i|mid|lat,sho\nIncline Cable Chest Press|c|c|che|sho,tri\nIncline Cable Flye|c|i|che|sho\nIncline Dumbbell Bench With Palms Facing In|d|c|che|sho,tri\nIncline Dumbbell Curl|d|i|bic|\nIncline Dumbbell Flyes|d|c|che|sho\nIncline Dumbbell Flyes - With A Twist|d|c|che|sho\nIncline Dumbbell Press|d|c|che|sho,tri\nIncline Hammer Curls|d|i|bic|\nIncline Inner Biceps Curl|d|i|bic|\nIncline Push-Up|w|c|che|sho,tri\nIncline Push-Up Close-Grip|w|c|tri|che,sho\nIncline Push-Up Depth Jump|o|c|che|sho,tri\nIncline Push-Up Medium|w|c|che|abd,sho,tri\nIncline Push-Up Reverse Grip|w|c|che|abd,sho,tri\nIncline Push-Up Wide|w|c|che|abd,sho,tri\nInternal Rotation with Band|n|i|sho|\nInverted Row|o|c|mid|lat\nInverted Row with Straps|o|c|mid|bic,lat\nIron Cross|d|c|sho|che,glu,ham,low,qua,tra\nIsometric Chest Squeezes|w|c|che|sho,tri\nIsometric Neck Exercise - Front And Back|w|i|nec|\nIsometric Neck Exercise - Sides|w|i|nec|\nIsometric Wipers|w|c|che|abd,sho,tri\nJackknife Sit-Up|w|c|abd|\nJanda Sit-Up|w|i|abd|\nJefferson Squats|b|c|qua|cal,glu,ham,low,tra\nJerk Balance|b|c|sho|glu,ham,qua,tri\nJerk Dip Squat|b|c|qua|abd,cal\nJM Press|b|c|tri|che,sho\nKeg Load|o|c|low|abd,bic,cal,for,glu,ham,mid,qua,sho,tra\nKettlebell Arnold Press|k|c|sho|tri\nKettlebell Dead Clean|k|c|ham|cal,glu,low,qua,tra\nKettlebell Figure 8|k|c|abd|ham,sho\nKettlebell Halo|k|c|sho|tra,mid,abd,tri\nKettlebell Halo with Overhead Extension|k|c|sho|tri,tra,mid,abd\nKettlebell Hang Clean|k|c|ham|cal,glu,low,sho,tra\nKettlebell One-Legged Deadlift|k|c|ham|glu,low\nKettlebell Overhead Triceps Extension|k|i|tri|sho,abd\nKettlebell Pass Between The Legs|k|c|abd|glu,ham,sho\nKettlebell Pirate Ships|k|c|sho|abd\nKettlebell Pistol Squat|k|c|qua|cal,glu,ham,sho\nKettlebell Seated Press|k|c|sho|tri\nKettlebell Seesaw Press|k|c|sho|tri\nKettlebell Sumo High Pull|k|c|tra|add,glu,ham,qua,sho\nKettlebell Thruster|k|c|sho|qua,tri\nKettlebell Turkish Get-Up (Lunge style)|k|c|sho|abd,ham,qua,tri\nKettlebell Turkish Get-Up (Squat style)|k|c|sho|abd,cal,ham,qua,tri\nKettlebell Windmill|k|c|abd|glu,ham,sho,tri\nKipping Muscle Up|o|c|lat|abd,bic,for,mid,sho,tra,tri\nKnee Tuck Jump|w|c|ham|abu,add,cal,glu,qua\nKnee/Hip Raise On Parallel Bars|o|i|abd|\nKneeling Arm Drill|w|i|sho|abd\nKneeling Cable Crunch With Alternating Oblique Twists|c|i|abd|\nKneeling Cable Triceps Extension|c|i|tri|\nKneeling High Pulley Row|c|c|lat|bic,mid\nKneeling Jump Squat|b|c|glu|cal,ham,qua\nKneeling Single-Arm High Pulley Row|c|c|lat|bic,mid\nKneeling Squat|b|c|glu|abd,ham,low\nLandmine 180\'s|b|c|abd|glu,low,sho\nLandmine Linear Jammer|b|c|sho|abd,cal,che,ham,qua,tri\nLateral Bound|w|c|add|abu,cal,glu,ham,qua\nLateral Box Jump|o|c|add|abu,cal,glu,ham,qua\nLateral Cone Hops|o|c|add|abu,cal,glu,ham,qua\nLateral Raise - With Bands|n|i|sho|\nLeg Extensions|m|i|qua|\nLeg Lift|w|i|glu|ham\nLeg Press|m|c|qua|cal,glu,ham\nLeg Pull-In|w|c|abd|\nLeg-Over Floor Press|k|c|che|sho,tri\nLeverage Chest Press|m|c|che|sho,tri\nLeverage Deadlift|m|c|qua|glu,ham\nLeverage Decline Chest Press|m|c|che|sho,tri\nLeverage High Row|m|c|mid|lat\nLeverage Incline Chest Press|m|c|che|sho,tri\nLeverage Iso Row|m|c|lat|bic,mid\nLeverage Shoulder Press|m|c|sho|tri\nLeverage Shrug|m|i|tra|for\nLinear 3-Part Start Technique|w|c|ham|cal,qua\nLinear Acceleration Wall Drill|w|c|ham|cal,glu,qua\nLinear Depth Jump|o|c|qua|cal,glu,ham\nLog Lift|o|c|sho|abd,che,glu,ham,low,mid,qua,tra,tri\nLondon Bridges|o|c|lat|bic,for,mid\nLow Cable Crossover|c|i|che|sho\nLow Cable Triceps Extension|c|i|tri|\nLow Pulley Row To Neck|c|c|sho|bic,mid,tra\nLunge Pass Through|k|c|ham|cal,glu,qua\nLunge Sprint|m|c|qua|cal,glu,ham\nLying Cable Curl|c|i|bic|\nLying Cambered Barbell Row|b|i|mid|bic,lat,tra\nLying Close-Grip Bar Curl On High Pulley|c|i|bic|\nLying Close-Grip Barbell Triceps Extension Behind The Head|b|i|tri|\nLying Close-Grip Barbell Triceps Press To Chin|e|i|tri|\nLying Dumbbell Tricep Extension|d|i|tri|che,sho\nLying Face Down Plate Neck Resistance|o|i|nec|\nLying Face Up Plate Neck Resistance|o|i|nec|\nLying High Bench Barbell Curl|b|i|bic|\nLying Leg Curls|m|i|ham|\nLying Machine Squat|m|c|qua|cal,glu,ham\nLying One-Arm Lateral Raise|d|i|sho|\nLying Rear Delt Raise|d|i|sho|\nLying Supine Dumbbell Curl|d|i|bic|\nLying T-Bar Row|m|c|mid|bic,lat\nLying Triceps Press|e|i|tri|\nMachine Bench Press|m|c|che|sho,tri\nMachine Bicep Curl|m|i|bic|\nMachine Preacher Curls|m|i|bic|\nMachine Shoulder (Military) Press|m|c|sho|tri\nMachine Triceps Extension|m|i|tri|\nMedicine Ball Chest Pass|a|c|che|sho,tri\nMedicine Ball Full Twist|a|c|abd|sho\nMedicine Ball Scoop Throw|a|c|sho|abd,ham,qua\nMiddle Back Shrug|d|i|mid|\nMixed Grip Chin|o|c|mid|bic,lat\nMonster Walk|n|c|abu|\nMountain Climbers|w|c|qua|che,ham,sho\nMoving Claw Series|w|c|ham|cal,qua\nMuscle Snatch|b|c|ham|glu,low,qua,sho,tri\nMuscle Up|o|c|lat|abd,bic,for,mid,sho,tra,tri\nNarrow Stance Hack Squats|m|c|qua|cal,glu,ham\nNarrow Stance Leg Press|m|c|qua|cal,glu,ham\nNarrow Stance Squats|b|c|qua|cal,glu,ham,low\nNatural Glute Ham Raise|w|c|ham|cal,glu,low\nNeck Press|b|c|che|sho,tri\nOblique Crunches|w|i|abd|\nOblique Crunches - On The Floor|w|i|abd|\nOlympic Squat|b|c|qua|cal,glu,ham\nOne Arm Chin-Up|o|c|mid|bic,for,lat\nOne Arm Dumbbell Bench Press|d|c|che|sho,tri\nOne Arm Dumbbell Preacher Curl|d|i|bic|\nOne Arm Floor Press|b|c|tri|che,sho\nOne Arm Lat Pulldown|c|c|lat|bic,mid\nOne Arm Pronated Dumbbell Triceps Extension|d|i|tri|\nOne Arm Supinated Dumbbell Triceps Extension|d|i|tri|\nOne Leg Barbell Squat|b|c|qua|cal,glu,ham\nOne-Arm Dumbbell Row|d|c|mid|bic,lat,sho\nOne-Arm Flat Bench Dumbbell Flye|d|i|che|\nOne-Arm High-Pulley Cable Side Bends|c|i|abd|\nOne-Arm Incline Lateral Raise|d|i|sho|\nOne-Arm Kettlebell Clean|k|c|ham|glu,low,sho,tra\nOne-Arm Kettlebell Clean and Jerk|k|c|sho|\nOne-Arm Kettlebell Floor Press|k|c|che|tri\nOne-Arm Kettlebell Jerk|k|c|sho|cal,qua,tri\nOne-Arm Kettlebell Military Press To The Side|k|c|sho|tri\nOne-Arm Kettlebell Para Press|k|c|sho|tri\nOne-Arm Kettlebell Push Press|k|c|sho|cal,qua,tri\nOne-Arm Kettlebell Row|k|c|mid|bic,lat\nOne-Arm Kettlebell Snatch|k|c|sho|cal,glu,ham,low,tra,tri\nOne-Arm Kettlebell Split Jerk|k|c|sho|glu,ham,qua,tri\nOne-Arm Kettlebell Split Snatch|k|c|sho|ham,qua\nOne-Arm Kettlebell Swings|k|c|ham|cal,glu,low,sho\nOne-Arm Long Bar Row|b|c|mid|bic,lat\nOne-Arm Medicine Ball Slam|a|c|abd|lat,sho\nOne-Arm Open Palm Kettlebell Clean|k|c|ham|for,glu,low,qua,sho\nOne-Arm Overhead Kettlebell Squats|k|c|qua|cal,glu,ham,sho\nOne-Arm Side Deadlift|b|c|qua|abd,cal,glu,ham,low,tra\nOne-Arm Side Laterals|d|i|sho|\nOne-Legged Cable Kickback|c|i|glu|ham\nOpen Palm Kettlebell Clean|k|c|ham|glu,low,qua,sho\nOtis-Up|o|c|abd|che,sho,tri\nOverhead Cable Curl|c|i|bic|\nOverhead Slam|a|c|lat|\nOverhead Squat|b|c|qua|abd,cal,glu,ham,low,sho,tri\nPallof Press|c|i|abd|che,sho,tri\nPallof Press With Rotation|c|c|abd|che,sho,tri\nPalms-Down Dumbbell Wrist Curl Over A Bench|d|i|for|\nPalms-Down Wrist Curl Over A Bench|b|i|for|\nPalms-Up Barbell Wrist Curl Over A Bench|b|i|for|\nPalms-Up Dumbbell Wrist Curl Over A Bench|d|i|for|\nParallel Bar Dip|o|c|tri|che,sho\nPhysioball Hip Bridge|x|c|glu|ham\nPin Presses|b|c|tri|che,for,lat,mid,sho\nPlank|w|i|abd|\nPlate Pinch|o|i|for|\nPlate Twist|o|c|abd|\nPlatform Hamstring Slides|o|i|ham|glu\nPlie Dumbbell Squat|d|c|qua|abd,cal,glu,ham\nPlyo Kettlebell Pushups|k|c|che|sho,tri\nPlyo Push-up|w|c|che|sho,tri\nPower Clean|b|c|ham|cal,for,glu,low,mid,qua,sho,tra,tri\nPower Clean from Blocks|b|c|ham|qua\nPower Jerk|b|c|qua|abd,cal,glu,ham,sho,tri\nPower Partials|d|i|sho|\nPower Snatch|b|c|ham|cal,glu,low,qua,sho,tra,tri\nPower Snatch from Blocks|b|c|qua|cal,for,glu,ham,low,sho,tra,tri\nPower Stairs|o|c|ham|add,cal,glu,low,qua,sho,tra\nPreacher Curl|b|i|bic|\nPreacher Hammer Dumbbell Curl|d|i|bic|for\nPress Sit-Up|b|c|abd|che,sho,tri\nProne Manual Hamstring|w|i|ham|\nPull Through|c|c|glu|ham,low\nPullups|w|c|lat|bic,mid\nPush Press|b|c|sho|qua,tri\nPush Press - Behind the Neck|b|c|sho|cal,qua,tri\nPush Up to Side Plank|w|c|che|abd,sho,tri\nPush-Up Wide|w|c|che|abd,sho,tri\nPush-Ups - Close Triceps Position|w|c|tri|che,sho\nPush-Ups With Feet Elevated|w|c|che|sho,tri\nPush-Ups With Feet On An Exercise Ball|x|c|che|sho,tri\nPushups|w|c|che|sho,tri\nPushups (Close and Wide Hand Positions)|w|c|che|sho,tri\nQuick Leap|o|c|qua|cal,ham\nRack Delivery|b|c|sho|for,tra\nRack Pull with Bands|b|c|low|for,glu,ham,qua,tra\nRack Pulls|b|c|low|for,glu,ham,tra\nReturn Push from Stance|a|c|sho|che,tri\nReverse Band Bench Press|b|c|tri|che,for,lat,mid,sho\nReverse Band Box Squat|b|c|qua|abu,add,cal,for,glu,ham,low\nReverse Band Deadlift|b|c|low|abu,add,cal,glu,ham,qua\nReverse Band Power Squat|b|c|qua|add,cal,glu,ham,low\nReverse Band Sumo Deadlift|b|c|ham|abu,add,cal,for,glu,low,qua,tra\nReverse Barbell Curl|b|i|bic|for\nReverse Barbell Preacher Curls|e|i|bic|for\nReverse Cable Curl|c|i|bic|for\nReverse Crunch|w|i|abd|\nReverse Flyes|d|i|sho|\nReverse Flyes With External Rotation|d|i|sho|\nReverse Grip Bent-Over Rows|b|c|mid|bic,lat,sho\nReverse Grip Triceps Pushdown|c|i|tri|\nReverse Hyperextension|m|i|ham|cal,glu\nReverse Machine Flyes|m|i|sho|\nReverse Plate Curls|o|i|bic|for\nReverse Triceps Bench Press|b|c|tri|che,sho\nRickshaw Carry|o|c|for|abd,cal,glu,ham,low,qua,tra\nRickshaw Deadlift|o|c|qua|for,glu,ham,low,tra\nRing Dips|o|c|tri|che,sho\nRocket Jump|w|c|qua|cal,ham\nRocking Standing Calf Raise|b|i|cal|\nRocky Pull-Ups/Pulldowns|o|c|lat|bic,mid,sho\nRomanian Deadlift|b|c|ham|cal,glu,low\nRomanian Deadlift from Deficit|b|c|ham|for,glu,low,tra\nRope Climb|o|c|lat|bic,for,mid,sho\nRope Crunch|c|i|abd|\nRope Straight-Arm Pulldown|c|i|lat|\nRussian Twist|w|c|abd|low\nSandbag Load|o|c|qua|abd,bic,cal,for,glu,ham,low,mid,sho,tra\nScapular Pull-Up|w|i|tra|lat,mid\nScissors Jump|w|c|qua|glu,ham\nSeated Band Hamstring Curl|o|i|ham|\nSeated Barbell Military Press|b|c|sho|tri\nSeated Barbell Twist|b|i|abd|\nSeated Bent-Over One-Arm Dumbbell Triceps Extension|d|i|tri|\nSeated Bent-Over Rear Delt Raise|d|i|sho|\nSeated Bent-Over Two-Arm Dumbbell Triceps Extension|d|i|tri|\nSeated Cable Rows|c|c|mid|bic,lat,sho\nSeated Cable Shoulder Press|c|c|sho|tri\nSeated Calf Raise|m|i|cal|\nSeated Close-Grip Concentration Barbell Curl|b|i|bic|\nSeated Dumbbell Curl|d|i|bic|\nSeated Dumbbell Inner Biceps Curl|d|i|bic|\nSeated Dumbbell Palms-Down Wrist Curl|d|i|for|\nSeated Dumbbell Palms-Up Wrist Curl|d|i|for|\nSeated Dumbbell Press|d|c|sho|tri\nSeated Flat Bench Leg Pull-In|w|c|abd|\nSeated Good Mornings|b|c|low|glu\nSeated Head Harness Neck Resistance|o|i|nec|\nSeated Leg Curl|m|i|ham|\nSeated Leg Tucks|w|i|abd|\nSeated One-arm Cable Pulley Rows|c|c|mid|bic,lat,tra\nSeated One-Arm Dumbbell Palms-Down Wrist Curl|d|i|for|\nSeated One-Arm Dumbbell Palms-Up Wrist Curl|d|i|for|\nSeated Palm-Up Barbell Wrist Curl|b|i|for|\nSeated Palms-Down Barbell Wrist Curl|b|i|for|\nSeated Side Lateral Raise|d|i|sho|\nSeated Triceps Press|d|i|tri|\nSeated Two-Arm Palms-Up Low-Pulley Wrist Curl|c|i|for|\nSee-Saw Press (Alternating Side Press)|d|c|sho|abd,tri\nShotgun Row|c|c|lat|bic,mid\nShoulder Press - With Bands|n|c|sho|tri\nSide Bridge|w|i|abd|sho\nSide Hop-Sprint|o|c|qua|abu,add,cal,ham\nSide Jackknife|w|c|abd|\nSide Lateral Raise|d|i|sho|\nSide Laterals to Front Raise|d|i|sho|tra\nSide Standing Long Jump|w|c|qua|cal,glu,ham\nSide to Side Box Shuffle|o|c|qua|abu,add,cal,ham\nSide To Side Chins|o|c|lat|bic,for,mid,sho\nSingle Dumbbell Raise|d|i|sho|for,tra\nSingle Leg Butt Kick|w|c|qua|cal,ham\nSingle Leg Glute Bridge|w|i|glu|ham\nSingle Leg Push-off|o|c|qua|cal,ham\nSingle-Arm Cable Crossover|c|i|che|\nSingle-Arm Linear Jammer|b|c|sho|che,tri\nSingle-Arm Push-Up|w|c|che|sho,tri\nSingle-Cone Sprint Drill|o|c|qua|cal,glu,ham\nSingle-Leg High Box Squat|o|c|qua|glu,ham\nSingle-Leg Hop Progression|o|c|qua|abu,add,cal,ham\nSingle-Leg Lateral Hop|o|c|qua|abu,add,cal,ham\nSingle-Leg Leg Extension|m|i|qua|\nSingle-Leg Stride Jump|o|c|qua|abu,add,cal,ham\nSit-Up|w|i|abd|\nSled Drag - Harness|o|c|qua|cal,glu,ham\nSled Overhead Backward Walk|o|c|sho|cal,mid,qua\nSled Overhead Triceps Extension|o|i|tri|\nSled Push|o|c|qua|cal,che,glu,ham,tri\nSled Reverse Flye|o|i|sho|\nSled Row|o|c|mid|bic,lat\nSledgehammer Swings|o|c|abd|cal,for,lat,mid,sho\nSmith Incline Shoulder Raise|b|i|sho|che\nSmith Machine Behind the Back Shrug|m|i|tra|sho\nSmith Machine Bench Press|m|c|che|sho,tri\nSmith Machine Bent Over Row|m|c|mid|bic,lat,sho\nSmith Machine Calf Raise|m|i|cal|\nSmith Machine Close-Grip Bench Press|m|c|tri|che,sho\nSmith Machine Decline Press|m|c|che|sho,tri\nSmith Machine Hang Power Clean|m|c|ham|glu,low,qua,sho,tra\nSmith Machine Hip Raise|m|i|abd|\nSmith Machine Incline Bench Press|m|c|che|sho,tri\nSmith Machine Leg Press|m|c|qua|cal,glu,ham\nSmith Machine One-Arm Upright Row|m|c|sho|bic,tra\nSmith Machine Overhead Shoulder Press|m|c|sho|tri\nSmith Machine Pistol Squat|m|c|qua|cal,glu,ham\nSmith Machine Reverse Calf Raises|m|i|cal|\nSmith Machine Squat|m|c|qua|cal,glu,ham,low\nSmith Machine Stiff-Legged Deadlift|m|c|ham|glu,low\nSmith Machine Upright Row|m|c|tra|bic,mid,sho\nSmith Single-Leg Split Squat|m|c|qua|cal,glu,ham\nSnatch|b|c|qua|bic,glu,ham,low,sho,tra,tri\nSnatch Balance|b|c|qua|cal,glu,ham,sho,tri\nSnatch Deadlift|b|c|ham|for,glu,low,qua,tra\nSnatch from Blocks|b|c|qua|cal,for,glu,ham,low,sho,tra,tri\nSnatch Pull|b|c|ham|cal,glu,low,qua,tra\nSnatch Shrug|b|c|tra|for,sho\nSpeed Band Overhead Triceps|n|i|tri|\nSpeed Box Squat|b|c|qua|cal,glu,ham\nSpeed Squats|b|c|qua|cal,glu,ham,low\nSpell Caster|d|c|abd|glu,sho\nSpider Crawl|w|c|abd|che,sho,tri\nSpider Curl|e|i|bic|\nSplit Clean|b|c|qua|cal,for,glu,ham,low,sho,tra\nSplit Jerk|b|c|qua|glu,ham,sho,tri\nSplit Jump|w|c|qua|cal,glu,ham\nSplit Snatch|b|c|ham|cal,for,glu,low,qua,sho,tra,tri\nSplit Squat with Dumbbells|d|c|qua|glu,ham\nSquat Jerk|b|c|qua|cal,glu,ham,sho,tri\nSquat with Bands|b|c|qua|add,cal,glu,ham,low\nSquat with Chains|b|c|qua|add,cal,glu,ham,low\nSquat with Plate Movers|b|c|qua|abu,add,cal,glu,ham\nSquats - With Bands|n|c|qua|cal,glu,ham,low\nStanding Alternating Dumbbell Press|d|c|sho|tri\nStanding Barbell Calf Raise|b|i|cal|\nStanding Barbell Press Behind Neck|b|c|sho|tri\nStanding Bent-Over One-Arm Dumbbell Triceps Extension|d|i|tri|sho\nStanding Bent-Over Two-Arm Dumbbell Triceps Extension|d|i|tri|\nStanding Biceps Cable Curl|c|i|bic|\nStanding Bradford Press|b|c|sho|tri\nStanding Cable Chest Press|c|c|che|sho,tri\nStanding Cable Lift|c|c|abd|sho\nStanding Cable Wood Chop|c|c|abd|sho\nStanding Calf Raises|m|i|cal|\nStanding Concentration Curl|d|i|bic|for\nStanding Dumbbell Calf Raise|d|i|cal|\nStanding Dumbbell Press|d|c|sho|tri\nStanding Dumbbell Reverse Curl|d|i|bic|for\nStanding Dumbbell Straight-Arm Front Delt Raise Above Head|d|i|sho|\nStanding Dumbbell Triceps Extension|d|i|tri|\nStanding Dumbbell Upright Row|d|c|tra|bic,sho\nStanding Front Barbell Raise Over Head|b|i|sho|\nStanding Inner-Biceps Curl|d|i|bic|\nStanding Leg Curl|m|i|ham|\nStanding Long Jump|w|c|qua|cal,glu,ham\nStanding Low-Pulley Deltoid Raise|c|i|sho|for\nStanding Low-Pulley One-Arm Triceps Extension|c|i|tri|che,sho\nStanding Military Press|b|c|sho|tri\nStanding Olympic Plate Hand Squeeze|o|i|for|bic\nStanding One-Arm Cable Curl|c|i|bic|\nStanding One-Arm Dumbbell Curl Over Incline Bench|d|i|bic|\nStanding One-Arm Dumbbell Triceps Extension|d|i|tri|che,sho\nStanding Overhead Barbell Triceps Extension|b|i|tri|sho\nStanding Palm-In One-Arm Dumbbell Press|d|c|sho|tri\nStanding Palms-In Dumbbell Press|d|c|sho|tri\nStanding Palms-Up Barbell Behind The Back Wrist Curl|b|i|for|\nStanding Rope Crunch|c|i|abd|\nStanding Towel Triceps Extension|w|i|tri|\nStanding Two-Arm Overhead Throw|a|c|sho|che,lat\nStar Jump|w|c|qua|cal,glu,ham,sho\nStep-up with Knee Raise|w|c|glu|ham,qua\nStiff Leg Barbell Good Morning|b|c|low|glu,ham\nStiff-Legged Barbell Deadlift|b|c|ham|glu,low\nStiff-Legged Dumbbell Deadlift|d|c|ham|glu,low\nStraight Bar Bench Mid Rows|b|c|mid|bic,lat\nStraight Raises on Incline Bench|b|i|sho|tra\nStraight-Arm Dumbbell Pullover|d|c|che|lat,sho,tri\nStraight-Arm Pulldown|c|i|lat|\nStride Jump Crossover|o|c|qua|abu,add,cal,ham\nSumo Deadlift|b|c|ham|add,for,glu,low,mid,qua,tra\nSumo Deadlift with Bands|b|c|ham|add,for,glu,low,mid,qua,tra\nSumo Deadlift with Chains|b|c|ham|abu,add,for,glu,low,mid,qua,tra\nSupine Chest Throw|a|c|tri|che,sho\nSupine One-Arm Overhead Throw|a|c|abd|che,lat,sho\nSupine Two-Arm Overhead Throw|a|c|abd|che,lat,sho\nSuspended Fallout|o|i|abd|che,low,sho\nSuspended Push-Up|o|c|che|sho,tri\nSuspended Reverse Crunch|o|i|abd|\nSuspended Row|o|c|mid|bic,lat\nSuspended Split Squat|o|c|qua|abu,add,cal,glu,ham\nSvend Press|o|c|che|for,sho,tri\nT-Bar Row with Handle|b|c|mid|bic,lat\nTate Press|d|i|tri|che,sho\nThigh Abductor|m|i|abu|glu\nThigh Adductor|m|i|add|glu,ham\nTire Flip|o|c|qua|cal,che,for,glu,ham,low,sho,tra,tri\nTrap Bar Deadlift|o|c|qua|glu,ham\nTricep Dumbbell Kickback|d|i|tri|\nTriceps Overhead Extension with Rope|c|i|tri|\nTriceps Pushdown|c|i|tri|\nTriceps Pushdown - Rope Attachment|c|i|tri|\nTriceps Pushdown - V-Bar Attachment|c|i|tri|\nTuck Crunch|w|i|abd|\nTwo-Arm Dumbbell Preacher Curl|d|i|bic|\nTwo-Arm Kettlebell Clean|k|c|sho|cal,glu,ham,low,tra\nTwo-Arm Kettlebell Jerk|k|c|sho|cal,qua,tri\nTwo-Arm Kettlebell Military Press|k|c|sho|tri\nTwo-Arm Kettlebell Row|k|c|mid|bic,lat\nUnderhand Cable Pulldowns|c|c|lat|bic,mid,sho\nUpright Barbell Row|b|c|sho|tra\nUpright Cable Row|c|c|tra|sho\nUpright Row - With Bands|n|c|tra|sho\nV-Bar Pulldown|c|c|lat|bic,mid,sho\nV-Bar Pullup|w|c|lat|bic,mid,sho\nVertical Swing|d|c|ham|glu,qua,sho\nWeighted Ball Hyperextension|x|c|low|glu,ham,mid\nWeighted Ball Side Bend|x|i|abd|\nWeighted Bench Dip|o|c|tri|che,sho\nWeighted Crunches|a|i|abd|\nWeighted Jump Squat|b|c|qua|cal,glu,ham,low\nWeighted Pull Ups|o|c|lat|bic,mid\nWeighted Sissy Squat|b|c|qua|cal,glu,ham\nWeighted Sit-Ups - With Bands|o|i|abd|\nWeighted Squat|o|c|qua|cal,glu,ham\nWide Stance Barbell Squat|b|c|qua|cal,glu,ham,low\nWide Stance Stiff Legs|b|c|ham|add,glu,low\nWide-Grip Barbell Bench Press|b|c|che|sho,tri\nWide-Grip Decline Barbell Bench Press|b|c|che|sho,tri\nWide-Grip Decline Barbell Pullover|b|c|che|sho,tri\nWide-Grip Lat Pulldown|c|c|lat|bic,mid,sho\nWide-Grip Pulldown Behind The Neck|c|c|lat|bic,mid,sho\nWide-Grip Rear Pull-Up|w|c|lat|bic,mid,sho\nWide-Grip Standing Barbell Curl|b|i|bic|\nWrist Roller|o|i|for|sho\nWrist Rotations with Straight Bar|b|i|for|\nYoke Walk|o|c|qua|abd,abu,add,cal,glu,ham,low\nZercher Squats|b|c|qua|cal,glu,ham\nZottman Curl|d|i|bic|for\nZottman Preacher Curl|d|i|bic|for';
+
+// ═══════════════════════════════════════════════════
+// CATALOGUS (v1.21) — krachtoefeningen uit free-exercise-db (publiek domein) bij de juiste spiergroep
+// ═══════════════════════════════════════════════════
+// De data (catalog_data.js) kent per oefening: apparatuur, compound/isolation, één hoofdspier en tweede spieren, in de grove spiernamen van de bron (chest, lats, ...).
+// Hier worden die gekoppeld aan jouw spiermodel: hoofdspier → groep + subspier, tweede spieren → meespelende subspieren (halve set, zie bodymap.js).
+// De catalogus staat los van je lijst: pas bij toevoegen komt een oefening in je library, in de categorie van de groep. Alleen als de catalogus iets anders zegt
+// dan de naamregels van de Spierkaart komt er een eigen keuze bij (user.exSub / user.exSec); anders blijft de oefening "afgeleid van de naam".
+// Rekken en cardio zitten er bewust niet in: een "set" rekken zou het spiervolume vervuilen.
+var CG_EQ = {b: 'Barbell', d: 'Dumbbell', c: 'Cable', m: 'Machine', w: 'Lichaamsgewicht', k: 'Kettlebell', e: 'EZ-bar', n: 'Overig', a: 'Overig', x: 'Overig', o: 'Overig'};
+var CG_EQS = ['Barbell', 'Dumbbell', 'Cable', 'Machine', 'Lichaamsgewicht', 'Kettlebell', 'EZ-bar', 'Overig'];
+// hoofdspier in de bron → [groep, vaste subspier]; een lege subspier wordt op naam bepaald (borst, schouders en buik hebben meer dan één subspier waar de bron niets over zegt)
+var CG_PRI = {
+  che: ['Borst', ''], lat: ['Rug', 'lats'], mid: ['Rug', 'lats'], low: ['Rug', 'onder'],
+  sho: ['Schouders', ''], tra: ['Schouders', 'trap'], nec: ['Schouders', 'trap'],
+  bic: ['Biceps', 'bic'], 'for': ['Biceps', 'onda'], tri: ['Triceps', 'tri'],
+  abd: ['Core', ''], qua: ['Benen', 'quad'], ham: ['Benen', 'ham'], glu: ['Benen', 'bil'], cal: ['Benen', 'kuit'], add: ['Benen', 'bil'], abu: ['Benen', 'bil']
+};
+// tweede spier in de bron → meespelende subspier (schouders en middenrug hangen af van de oefening, zie cgSecSub)
+var CG_SEC = {che: 'borst', lat: 'lats', low: 'onder', tra: 'trap', nec: 'trap', bic: 'bic', 'for': 'onda', tri: 'tri', abd: 'abs', qua: 'quad', ham: 'ham', glu: 'bil', add: 'bil', abu: 'bil', cal: 'kuit'};
+// meer dan 3 tweede spieren: de eerste drie in deze volgorde (grote spieren eerst) blijven over; een oefening krijgt er nooit meer dan 3 (zoals BM_SEC)
+var CG_PRIO = ['quad', 'bil', 'ham', 'borst', 'lats', 'dvoor', 'tri', 'bic', 'dach', 'onder', 'trap', 'abs', 'kuit', 'onda', 'dzij'];
+var CG_HOME = {Borst: ['Borst', 'Chest'], Rug: ['Rug', 'Back'], Schouders: ['Schouders', 'Shoulders'], Biceps: ['Biceps', 'Arms'], Triceps: ['Triceps'], Benen: ['Benen', 'Legs'], Core: ['Core', 'Abs / Core', 'Abs']};
+var CG_REAR = /REAR|REVERSE (FLY|FLYE|MACHINE)|FACE PULL|PULL APART|BACK FLYE|BENT.?OVER|CRUCIFIX|ROTATION|ROW TO NECK/;
+var CG_LAT = /LATERAL|SIDE RAISE|UPRIGHT|SCAPTION/;
+var CG_OBL = /WINDMILL|SIDE BRIDGE|SIDE JACKKNIFE|CROSS.?BODY|HEEL TOUCH|LANDMINE 180|JUDO FLIP|SPELL CASTER|WOOD ?CHOP|TWIST|OBLIQUE|SIDE BEND|PALLOF/;
+var CG_DL = /\bDEADLIFT/;
+var CG_DLX = /ROMANIAN|STIFF|ONE.?LEGGED|SINGLE.?LEG/;
+var CG = {list: null, q: '', g: 'ALL', eq: 'ALL', lim: 120};
+var CG_LIM = 120;
+function cgN(){ return CG_RAW.split('\n').length; }
+function cgKey(n){ return String(n).toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+
+// schouders: voor, zij of achter, op naam; een druk of tilbeweging is voorste schouder
+function cgDelt(N){ return CG_REAR.test(N) ? 'dach' : CG_LAT.test(N) ? 'dzij' : 'dvoor'; }
+// tweede spier → subspier; schouders: bij trekken (rug, biceps) achter, bij zijwaarts heffen zij, anders voor; middenrug is bij ons de achterste schouder
+function cgSecSub(code, g, N){
+  if(code === 'sho') return CG_LAT.test(N) ? 'dzij' : (CG_REAR.test(N) || g === 'Rug' || g === 'Biceps') ? 'dach' : 'dvoor';
+  if(code === 'mid') return 'dach';
+  return CG_SEC[code] || '';
+}
+function cgRank(m){ var i = CG_PRIO.indexOf(m); return i < 0 ? 99 : i; }
+// {g, p, s}: groep, subspier van de hoofdspier, meespelende subspieren (0 tot 3) van één catalogus-oefening
+function cgMap(e){
+  var N = e.N, pri = CG_PRI[e.pc] || ['Core', 'abs'], g = pri[0], p = pri[1], s = [], i, m, o = '';
+  // deadlift: onderrug, zoals de naamregels van de Spierkaart (RDL en stiff-leg blijven hamstrings). De hoofdspier uit de bron (quadriceps, hamstrings, billen) speelt dan mee.
+  if(CG_DL.test(N) && !CG_DLX.test(N)){ if(p !== 'onder') o = p; g = 'Rug'; p = 'onder'; }
+  if(!p) p = g === 'Schouders' ? cgDelt(N) : g === 'Core' ? (CG_OBL.test(N) ? 'obl' : 'abs') : bmMuscleSrc(N, g, true).id;
+  if(e.c !== 'i'){   // isolatie: geen meespelende spieren, zoals bij de naamregels
+    if(o) s.push(o);
+    for(i = 0; i < e.sc.length; i++){
+      m = cgSecSub(e.sc[i], g, N);
+      if(m && m !== p && s.indexOf(m) < 0) s.push(m);
+    }
+    s.sort(function(a, b){ return cgRank(a) - cgRank(b); });
+    s = s.slice(0, 3);
+  }
+  return {g: g, p: p, s: s};
+}
+function cgLoad(){
+  if(CG.list) return CG.list;
+  var raw = CG_RAW.split('\n'), out = [], i, f, e, m;
+  for(i = 0; i < raw.length; i++){
+    f = raw[i].split('|'); if(f.length < 5) continue;
+    e = {n: f[0], N: f[0].toUpperCase(), q: CG_EQ[f[1]] || 'Overig', c: f[2], pc: f[3], sc: f[4] ? f[4].split(',') : []};
+    m = cgMap(e); e.g = m.g; e.p = m.p; e.s = m.s; e.k = cgKey(f[0]);
+    e.hay = e.N + ' ' + e.g.toUpperCase() + ' ' + bmUName(e.p, 'm').toUpperCase() + ' ' + e.q.toUpperCase();
+    out.push(e);
+  }
+  out.sort(function(a, b){ return a.N < b.N ? -1 : a.N > b.N ? 1 : 0; });
+  out.forEach(function(x, j){ x.i = j; });
+  CG.list = out;
+  return out;
+}
+
+// ── jouw lijst ──
+// genormaliseerde naam → naam in je lijst ("PUSH-UPS" en "PUSHUPS" zijn dezelfde oefening)
+function cgHave(){
+  var m = {};
+  Object.keys(library).forEach(function(c){ (library[c] || []).forEach(function(x){ m[cgKey(x)] = String(x).toUpperCase(); }); });
+  return m;
+}
+// de categorie in je lijst waar deze groep thuishoort (jouw eigen naam, bijv. "Chest"); null = bestaat nog niet
+function cgHome(g){
+  var keys = Object.keys(library), h = CG_HOME[g] || [g], i, j;
+  for(i = 0; i < h.length; i++) for(j = 0; j < keys.length; j++) if(keys[j].toUpperCase() === h[i].toUpperCase()) return keys[j];
+  return null;
+}
+function cgSame(a, b){
+  if(a.length !== b.length) return false;
+  for(var i = 0; i < a.length; i++) if(b.indexOf(a[i]) < 0) return false;
+  return true;
+}
+// zet één catalogus-oefening in je lijst; geeft het terugdraai-record, of null als hij er al in zit
+function cgAddEntry(e){
+  if(cgHave()[e.k]) return null;
+  var home = cgHome(e.g), rec = {n: e.N, cat: home, created: false, sub: false, sec: false};
+  if(!home){ home = e.g; library[home] = []; rec.cat = home; rec.created = true; }
+  library[home].push(e.N);
+  if(bmMuscleSrc(e.N, e.g, true).id !== e.p){
+    if(!user.exSub || typeof user.exSub !== 'object') user.exSub = {};
+    user.exSub[e.N] = e.p; rec.sub = true;
+  }
+  if(!cgSame(bmSecSrc(e.N, e.g, true).ids, e.s)){
+    if(!user.exSec || typeof user.exSec !== 'object') user.exSec = {};
+    user.exSec[e.N] = e.s.slice(); rec.sec = true;
+  }
+  return rec;
+}
+function cgUndo(recs){
+  recs.forEach(function(r){
+    if(library[r.cat]) library[r.cat] = library[r.cat].filter(function(x){ return String(x).toUpperCase() !== r.n; });
+    if(r.created && library[r.cat] && !library[r.cat].length) delete library[r.cat];
+    if(r.sub && user.exSub) delete user.exSub[r.n];
+    if(r.sec && user.exSec) delete user.exSec[r.n];
+  });
+  if(curCat !== 'ALL' && !library[curCat]) curCat = 'ALL';
+  save(); cgRefresh();
+}
+// kiezer en catalogus ververst, na toevoegen of terugdraaien
+function cgRefresh(){
+  if(byId('ex-modal')){ renderCatTabs(); renderExGrid(); }
+  if(CG.list && byId('cg-modal').classList.contains('on')) cgRender();
+}
+
+// ── zoeken en filteren ──
+function cgWords(q){ q = String(q || '').trim().toUpperCase().replace(/\s+/g, ' '); return q ? q.split(' ') : []; }
+function cgHit(e, w){ for(var i = 0; i < w.length; i++) if(e.hay.indexOf(w[i]) < 0) return false; return true; }
+// aantal catalogus-oefeningen dat bij deze zoekterm past en nog niet in je lijst staat (voor de verwijzing vanuit de kiezer)
+function cgCount(q){
+  var w = cgWords(q), have = cgHave();
+  if(!w.length) return 0;
+  return cgLoad().filter(function(e){ return !have[e.k] && cgHit(e, w); }).length;
+}
+function cgBase(){   // zoekterm + apparatuur; de groep komt er in cgRender bij (de groepschips tellen over dit resultaat)
+  var w = cgWords(CG.q);
+  return cgLoad().filter(function(e){ return (CG.eq === 'ALL' || e.q === CG.eq) && cgHit(e, w); });
+}
+
+// ── scherm ──
+function cgChip(a, k, label, n, on){
+  return '<button class="chip' + (on ? ' on' : '') + '" data-a="' + a + '" data-c="' + esc(k) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(label) + (n == null ? '' : ' <small>' + n + '</small>') + '</button>';
+}
+function cgRowHtml(e, have, flat){
+  var mine = have[e.k], sub = bmUName(e.p, 'm'), sec = '', m1;
+  if(bmMixOn() && e.s.length) sec = '<div class="ps cg-sec">Meespelend: ' + esc(e.s.map(function(m){ return bmUName(m, 'm'); }).join(', ')) + '</div>';
+  m1 = '<div class="ps"><b>' + esc(flat ? e.g + ' \u00b7 ' + sub : sub) + '</b> \u00b7 ' + esc(e.q) + '</div>';
+  if(mine) return '<div class="gc pk-row cg-row in"><div class="pt"><div class="pn">' + esc(e.N) + '</div>' + m1 + sec
+    + '<div class="ps cg-have">' + (mine === e.N ? 'In je lijst' : 'In je lijst als ' + esc(mine)) + '</div></div><span class="cg-in" aria-label="Staat al in je lijst">' + ic('check', 22, 2.6) + '</span></div>';
+  return '<div class="gc pk-row cg-row" data-a="cgadd" data-i="' + e.i + '" role="button" tabindex="0" aria-label="Voeg ' + esc(e.N) + ' toe aan je lijst"><div class="pt"><div class="pn">' + esc(e.N) + '</div>' + m1 + sec
+    + '</div><span class="pk-add">' + ic('plus', 22, 2.6) + '</span></div>';
+}
+function cgRender(){
+  var grid = byId('cg-grid'); if(!grid) return;
+  var base = cgBase(), have = cgHave(), cnt = {}, list, h, todo = 0, flat, shown;
+  base.forEach(function(e){ cnt[e.g] = (cnt[e.g] || 0) + 1; });
+  list = CG.g === 'ALL' ? base : base.filter(function(e){ return e.g === CG.g; });
+  list.forEach(function(e){ if(!have[e.k]) todo++; });
+  // chips
+  var gh = cgChip('cggrp', 'ALL', 'Alles', base.length, CG.g === 'ALL');
+  CAT_ORDER.forEach(function(g){ if(cnt[g] || CG.g === g) gh += cgChip('cggrp', g, g, cnt[g] || 0, CG.g === g); });
+  byId('cg-grp').innerHTML = gh;
+  var eh = cgChip('cgeq', 'ALL', 'Alle apparatuur', null, CG.eq === 'ALL');
+  CG_EQS.forEach(function(q){ eh += cgChip('cgeq', q, q, null, CG.eq === q); });
+  byId('cg-eq').innerHTML = eh;
+  byId('cg-for').textContent = cgN() + ' krachtoefeningen \u00b7 publiek domein';
+  var qi = byId('cg-q'); if(qi) qi.placeholder = 'Zoek in ' + cgN() + ' oefeningen';
+  // lijst
+  flat = CG.g === 'ALL' || !bmSplit(CG.g);
+  h = '<div class="pk-lh"><div class="kl">' + list.length + (list.length === 1 ? ' oefening' : ' oefeningen') + (CG.g !== 'ALL' && !flat ? ' \u00b7 per spier' : '') + '</div>'
+    + (todo ? '<button data-a="cgall">' + (todo === 1 ? 'Voeg 1 toe' : 'Voeg alle ' + todo + ' toe') + '</button>' : '') + '</div>';
+  if(!list.length){
+    h += '<div class="empty"><div class="kt2">Niets gevonden</div><div class="ksub">Probeer een andere zoekterm of haal een filter weg.</div></div>'
+      + '<button class="pk-new" data-a="cgclear">Filters wissen</button>';
+  } else if(!flat){
+    bmKids(CG.g).forEach(function(k){
+      var P = list.filter(function(e){ return e.p === k[0]; });
+      h += '<div class="pk-sh"><span>' + esc(k[1]) + '</span><small>' + P.length + '</small></div>' + (P.length ? '' : '<div class="pk-none">Geen oefening bij deze selectie</div>');
+      P.forEach(function(e){ h += cgRowHtml(e, have, false); });
+    });
+  } else {
+    shown = list.slice(0, CG.lim);
+    shown.forEach(function(e){ h += cgRowHtml(e, have, CG.g === 'ALL'); });
+    if(list.length > shown.length) h += '<button class="pk-new" data-a="cgmore">Toon meer \u00b7 nog ' + (list.length - shown.length) + '</button>';
+  }
+  grid.innerHTML = h;
+}
+function cgOpen(q, g){
+  cgLoad();
+  var pq = byId('pk-q');
+  CG.q = q != null ? String(q) : (pq ? pq.value.trim() : '');
+  CG.g = g || (!CG.q && curCat && curCat !== 'ALL' && BM_FALL[catKey(curCat)] ? catKey(curCat) : 'ALL');   // met een zoekterm zoekt de kiezer in alle groepen, dus de catalogus ook
+  CG.eq = 'ALL'; CG.lim = CG_LIM;
+  var qi = byId('cg-q'); if(qi) qi.value = CG.q;
+  byId('cg-modal').classList.add('on');
+  cgRender();
+  byId('cg-scroll').scrollTop = 0;
+}
+function cgClose(){ byId('cg-modal').classList.remove('on'); cgRefresh(); }
+function cgQ(){ CG.q = byId('cg-q').value; CG.lim = CG_LIM; cgRender(); }
+ACT.cgopen = function(el){ cgOpen(el.getAttribute('data-q')); };
+ACT.cggrp = function(el){ CG.g = el.getAttribute('data-c'); CG.lim = CG_LIM; cgRender(); byId('cg-scroll').scrollTop = 0; };
+ACT.cgeq = function(el){ CG.eq = el.getAttribute('data-c'); CG.lim = CG_LIM; cgRender(); byId('cg-scroll').scrollTop = 0; };
+ACT.cgmore = function(){ CG.lim += CG_LIM; cgRender(); };
+ACT.cgclear = function(){ CG.q = ''; CG.g = 'ALL'; CG.eq = 'ALL'; CG.lim = CG_LIM; byId('cg-q').value = ''; cgRender(); };
+ACT.cgadd = function(el){
+  var e = cgLoad()[+el.getAttribute('data-i')], rec = e ? cgAddEntry(e) : null;
+  if(!rec) return;
+  save(); cgRefresh();
+  toast('Toegevoegd \u00b7 ' + bmUName(e.p, 'm'), {label: 'Ongedaan maken', fn: function(){ cgUndo([rec]); }});
+};
+ACT.cgall = function(){
+  var have = cgHave(), w = cgWords(CG.q), todo = cgLoad().filter(function(e){
+    return !have[e.k] && (CG.g === 'ALL' || e.g === CG.g) && (CG.eq === 'ALL' || e.q === CG.eq) && cgHit(e, w);
+  });
+  if(!todo.length) return;
+  doConfirm(todo.length + (todo.length === 1 ? ' oefening' : ' oefeningen') + ' uit deze selectie toevoegen aan je lijst?' + (todo.length > 60 ? ' Je kiezer wordt een stuk langer; verwijderen kan daarna per oefening (Bewerk).' : ''), function(ok){
+    if(!ok) return;
+    var recs = [];
+    todo.forEach(function(e){ var r = cgAddEntry(e); if(r) recs.push(r); });
+    save(); cgRefresh();
+    toast(recs.length + (recs.length === 1 ? ' oefening' : ' oefeningen') + ' toegevoegd', {label: 'Ongedaan maken', fn: function(){ cgUndo(recs); }});
+  });
 };
 
 /* Spierkaart 3D, kern (v1.19.0): van de 2D-figuur (BM_*, bodypaths.js) naar hoogtekaarten en een net. Wordt pas aangeroepen als je op "3D" tikt (bm3d.js).
