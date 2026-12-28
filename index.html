@@ -2551,6 +2551,11 @@ body.lt .tl-range{--tlf:#4f46e5;--tlk:rgba(79,70,229,.24)}
 #bm-body[data-bmm="tl"]{--bm-v1:#f5f1f0;--bm-v2:#f8b4a0;--bm-v3:#ef5a45;--bm-v4:#d11a2a}
 body.lt #bm-body[data-bmm="tl"]{--bm-v1:#fbe6e2;--bm-v2:#f6aa98;--bm-v3:#ea5440;--bm-v4:#c1121f}
 
+.bm-tls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px solid var(--hl)}
+.bm-tls span{flex:1 1 auto;font-size:12px;font-weight:700;color:var(--mu)}
+.bm-tls button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--hl);background:transparent;color:var(--tx);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.bm-tls button.pri{background:#5558e8;border-color:transparent;color:#fff}
+.bm-tls button:active{opacity:.8}
 
 </style>
 </head>
@@ -3872,8 +3877,8 @@ var LIB_DEFAULT = {
   'Core':      ['PLANK','CRUNCHES','LEG RAISES','RUSSIAN TWIST','AB WHEEL']
 };
 
-var APP_VERSION = '1.22.0';
-var APP_BUILD = '2026.12.28a';
+var APP_VERSION = '1.23.0';
+var APP_BUILD = '2026.12.28b';
 
 var sessions  = [];
 var library   = {};
@@ -12382,7 +12387,8 @@ function bmTlHtml(){
     + '<span class="bm-tln"><button type="button" class="tl-step tl-prev" data-a="bmtlstep" data-d="-1" aria-label="Vorige week">' + ic('chev', 18, 2.4) + '</button>'
     + '<button type="button" class="tl-step" data-a="bmtlstep" data-d="1" aria-label="Volgende week">' + ic('chev', 18, 2.4) + '</button></span></div>'
     + '<input type="range" class="tl-range" min="0" max="' + (T.n - 1) + '" step="1" value="' + T.i + '" aria-label="Week kiezen">'
-    + '<div class="bm-tle" aria-hidden="true"><span class="tl-from"></span><span class="tl-mid"></span><span class="tl-to"></span></div></div>';
+    + '<div class="bm-tle" aria-hidden="true"><span class="tl-from"></span><span class="tl-mid"></span><span class="tl-to"></span></div>'
+    + (bmShMime() ? '<div class="bm-tls" id="bm-tls"></div>' : '') + '</div>';
 }
 // alle bediening bijwerken (paneel op de kaart en rij in het 3D-scherm): knop, titel, cijfers, schuifbalk, ‹ ›. Maakt niets opnieuw aan: een schuifbalk die je vasthoudt blijft gewoon van jou
 function bmTlSync(){
@@ -12404,6 +12410,7 @@ function bmTlSync(){
     e.style.setProperty('--f', String(last ? T.i / last : 0));
     e.setAttribute('aria-valuetext', 'Week ' + (T.i + 1) + ' van ' + T.n + ', ' + title + ', ' + meta);
   });
+  bmShSync();
   set('.tl-prev', function(e){ e.setAttribute('aria-disabled', T.i <= 0 ? 'true' : 'false'); });
   set('.tl-step:not(.tl-prev)', function(e){ e.setAttribute('aria-disabled', atEnd ? 'true' : 'false'); });
 }
@@ -12481,6 +12488,183 @@ document.addEventListener('input', function(e){   // de schuifbalk (kaart en 3D)
   bmTlStop(); bmTlGo(v);
 });
 document.addEventListener('visibilitychange', function(){ if(document.hidden) bmTlStop(); });
+
+// ═══════════════════════════════════════════════════
+// v1.23 — Tijdlijn delen als video
+// De kaart wordt week voor week (zonder selectie) op een canvas getekend en met MediaRecorder opgenomen (mp4 waar het kan, anders webm).
+// Alles wat de opname nodig heeft wordt vooraf uitgerekend (bmShPrep); tijdens het opnemen raakt niets meer aan BM of aan het scherm.
+// Delen is een aparte tik (het deelmenu eist een tik van jou, en het opnemen duurt langer dan zo'n tik geldig blijft); zonder deelmenu: opslaan.
+// ═══════════════════════════════════════════════════
+IC.tlvid = '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="12.5" height="11" rx="2.4"/><path d="M15.5 10.5l5-3v9l-5-3z"/></g>';
+var BM_SH = {st: 'idle', pct: 0, blob: null, name: '', stop: false, rec: null, tick: 0, tm: 0};
+var BM_SH_W = 720, BM_SH_H = 1080;
+function bmShMime(){
+  if(typeof MediaRecorder === 'undefined' || typeof HTMLCanvasElement === 'undefined' || !HTMLCanvasElement.prototype.captureStream) return '';
+  var l = ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'], i;
+  for(i = 0; i < l.length; i++){ try{ if(MediaRecorder.isTypeSupported(l[i])) return l[i]; }catch(e){} }
+  return '';
+}
+function bmShCanShare(){
+  try{
+    if(!BM_SH.blob || !navigator.share || !navigator.canShare || typeof File === 'undefined') return false;
+    return navigator.canShare({files: [new File([BM_SH.blob], BM_SH.name, {type: BM_SH.blob.type})]});
+  }catch(e){ return false; }
+}
+// alles vooraf: per week de kleurklasse van elke spier, de teksten, de figuur als losse SVG met alle stijlen erin
+function bmShPrep(T){
+  var keep = {sel: BM.sel, sub: BM.sub, lv: BM.lv, tw: BM.tw}, body = byId('bm-body'), host = document.createElement('div'), S = {n: T.n, plan: [], regs: [], col: {}}, i, j, k, cs, s, el, src, v;
+  try{
+    BM.sel = null; BM.sub = null; BM.lv = 'g';
+    for(i = 0; i < T.n; i++){
+      BM.tw = T.c.keys[i];
+      var C = bmCalc(), st = {}, id;
+      for(id in C.U) st[id] = C.U[id].st;
+      S.plan.push({st: st, range: bmTlRange(T.c.keys[i]), meta: bmTlMeta({c: T.c, k: T.c.keys[i]})});
+    }
+    BM.tw = T.c.keys[0];
+    var C0 = bmCalc(), cw = BM_BOX[2], ch = BM_BOX[3];
+    host.className = 'bm-fig tl'; host.setAttribute('aria-hidden', 'true');
+    host.style.cssText = 'position:fixed;left:-9999px;top:0;width:640px;pointer-events:none';
+    host.innerHTML = '<svg class="bm-svg" viewBox="0 0 ' + (cw * 2) + ' ' + ch + '">' + bmDefs('f') + bmFigure(BM_FRONT, 0, C0, BM_FD) + bmFigure(BM_BACK, cw, C0, BM_BD) + '</svg>';
+    body.appendChild(host);
+    var svg = host.firstChild, all = svg.querySelectorAll('*'), P = ['fill', 'stroke', 'stroke-width', 'stroke-linejoin', 'stroke-linecap', 'opacity', 'stop-color', 'stop-opacity', 'display'];
+    for(i = 0; i < all.length; i++){
+      cs = getComputedStyle(all[i]); s = '';
+      for(j = 0; j < P.length; j++){
+        v = cs.getPropertyValue(P[j]);
+        if(v.indexOf('url(') >= 0) v = v.replace(/url\(["']?[^"')]*#([^"')]+)["']?\)/, 'url(#$1)');
+        s += P[j] + ':' + v + ';';
+      }
+      all[i].setAttribute('style', s);
+    }
+    ['none', 'v1', 'v2', 'v3', 'v4'].forEach(function(n){ S.col[n] = getComputedStyle(host).getPropertyValue('--bm-' + n).trim() || '#888'; });
+    S.isLt = document.body.classList.contains('lt');
+    S.ff = getComputedStyle(document.body).fontFamily || 'sans-serif';
+    S.acc = '#5558e8';
+    var rs = svg.querySelectorAll('.bm-r[data-m]');
+    for(i = 0; i < rs.length; i++) S.regs.push({el: rs[i], m: rs[i].getAttribute('data-m')});
+    svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg'); svg.setAttribute('width', String(cw * 2)); svg.setAttribute('height', String(ch));
+    svg.removeAttribute('class');
+    host.removeChild(svg); S.svg = svg; S.fw = cw * 2; S.fh = ch;
+    S.mx = T.L ? T.L.mx : 0;
+  } finally {
+    if(host.parentNode) host.parentNode.removeChild(host);
+    BM.sel = keep.sel; BM.sub = keep.sub; BM.lv = keep.lv; BM.tw = keep.tw;
+  }
+  return S;
+}
+function bmShRR(x, X, Y, w, h, r){
+  x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath();
+}
+function bmShCompose(S, i, img){
+  var W = BM_SH_W, H = BM_SH_H, x = S.cur.getContext('2d'), P = S.plan[i], n = S.n, lt = S.isLt;
+  var bg = lt ? '#f4f4f8' : '#121216', tx = lt ? '#14141c' : '#f2f2f7', mu = lt ? '#5c5c70' : '#a3a3b8', tr = lt ? '#d9d9e6' : '#34343f';
+  x.fillStyle = bg; x.fillRect(0, 0, W, H);
+  x.textBaseline = 'alphabetic'; x.textAlign = 'left';
+  x.fillStyle = tx; x.font = 'italic 800 40px ' + S.ff; x.fillText('SPIERKAART', 48, 86);
+  x.fillStyle = mu; x.font = '600 24px ' + S.ff; x.fillText('Tijdlijn \u00b7 sets per week', 48, 124);
+  var fw = 624, fh = fw * S.fh / S.fw;
+  if(fh > 640){ fh = 640; fw = fh * S.fw / S.fh; }
+  var fx = (W - fw) / 2, fy = 150;
+  x.drawImage(img, fx, fy, fw, fh);
+  x.fillStyle = mu; x.font = '800 20px ' + S.ff; x.textAlign = 'center';
+  x.fillText('VOOR', fx + fw / 4, fy + fh + 36); x.fillText('ACHTER', fx + fw * 3 / 4, fy + fh + 36);
+  x.textAlign = 'left';
+  x.fillStyle = tx; x.font = '800 44px ' + S.ff; x.fillText(P.range, 48, 900);
+  x.fillStyle = mu; x.font = '600 26px ' + S.ff; x.fillText(P.meta, 48, 940);
+  x.textAlign = 'right'; x.fillText('week ' + (i + 1) + ' van ' + n, W - 48, 940); x.textAlign = 'left';
+  bmShRR(x, 48, 968, W - 96, 12, 6); x.fillStyle = tr; x.fill();
+  var pw = Math.max(12, (W - 96) * (n > 1 ? i / (n - 1) : 1));
+  bmShRR(x, 48, 968, pw, 12, 6); x.fillStyle = S.acc; x.fill();
+  var k, cx = 48 + 10;
+  for(k = 1; k <= 4; k++){ x.beginPath(); x.arc(cx, 1022, 10, 0, 6.2832); x.fillStyle = S.col['v' + k]; x.fill(); if(k === 1){ x.lineWidth = 1.5; x.strokeStyle = tr; x.stroke(); } cx += 28; }
+  x.fillStyle = mu; x.font = '600 22px ' + S.ff;
+  var lg = 'Weinig \u2192 veel' + (S.mx ? ' \u00b7 max ' + S.mx + (S.mx === 1 ? ' set' : ' sets') : '');
+  x.fillText(lg, cx + 6, 1030);
+  var wd = x.measureText(lg).width, gx = cx + 6 + wd + 34;
+  x.beginPath(); x.arc(gx, 1022, 10, 0, 6.2832); x.fillStyle = S.col.none; x.fill();
+  x.fillStyle = mu; x.fillText('Geen', gx + 20, 1030);
+  x.textAlign = 'right'; x.font = '800 22px ' + S.ff; x.fillText('GymLog', W - 48, 1062); x.textAlign = 'left';
+}
+function bmShDraw(S, i, cb){
+  var P = S.plan[i].st, r = S.regs, j, img = new Image();
+  for(j = 0; j < r.length; j++) r[j].el.style.fill = S.col[P[r[j].m] || 'none'];
+  img.onload = function(){ bmShCompose(S, i, img); cb(true); };
+  img.onerror = function(){ cb(false); };
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(S.svg));
+}
+function bmShEnd(S, ok){
+  clearInterval(BM_SH.tick); clearTimeout(BM_SH.tm); BM_SH.tick = 0; BM_SH.tm = 0;
+  var rec = BM_SH.rec;
+  if(rec && rec.state !== 'inactive'){ try{ rec.stop(); }catch(e){ BM_SH.rec = null; BM_SH.st = 'err'; bmShSync(); } }
+  else if(!ok){ BM_SH.st = BM_SH.stop ? 'idle' : 'err'; BM_SH.rec = null; bmShSync(); }
+}
+function bmShRun(){
+  if(BM_SH.st === 'busy') return;
+  var mime = bmShMime(), T = bmTlView('g');
+  if(!mime || T.n < 2 || BM.mode !== 'tl') return;
+  bmTlStop();
+  var S, cv, ctx, stream, chunks = [], i = 0, d = bmTlDelay(T.n), rec;
+  BM_SH.blob = null; BM_SH.stop = false; BM_SH.pct = 0; BM_SH.st = 'busy'; bmShSync();
+  try{
+    S = bmShPrep(T);
+    S.cur = document.createElement('canvas'); S.cur.width = BM_SH_W; S.cur.height = BM_SH_H;
+    cv = document.createElement('canvas'); cv.width = BM_SH_W; cv.height = BM_SH_H; ctx = cv.getContext('2d');
+    stream = cv.captureStream(30);
+    rec = BM_SH.rec = new MediaRecorder(stream, {mimeType: mime, videoBitsPerSecond: 3000000});
+  }catch(e){ BM_SH.st = 'err'; BM_SH.rec = null; bmShSync(); return; }
+  rec.ondataavailable = function(e){ if(e.data && e.data.size) chunks.push(e.data); };
+  rec.onstop = function(){
+    var tracks = stream.getTracks ? stream.getTracks() : [], t;
+    for(t = 0; t < tracks.length; t++) try{ tracks[t].stop(); }catch(e){}
+    BM_SH.rec = null;
+    if(BM_SH.stop){ BM_SH.st = 'idle'; bmShSync(); return; }
+    var b = new Blob(chunks, {type: mime.split(';')[0]});
+    if(b.size < 2000){ BM_SH.st = 'err'; bmShSync(); return; }
+    BM_SH.blob = b; BM_SH.name = 'GymLog spierkaart tijdlijn.' + (mime.indexOf('mp4') >= 0 ? 'mp4' : 'webm'); BM_SH.st = 'done'; bmShSync();
+  };
+  function go(){
+    if(BM_SH.stop){ bmShEnd(S, false); return; }
+    bmShDraw(S, i, function(ok){
+      if(!ok){ BM_SH.stop = false; BM_SH.st = 'err'; clearInterval(BM_SH.tick); BM_SH.tick = 0; if(rec.state !== 'inactive') try{ rec.stop(); }catch(e){} bmShSync(); return; }
+      if(i === 0){ ctx.drawImage(S.cur, 0, 0); rec.start(500); BM_SH.tick = setInterval(function(){ ctx.drawImage(S.cur, 0, 0); }, 66); }
+      BM_SH.pct = Math.round(100 * (i + 1) / T.n); bmShSync();
+      var hold = i === 0 ? d + 900 : i === T.n - 1 ? 2600 : d;
+      i++;
+      BM_SH.tm = setTimeout(function(){ if(i >= T.n) bmShEnd(S, true); else go(); }, hold);
+    });
+  }
+  go();
+}
+function bmShHtml(){
+  var st = BM_SH.st, b = function(a, t, pri){ return '<button type="button" class="' + (pri ? 'pri' : '') + '" data-a="' + a + '">' + t + '</button>'; };
+  if(st === 'busy') return '<span role="status">Video maken\u2026 ' + BM_SH.pct + '%</span>' + b('bmshcancel', 'Annuleren');
+  if(st === 'done') return '<span role="status">Video klaar</span>' + (bmShCanShare() ? b('bmshshare', 'Delen', 1) : '') + b('bmshsave', 'Opslaan', !bmShCanShare()) + b('bmshreset', 'Opnieuw');
+  if(st === 'err') return '<span role="status">Video maken lukte niet op dit apparaat.</span>' + b('bmshrun', 'Opnieuw proberen');
+  return b('bmshrun', ic('tlvid', 18, 2) + ' Deel als video');
+}
+function bmShSync(){
+  var e = document.getElementById('bm-tls'); if(!e) return;
+  var key = BM_SH.st + ':' + (BM_SH.st === 'busy' ? BM_SH.pct : ''), f = document.activeElement, had = f && e.contains(f) ? f.getAttribute('data-a') : null;
+  if(e.getAttribute('data-k') === key) return;
+  e.setAttribute('data-k', key); e.innerHTML = bmShHtml();
+  if(had){ var nb = e.querySelector('[data-a="' + had + '"]') || e.querySelector('button'); if(nb) nb.focus(); }
+}
+ACT.bmshrun = function(){ bmShRun(); };
+ACT.bmshcancel = function(){ BM_SH.stop = true; if(!BM_SH.rec){ BM_SH.st = 'idle'; bmShSync(); } };
+ACT.bmshreset = function(){ BM_SH.blob = null; BM_SH.st = 'idle'; bmShSync(); };
+ACT.bmshsave = function(){
+  if(!BM_SH.blob) return;
+  var u = URL.createObjectURL(BM_SH.blob), a = document.createElement('a');
+  a.href = u; a.download = BM_SH.name; a.style.display = 'none'; document.body.appendChild(a); a.click();
+  setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(u); }, 4000);
+};
+ACT.bmshshare = function(){
+  if(!BM_SH.blob) return;
+  try{
+    navigator.share({files: [new File([BM_SH.blob], BM_SH.name, {type: BM_SH.blob.type})], title: 'Mijn spierkaart in de tijd'}).catch(function(){});
+  }catch(e){}
+};
 
 // ═══════════════════════════════════════════════════
 // CATALOGUS-DATA — gegenereerd door tools/build_catalog.py, niet met de hand wijzigen
