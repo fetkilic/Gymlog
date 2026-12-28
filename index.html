@@ -2557,57 +2557,6 @@ body.lt #bm-body[data-bmm="tl"]{--bm-v1:#fbe6e2;--bm-v2:#f6aa98;--bm-v3:#ea5440;
 .bm-tls button.pri{background:#5558e8;border-color:transparent;color:#fff}
 .bm-tls button:active{opacity:.8}
 
-/* ── v1.24 trainingsmaat ── */
-.mt-top{display:flex;gap:14px;align-items:center}
-.mt-fig{flex:0 0 116px;height:122px;padding:0;border:0;border-radius:18px;background:linear-gradient(170deg,#4a4f9e,#2f2d6b);cursor:pointer;overflow:hidden;position:relative}
-.mt-fig.big{flex:0 0 210px;height:214px}
-.mt-svg{display:block;width:100%;height:100%}
-.mt-lvs .mt-svg{height:auto;aspect-ratio:224/228}
-.mt-inf{flex:1;min-width:0}
-.mt-hd{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:0;border:0;background:none;color:var(--tx);text-align:left;font:inherit}
-button.mt-hd{cursor:pointer}
-.mt-hd b{display:block;font:900 italic 22px/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase;overflow-wrap:anywhere}
-.mt-hd small{display:block;font-size:12px;color:var(--mu);margin-top:2px}
-.mt-b{margin-top:6px}
-.mt-b div{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mu);margin-bottom:4px}
-.mt-b div b{color:var(--tx);font-variant-numeric:tabular-nums}
-.mt-b i{display:block;height:8px;border-radius:9px;background:var(--hl);overflow:hidden}
-.mt-b u{display:block;height:100%;border-radius:9px;background:var(--grad);transition:width .5s}
-.mt-b.food u{background:var(--okg)}
-.mt-msg{font-size:13px;color:var(--sub);margin:12px 0 10px;line-height:1.4}
-.mt-feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.mt-feed button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:50px;padding:4px 6px;border-radius:14px;border:1px solid var(--hl);background:var(--fld);color:var(--tx);font:700 13px/1.15 'DM Sans',sans-serif;text-align:left;cursor:pointer}
-.mt-feed button:active,.mt-fig:active{transform:scale(.97)}
-.mt-feed svg{flex:0 0 auto}
-.mt-feed small{display:block;font-size:11px;font-weight:600;color:var(--mu)}
-.mt-sheet .mt-feed{margin-top:14px}
-.mt-row{display:flex;gap:8px;margin-top:8px}
-.mt-row .kb{flex:1}
-.mt-stage{display:flex;justify-content:center;margin:4px 0}
-.mt-sheet .mt-msg{text-align:center}
-.mt-lvs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;list-style:none;margin:0 0 12px;padding:0;text-align:center}
-.mt-lvs li{font-size:10.5px;font-weight:700;color:var(--mu);border-radius:12px;padding:4px 0 6px;border:1px solid transparent;overflow:hidden}
-.mt-lvs li.on{border-color:var(--ac3);background:var(--fld);color:var(--tx)}
-.mt-lvs li.no svg{filter:brightness(0);opacity:.42}
-body:not(.lt) .mt-lvs li.no svg{filter:brightness(0) invert(1);opacity:.28}
-.mt-how{margin:14px 0 6px;padding-left:18px;font-size:12.5px;line-height:1.45;color:var(--mu)}
-.mt-ok{width:100%;margin-top:12px}
-.mt-lid{opacity:0}
-.mt-up{transform-origin:100px 226px;transform-box:view-box;animation:mtbr 3.4s ease-in-out infinite}
-.mt-fig .mt-lid{animation:mtbl 4.6s infinite}
-.mt-want{transform-origin:183px 25px;transform-box:view-box;animation:mtwn 2.4s ease-in-out infinite}
-.mt-fx{animation:mtfx 1.3s ease-in both}
-.mt-chew{transform-box:fill-box;transform-origin:center;animation:mtch .3s ease-in-out .5s 3}
-.mt-lvs .mt-up{animation:none}
-@keyframes mtbr{50%{transform:scaleY(1.014)}}
-@keyframes mtbl{0%,94%,100%{opacity:0}95.5%,98%{opacity:1}}
-@keyframes mtwn{50%{transform:scale(1.07)}}
-@keyframes mtfx{0%{transform:translate(70px,40px);opacity:0}25%{opacity:1}60%{transform:translate(0,0);opacity:1}100%{transform:translate(0,0) ;opacity:0}}
-@keyframes mtch{50%{transform:scaleY(.35)}}
-@media (prefers-reduced-motion:reduce){.mt-up,.mt-fig .mt-lid,.mt-want,.mt-chew,.mt-fx{animation:none}.mt-b u{transition:none}}
-@media (max-width:359px){.mt-feed svg{display:none}.mt-fig:not(.big){flex-basis:96px;height:104px}}
-body.lt .mt-fig{background:linear-gradient(170deg,#c9ceff,#a5a2f5)}
-
 </style>
 </head>
 <body>
@@ -3053,7 +3002,6 @@ body.lt .mt-fig{background:linear-gradient(170deg,#c9ceff,#a5a2f5)}
         <div id="td-hero"></div>
         <div id="td-day"></div>
         <div id="td-coach"></div>
-        <div id="td-mate"></div>
         <div id="td-last"></div>
       </section>
 
@@ -3228,8 +3176,6 @@ body.lt .mt-fig{background:linear-gradient(170deg,#c9ceff,#a5a2f5)}
           <div id="notif-sub" class="ksub pad"></div>
           <button class="theme-btn" data-a="keepawake"><span id="awake-ico">☀️</span><span id="awake-lbl">Scherm blijft aan tijdens training</span></button>
           <div id="awake-sub" class="ksub pad"></div>
-          <button class="theme-btn" data-a="mate"><span>💪</span><span id="mate-lbl">Trainingsmaat aan</span></button>
-          <div id="mate-sub" class="ksub pad"></div>
         </div>
 
         <div class="gc">
@@ -3931,8 +3877,8 @@ var LIB_DEFAULT = {
   'Core':      ['PLANK','CRUNCHES','LEG RAISES','RUSSIAN TWIST','AB WHEEL']
 };
 
-var APP_VERSION = '1.24.0';
-var APP_BUILD = '2026.12.28c';
+var APP_VERSION = '1.23.0';
+var APP_BUILD = '2026.12.28b';
 
 var sessions  = [];
 var library   = {};
@@ -8246,7 +8192,7 @@ function renderToday(){
     + '<div class="greet-h">' + gr + (user.name ? ', <b>' + esc(user.name) + '</b>' : '') + '</div>';
   var st = streak();
   byId('td-streak').innerHTML = st > 0 ? '<span class="pill warn">' + ic('flame', 16, 2) + st + (st === 1 ? ' week' : ' weken') + '</span>' : '';
-  renderWeekCard(); renderCatchup(); renderHeroCard(); renderDayCard(); renderCoachCard(); renderMate(); renderLastRow();
+  renderWeekCard(); renderCatchup(); renderHeroCard(); renderDayCard(); renderCoachCard(); renderLastRow();
   renderYwEntry();
 }
 function renderWeekCard(){
@@ -8896,7 +8842,7 @@ function showDone(id){
     + '<div class="dn-dt">' + esc(dateLabel(s.rawDate, {weekday: 'long', day: 'numeric', month: 'long'})) + (min ? ' · ' + min + ' min' : '') + '</div>'
     + '<div class="gc" style="text-align:center"><div class="kl">' + (bwOnly ? 'Totaal reps' : 'Totaal volume') + '</div><div class="dn-v">' + (bwOnly ? reps + '<small>reps</small>' : fmtTon(vol) + '<small>ton</small>') + '</div>' + cmp
     + '<div class="dn-3"><div><b>' + ex + '</b><span>oefeningen</span></div><div><b>' + sets + '</b><span>sets</span></div><div><b>' + (min || '–') + '</b><span>minuten</span></div></div></div>'
-    + recH + mtDoneCard(s) + coFeedbackCard(s)
+    + recH + coFeedbackCard(s)
     + (goalH ? '<div class="gc"><div class="gc-h"><div class="kt2">Weekdoel</div></div>' + goalH + '</div>' : '')
     + '<div class="dn-bar"><button class="kb g" data-a="dnshare" data-id="' + esc(String(s.id)) + '">' + ic('share', 20) + 'Deel</button><button class="kb" data-a="dnclose">Naar vandaag</button></div>';
   byId('dn').classList.remove('hidden'); byId('dn').scrollTop = 0;
@@ -11529,7 +11475,7 @@ function renderMe(){
   if(nm && document.activeElement !== nm) nm.value = user.name || '';
   var av = byId('me-av'); if(av) av.textContent = (user.name || '?').trim().charAt(0).toUpperCase() || '?';
   renderXP(); renderAch(); renderChal(); renderBackup();
-  setAutoTimerUI(); setGlassUI(); setNotifUI(); setSmartTimerUI(); setAwakeUI(); setMateUI(); setNavLightUI(document.body.classList.contains('nav-lt'));
+  setAutoTimerUI(); setGlassUI(); setNotifUI(); setSmartTimerUI(); setAwakeUI(); setNavLightUI(document.body.classList.contains('nav-lt'));
   var vEl = byId('app-version');
   if(vEl){
     var swOn = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
@@ -14056,256 +14002,6 @@ ACT.b3view = function(el){ B3.view(+el.getAttribute('data-v')); };
 ACT.b3auto = function(){ B3.toggleAuto(); };
 ACT.b3reset = function(){ B3.resetView(); };
 ACT.b3detail = function(){ if(BM.sel) bmSheet(); };
-
-// ═══════════════════════════════════════════════════
-// v1.24 — TRAININGSMAAT (spel-extraatje, uit te zetten bij Jij → Training)
-// Een eigen cartoonfiguur die sterker wordt van jouw trainingen en van eiwit. Alles staat in user.mate en gaat dus mee in de back-up:
-//   {off, st: startdag, nm: naam, goal: eiwitdoel in gram, food: {dag: [gram, ...]}}
-// Punten worden niet opgeslagen maar elke keer uit de trainingen en het eiwit berekend: wissen, bewerken of inhalen klopt dus altijd.
-// Bewust GEEN straf voor weinig eten en geen beloning boven het doel; calorieën doen niet mee. Alleen lang niet trainen kost langzaam punten (hoogstens één niveau).
-// ═══════════════════════════════════════════════════
-var MT_LV = [{t: 0, n: 'Slungel'}, {t: 60, n: 'Starter'}, {t: 160, n: 'Fit'}, {t: 320, n: 'Sterk'}, {t: 560, n: 'Beer'}];
-var MT_TRAIN = 10, MT_FULL = 8, MT_FOOD = 5, MT_WIN = 2, MT_IDLE = 7, MT_LOSS = 3, MT_GOAL = 120;
-var MT_ITEMS = [{k: 'shake', n: 'Shake', g: 25}, {k: 'bar', n: 'Reep', g: 20}, {k: 'meal', n: 'Maaltijd', g: 40}];
-var MT = {pose: '', tm: 0, fx: ''};
-
-function mtOn(){ return !(user.mate && user.mate.off); }
-function mtUser(){
-  if(!user.mate || typeof user.mate !== 'object') user.mate = {};
-  var m = user.mate, ch = false;
-  if(!/^\d{4}-\d{2}-\d{2}$/.test(m.st || '')){ m.st = dayKey(); ch = true; }
-  if(!m.food || typeof m.food !== 'object'){ m.food = {}; ch = true; }
-  if(ch) save();
-  return m;
-}
-function mtName(){ return (user.mate && user.mate.nm) || 'Bink'; }
-function mtGoal(){ var g = user.mate && parseInt(user.mate.goal); return g >= 40 && g <= 250 ? g : MT_GOAL; }
-function mtGrams(k){ var a = user.mate && user.mate.food && user.mate.food[k]; return Array.isArray(a) ? a.reduce(function(s, g){ return s + (Number(g) || 0); }, 0) : 0; }
-function mtLevelOf(p){ var i = MT_LV.length - 1; while(i > 0 && p < MT_LV[i].t) i--; return i; }
-// loopt de dagen sinds de start af; skipId laat één training weg (om na een training het verschil te tonen)
-function mtCalc(skipId){
-  var m = mtUser(), tk = dayKey(), by = {}, goal = mtGoal(), p = 0, peak = 0, last = -1, n = 0, d = parseDay(m.st), k, sets, g, r;
-  sessions.forEach(function(s){
-    if((skipId !== undefined && sameId(s.id, skipId)) || isLive(s) || !s.rawDate || s.rawDate < m.st || s.rawDate > tk) return;
-    var c = sessSets(s); if(c) by[s.rawDate] = (by[s.rawDate] || 0) + c;
-  });
-  r = {today: 0, want: false};
-  for(k = dayKey(d); k <= tk && n < 20000; n++, d.setDate(d.getDate() + 1), k = dayKey(d)){
-    sets = by[k] || 0; g = mtGrams(k); r.today = 0; r.want = false;
-    if(sets){ last = n; r.today += MT_TRAIN * Math.min(1, sets / MT_FULL); }
-    if(last >= 0 && n - last <= MT_WIN){ r.today += MT_FOOD * Math.min(1, g / goal); r.want = g < goal; }
-    p += r.today;
-    if(n - Math.max(last, 0) > MT_IDLE) p = Math.max(p - MT_LOSS, Math.min(p, MT_LV[Math.max(0, peak - 1)].t));
-    peak = Math.max(peak, mtLevelOf(p));
-    r.trained = sets > 0; r.idle = n - Math.max(last, 0);
-  }
-  r.p = Math.round(p); r.lv = mtLevelOf(r.p); r.g = mtGrams(tk); r.goal = goal;
-  r.next = r.lv < MT_LV.length - 1 ? MT_LV[r.lv + 1].t : 0;
-  r.pct = r.next ? Math.max(0, Math.min(100, Math.round((r.p - MT_LV[r.lv].t) / (r.next - MT_LV[r.lv].t) * 100))) : 100;
-  return r;
-}
-
-// ── de figuur ──
-var MT_B = [   // per niveau: halve schouderbreedte, taille, bovenarm, onderarm, dij, kuit, nek, schouderhoogte, hoofd (dx, y)
-  {sh: 21, wa: 17, ua: 5.5, fa: 5, th: 8, ca: 6, nk: 6, sy: 128, hx: 5, hy: 80},
-  {sh: 26, wa: 19, ua: 8, fa: 6.5, th: 10, ca: 7.5, nk: 8, sy: 123, hx: 2, hy: 75},
-  {sh: 32, wa: 21, ua: 11, fa: 8.5, th: 12.5, ca: 9, nk: 10.5, sy: 119, hx: 0, hy: 71},
-  {sh: 40, wa: 24, ua: 15, fa: 11, th: 15.5, ca: 11, nk: 14, sy: 116, hx: 0, hy: 68},
-  {sh: 48, wa: 27, ua: 19.5, fa: 13.5, th: 19, ca: 13, nk: 18, sy: 114, hx: 0, hy: 66}];
-var MT_C = {ol: '#241c3d', sk: '#f3b78f', sd: '#d98d64', top: '#5b5ff0', td: '#4144bd', sho: '#2f3354', shoe: '#f8fafc', hair: '#5a3420', band: '#fbbf24'};
-function mtR(n){ return Math.round(n * 10) / 10; }
-function mtLimb(x1, y1, r1, x2, y2, r2){   // taps toelopende capsule
-  var dx = x2 - x1, dy = y2 - y1, L = Math.sqrt(dx * dx + dy * dy) || 1, a = Math.atan2(dy, dx), b = Math.acos(Math.max(-1, Math.min(1, (r1 - r2) / L)));
-  var P = function(x, y, r, t){ return mtR(x + r * Math.cos(t)) + ' ' + mtR(y + r * Math.sin(t)); };
-  return 'M' + P(x1, y1, r1, a + b) + 'A' + r1 + ' ' + r1 + ' 0 1 1 ' + P(x1, y1, r1, a - b) + 'L' + P(x2, y2, r2, a - b) + 'A' + r2 + ' ' + r2 + ' 0 0 1 ' + P(x2, y2, r2, a + b) + 'Z';
-}
-function mtLayer(a){   // eerst alle omtrekken, dan alle vlakken: geen naden bij de gewrichten
-  return a.map(function(s){ return '<path d="' + s[0] + '" fill="' + MT_C.ol + '" stroke="' + MT_C.ol + '" stroke-width="6" stroke-linejoin="round"/>'; }).join('')
-    + a.map(function(s){ return '<path d="' + s[0] + '" fill="' + s[1] + '"/>'; }).join('');
-}
-function mtDot(x, y, r){ return 'M' + mtR(x - r) + ' ' + mtR(y) + 'a' + r + ' ' + r + ' 0 1 0 ' + (2 * r) + ' 0a' + r + ' ' + r + ' 0 1 0 ' + (-2 * r) + ' 0Z'; }
-function mtLine(d, w, c){ return '<path d="' + d + '" fill="none" stroke="' + (c || MT_C.ol) + '" stroke-width="' + (w || 3) + '" stroke-linecap="round" stroke-linejoin="round"/>'; }
-function mtSvg(lv, o){
-  o = o || {};
-  var B = MT_B[lv], C = MT_C, cx = 100, sy = B.sy, hipY = 172, ft = 226, flex = o.pose === 'flex', h = '', q = [-1, 1], hx = cx + B.hx, hy = B.hy;
-  var hip = B.wa * .55, foot = hip + 3 + lv * 2.2;
-  // benen + schoenen, broek
-  h += mtLayer(q.map(function(s){ return [mtLimb(cx + s * hip, hipY, B.th, cx + s * (foot - 1), 200, B.ca), C.sk]; })
-    .concat(q.map(function(s){ return [mtLimb(cx + s * (foot - 1), 200, B.ca, cx + s * foot, ft - 7 - lv, B.ca * .72), C.sk]; }))
-    .concat(q.map(function(s){ var x = cx + s * foot, w = 9 + lv; return ['M' + mtR(x - w * (s < 0 ? 1.35 : .8)) + ' ' + ft + 'q0 -11 ' + mtR(w * 1.07) + ' -11q' + mtR(w * 1.07) + ' 0 ' + mtR(w * 1.07) + ' 11Z', C.shoe]; })));
-  h += mtLayer(q.map(function(s){ return [mtLimb(cx + s * hip, hipY - 4, B.th + 2.5, cx + s * (foot - 2), 191, B.th + (lv ? 1.5 : 3)), C.sho]; }));
-  // armen
-  var arms = q.map(function(s){
-    var S = [cx + s * (B.sh - B.ua * .35), sy + B.ua * .8], E, H;
-    if(flex){ E = [cx + s * (B.sh + 21 + lv * 2), sy + 3 - lv]; H = [cx + s * (B.sh + 15 + lv), sy - 29 - lv]; }
-    else { E = [cx + s * (B.sh + 3 + B.ua * .55), sy + 30]; H = [cx + s * (B.sh + 1 + B.ua * (lv > 2 ? .75 : .35)), sy + 58]; }
-    var l = [[mtLimb(S[0], S[1], B.ua * 1.06, E[0], E[1], B.ua * .82), C.sk], [mtLimb(E[0], E[1], B.fa, H[0], H[1], B.fa * .72), C.sk], [mtDot(H[0], H[1], mtR(6.5 + lv * 1.3)), C.sk]], x = '';
-    if(flex){ var mx = (S[0] + E[0]) / 2 + s * 2, my = (S[1] + E[1]) / 2 - B.ua * .55; l.push([mtDot(mx, my, mtR(B.ua * (.5 + lv * .1))), C.sk]); if(lv > 1) x = mtLine('M' + mtR(mx - s * B.ua * .7) + ' ' + mtR(my + B.ua * .7) + 'q' + mtR(s * B.ua * .7) + ' ' + mtR(B.ua * .45) + ' ' + mtR(s * B.ua * 1.4) + ' 0', 2.4, C.sd); }
-    else if(lv > 1) x = mtLine('M' + mtR(S[0] + s * B.ua * .1) + ' ' + mtR(S[1] + B.ua * .95) + 'q' + mtR(s * B.ua * .5) + ' ' + mtR(B.ua * .3) + ' ' + mtR(s * B.ua * .8) + ' ' + mtR(-B.ua * .25), 2.4, C.sd);
-    return mtLayer(l) + x;
-  }).join('');
-  // romp: hemd over de schouders, bij de hoge niveaus een V-vorm
-  var w = B.sh, wa = B.wa, bt = hipY + 1, bag = lv === 0 ? 4 : 0;
-  var torso = 'M' + mtR(cx - w) + ' ' + mtR(sy + 7) + 'Q' + mtR(cx - w * .8) + ' ' + mtR(sy - 3) + ' ' + mtR(cx - B.nk) + ' ' + mtR(sy - 5) + 'H' + mtR(cx + B.nk) + 'Q' + mtR(cx + w * .8) + ' ' + mtR(sy - 3) + ' ' + mtR(cx + w) + ' ' + mtR(sy + 7)
-    + 'Q' + mtR(cx + w * 1.02) + ' ' + mtR(sy + 28) + ' ' + mtR(cx + wa + bag) + ' ' + bt + 'H' + mtR(cx - wa - bag) + 'Q' + mtR(cx - w * 1.02) + ' ' + mtR(sy + 28) + ' ' + mtR(cx - w) + ' ' + mtR(sy + 7) + 'Z';
-  var neck = mtLimb(cx, sy + 2, B.nk + 1, hx, hy + 24, Math.min(B.nk, 15));
-  var body = mtLayer([[neck, C.sk], [torso, C.top]]);
-  body += '<path d="M' + mtR(cx - B.nk - 3) + ' ' + mtR(sy - 5) + 'Q' + cx + ' ' + mtR(sy + 17 + lv * 2) + ' ' + mtR(cx + B.nk + 3) + ' ' + mtR(sy - 5) + 'Z" fill="' + C.sk + '"/><path d="' + neck + '" fill="' + C.sk + '"/>';
-  if(lv > 1) body += mtLine('M' + mtR(cx - w * .72) + ' ' + mtR(sy + 24 + lv) + 'Q' + mtR(cx - w * .35) + ' ' + mtR(sy + 32 + lv * 1.6) + ' ' + cx + ' ' + mtR(sy + 25 + lv) + 'Q' + mtR(cx + w * .35) + ' ' + mtR(sy + 32 + lv * 1.6) + ' ' + mtR(cx + w * .72) + ' ' + mtR(sy + 24 + lv), 3, C.td);
-  if(lv > 2) body += mtLine('M' + cx + ' ' + mtR(sy + 34) + 'V' + (hipY - 6) + 'M' + (cx - 10) + ' ' + (hipY - 13) + 'h20', 2.6, C.td);
-  if(lv === 0) body += mtLine('M' + (cx - 9) + ' ' + (sy + 22) + 'q3 9 0 18M' + (cx + 10) + ' ' + (sy + 26) + 'q-3 7 -1 14', 2.4, C.td);
-  // hoofd
-  var hd = 'M' + (hx - 29) + ' ' + (hy - 2) + 'C' + (hx - 29) + ' ' + (hy - 38) + ' ' + (hx + 29) + ' ' + (hy - 38) + ' ' + (hx + 29) + ' ' + (hy - 2) + 'C' + (hx + 29) + ' ' + (hy + 16) + ' ' + (hx + 15) + ' ' + (hy + 29) + ' ' + hx + ' ' + (hy + 29) + 'C' + (hx - 15) + ' ' + (hy + 29) + ' ' + (hx - 29) + ' ' + (hy + 16) + ' ' + (hx - 29) + ' ' + (hy - 2) + 'Z';
-  var hair = lv === 0 ? 'M' + (hx - 26) + ' ' + (hy - 15) + 'C' + (hx - 30) + ' ' + (hy - 46) + ' ' + (hx + 30) + ' ' + (hy - 46) + ' ' + (hx + 26) + ' ' + (hy - 15) + 'Z'
-    : 'M' + (hx - 26) + ' ' + (hy - 15) + 'C' + (hx - 32) + ' ' + (hy - 40) + ' ' + (hx - 12) + ' ' + (hy - 44) + ' ' + (hx - 4) + ' ' + (hy - 39) + 'C' + (hx + 4) + ' ' + (hy - 54) + ' ' + (hx + 20) + ' ' + (hy - 50) + ' ' + (hx + 16) + ' ' + (hy - 41) + 'C' + (hx + 28) + ' ' + (hy - 38) + ' ' + (hx + 29) + ' ' + (hy - 24) + ' ' + (hx + 26) + ' ' + (hy - 15) + 'Z';
-  var head = mtLayer([[mtDot(hx - 29, hy + 3, 6), C.sk], [mtDot(hx + 29, hy + 3, 6), C.sk], [hair, C.hair], [hd, C.sk]]);
-  head += '<path d="' + hair + '" fill="' + C.hair + '"/>';
-  head += '<path d="M' + (hx - 28.5) + ' ' + (hy - 9) + 'Q' + hx + ' ' + (hy - 19) + ' ' + (hx + 28.5) + ' ' + (hy - 9) + 'L' + (hx + 27) + ' ' + (hy - 19) + 'Q' + hx + ' ' + (hy - 29) + ' ' + (hx - 27) + ' ' + (hy - 19) + 'Z" fill="' + C.band + '" stroke="' + C.ol + '" stroke-width="3" stroke-linejoin="round"/>';
-  var ey = hy + 3, r = 4.2;
-  head += '<g fill="' + C.ol + '"><circle cx="' + (hx - 11) + '" cy="' + ey + '" r="' + r + '"/><circle cx="' + (hx + 11) + '" cy="' + ey + '" r="' + r + '"/></g><g fill="#fff"><circle cx="' + (hx - 9.6) + '" cy="' + (ey - 1.4) + '" r="1.4"/><circle cx="' + (hx + 12.4) + '" cy="' + (ey - 1.4) + '" r="1.4"/></g>';
-  if(lv === 0 && o.mood !== 'eat') head += '<path d="M' + (hx - 17) + ' ' + (ey + .5) + 'v-6h12v6zM' + (hx + 5) + ' ' + (ey + .5) + 'v-6h12v6z" fill="' + C.sk + '"/>' + mtLine('M' + (hx - 16) + ' ' + ey + 'h10M' + (hx + 6) + ' ' + ey + 'h10', 2.4);
-  if(lv > 2) head += mtLine('M' + (hx - 17) + ' ' + (ey - 9) + 'l10 2.5M' + (hx + 17) + ' ' + (ey - 9) + 'l-10 2.5', 3);
-  head += '<g class="mt-lid" fill="' + C.sk + '"><rect x="' + (hx - 17) + '" y="' + (ey - 5.5) + '" width="12" height="11"/><rect x="' + (hx + 5) + '" y="' + (ey - 5.5) + '" width="12" height="11"/></g>';
-  if(o.mood === 'eat') head += '<ellipse class="mt-chew" cx="' + hx + '" cy="' + (hy + 16) + '" rx="6.5" ry="5.5" fill="#7a2338" stroke="' + C.ol + '" stroke-width="2.6"/>';
-  else if(flex && lv > 0 || lv > 3) head += '<path d="M' + (hx - 10) + ' ' + (hy + 12) + 'h20q-1 10 -10 10t-10 -10z" fill="#fff" stroke="' + C.ol + '" stroke-width="2.8" stroke-linejoin="round"/>';
-  else head += mtLine(['M' + (hx - 7) + ' ' + (hy + 17) + 'q3.5 -3 7 0t7 0', 'M' + (hx - 7) + ' ' + (hy + 16) + 'q7 3 14 0', 'M' + (hx - 9) + ' ' + (hy + 14) + 'q9 8 18 0', 'M' + (hx - 10) + ' ' + (hy + 13) + 'q10 11 20 0'][lv], 2.8);
-  h += '<g class="mt-up">' + (flex ? arms + body : body + arms) + head + '</g>';
-  if(o.want) h += '<g class="mt-want"><circle cx="150" cy="58" r="4" fill="#fff"/><circle cx="160" cy="46" r="6" fill="#fff"/><circle cx="183" cy="25" r="24" fill="#fff"/><g transform="translate(167 8) scale(1.35)">' + mtItem('shake') + '</g></g>';
-  if(o.fx) h += '<g class="mt-fx"><g transform="translate(' + (hx - 18) + ' ' + (hy + 12) + ') scale(1.5)">' + mtItem(o.fx) + '</g></g>';
-  return '<svg class="mt-svg" viewBox="-12 4 224 228" aria-hidden="true" focusable="false"><ellipse cx="100" cy="226" rx="' + (34 + lv * 6) + '" ry="5" fill="rgba(20,16,40,.28)"/>' + h + '</svg>';
-}
-function mtItem(k){   // eigen kleine icoontjes van 24×24
-  var o = ' stroke="' + MT_C.ol + '" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"';
-  if(k === 'bar') return '<g transform="rotate(-24 12 12)"><path d="M2.5 8.5h19v7h-19z" fill="#8a4b2a"' + o + '/><path d="M2.5 8.5H12v7H2.5l1.4-1.8-1.4-1.7 1.4-1.7z" fill="#22b07d"' + o + '/><path d="M15 10.8v2.4M18 10.8v2.4" fill="none"' + o + '/></g>';
-  if(k === 'meal') return '<path d="M2.5 11.5h19c0 5.5-4 8.5-9.5 8.5s-9.5-3-9.5-8.5z" fill="#eef1ff"' + o + '/><path d="M5 11.5c0-3 2.6-4.6 4.8-3.6C11 4.8 16 5 16.4 8.4c1.7-.2 2.8 1.2 2.8 3.1z" fill="#f59e5b"' + o + '/><path d="M12.5 11.3c.3-1.5 1.6-2.3 3-2" fill="none"' + o + '/>';
-  return '<path d="M6.5 8h11l-1.3 13H7.8z" fill="#c9cdfb"' + o + '/><path d="M7.1 13.5h9.8L16.2 21H7.8z" fill="#f3d2b3"' + o + '/><path d="M5.5 5h13v3h-13zM9.5 2.5h4V5h-4z" fill="#5b5ff0"' + o + '/>';
-}
-function mtIco(k, s){ return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" aria-hidden="true">' + mtItem(k) + '</svg>'; }
-
-// ── kaart op Vandaag, blad met uitleg, kaart na een training ──
-function mtMsg(C){
-  if(C.trained && C.want) return 'Goed getraind. Nu eiwit om te groeien.';
-  if(C.want) return 'Je traint, dus eiwit telt vandaag mee.';
-  if(C.today && C.g >= C.goal) return 'Eiwitdoel gehaald. Genoeg voor vandaag.';
-  if(C.idle > MT_IDLE) return 'Een training en hij groeit weer.';
-  if(C.p === 0) return 'Nog slap. Samen trainen maakt hem sterk.';
-  return 'Uitgerust. Na je volgende training telt eiwit weer mee.';
-}
-function mtFig(C, big){
-  var pose = MT.pose || (C.trained && C.lv > 1 ? 'flex' : '');
-  return '<button type="button" class="mt-fig' + (big ? ' big' : '') + (MT.fx ? ' fed' : '') + '" data-a="mtflex" aria-label="Laat ' + esc(mtName()) + ' zijn spieren tonen">' + mtSvg(C.lv, {pose: MT.fx ? '' : pose, want: C.want && !MT.fx, mood: MT.fx ? 'eat' : '', fx: MT.fx}) + '</button>';
-}
-function mtFeedBtns(more){
-  return '<div class="mt-feed" role="group" aria-label="Eiwit geven">' + MT_ITEMS.map(function(i){
-    return '<button type="button" data-a="mtfeed" data-k="' + i.k + '" aria-label="' + i.n + ', ' + i.g + ' gram eiwit">' + mtIco(i.k, 24) + '<span>' + i.n + '<small>' + i.g + ' g</small></span></button>';
-  }).join('') + '</div>' + (more ? '<div class="mt-row"><button type="button" class="kb g sm" data-a="mtother">Ander aantal gram</button>' + (mtGrams(dayKey()) ? '<button type="button" class="kb g sm" data-a="mtundo">Laatste wissen</button>' : '') + '</div>' : '');
-}
-function mtBars(C){
-  var gp = Math.min(100, Math.round(C.g / C.goal * 100));
-  return '<div class="mt-b"><div><span>Kracht</span><b>' + (C.next ? C.p + ' / ' + C.next : C.p + ' · max') + '</b></div><i><u style="width:' + C.pct + '%"></u></i></div>'
-    + '<div class="mt-b food"><div><span>Eiwit vandaag</span><b>' + C.g + ' / ' + C.goal + ' g</b></div><i><u style="width:' + gp + '%"></u></i></div>';
-}
-function mtHas(){ return mtOn() && sessions.some(function(s){ return sessSets(s) > 0; }); }
-function renderMate(){
-  var el = byId('td-mate'); if(!el) return;
-  if(!mtHas()){ el.innerHTML = ''; return; }
-  var C = mtCalc();
-  el.innerHTML = '<div class="gc mt-card"><div class="mt-top">' + mtFig(C) + '<div class="mt-inf">'
-    + '<button type="button" class="mt-hd" data-a="mtopen" aria-label="' + esc(mtName()) + ', niveau ' + (C.lv + 1) + ' ' + MT_LV[C.lv].n + '. Meer over je trainingsmaat"><span><b>' + esc(mtName()) + '</b><small>Niveau ' + (C.lv + 1) + ' \u00b7 ' + MT_LV[C.lv].n + '</small></span><span class="chev">' + ic('chev', 18) + '</span></button>'
-    + mtBars(C) + '</div></div><div class="mt-msg" role="status">' + mtMsg(C) + '</div>' + mtFeedBtns() + '</div>';
-}
-function mtSheetOpen(){ return !!document.querySelector('#as:not(.hidden) .mt-sheet'); }
-function mtSheet(){
-  var C = mtCalc();
-  showSheetHtml('<div class="mt-sheet"><div class="as-t">' + esc(mtName()) + '</div><div class="mt-stage">' + mtFig(C, 1) + '</div>'
-    + '<div class="mt-msg" role="status">' + mtMsg(C) + '</div>'
-    + '<ol class="mt-lvs">' + MT_LV.map(function(l, i){ return '<li class="' + (i === C.lv ? 'on' : i > C.lv ? 'no' : '') + '"' + (i === C.lv ? ' aria-current="true"' : '') + '>' + mtSvg(i, {}) + '<span>' + l.n + '</span></li>'; }).join('') + '</ol>'
-    + mtBars(C) + mtFeedBtns(1)
-    + '<ul class="mt-how"><li>Training: tot ' + MT_TRAIN + ' punten per dag, vol vanaf ' + MT_FULL + ' sets.</li><li>Eiwit: tot ' + MT_FOOD + ' punten per dag, op je trainingsdag en de ' + MT_WIN + ' dagen erna. Boven je doel levert niets extra op.</li><li>Na ' + MT_IDLE + ' dagen zonder training zakt hij langzaam, hoogstens \u00e9\u00e9n niveau. Weinig eiwit kost nooit punten.</li></ul>'
-    + '<div class="mt-row"><button type="button" class="kb g sm" data-a="mtgoal">Eiwitdoel ' + C.goal + ' g</button><button type="button" class="kb g sm" data-a="mtname">Naam wijzigen</button></div>'
-    + '<button type="button" class="kb mt-ok" data-a="asclose">Klaar</button></div>');
-}
-function mtDoneCard(s){   // op het scherm "Training klaar"
-  if(!mtHas() || s.rawDate !== dayKey()) return '';
-  var A = mtCalc(s.id), C = mtCalc(), up = C.lv > A.lv, d = C.p - A.p;
-  return '<div class="gc mt-card mt-done"><div class="mt-top">' + mtFig(C) + '<div class="mt-inf"><div class="mt-hd"><span><b>' + (up ? esc(mtName()) + ' is nu ' + MT_LV[C.lv].n : esc(mtName()) + ' trainde mee') + '</b><small>' + (d > 0 ? '+' + d + ' kracht' : 'Vandaag al vol getraind') + '</small></span></div>' + mtBars(C) + '</div></div>'
-    + '<div class="mt-msg" role="status">' + mtMsg(C) + '</div>' + mtFeedBtns() + '</div>';
-}
-function mtRefresh(){
-  var f = document.activeElement, box = f && f.closest ? f.closest('#as,#dn,#td-mate') : null, sel = box && f.getAttribute('data-a') ? '[data-a="' + f.getAttribute('data-a') + '"]' + (f.getAttribute('data-k') ? '[data-k="' + f.getAttribute('data-k') + '"]' : '') : '', top;
-  renderMate();
-  if(mtSheetOpen()){ top = byId('as').scrollTop; mtSheet(); byId('as').scrollTop = top; }
-  var dn = document.querySelector('#dn:not(.hidden) .mt-done');
-  if(dn){ var C = mtCalc(), t = document.createElement('div'); t.innerHTML = mtFig(C); dn.replaceChild(mtTop(dn, t.firstChild, C), dn.firstChild); dn.querySelector('.mt-msg').textContent = mtMsg(C); }
-  if(sel && box && !box.contains(document.activeElement)){ var b = box.querySelector(sel); if(b) b.focus({preventScroll: true}); }
-}
-function mtTop(dn, fig, C){   // zelfde bovenkant, met nieuwe figuur en balken (de regel "+10 kracht" blijft staan)
-  var hd = dn.querySelector('.mt-hd').outerHTML, d = document.createElement('div');
-  d.className = 'mt-top'; d.appendChild(fig);
-  var inf = document.createElement('div'); inf.className = 'mt-inf'; inf.innerHTML = hd + mtBars(C); d.appendChild(inf);
-  return d;
-}
-function mtShow(pose, fx, ms){
-  clearTimeout(MT.tm); MT.pose = pose; MT.fx = fx; mtRefresh();
-  MT.tm = setTimeout(function(){ if(!mtOn()) return; if(fx){ mtShow('flex', '', 1400); } else { MT.pose = ''; mtRefresh(); } }, ms);
-}
-function mtFeed(g, k){
-  var m = mtUser(), tk = dayKey(), a = mtCalc();
-  if(!Array.isArray(m.food[tk])) m.food[tk] = [];
-  m.food[tk].push(g); save();
-  var b = mtCalc();
-  mtShow('', k || 'shake', 1300);
-  toast(b.lv > a.lv ? mtName() + ' is nu ' + MT_LV[b.lv].n + '!' : '+' + g + ' g eiwit' + (a.g >= a.goal ? ' \u00b7 doel was al gehaald' : ''), {label: 'Ongedaan', fn: function(){ mtUndo(tk, g); }});
-}
-function mtUndo(k, g){
-  var f = user.mate && user.mate.food, a = f && f[k]; if(!Array.isArray(a) || !a.length) return;
-  var i = g === undefined ? a.length - 1 : a.lastIndexOf(g); if(i < 0) return;
-  a.splice(i, 1); if(!a.length) delete f[k];
-  save(); clearTimeout(MT.tm); MT.pose = MT.fx = ''; mtRefresh();
-}
-ACT.mtfeed = function(el){ var k = el.getAttribute('data-k'); MT_ITEMS.forEach(function(i){ if(i.k === k) mtFeed(i.g, k); }); };
-ACT.mtundo = function(){ mtUndo(dayKey()); toast('Laatste eiwit gewist'); };
-ACT.mtflex = function(){ mtShow('flex', '', 1600); };
-ACT.mtopen = function(){ mtSheet(); };
-ACT.mtother = function(){
-  asClose();
-  doInput('Hoeveel gram eiwit?', '', function(v){
-    if(v === null || !String(v).trim()) return;
-    var g = Math.round(parseFloat(String(v).replace(',', '.')));
-    if(!(g >= 1 && g <= 150)){ toast('Vul 1 tot 150 gram in'); return; }
-    mtFeed(g, 'meal');
-  });
-};
-ACT.mtgoal = function(){
-  asClose();
-  doInput('Eiwitdoel per dag (40 tot 250 gram):', String(mtGoal()), function(v){
-    if(v === null) return;
-    var g = Math.round(parseFloat(String(v).replace(',', '.')));
-    if(!(g >= 40 && g <= 250)){ toast('Kies 40 tot 250 gram'); return; }
-    mtUser().goal = g; save(); mtRefresh(); toast('Eiwitdoel: ' + g + ' g per dag');
-  });
-};
-ACT.mtname = function(){
-  asClose();
-  doInput('Naam van je trainingsmaat:', mtName(), function(v){
-    if(v === null) return;
-    var m = mtUser(), n = String(v).trim().slice(0, 14);
-    if(n) m.nm = n; else delete m.nm;
-    save(); mtRefresh();
-  });
-};
-function setMateUI(){
-  var l = byId('mate-lbl'), s = byId('mate-sub'), on = mtOn(); if(!l) return;
-  l.textContent = 'Trainingsmaat ' + (on ? 'aan' : 'uit'); l.parentNode.setAttribute('aria-pressed', on ? 'true' : 'false');
-  s.textContent = on ? 'Een figuur op Vandaag die sterker wordt van je trainingen en eiwit.' : 'Uit: nergens zichtbaar. Je eerdere voortgang blijft bewaard.';
-}
-ACT.mate = function(){
-  if(!user.mate || typeof user.mate !== 'object') user.mate = {};
-  if(user.mate.off) delete user.mate.off; else user.mate.off = 1;
-  clearTimeout(MT.tm); MT.pose = MT.fx = '';
-  save(); setMateUI(); renderMate();
-  toast(mtOn() ? 'Trainingsmaat staat aan' : 'Trainingsmaat staat uit');
-};
 
 // ═══════════════════════════════════════════════════
 // PLAN, WEEKDOELEN, BACK-UP (kleine vervangers van oude functies)
