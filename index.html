@@ -2547,6 +2547,10 @@ body.lt .tl-range{--tlf:#4f46e5;--tlk:rgba(79,70,229,.24)}
 .bm-fig.tl.sel .bm-r:not(.on){fill:var(--c,var(--bm-none));opacity:.62}
 .bm-fig.tl .bm-r.on{fill:var(--c,var(--bm-none))}
 .bm-fig.tl.sel .bm-r.sib{fill:var(--c,var(--bm-none));opacity:.9}
+/* Tijdlijn: eigen kleurschaal, weinig = wit, veel = rood */
+#bm-body[data-bmm="tl"]{--bm-v1:#f5f1f0;--bm-v2:#f8b4a0;--bm-v3:#ef5a45;--bm-v4:#d11a2a}
+body.lt #bm-body[data-bmm="tl"]{--bm-v1:#fbe6e2;--bm-v2:#f6aa98;--bm-v3:#ea5440;--bm-v4:#c1121f}
+
 
 </style>
 </head>
@@ -3869,7 +3873,7 @@ var LIB_DEFAULT = {
 };
 
 var APP_VERSION = '1.22.0';
-var APP_BUILD = '2026.12.27g';
+var APP_BUILD = '2026.12.28a';
 
 var sessions  = [];
 var library   = {};
@@ -11865,6 +11869,7 @@ function bmKidsRow(CK){
 }
 function renderBodyMap(){
   var el = byId('bm-body'); if(!el) return;
+  el.setAttribute('data-bmm', BM.mode);
   bmInit(); bmFix();
   if(BM.mode !== 'tl' && BM_TL.on) bmTlStop();   // afspelen hoort bij de Tijdlijn: een andere weergave kiezen stopt het
   var units = bmUnits();
@@ -13276,6 +13281,9 @@ var B3 = (function(){
     skin: '#4b4788', hair: '#1b1848', eye: '#0f0d2e', sel: '#ff3b57', dim: '#3b3779'};
   function hex(h){ return [parseInt(h.substr(1, 2), 16), parseInt(h.substr(3, 2), 16), parseInt(h.substr(5, 2), 16)]; }
   function mixc(a, b, t){ return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
+  // Tijdlijn: eigen schaal van wit (weinig) naar rood (veel); de andere weergaven houden het blauw
+  var RAMP_V = {v1: COL.v1, v2: COL.v2, v3: COL.v3, v4: COL.v4}, RAMP_TL = {v1: '#f5f1f0', v2: '#f8b4a0', v3: '#ef5a45', v4: '#d11a2a'};
+  function setRamp(){ var r = BM.mode === 'tl' ? RAMP_TL : RAMP_V; COL.v1 = r.v1; COL.v2 = r.v2; COL.v3 = r.v3; COL.v4 = r.v4; }
   function dotCol(cls){ return COL[cls] || COL.none; }
 
   /* ---------- toestand ---------- */
@@ -13412,6 +13420,7 @@ var B3 = (function(){
 
   /* palet: per spier-id een kleur (rij 1) en een gloed (rij 2); C = bmCalc('g', modus): de kleur van een spier is die van haar hoofdspier */
   function refreshPalette(C){
+    setRamp();
     var i, sk = hex(COL.skin);
     function put(id, c, glow, spec){ PAL[id * 4] = Math.round(c[0]); PAL[id * 4 + 1] = Math.round(c[1]); PAL[id * 4 + 2] = Math.round(c[2]); PAL[id * 4 + 3] = 255; PAL[(32 + id) * 4] = Math.round(255 * glow); PAL[(32 + id) * 4 + 1] = Math.round(64 * (spec == null ? 1 : spec)); PAL[(32 + id) * 4 + 3] = 255; }
     put(0, sk, 0); put(1, sk, 0); put(20, hex(COL.hair), 0, 2.4); put(21, hex(COL.eye), 0, 2.0);
@@ -13530,6 +13539,7 @@ var B3 = (function(){
       + (dot ? '<i style="background:' + dot + '"></i>' : '') + esc(label) + (extra ? ' <b>' + esc(extra) + '</b>' : '') + '</button>';
   }
   function refreshUI(C, CK){
+    setRamp();
     var i, h, sel = BM.sel, sub = BM.sub, fa = document.activeElement, fk = null, nm, cc, lab = byId('b3-lab'), mb = root.querySelectorAll('.b3-modes button');
     if(fa && root.contains(fa) && fa.getAttribute('data-a')) fk = [fa.getAttribute('data-a'), fa.getAttribute('data-m'), fa.getAttribute('data-v')];
     for(i = 0; i < mb.length; i++){ var on = mb[i].getAttribute('data-v') === BM.mode; mb[i].classList.toggle('on', on); mb[i].setAttribute('aria-pressed', on ? 'true' : 'false'); }
