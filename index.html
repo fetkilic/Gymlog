@@ -2548,8 +2548,8 @@ body.lt .tl-range{--tlf:#4f46e5;--tlk:rgba(79,70,229,.24)}
 .bm-fig.tl .bm-r.on{fill:var(--c,var(--bm-none))}
 .bm-fig.tl.sel .bm-r.sib{fill:var(--c,var(--bm-none));opacity:.9}
 /* Tijdlijn: eigen kleurschaal, weinig = wit, veel = rood */
-#bm-body[data-bmm="tl"],.tl-help{--bm-v1:#f5f1f0;--bm-v2:#f8b4a0;--bm-v3:#ef5a45;--bm-v4:#d11a2a}
-body.lt #bm-body[data-bmm="tl"],body.lt .tl-help{--bm-v1:#fbe6e2;--bm-v2:#f6aa98;--bm-v3:#ea5440;--bm-v4:#c1121f}
+#bm-body[data-bmm="tl"],.tl-help,.dn-map{--bm-v1:#f5f1f0;--bm-v2:#f8b4a0;--bm-v3:#ef5a45;--bm-v4:#d11a2a}
+body.lt #bm-body[data-bmm="tl"],body.lt .tl-help,body.lt .dn-map{--bm-v1:#fbe6e2;--bm-v2:#f6aa98;--bm-v3:#ea5440;--bm-v4:#c1121f}
 
 .bm-tls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px solid var(--hl)}
 .bm-tls span{flex:1 1 auto;font-size:12px;font-weight:700;color:var(--mu)}
@@ -2574,6 +2574,14 @@ body.lt #bm-body[data-bmm="tl"],body.lt .tl-help{--bm-v1:#fbe6e2;--bm-v2:#f6aa98
 .tl-help li>div{flex:1;min-width:0}
 .tl-help b{display:block;color:var(--tx);font-size:14.5px}
 .tl-help .bm-leg{min-height:0;margin:8px 0 6px}
+
+/* ── v1.26 spierkaart op Training klaar ── */
+.dn-map .bm-svg{pointer-events:none}
+.dn-mr{display:flex;gap:9px;align-items:baseline;font-size:13.5px;line-height:1.45;color:var(--sub);margin-top:6px}
+.dn-mr b{color:var(--tx)}
+.dn-mr .bm-dot{flex:0 0 auto;margin:0}
+/* #dn had een transform: daardoor zat de vaste knoppenbalk vast aan de inhoud en schoof hij mee bij scrollen */
+#dn{left:0;right:0;margin:0 auto;transform:none}
 
 </style>
 </head>
@@ -3895,8 +3903,8 @@ var LIB_DEFAULT = {
   'Core':      ['PLANK','CRUNCHES','LEG RAISES','RUSSIAN TWIST','AB WHEEL']
 };
 
-var APP_VERSION = '1.25.0';
-var APP_BUILD = '2026.12.28d';
+var APP_VERSION = '1.26.0';
+var APP_BUILD = '2026.12.29a';
 
 var sessions  = [];
 var library   = {};
@@ -8860,7 +8868,7 @@ function showDone(id){
     + '<div class="dn-dt">' + esc(dateLabel(s.rawDate, {weekday: 'long', day: 'numeric', month: 'long'})) + (min ? ' · ' + min + ' min' : '') + '</div>'
     + '<div class="gc" style="text-align:center"><div class="kl">' + (bwOnly ? 'Totaal reps' : 'Totaal volume') + '</div><div class="dn-v">' + (bwOnly ? reps + '<small>reps</small>' : fmtTon(vol) + '<small>ton</small>') + '</div>' + cmp
     + '<div class="dn-3"><div><b>' + ex + '</b><span>oefeningen</span></div><div><b>' + sets + '</b><span>sets</span></div><div><b>' + (min || '–') + '</b><span>minuten</span></div></div></div>'
-    + recH + coFeedbackCard(s)
+    + bmDoneCard(s) + recH + coFeedbackCard(s)
     + (goalH ? '<div class="gc"><div class="gc-h"><div class="kt2">Weekdoel</div></div>' + goalH + '</div>' : '')
     + '<div class="dn-bar"><button class="kb g" data-a="dnshare" data-id="' + esc(String(s.id)) + '">' + ic('share', 20) + 'Deel</button><button class="kb" data-a="dnclose">Naar vandaag</button></div>';
   byId('dn').classList.remove('hidden'); byId('dn').scrollTop = 0;
@@ -12722,6 +12730,37 @@ ACT.bmshshare = function(){
     navigator.share({files: [new File([BM_SH.blob], BM_SH.name, {type: BM_SH.blob.type})], title: 'Mijn spierkaart in de tijd'}).catch(function(){});
   }catch(e){}
 };
+
+// ═══════════════════════════════════════════════════
+// v1.26 — spierkaart op "Training klaar": welke spieren deden mee in déze training
+// rood = getraind (hoofdspier van een oefening met minstens één set), lichtrood = hielp mee. Los van de Spierkaart zelf: BM blijft ongemoeid en tikken doet hier niets.
+// ═══════════════════════════════════════════════════
+function bmSesMuscles(s){   // {main: [ids], help: [ids]} op spierniveau, in de volgorde van BM_MU
+  var map = e2cat(), w = {};
+  s.exercises.forEach(function(ex){
+    if(!ex.sets.some(setHasData)) return;
+    var nm = String(ex.name).toUpperCase(), ks = bmKeys('m', nm, map, true), c = map[nm] && catKey(map[nm]);
+    if(c && !ks.some(function(k){ return k[1] === 1; })) BM_MU.forEach(function(m){ if(BM_PAR[m[0]] === c) w[m[0]] = 1; });   // spier niet te bepalen: de hele groep
+    ks.forEach(function(k){ w[k[0]] = Math.max(w[k[0]] || 0, k[1]); });
+  });
+  var pick = function(f){ return BM_MU.filter(function(m){ return w[m[0]] && f(w[m[0]]); }).map(function(m){ return m[0]; }); };
+  return {main: pick(function(x){ return x === 1; }), help: pick(function(x){ return x < 1; })};
+}
+function bmDoneCard(s){
+  var A = bmSesMuscles(s); if(!A.main.length) return '';
+  var keep = {sel: BM.sel, sub: BM.sub, lv: BM.lv}, C = {U: {}}, cw = BM_BOX[2], ch = BM_BOX[3], svg;
+  BM_MU.forEach(function(m){ C.U[m[0]] = {st: A.main.indexOf(m[0]) >= 0 ? 'v4' : A.help.indexOf(m[0]) >= 0 ? 'v2' : 'none'}; });
+  try{
+    BM.sel = null; BM.sub = null; BM.lv = 'm';
+    svg = bmFigure(BM_FRONT, 0, C, BM_FD) + bmFigure(BM_BACK, cw, C, BM_BD);
+  } finally { BM.sel = keep.sel; BM.sub = keep.sub; BM.lv = keep.lv; }
+  svg = svg.replace(/#bmshf/g, '#bmshd').replace(/ data-a="bmsel"/g, '');
+  var row = function(st, t, l){ return l.length ? '<div class="dn-mr"><i class="bm-dot bm-' + st + '"></i><span><b>' + t + '</b> ' + esc(l.map(function(id){ return bmUName(id, 'm'); }).join(', ')) + '</span></div>' : ''; };
+  return '<div class="gc dn-map"><div class="gc-h"><div class="kt2">Getrainde spieren</div></div>'
+    + '<div class="bm-fig"><svg class="bm-svg" viewBox="0 0 ' + (cw * 2) + ' ' + ch + '" aria-hidden="true" focusable="false">' + bmDefs('d') + svg + '</svg></div>'
+    + '<div class="bm-lab" aria-hidden="true"><span>Voor</span><span>Achter</span></div>'
+    + row('v4', 'Getraind:', A.main) + row('v2', 'Hielp mee:', A.help) + '</div>';
+}
 
 // ═══════════════════════════════════════════════════
 // CATALOGUS-DATA — gegenereerd door tools/build_catalog.py, niet met de hand wijzigen
