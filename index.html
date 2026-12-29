@@ -2582,6 +2582,7 @@ body.lt #bm-body[data-bmm="tl"],body.lt .tl-help,body.lt .dn-map{--bm-v1:#fbe6e2
 .dn-mr .bm-dot{flex:0 0 auto;margin:0}
 /* #dn had een transform: daardoor zat de vaste knoppenbalk vast aan de inhoud en schoof hij mee bij scrollen */
 #dn{left:0;right:0;margin:0 auto;transform:none}
+.dn-k.old{color:var(--mu)}
 
 </style>
 </head>
@@ -3903,8 +3904,8 @@ var LIB_DEFAULT = {
   'Core':      ['PLANK','CRUNCHES','LEG RAISES','RUSSIAN TWIST','AB WHEEL']
 };
 
-var APP_VERSION = '1.26.0';
-var APP_BUILD = '2026.12.29a';
+var APP_VERSION = '1.27.0';
+var APP_BUILD = '2026.12.29b';
 
 var sessions  = [];
 var library   = {};
@@ -8648,14 +8649,14 @@ ACT.setmenu = function(el){
 };
 ACT.sessmenu = function(){
   var s = wkSession(); if(!s) return;
-  openSheet(s.name, [
+  openSheet(s.name, (sessSets(s) ? [{ic: 'trophy', label: 'Samenvatting', sub: 'Getrainde spieren, volume en records', fn: function(){ showDone(s.id, true); }}] : []).concat([
     {ic: 'copy', label: 'Kopieer naar vandaag', fn: function(){ closeWorkout(); startFrom(s.id); }},
     {ic: 'plus', label: 'Opslaan als template', sub: 'Hergebruik deze oefeningen later', fn: function(){ saveSessAsTemplate(s.id); }},
     {ic: 'share', label: 'Deel', fn: function(){ shareSession(s.id); }},
     {ic: 'play', label: 'Starttijd aanpassen', sub: tlStart(s) ? tlHM(tlStart(s)) : 'Nog niet ingesteld', fn: function(){ tlTimeSheet(s.id, ''); }},
     {ic: 'clock', label: 'Duur aanpassen', sub: s.duration ? Math.round(s.duration / 60000) + ' min' : 'Nog niet ingesteld', fn: function(){ editSessDuration(s.id); }},
     {ic: 'trash', cls: 'bad', label: 'Verwijder training', fn: function(){ closeWorkout(); deleteSession(s.id); }}
-  ]);
+  ]));
 };
 
 // ── rusttimer: start na ✓, paneel onderin, gevoel achteraf ──
@@ -8840,7 +8841,8 @@ function bestRecord(s){
   l.sort(function(a, b){ return (b.val / b.prev) - (a.val / a.prev); });
   return l[0] || null;
 }
-function showDone(id){
+// old: later teruggekeken via het ⋯-menu van een training (niet net afgerond). Dan: andere kop, weekdoel van de week van toen, coach alleen bij je laatste training, en 'Terug' naar die training
+function showDone(id, old){
   var s = getSess(id); if(!s) return;
   var vol = sesVol(s), ex = s.exercises.length, sets = sessSets(s), min = s.duration ? Math.max(1, Math.round(s.duration / 60000)) : 0;
   var reps = tlStats(s).reps, bwOnly = vol === 0 && reps > 0, ttl = tlTitle(s);   // alleen bodyweight (pushups): totaal reps in plaats van 0,0 ton
@@ -8855,26 +8857,29 @@ function showDone(id){
       + '<div class="k2">' + esc(rec.name) + ' · ' + (rec.bw ? rec.val + ' reps' : nl(rec.w) + ' kg × ' + rec.r) + '</div>'
       + '<div class="k3">' + (rec.bw ? 'was ' + rec.prev + ' reps' : rec.hi ? 'beste set, was ' + nl(rec.pw) + ' kg × ' + rec.pr : 'geschat 1RM ≈ ' + Math.round(rec.val) + ' kg (was ' + Math.round(rec.prev) + ')') + '</div></div></div>';
   }
-  var tg = weekTargets(), wk = setsByCat(weekSessions(0)), mine = setsByCat([s]);
+  var tg = weekTargets(), ws = s.rawDate ? dayKey(weekStart(parseDay(s.rawDate))) : '', past = !!old && ws < dayKey(weekStart(new Date())),
+    wk = setsByCat(old ? sessions.filter(function(o){ return o.rawDate && dayKey(weekStart(parseDay(o.rawDate))) === ws; }) : weekSessions(0)), mine = setsByCat([s]);
   var cats = Object.keys(tg).filter(function(c){ return mine[c]; }).sort(function(a, b){ return mine[b] - mine[a]; }).slice(0, 4);
   var goalH = cats.map(function(c){
     var n = wk[c] || 0, t = tg[c], max = Math.max(t.max * 1.15, n), ok = n >= t.min;
-    return '<div class="goal"><div class="goal-h"><span>' + esc(c) + '</span>' + (ok ? '<span class="pill ok">Gehaald</span>' : '<span class="pill warn">Nog ' + (t.min - n) + ' sets</span>') + '</div>'
+    return '<div class="goal"><div class="goal-h"><span>' + esc(c) + '</span>' + (ok ? '<span class="pill ok">Gehaald</span>' : '<span class="pill warn">' + (past ? (t.min - n) + (t.min - n === 1 ? ' set' : ' sets') + ' te weinig' : 'Nog ' + (t.min - n) + ' sets') + '</span>') + '</div>'
       + '<div class="gbar"><div class="band" style="left:' + (t.min / max * 100) + '%;width:' + ((t.max - t.min) / max * 100) + '%"></div><div class="fill' + (ok ? ' ok' : '') + '" style="width:' + Math.min(100, n / max * 100) + '%"></div></div>'
-      + '<div class="goal-s">' + n + ' van ' + targetRange(t) + ' sets deze week</div></div>';
+      + '<div class="goal-s">' + n + ' van ' + targetRange(t) + (past ? ' sets die week' : ' sets deze week') + '</div></div>';
   }).join('');
-  byId('dn').innerHTML = '<div class="dn-ck">' + ic('check', 44, 3) + '</div><div class="dn-k">TRAINING KLAAR</div>'
+  var last = !old || !sessions.some(function(o){ return !sameId(o.id, s.id) && !isLive(o) && sessSets(o) && newestFirst(o, s) < 0; });
+  byId('dn').innerHTML = (old ? '<div class="dn-k old">SAMENVATTING</div>' : '<div class="dn-ck">' + ic('check', 44, 3) + '</div><div class="dn-k">TRAINING KLAAR</div>')
     + '<div class="dn-nm">' + esc(s.name) + '</div>'
-    + '<div class="dn-dt">' + esc(dateLabel(s.rawDate, {weekday: 'long', day: 'numeric', month: 'long'})) + (min ? ' · ' + min + ' min' : '') + '</div>'
+    + '<div class="dn-dt">' + esc(dateLabel(s.rawDate, old && s.rawDate.slice(0, 4) !== dayKey().slice(0, 4) ? {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'} : {weekday: 'long', day: 'numeric', month: 'long'})) + (min ? ' · ' + min + ' min' : '') + '</div>'
     + '<div class="gc" style="text-align:center"><div class="kl">' + (bwOnly ? 'Totaal reps' : 'Totaal volume') + '</div><div class="dn-v">' + (bwOnly ? reps + '<small>reps</small>' : fmtTon(vol) + '<small>ton</small>') + '</div>' + cmp
     + '<div class="dn-3"><div><b>' + ex + '</b><span>oefeningen</span></div><div><b>' + sets + '</b><span>sets</span></div><div><b>' + (min || '–') + '</b><span>minuten</span></div></div></div>'
-    + bmDoneCard(s) + recH + coFeedbackCard(s)
+    + bmDoneCard(s) + recH + (last ? coFeedbackCard(s) : '')
     + (goalH ? '<div class="gc"><div class="gc-h"><div class="kt2">Weekdoel</div></div>' + goalH + '</div>' : '')
-    + '<div class="dn-bar"><button class="kb g" data-a="dnshare" data-id="' + esc(String(s.id)) + '">' + ic('share', 20) + 'Deel</button><button class="kb" data-a="dnclose">Naar vandaag</button></div>';
+    + '<div class="dn-bar"><button class="kb g" data-a="dnshare" data-id="' + esc(String(s.id)) + '">' + ic('share', 20) + 'Deel</button>' + (old ? '<button class="kb" data-a="dnback">Terug</button>' : '<button class="kb" data-a="dnclose">Naar vandaag</button>') + '</div>';
   byId('dn').classList.remove('hidden'); byId('dn').scrollTop = 0;
   document.body.classList.add('wk-on');
 }
 function closeDone(){ byId('dn').classList.add('hidden'); document.body.classList.remove('wk-on'); }
+ACT.dnback = function(){ byId('dn').classList.add('hidden'); if(!WK.open) document.body.classList.remove('wk-on'); };
 ACT.dnclose = function(){ closeDone(); showView('train'); };
 ACT.dnshare = function(el){ shareSession(getSess(el.getAttribute('data-id')).id); };
 
