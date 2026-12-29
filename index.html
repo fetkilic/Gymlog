@@ -2584,6 +2584,16 @@ body.lt #bm-body[data-bmm="tl"],body.lt .tl-help,body.lt .dn-map{--bm-v1:#fbe6e2
 #dn{left:0;right:0;margin:0 auto;transform:none}
 .dn-k.old{color:var(--mu)}
 
+/* ── v1.28 training delen met spierkaart ── */
+.sc-seg{display:flex;gap:4px;padding:4px;margin-bottom:10px;border-radius:999px;background:#1b1a38}
+.sc-seg button{flex:1;min-height:44px;border:0;border-radius:999px;background:none;color:#d6d5ee;font:700 14px 'DM Sans',sans-serif;cursor:pointer}
+.sc-seg button.on{background:#5558e8;color:#fff}
+.sc-prev{display:block;max-width:100%;max-height:calc(92vh - 260px);margin:0 auto;border-radius:16px}
+#sc-go:disabled{opacity:.6}
+.dn-mr ul{list-style:none;margin:2px 0 0;padding:0}
+.dn-mr li{margin-top:2px;color:var(--tx)}
+.dn-mr li span{color:var(--sub)}
+
 </style>
 </head>
 <body>
@@ -2877,7 +2887,9 @@ body.lt #bm-body[data-bmm="tl"],body.lt .tl-help,body.lt .dn-map{--bm-v1:#fbe6e2
     <button class="btn btn-icon" onclick="closeShare()" style="width:34px;height:34px;background:rgba(0,0,0,.5);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.1);color:#fff">✕</button>
   </div>
 
-  <!-- Visual share card (this is what gets shown) -->
+  <div id="sc-seg" class="sc-seg" role="group" aria-label="Wat komt op de afbeelding" style="display:none"><button type="button" data-a="scv" data-v="m">Spieren</button><button type="button" data-a="scv" data-v="e">Met oefeningen</button></div>
+  <img id="sc-prev" class="sc-prev" alt="" style="display:none">
+  <!-- reservekaart, alleen zichtbaar als de afbeelding niet lukt -->
   <div id="share-card" style="background:linear-gradient(135deg,#0f0f1f 0%,#1a1a2e 50%,#0f0f1f 100%);border-radius:2px;padding:24px;color:#fff;position:relative;overflow:hidden;border:1px solid rgba(99,102,241,.3);box-shadow:0 20px 60px rgba(0,0,0,.5)">
     <!-- Glow effect -->
     <div style="position:absolute;top:-50px;right:-50px;width:200px;height:200px;background:radial-gradient(circle,rgba(99,102,241,.3),transparent 70%);pointer-events:none"></div>
@@ -2922,7 +2934,7 @@ body.lt #bm-body[data-bmm="tl"],body.lt .tl-help,body.lt .dn-map{--bm-v1:#fbe6e2
   </div>
 
   <!-- Action buttons -->
-  <button class="btn btn-p" onclick="shareImage()" style="padding:14px;font-size:14px;width:100%;margin-top:14px">
+  <button class="btn btn-p" id="sc-go" data-a="scgo" style="padding:14px;font-size:14px;width:100%;margin-top:14px">
     <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" style="margin-right:7px"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path stroke-linecap="round" d="M21 15l-5-5L5 21"/></svg>
     Deel als afbeelding
   </button>
@@ -3904,8 +3916,8 @@ var LIB_DEFAULT = {
   'Core':      ['PLANK','CRUNCHES','LEG RAISES','RUSSIAN TWIST','AB WHEEL']
 };
 
-var APP_VERSION = '1.27.0';
-var APP_BUILD = '2026.12.29b';
+var APP_VERSION = '1.28.0';
+var APP_BUILD = '2026.12.29c';
 
 var sessions  = [];
 var library   = {};
@@ -6402,6 +6414,7 @@ function shareSession(id){
   document.getElementById('share-bg').style.display = 'block';
   document.getElementById('share-box').style.display = 'block';
   document.getElementById('share-hint').textContent = '';
+  scOpen(s);
 }
 
 function closeShare(){
@@ -12741,31 +12754,181 @@ ACT.bmshshare = function(){
 // rood = getraind (hoofdspier van een oefening met minstens één set), lichtrood = hielp mee. Los van de Spierkaart zelf: BM blijft ongemoeid en tikken doet hier niets.
 // ═══════════════════════════════════════════════════
 function bmSesMuscles(s){   // {main: [ids], help: [ids]} op spierniveau, in de volgorde van BM_MU
-  var map = e2cat(), w = {};
+  var map = e2cat(), w = {}, by = {};   // by: spier → de oefeningen waarbij hij meehielp
   s.exercises.forEach(function(ex){
     if(!ex.sets.some(setHasData)) return;
     var nm = String(ex.name).toUpperCase(), ks = bmKeys('m', nm, map, true), c = map[nm] && catKey(map[nm]);
     if(c && !ks.some(function(k){ return k[1] === 1; })) BM_MU.forEach(function(m){ if(BM_PAR[m[0]] === c) w[m[0]] = 1; });   // spier niet te bepalen: de hele groep
-    ks.forEach(function(k){ w[k[0]] = Math.max(w[k[0]] || 0, k[1]); });
+    ks.forEach(function(k){
+      w[k[0]] = Math.max(w[k[0]] || 0, k[1]);
+      if(k[1] < 1){ var l = by[k[0]] || (by[k[0]] = []), t = niceEx(ex.name); if(l.indexOf(t) < 0) l.push(t); }
+    });
   });
   var pick = function(f){ return BM_MU.filter(function(m){ return w[m[0]] && f(w[m[0]]); }).map(function(m){ return m[0]; }); };
-  return {main: pick(function(x){ return x === 1; }), help: pick(function(x){ return x < 1; })};
+  return {main: pick(function(x){ return x === 1; }), help: pick(function(x){ return x < 1; }), by: by};
 }
-function bmDoneCard(s){
-  var A = bmSesMuscles(s); if(!A.main.length) return '';
-  var keep = {sel: BM.sel, sub: BM.sub, lv: BM.lv}, C = {U: {}}, cw = BM_BOX[2], ch = BM_BOX[3], svg;
+function bmSesFig(A){   // voor- en achterkant met v4 = getraind, v2 = hielp mee (alleen de tekening, zonder tikgebieden)
+  var keep = {sel: BM.sel, sub: BM.sub, lv: BM.lv}, C = {U: {}}, cw = BM_BOX[2], h;
   BM_MU.forEach(function(m){ C.U[m[0]] = {st: A.main.indexOf(m[0]) >= 0 ? 'v4' : A.help.indexOf(m[0]) >= 0 ? 'v2' : 'none'}; });
   try{
     BM.sel = null; BM.sub = null; BM.lv = 'm';
-    svg = bmFigure(BM_FRONT, 0, C, BM_FD) + bmFigure(BM_BACK, cw, C, BM_BD);
+    h = bmFigure(BM_FRONT, 0, C, BM_FD) + bmFigure(BM_BACK, cw, C, BM_BD);
   } finally { BM.sel = keep.sel; BM.sub = keep.sub; BM.lv = keep.lv; }
-  svg = svg.replace(/#bmshf/g, '#bmshd').replace(/ data-a="bmsel"/g, '');
+  return h.replace(/ data-a="bmsel"/g, '');
+}
+function bmDoneCard(s){
+  var A = bmSesMuscles(s); if(!A.main.length) return '';
+  var cw = BM_BOX[2], ch = BM_BOX[3], svg = bmSesFig(A).replace(/#bmshf/g, '#bmshd');
   var row = function(st, t, l){ return l.length ? '<div class="dn-mr"><i class="bm-dot bm-' + st + '"></i><span><b>' + t + '</b> ' + esc(l.map(function(id){ return bmUName(id, 'm'); }).join(', ')) + '</span></div>' : ''; };
   return '<div class="gc dn-map"><div class="gc-h"><div class="kt2">Getrainde spieren</div></div>'
     + '<div class="bm-fig"><svg class="bm-svg" viewBox="0 0 ' + (cw * 2) + ' ' + ch + '" aria-hidden="true" focusable="false">' + bmDefs('d') + svg + '</svg></div>'
     + '<div class="bm-lab" aria-hidden="true"><span>Voor</span><span>Achter</span></div>'
-    + row('v4', 'Getraind:', A.main) + row('v2', 'Hielp mee:', A.help) + '</div>';
+    + row('v4', 'Getraind:', A.main) 
+    + (A.help.length ? '<div class="dn-mr"><i class="bm-dot bm-v2"></i><div><b>Hielp mee:</b><ul>' + A.help.map(function(id){ return '<li>' + esc(bmUName(id, 'm')) + ' <span>door ' + esc(A.by[id].join(', ')) + '</span></li>'; }).join('') + '</ul></div></div>' : '') + '</div>';
 }
+
+// ═══════════════════════════════════════════════════
+// v1.28 — een training delen als afbeelding, met het lichaam erop. Zelf getekend (geen html2canvas): werkt offline en het voorbeeld ís het bestand.
+// De afbeelding wordt al gemaakt als het deelvenster opent: het deelmenu wil namelijk direct na je tik openen.
+// ═══════════════════════════════════════════════════
+var SC = {s: null, v: 'm', n: 0, blob: null, url: '', name: ''};
+var SC_CSS = '.bm-bs path{fill:none;stroke:rgba(170,164,235,.6);stroke-width:2.6;stroke-linejoin:round}.bm-bf path{fill:#2a2850}'
+  + '.bm-r{fill:#4b477f;stroke:rgba(10,8,32,.8);stroke-width:1.15;stroke-linejoin:round}.bm-v4{fill:#d91f30}.bm-v2{fill:#f8b4a0}'
+  + '.bm-d path{fill:none;stroke:rgba(10,8,32,.34);stroke-width:1;stroke-linecap:round;stroke-linejoin:round}.bm-sh path{stroke:none}'
+  + '.bm-s0{stop-color:#fff;stop-opacity:.34}.bm-s1{stop-color:#fff;stop-opacity:0}.bm-s2{stop-color:#0a0820;stop-opacity:0}.bm-s3{stop-color:#0a0820;stop-opacity:.46}';
+function scFit(x, t, w){   // past niet: inkorten met …
+  if(x.measureText(t).width <= w) return t;
+  while(t.length > 1 && x.measureText(t + '\u2026').width > w) t = t.slice(0, -1);
+  return t.replace(/\s+$/, '') + '\u2026';
+}
+function scWrap(x, words, w, first){   // woorden over regels verdelen; de eerste regel begint na het label (first breed)
+  var out = [''], room = w - first;
+  words.forEach(function(p){
+    var l = out[out.length - 1], t = l ? l + ' ' + p : p;
+    if(x.measureText(t).width <= room || !l) out[out.length - 1] = t; else { out.push(p); room = w; }
+  });
+  return out;
+}
+function scRows(s){   // per oefening: naam, zwaarste set (of meeste reps) en aantal sets
+  return s.exercises.map(function(ex){
+    var l = ex.sets.filter(setHasData), w = 0, r = 0;
+    l.forEach(function(st){ var a = w2f(st.w) || 0, b = parseInt(st.r) || 0; if(a > w || (a === w && b > r)){ w = a; r = b; } });
+    return l.length ? {n: String(ex.name), b: w > 0 ? nl(w) + ' kg \u00d7 ' + r : r + ' reps', k: l.length + (l.length === 1 ? ' set' : ' sets')} : null;
+  }).filter(Boolean);
+}
+function scDraw(s, v, img, A){
+  var W = 1080, P = 72, c = document.createElement('canvas'), x = c.getContext('2d'), D = '"DM Sans",sans-serif', B = '"Barlow Condensed","DM Sans",sans-serif';
+  var name = function(l){ return l.map(function(id, i){ return bmUName(id, 'm') + (i < l.length - 1 ? ',' : ''); }); };
+  var min = s.duration ? Math.max(1, Math.round(s.duration / 60000)) : 0, vol = sesVol(s), reps = tlStats(s).reps, rows = scRows(s), T = [], y, fh = 0, fw = 0, i;
+  if(!img) v = 'e';
+  // eerst meten, dan pas de hoogte van het vel kiezen
+  [['Getraind:', A.main, '#d91f30']].forEach(function(r){
+    if(!r[1].length) return;
+    x.font = '800 34px ' + D; var lw = x.measureText(r[0] + ' ').width;
+    x.font = '500 34px ' + D; T.push({t: r[0], c: r[2], lw: lw, l: scWrap(x, name(r[1]), W - 2 * P - 44, lw)});
+  });
+  if(img){ fh = 740; fw = fh * BM_BOX[2] * 2 / BM_BOX[3]; }
+  var H = 290 + (img ? fh + 90 : 0) + T.reduce(function(a, r){ return a + r.l.length * 46 + 12; }, 0) + (A.help.length ? 46 + A.help.length * 46 + 12 : 0) + 30 + 150 + (v === 'e' ? 40 + rows.length * 76 : 0) + 110;
+  c.width = W; c.height = H;
+  var g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#1d1b4b'); g.addColorStop(.5, '#14122e'); g.addColorStop(1, '#2a1650');
+  x.fillStyle = g; x.fillRect(0, 0, W, H); x.textBaseline = 'alphabetic';
+  x.fillStyle = '#a5a8ff'; x.font = 'italic 900 40px ' + B; x.fillText('GYMLOG', P, 92);
+  x.fillStyle = '#fff'; var fs = 120; do { x.font = 'italic 900 ' + fs + 'px ' + B; fs -= 6; } while(fs > 60 && x.measureText(s.name).width > W - 2 * P);
+  x.fillText(scFit(x, String(s.name), W - 2 * P), P, 196);
+  x.fillStyle = '#c3c2dd'; x.font = '500 34px ' + D;
+  x.fillText(scFit(x, capFirst(dateLabel(s.rawDate, {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'})) + (min ? ' \u00b7 ' + min + ' min' : ''), W - 2 * P), P, 248);
+  y = 290;
+  if(img){
+    x.drawImage(img, (W - fw) / 2, y, fw, fh); y += fh + 38;
+    x.fillStyle = '#c3c2dd'; x.font = '800 24px ' + D; x.textAlign = 'center';
+    x.fillText('VOOR', W / 2 - fw / 4, y); x.fillText('ACHTER', W / 2 + fw / 4, y); x.textAlign = 'left'; y += 52;
+  }
+  T.forEach(function(r){
+    y += 34; x.fillStyle = r.c; x.beginPath(); x.arc(P + 13, y - 12, 13, 0, 7); x.fill();
+    x.fillStyle = '#fff'; x.font = '800 34px ' + D; x.fillText(r.t, P + 44, y);
+    x.fillStyle = '#e4e3f5'; x.font = '500 34px ' + D;
+    r.l.forEach(function(l, k){ x.fillText(l, P + 44 + (k ? 0 : r.lw), y); y += 46; });
+    y += 12 - 34;
+  });
+  if(A.help.length){   // per meehelper een regel, met de oefening(en) die dat deden
+    y += 34; x.fillStyle = '#f8b4a0'; x.beginPath(); x.arc(P + 13, y - 12, 13, 0, 7); x.fill();
+    x.fillStyle = '#fff'; x.font = '800 34px ' + D; x.fillText('Hielp mee:', P + 44, y); y += 46;
+    A.help.forEach(function(id){
+      var a = bmUName(id, 'm'), aw; x.fillStyle = '#e4e3f5'; x.font = '700 32px ' + D; x.fillText(a, P + 44, y); aw = x.measureText(a + ' ').width;
+      x.fillStyle = '#c3c2dd'; x.font = '500 32px ' + D; x.fillText(scFit(x, 'door ' + A.by[id].join(', '), W - 2 * P - 44 - aw), P + 44 + aw, y); y += 46;
+    });
+    y += 12 - 34;
+  }
+  y += 30;
+  var K = [[rows.length, rows.length === 1 ? 'oefening' : 'oefeningen'], [sessSets(s), sessSets(s) === 1 ? 'set' : 'sets'], vol > 0 || !reps ? [fmtTon(vol), 'ton'] : [reps, 'reps']], kw = (W - 2 * P - 40) / 3;
+  K.forEach(function(k, n){
+    var X = P + n * (kw + 20);
+    bmShRR(x, X, y, kw, 150, 28); x.fillStyle = 'rgba(255,255,255,.09)'; x.fill();
+    x.textAlign = 'center'; x.fillStyle = '#fff'; x.font = 'italic 900 72px ' + B; x.fillText(String(k[0]), X + kw / 2, y + 82);
+    x.fillStyle = '#c3c2dd'; x.font = '700 28px ' + D; x.fillText(k[1], X + kw / 2, y + 124); x.textAlign = 'left';
+  });
+  y += 150;
+  if(v === 'e'){
+    y += 40;
+    rows.forEach(function(r, n){
+      if(n){ x.fillStyle = 'rgba(255,255,255,.1)'; x.fillRect(P, y, W - 2 * P, 2); }
+      x.textAlign = 'right'; x.fillStyle = '#c3c2dd'; x.font = '500 30px ' + D; x.fillText(r.k, W - P, y + 50);
+      x.fillStyle = '#fff'; x.font = '800 34px ' + D; x.fillText(r.b, W - P - 120, y + 50); var bw = x.measureText(r.b).width; x.textAlign = 'left';
+      x.font = '700 32px ' + D; x.fillText(scFit(x, r.n, W - 2 * P - 120 - bw - 30), P, y + 50); y += 76;
+    });
+  }
+  x.fillStyle = '#c3c2dd'; x.font = '700 28px ' + D; x.fillText(scFit(x, user.name ? String(user.name) : 'Mijn training', W - 2 * P), P, H - 44);
+  return c;
+}
+function scUI(st){
+  var h = byId('sc-prev'), b = byId('sc-go'), seg = byId('sc-seg'), card = byId('share-card'); if(!h) return;
+  b.disabled = st === 'busy';
+  card.style.display = st === 'ok' ? 'none' : ''; h.style.display = st === 'ok' ? '' : 'none';
+  seg.style.display = SC.s && bmSesMuscles(SC.s).main.length ? '' : 'none';
+  seg.querySelectorAll('button').forEach(function(e){ var on = e.getAttribute('data-v') === SC.v; e.classList.toggle('on', on); e.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+}
+function scMake(){
+  var s = SC.s, n = ++SC.n, A = bmSesMuscles(s), v = SC.v;
+  SC.blob = null; scUI('busy');
+  var fail = function(){ if(n === SC.n) scUI('err'); };   // dan blijft de oude kaart staan en maakt de knop die als afbeelding
+  var paint = function(img){
+    if(n !== SC.n) return;
+    try{
+      scDraw(s, v, img, A).toBlob(function(b){
+        if(n !== SC.n) return;
+        if(!b){ fail(); return; }
+        if(SC.url) URL.revokeObjectURL(SC.url);
+        SC.blob = b; SC.url = URL.createObjectURL(b);
+        SC.name = 'GymLog ' + (String(s.name).replace(/[^\w\u00c0-\u024f -]+/g, ' ').replace(/\s+/g, ' ').trim() || 'training') + ' ' + s.rawDate + '.png';
+        var i = byId('sc-prev'); i.src = SC.url;
+        i.alt = 'Deelafbeelding van ' + s.name + (A.main.length ? '. Getraind: ' + A.main.map(function(m){ return bmUName(m, 'm'); }).join(', ') : '');
+        scUI('ok');
+      }, 'image/png');
+    }catch(e){ fail(); }
+  };
+  var draw = function(){
+    if(!A.main.length){ paint(null); return; }
+    var w = BM_BOX[2] * 2, h = BM_BOX[3], img = new Image();
+    img.onload = function(){ paint(img); }; img.onerror = fail;
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="' + w * 3 + '" height="' + h * 3 + '" viewBox="0 0 ' + w + ' ' + h + '"><style>' + SC_CSS + '</style>' + bmDefs('f') + bmSesFig(A) + '</svg>');
+  };
+  var go = false, once = function(){ if(!go){ go = true; draw(); } };   // lettertypen afwachten, maar nooit lang (offline)
+  try{ Promise.all(['italic 900 72px "Barlow Condensed"', '500 34px "DM Sans"', '800 34px "DM Sans"'].map(function(f){ return document.fonts.load(f); })).then(once, once); setTimeout(once, 700); }catch(e){ once(); }
+}
+function scOpen(s){   // vanuit shareSession: afbeelding klaarzetten en de spieren in de tekstversie
+  var A = bmSesMuscles(s), t = byId('share-text'), nm = function(l){ return l.map(function(m){ return bmUName(m, 'm'); }).join(', '); };
+  if(A.main.length) t.value += '\n\n\ud83d\udd34 Getraind: ' + nm(A.main) + (A.help.length ? A.help.map(function(m){ return '\nHielp mee: ' + bmUName(m, 'm') + ' (door ' + A.by[m].join(', ') + ')'; }).join('') : '');
+  SC.s = s; SC.v = 'm'; scMake();
+}
+ACT.scv = function(el){ var v = el.getAttribute('data-v'); if(v !== SC.v){ SC.v = v; scMake(); } };
+ACT.scgo = function(){
+  if(!SC.blob){ shareImage(); return; }
+  var b = SC.blob, nm = SC.name, hint = byId('share-hint'), f = null, ok = false;
+  try{ f = new File([b], nm, {type: 'image/png'}); ok = !!(navigator.share && navigator.canShare && navigator.canShare({files: [f]})); }catch(e){}
+  var dl = function(){ downloadBlob(b, nm); hint.textContent = '\u2713 Afbeelding opgeslagen'; };
+  if(!ok){ dl(); return; }
+  navigator.share({files: [f], title: 'Mijn training'}).then(closeShare, function(e){ if(!e || e.name !== 'AbortError') dl(); });
+};
 
 // ═══════════════════════════════════════════════════
 // CATALOGUS-DATA — gegenereerd door tools/build_catalog.py, niet met de hand wijzigen
