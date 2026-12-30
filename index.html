@@ -2482,8 +2482,8 @@ body.b3-on #toast{z-index:1060;bottom:auto;top:calc(max(8px,env(safe-area-inset-
 .bm-mixn{margin-top:8px}
 
 /* ═══ Catalogus (v1.21): krachtoefeningen uit free-exercise-db (publiek domein), per spiergroep en subspier ═══ */
-#cg-modal{display:none;position:fixed;inset:0;max-width:430px;margin:0 auto;z-index:350;background:var(--bg);flex-direction:column;padding:0}
-#cg-modal.on{display:flex}
+#cg-modal,#xl-modal{display:none;position:fixed;inset:0;max-width:430px;margin:0 auto;z-index:350;background:var(--bg);flex-direction:column;padding:0}
+#cg-modal.on,#xl-modal.on{display:flex}
 #cg-grp.chips,#cg-eq.chips{margin:0;flex-shrink:0}
 #cg-eq.chips{padding-top:0}
 #cg-eq .chip{min-height:36px;padding:0 13px;font-size:13px}
@@ -2500,8 +2500,8 @@ body.b3-on #toast{z-index:1060;bottom:auto;top:calc(max(8px,env(safe-area-inset-
 .cg-row.in{cursor:default}
 .cg-in{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--ok);border:2px solid var(--ok)}
 .cg-src{margin:18px 2px 0;font-size:12px;line-height:1.45;color:var(--mu)}
-body.glass #cg-modal{border:0;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;background:radial-gradient(at 20% 8%,rgba(99,102,241,.30) 0%,transparent 45%),radial-gradient(at 85% 28%,rgba(139,92,246,.24) 0%,transparent 50%),linear-gradient(160deg,#050510 0%,#0f0a25 100%) !important}
-body.glass.lt #cg-modal{border:0;background:radial-gradient(at 20% 8%,rgba(99,102,241,.2) 0%,transparent 45%),linear-gradient(160deg,#f5f7ff 0%,#ffeaf5 100%) !important}
+body.glass #cg-modal,body.glass #xl-modal{border:0;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;background:radial-gradient(at 20% 8%,rgba(99,102,241,.30) 0%,transparent 45%),radial-gradient(at 85% 28%,rgba(139,92,246,.24) 0%,transparent 50%),linear-gradient(160deg,#050510 0%,#0f0a25 100%) !important}
+body.glass.lt #cg-modal,body.glass.lt #xl-modal{border:0;background:radial-gradient(at 20% 8%,rgba(99,102,241,.2) 0%,transparent 45%),linear-gradient(160deg,#f5f7ff 0%,#ffeaf5 100%) !important}
 
 /* ── Tijdlijn (v1.22): paneel op de kaart en rij in het 3D-scherm ── */
 .bm-tl{box-sizing:border-box;margin:0 0 10px;padding:8px 12px 6px;border-radius:16px;background:var(--fld);border:1px solid var(--hl)}
@@ -2676,6 +2676,31 @@ body.lt #ms-box .ms-cmp-row{background:rgba(255,255,255,.06)!important;border-co
 .dx-dl span{color:var(--sub);text-decoration:line-through}
 .dx-dl b{color:var(--tx)}
 
+/* ── v1.34 oefeningenbibliotheek (alleen lezen) ── */
+#xl-list{flex:1;min-height:0;display:flex;flex-direction:column}
+#xl-page{display:none;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#xl-modal.pg #xl-list{display:none}
+#xl-modal.pg #xl-page{display:block}
+#xl-page .pk-hd{justify-content:flex-start;gap:12px}
+#xl-page .kt{font-size:26px;line-height:1.05;overflow-wrap:anywhere}
+#xl-page .pk-hd .kback{flex:0 0 auto}
+#xl-grp.chips{margin:0;flex-shrink:0}
+#xl-scroll{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 16px calc(28px + env(safe-area-inset-bottom))}
+.xl-row .pt,.xl-row .pn{display:block}
+.xl-row>svg{flex:0 0 auto;color:var(--mu)}
+.xl-note{margin:0 2px 10px;font-size:13px;color:var(--sub)}
+#xl-body{padding:6px 16px calc(32px + env(safe-area-inset-bottom))}
+#xl-body .exa{margin-bottom:14px}
+#xl-body .xd-h{margin:20px 0 8px}
+.xl-desc{margin:0 0 14px;font-size:15.5px;line-height:1.55;color:var(--tx)}
+.xl-ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.xl-ul li{display:flex;gap:10px;font-size:15px;line-height:1.45;color:var(--tx)}
+.xl-ul svg{flex:0 0 auto;margin-top:3px}
+.xl-ul.ok svg{color:var(--ok)}
+.xl-ul.no svg{color:var(--bad)}
+.xl-yt{margin-top:24px;width:100%;text-decoration:none}
+#xl-modal{z-index:1090}
+
 </style>
 </head>
 <body>
@@ -2743,6 +2768,19 @@ body.lt #ms-box .ms-cmp-row{background:rgba(255,255,255,.06)!important;border-co
 </div>
 
 <!-- CATALOGUS (v1.21): krachtoefeningen uit free-exercise-db, per groep en subspier -->
+<div id="xl-modal" role="dialog" aria-modal="true" aria-label="Oefeningenbibliotheek">
+  <div id="xl-list">
+    <div class="pk-hd"><div class="vt"><div class="kt">OEFENINGEN</div><div class="ksub" id="xl-for"></div></div><button type="button" class="kback" data-a="xlclose" aria-label="Sluiten"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="pk-search"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg><input id="xl-q" type="search" placeholder="Zoek op naam, spier of toestel" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Zoek in de bibliotheek"></div>
+    <div class="chips" id="xl-grp" role="group" aria-label="Spiergroep"></div>
+    <div id="xl-scroll"><div id="xl-grid"></div></div>
+  </div>
+  <div id="xl-page">
+    <div class="pk-hd"><button type="button" class="kback" id="xl-back" data-a="xlback" aria-label="Terug naar de lijst"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg></button><div class="vt"><div class="kt" id="xl-name"></div><div class="ksub" id="xl-meta"></div></div></div>
+    <div id="xl-body"></div>
+  </div>
+</div>
+
 <div id="cg-modal" role="dialog" aria-modal="true" aria-label="Catalogus">
   <div class="pk-hd">
     <div class="vt"><div class="kt">CATALOGUS</div><div class="ksub" id="cg-for"></div></div>
@@ -3178,6 +3216,7 @@ body.lt #ms-box .ms-cmp-row{background:rgba(255,255,255,.06)!important;border-co
         </div>
 
         <div id="pg-oe" class="hidden">
+          <button type="button" class="pk-cgt" data-a="xlopen"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.5C10 5 7 4.5 4 5v13.5c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500V20"/></svg><span>Oefeningen bekijken</span><small>Uitleg en spieren</small><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></button>
           <div id="dx-ban"></div>
           <div class="gc">
             <div class="gc-h"><div class="kt2">Progressie</div>
@@ -3248,6 +3287,7 @@ body.lt #ms-box .ms-cmp-row{background:rgba(255,255,255,.06)!important;border-co
       <!-- ═══ PLAN ═══ -->
       <section id="view-plan" class="hidden">
         <div class="vh"><div class="kt">PLAN</div></div>
+        <button type="button" class="pk-cgt" data-a="xlopen"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.5C10 5 7 4.5 4 5v13.5c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500V20"/></svg><span>Oefeningen bekijken</span><small>Uitleg en spieren</small><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></button>
         <div class="gc" id="week-focus"></div>
         <div class="gc">
           <div class="gc-h"><div class="kt2">Templates per dag</div><button class="kb sm g" onclick="applyPlanToday()">Vandaag trainen</button></div>
@@ -3448,9 +3488,9 @@ var EX_INFO = {
   },
   'PEC FLY': {
     cat:'Borst', muscle:'Pectoralis major (stretch en contractie)',
-    desc:'Isolatie-oefening die de borst strekt en samenknipt. Ideaal als finisher na pressing.',
+    desc:'Isolatie-oefening die de borst oprekt en samenknijpt. Ideaal als finisher na pressing.',
     tips:['Lichte buiging in elleboog vasthouden door hele beweging','Rek voelen bij opening (niet pijn)','Knijp borst hard samen boven','Langzaam neerlaten (excentrisch telt!)'],
-    focus:'Stel voor je omhelst een grote boom — armen om elkaar heen, niet handen. Je borst doet het werk, niet je armen.',
+    focus:'Stel je voor dat je een grote boom omhelst — armen om elkaar heen, niet handen. Je borst doet het werk, niet je armen.',
     mistakes:['Ellebogen helemaal strekken','Te ver openen (schouderblessure)','Gewicht laten vallen in neerfase'],
     youtube:'https://youtube.com/shorts/u2A8ujLq5as'
   },
@@ -3836,7 +3876,7 @@ var EX_INFO = {
   // ═══ CORE ═══
   'DEADLIFT': {
     cat:'Core', muscle:'Hamstrings, glutes, lower back, traps, core (stabilisatie)',
-    desc:'Meest complete krachtoefening. Traint bijna elk spier in het lichaam.',
+    desc:'Meest complete krachtoefening. Traint bijna elke spier in je lichaam.',
     tips:['Stang boven voet-middenpunt','Heupen naar stang (niet squat-positie)','Rug recht, borst omhoog','Duw de grond weg','Trek stang langs schenen omhoog'],
     focus:'Denk: grond wegduwen, niet gewicht optillen. Span je lats aan alsof je de stang naar je lichaam wil trekken voor je begint. Core als een rots.',
     mistakes:['Rug afronden (ernstig blessure-risico)','Stang ver van lichaam','Heupen te laag (wordt squat)'],
@@ -3884,7 +3924,7 @@ var EX_INFO = {
   },
   'ROTARY TORSO': {
     cat:'Core', muscle:'Schuine buikspieren (obliques), serratus',
-    desc:'Machine voor torso-rotatie. Train de schuine buikspieren.',
+    desc:'Machine voor torso-rotatie. Traint de schuine buikspieren.',
     tips:['Heupen vast op pad','Roteer alleen vanuit core','Knijp 1 sec in eindpositie','Langzaam terugbewegen','Beide kanten gelijke reps'],
     focus:'Blokkeer je heupen bewust — ze mogen niet mee draaien. Voel hoe de oblique aan de zijkant van je buik de rotatie stuurt.',
     mistakes:['Heupen mee draaien','Te zwaar gewicht','Met momentum zwaaien'],
@@ -4001,8 +4041,8 @@ var LIB_DEFAULT = {
   'Core':      ['PLANK','CRUNCHES','LEG RAISES','RUSSIAN TWIST','AB WHEEL']
 };
 
-var APP_VERSION = '1.33.0';
-var APP_BUILD = '2026.12.30e';
+var APP_VERSION = '1.34.0';
+var APP_BUILD = '2026.12.30f';
 
 var sessions  = [];
 var library   = {};
@@ -10300,10 +10340,12 @@ var DX = {c: {}, syn: null, rows: []};
 function dxBase(n){
   var s = ' ' + String(n == null ? '' : n).toUpperCase() + ' ', i;
   for(i = 0; i < DX_RE.length; i++) s = s.replace(DX_RE[i][0], DX_RE[i][1]);
-  return s.split(' ').filter(Boolean).map(function(w){
+  var dir = /\b(HIGH|HOOG)\b.*\b(LOW|LAAG)\b|\b(LOW|LAAG)\b.*\b(HIGH|HOOG)\b/.test(s);   // van hoog naar laag is een andere oefening dan van laag naar hoog: dan telt de woordvolgorde
+  var l = s.split(' ').filter(Boolean).map(function(w){
     if(w.length < 4 || /SS$/.test(w) || !/S$/.test(w)) return w;
     return /(CH|SH|SS|X)ES$/.test(w) ? w.slice(0, -2) : w.slice(0, -1);
-  }).sort().join(' ');
+  });
+  return (dir ? l : l.sort()).join(' ');
 }
 // zelfde sleutel = dezelfde oefening
 function dxKey(n){
@@ -13469,6 +13511,161 @@ ACT.cgall = function(){
   });
 };
 
+// ═══════════════════════════════════════════════════
+// BIBLIOTHEEK-DATA (v1.34) — welke oefeningen met uitleg er in de bibliotheek staan
+// ═══════════════════════════════════════════════════
+// [sleutel in EX_INFO, naam in de bibliotheek, groep, apparatuur, extra zoekwoorden, eigen keuze van meehelpers]
+var XL_BASE = [
+  ['BENCH PRESS', 'Bench press', 'Borst', 'Barbell', 'bankdrukken'], ['INCLINE DB PRESS', 'Incline dumbbell press', 'Borst', 'Dumbbell', 'schuin bankdrukken'],
+  ['CABLE CROSSOVER', 'Cable crossover', 'Borst', 'Cable', 'kabel'], ['PEC FLY', 'Pec fly (butterfly)', 'Borst', 'Machine', 'pec deck vlinder toestel', ['dvoor']],
+  ['CABLE FLY HIGH', 'Cable fly, van hoog naar laag', 'Borst', 'Cable', 'kabel'], ['CABLE FLY LOW', 'Cable fly, van laag naar hoog', 'Borst', 'Cable', 'kabel'],
+  ['CONVERGING CHESTPRESS', 'Chest press op het toestel', 'Borst', 'Machine', 'borst drukken'], ['CHEST HAMMER DUMBBELL', 'Dumbbell press, neutrale greep', 'Borst', 'Dumbbell', 'hammer press', ['dvoor', 'tri']],
+  ['DIPS', 'Dips', 'Borst', 'Lichaamsgewicht', 'opdrukken brug'], ['PUSH UPS', 'Push-ups', 'Borst', 'Lichaamsgewicht', 'pushups opdrukken'],
+  ['LAT PULLDOWN', 'Lat pulldown', 'Rug', 'Cable', 'multigrip wijd smal'], ['PULL UPS', 'Pull-ups', 'Rug', 'Lichaamsgewicht', 'pullups optrekken'],
+  ['SEATED ROW', 'Seated row', 'Rug', 'Machine', 'roeien zittend cable'], ['BENT OVER ROW', 'Bent over row', 'Rug', 'Barbell', 'barbell row roeien voorover'],
+  ['T-BAR ROW', 'T-bar row', 'Rug', 'Barbell', 'roeien'], ['DEADLIFT', 'Deadlift', 'Rug', 'Barbell', 'tillen'],
+  ['SQUAT', 'Squat', 'Benen', 'Barbell', 'back squat kniebuiging'], ['LEG PRESS', 'Leg press', 'Benen', 'Machine', 'beenpers'], ['LEG EXTENSION', 'Leg extension', 'Benen', 'Machine', 'benen strekken'],
+  ['LEG CURL', 'Leg curl', 'Benen', 'Machine', 'liggend zittend lying'], ['ROMANIAN DEADLIFT', 'Romanian deadlift', 'Benen', 'Barbell', 'rdl'],
+  ['LUNGES', 'Lunges', 'Benen', 'Dumbbell', 'uitvalspas'], ['CALF RAISES', 'Calf raises', 'Benen', 'Machine', 'kuiten standing leg press calf'],
+  ['OHP', 'Overhead press (OHP)', 'Schouders', 'Barbell', 'military press'], ['DB SHOULDER PRESS', 'Dumbbell shoulder press', 'Schouders', 'Dumbbell', 'shoulderpress'],
+  ['SHOULDERPRESS', 'Shoulder press', 'Schouders', 'Machine', 'schouder drukken'], ['LATERAL RAISE', 'Lateral raise', 'Schouders', 'Dumbbell', 'side raise zijwaarts heffen'],
+  ['FRONT RAISE', 'Front raise', 'Schouders', 'Dumbbell', 'dumbell front shoulder voorwaarts heffen'], ['CABLE FRONT SHOULDERS', 'Cable front raise', 'Schouders', 'Cable', 'front shoulder kabel'],
+  ['FACE PULLS', 'Face pull', 'Schouders', 'Cable', 'facepull kabel'], ['REAR DELT FLY', 'Rear delt fly', 'Schouders', 'Dumbbell', 'achterste schouder reverse fly'],
+  ['DUMBELL TRAPEZ', 'Dumbbell shrug', 'Schouders', 'Dumbbell', 'trapezius traps nek'], ['TRAPEZ CABLE (BAR)', 'Cable shrug', 'Schouders', 'Cable', 'trapezius traps kabel'],
+  ['CABLE PUSHDOWN', 'Cable pushdown', 'Triceps', 'Cable', 'triceps push down kabel'], ['TRICEP CABLE ROPE', 'Pushdown met touw', 'Triceps', 'Cable', 'tricep rope kabel'],
+  ['TRICEP CABLE SINGLE L & R', 'Pushdown met één arm', 'Triceps', 'Cable', 'single een kabel'], ['TRICEP CABLE V STEAL', 'Pushdown met V-stang', 'Triceps', 'Cable', 'v-bar kabel'],
+  ['SKULL CRUSHERS', 'Skull crushers', 'Triceps', 'EZ-bar', 'french press'], ['OVERHEAD EXTENSION', 'Overhead extension', 'Triceps', 'Dumbbell', ''],
+  ['OVERHEAD CABLE EXTENSION', 'Overhead cable extension', 'Triceps', 'Cable', 'kabel'], ['CLOSE GRIP BENCH', 'Close grip bench press', 'Triceps', 'Barbell', 'smal bankdrukken'],
+  ['SEATED TRICEP PRESS', 'Seated triceps press', 'Triceps', 'Machine', 'zittend tricep'],
+  ['BICEP CURL', 'Biceps curl', 'Biceps', 'Dumbbell', 'bicep armbuigen'], ['HAMMER CURL', 'Hammer curl', 'Biceps', 'Dumbbell', ''], ['PREACHER CURL', 'Preacher curl', 'Biceps', 'EZ-bar', 'scott bank'],
+  ['CONCENTRATION CURL', 'Concentration curl', 'Biceps', 'Dumbbell', ''], ['ONDERARMEN UP', 'Wrist curl, palmen omhoog', 'Biceps', 'Dumbbell', 'onderarmen up pols'], ['ONDERARMEN DOWN', 'Wrist curl, palmen omlaag', 'Biceps', 'Dumbbell', 'onderarmen down pols reverse'],
+  ['PLANK', 'Plank', 'Core', 'Lichaamsgewicht', ''], ['CRUNCHES', 'Crunches', 'Core', 'Lichaamsgewicht', 'abdominal buik'], ['LEG RAISES', 'Leg raises', 'Core', 'Lichaamsgewicht', 'benen heffen'],
+  ['RUSSIAN TWIST', 'Russian twist', 'Core', 'Lichaamsgewicht', ''], ['AB WHEEL', 'Ab wheel', 'Core', 'Overig', 'buikwiel roller'], ['ROTARY TORSO', 'Rotary torso', 'Core', 'Machine', 'draaien']
+];
+// oefeningen die alleen hier uitleg hebben: k = naam waarop de Spierkaart de spieren bepaalt; p/s = eigen keuze van hoofdspier en meehelpers
+var XL_EXTRA = [
+  {k: 'INCLINE BENCH PRESS', n: 'Incline bench press', g: 'Borst', q: 'Barbell', z: 'schuin bankdrukken', desc: 'Bankdrukken op een schuine bank. De nadruk ligt hoger op de borst dan bij de vlakke bank.', tips: ['Zet de bank op ongeveer 30 graden', 'Schouderbladen samen en naar beneden', 'Laat de stang naar je bovenborst zakken', 'Voeten stevig op de grond'], mistakes: ['Bank te steil, dan nemen je schouders het over', 'Billen van de bank tillen', 'Stang te hoog, richting je nek laten zakken']},
+  {k: 'DECLINE BENCH PRESS', n: 'Decline bench press', g: 'Borst', q: 'Barbell', z: 'aflopend bankdrukken', desc: 'Bankdrukken met je hoofd lager dan je heupen. De nadruk ligt op de onderkant van de borst.', tips: ['Haak je voeten goed vast', 'Laat de stang naar je onderborst zakken', 'Train met iemand die helpt bij het uittillen'], mistakes: ['Zonder hulp of veiligheidssteunen zwaar trainen', 'De stang laten stuiteren', 'Lang achter elkaar met je hoofd omlaag blijven liggen']},
+  {k: 'DUMBBELL BENCH PRESS', n: 'Dumbbell bench press', g: 'Borst', q: 'Dumbbell', z: 'bankdrukken', desc: 'Bankdrukken met dumbbells. Je armen werken los van elkaar en je kunt dieper zakken dan met een stang.', tips: ['Breng de dumbbells met je knieën omhoog', 'Ellebogen schuin naast je lichaam, niet recht opzij', 'Zak tot je een lichte rek in je borst voelt', 'Druk omhoog en iets naar elkaar toe'], mistakes: ['Dumbbells tegen elkaar slaan', 'Polsen naar achteren laten knikken', 'Halve herhalingen omdat het te zwaar is']},
+  {k: 'ONE ARM DUMBBELL ROW', n: 'One-arm dumbbell row', g: 'Rug', q: 'Dumbbell', z: 'roeien een arm eenarmig', desc: 'Roeien met één arm, steunend op een bank. Zo train je links en rechts apart.', tips: ['Steun met hand en knie op de bank', 'Houd je rug vlak', 'Trek je elleboog richting je heup', 'Laat de dumbbell helemaal zakken'], mistakes: ['Met je bovenlichaam meedraaien', 'Alleen met je biceps trekken', 'Schouder naar je oor trekken']},
+  {k: 'STRAIGHT ARM PULLDOWN', n: 'Straight-arm pulldown', g: 'Rug', q: 'Cable', z: 'kabel gestrekte armen', p: 'lats', s: [], desc: 'Je trekt de kabel met bijna gestrekte armen naar je bovenbenen. Zo werken je lats met weinig hulp van je biceps.', tips: ['Buig licht voorover vanuit je heupen', 'Houd je ellebogen in dezelfde lichte buiging', 'Trek de stang in een boog naar je bovenbenen', 'Ga rustig terug tot je rek in je lats voelt'], mistakes: ['Ellebogen buigen, dan wordt het een pushdown', 'Met je bovenlichaam zwaaien', 'Te veel gewicht']},
+  {k: 'CHIN UPS', n: 'Chin-ups', g: 'Rug', q: 'Lichaamsgewicht', z: 'chinups optrekken onderhands', desc: 'Optrekken met je handpalmen naar je toe. Je biceps helpen meer mee dan bij pull-ups.', tips: ['Pak de stang op schouderbreedte', 'Begin met je schouders naar beneden trekken', 'Trek tot je kin boven de stang is', 'Laat je beheerst zakken'], mistakes: ['Zwaaien met je benen', 'Niet volledig uithangen', 'Je kin naar de stang strekken in plaats van hoger te komen']},
+  {k: 'HYPEREXTENSION', n: 'Back extension', g: 'Rug', q: 'Lichaamsgewicht', z: 'hyperextension rug strekken onderrug', p: 'onder', s: ['bil', 'ham'], desc: 'Je strekt je heupen op een schuine bank. Traint onderrug, billen en hamstrings.', tips: ['Zet het kussen net onder je heupen', 'Scharnier vanuit je heupen', 'Kom omhoog tot je lichaam een rechte lijn is', 'Houd je nek in het verlengde van je rug'], mistakes: ['Bovenin te ver naar achteren hangen', 'Met een zwaai omhoogkomen', 'Meteen extra gewicht gebruiken']},
+  {k: 'FRONT SQUAT', n: 'Front squat', g: 'Benen', q: 'Barbell', z: 'kniebuiging', desc: 'Squat met de stang voor op je schouders. Je blijft rechter op en je bovenbenen werken harder.', tips: ['Laat de stang op je schouders rusten, niet op je polsen', 'Houd je ellebogen hoog', 'Zak recht naar beneden', 'Knieën in de richting van je tenen'], mistakes: ['Ellebogen laten zakken, dan rolt de stang weg', 'Bovenlichaam naar voren laten vallen', 'Hielen van de grond']},
+  {k: 'HACK SQUAT', n: 'Hack squat', g: 'Benen', q: 'Machine', z: 'toestel kniebuiging', desc: 'Squat op een schuin toestel met je rug tegen het kussen. Je hoeft minder te balanceren.', tips: ['Rug en heupen tegen het kussen', 'Voeten op schouderbreedte', 'Zak zo diep als je heupen op hun plek blijven', 'Duw via je hele voet'], mistakes: ['Knieën naar binnen laten vallen', 'Billen onderin van het kussen laten komen', 'Knieën bovenin hard op slot zetten']},
+  {k: 'BULGARIAN SPLIT SQUAT', n: 'Bulgarian split squat', g: 'Benen', q: 'Dumbbell', z: 'een been bank', desc: 'Squat op één been met je achterste voet op een bank. Zwaar met weinig gewicht.', tips: ['Zet je voorste voet ver genoeg naar voren', 'Zak recht naar beneden', 'Houd het gewicht op je voorste been', 'Begin met je zwakkere been'], mistakes: ['Afzetten met je achterste voet', 'Voorste knie naar binnen laten vallen', 'Te kort op de bank staan']},
+  {k: 'GOBLET SQUAT', n: 'Goblet squat', g: 'Benen', q: 'Dumbbell', z: 'kniebuiging kettlebell', desc: 'Squat met een dumbbell of kettlebell voor je borst. Goede manier om de squat te leren.', tips: ['Houd het gewicht dicht tegen je borst', 'Voeten iets breder dan je heupen', 'Zak met je ellebogen tussen je knieën', 'Borst omhoog'], mistakes: ['Gewicht van je lichaam af laten komen', 'Rug bol maken onderin', 'Hielen optillen']},
+  {k: 'HIP THRUST', n: 'Hip thrust', g: 'Benen', q: 'Barbell', z: 'billen heup glute', p: 'bil', s: ['ham'], desc: 'Je duwt je heupen omhoog met je bovenrug op een bank. Een van de meest gerichte oefeningen voor de billen.', tips: ['Schouderbladen op de rand van de bank', 'Gebruik een kussen om de stang', 'Schenen bovenin recht omhoog', 'Knijp je billen bovenin even aan', 'Kin licht naar je borst'], mistakes: ['Je onderrug hol trekken om hoger te komen', 'Voeten te ver weg of te dichtbij', 'Te snel laten zakken']},
+  {k: 'SEATED CALF RAISE', n: 'Seated calf raise', g: 'Benen', q: 'Machine', z: 'kuiten zittend', desc: 'Kuiten trainen met gebogen knieën. De nadruk ligt op de diepe kuitspier (soleus).', tips: ['Bal van je voet op de rand', 'Laat je hiel diep zakken', 'Wacht onderin een tel', 'Kom zo hoog mogelijk'], mistakes: ['Veren in plaats van heffen', 'Halve beweging met veel gewicht', 'Op de buitenkant van je voet drukken']},
+  {k: 'HIP ABDUCTION', n: 'Hip abduction', g: 'Benen', q: 'Machine', z: 'benen naar buiten billen toestel', p: 'bil', s: [], desc: 'Je duwt je benen naar buiten op het toestel. Traint de zijkant van je billen.', tips: ['Rug tegen de leuning', 'Duw vanuit je knieën naar buiten', 'Houd de buitenste stand een tel vast', 'Ga langzaam terug'], mistakes: ['Het gewicht terug laten klappen', 'Heen en weer wiegen', 'Korte, snelle herhalingen']},
+  {k: 'HIP ADDUCTION', n: 'Hip adduction', g: 'Benen', q: 'Machine', z: 'benen naar binnen binnenkant bovenbeen adductoren toestel', p: null, s: [], mt: 'Binnenkant bovenbeen (adductoren)', desc: 'Je duwt je benen naar elkaar toe op het toestel. Traint de binnenkant van je bovenbenen.', tips: ['Begin in een stand zonder pijn in je lies', 'Duw rustig naar elkaar toe', 'Knijp een tel aan', 'Laat beheerst openen'], mistakes: ['Te wijd beginnen', 'Gewicht laten vallen', 'Meteen zwaar starten']},
+  {k: 'STEP UPS', n: 'Step-ups', g: 'Benen', q: 'Dumbbell', z: 'opstappen bank', desc: 'Opstappen op een bank of kist, met of zonder dumbbells.', tips: ['Zet je hele voet op de bank', 'Duw vanuit je bovenste been', 'Stap langzaam terug', 'Kies een hoogte waarbij je heupen recht blijven'], mistakes: ['Afzetten met je onderste been', 'Voorover hangen', 'Naar beneden vallen in plaats van zakken']},
+  {k: 'ARNOLD PRESS', n: 'Arnold press', g: 'Schouders', q: 'Dumbbell', z: 'draaien', desc: 'Dumbbell shoulder press waarbij je je handpalmen tijdens het drukken naar voren draait.', tips: ['Begin met je handpalmen naar je toe', 'Draai rustig mee tijdens het drukken', 'Houd je ribben laag', 'Neem minder gewicht dan bij een gewone press'], mistakes: ['Draaien en drukken los van elkaar doen', 'Onderrug hol trekken', 'Te snel laten zakken']},
+  {k: 'CABLE LATERAL RAISE', n: 'Cable lateral raise', g: 'Schouders', q: 'Cable', z: 'cable side lateral raises kabel zijwaarts heffen', desc: 'Zijwaarts heffen aan de kabel. Er staat ook onderin spanning op je schouder.', tips: ['Zet de kabel laag en ga er zijwaarts naast staan', 'Laat de kabel voor of achter je langs lopen', 'Til vanuit je elleboog', 'Stop op schouderhoogte'], mistakes: ['Schouder optrekken naar je oor', 'Met je lichaam meeleunen', 'Te zwaar, waardoor je arm buigt']},
+  {k: 'REVERSE PEC DECK', n: 'Reverse pec deck', g: 'Schouders', q: 'Machine', z: 'achterste schouder reverse butterfly toestel', p: 'dach', s: [], desc: 'De butterfly achterstevoren. Traint de achterkant van je schouders met steun voor je borst.', tips: ['Borst tegen het kussen', 'Handgrepen op schouderhoogte', 'Beweeg je armen in een wijde boog naar achteren', 'Stop als je armen in lijn met je schouders zijn'], mistakes: ['Schouderbladen hard samenknijpen en er een row van maken', 'Schouders optrekken', 'Het gewicht terug laten schieten']},
+  {k: 'UPRIGHT ROW', n: 'Upright row', g: 'Schouders', q: 'Barbell', z: 'verticaal roeien', desc: 'Je trekt de stang langs je lichaam omhoog. Traint zijkant schouders en traps.', tips: ['Pak de stang iets breder dan je schouders', 'Leid met je ellebogen', 'Stop als je ellebogen op schouderhoogte zijn'], mistakes: ['Heel smalle greep, dat is vaak vervelend voor je schouders', 'Stang tot je kin trekken', 'Doorgaan als je schouder pijn doet']},
+  {k: 'TRICEP KICKBACK', n: 'Triceps kickback', g: 'Triceps', q: 'Dumbbell', z: 'tricep', desc: 'Je strekt je arm naar achteren terwijl je voorover leunt. Lichte oefening om af te ronden.', tips: ['Bovenarm evenwijdig aan je lichaam', 'Alleen je onderarm beweegt', 'Strek helemaal en houd een tel vast'], mistakes: ['Zwaaien met je bovenarm', 'Te zwaar gewicht', 'Rug bol maken']},
+  {k: 'BENCH DIPS', n: 'Bench dips', g: 'Triceps', q: 'Lichaamsgewicht', z: 'bank dips tricep', p: 'tri', s: ['dvoor', 'borst'], desc: 'Dips met je handen op een bank achter je. Kan overal zonder toestel.', tips: ['Blijf met je rug dicht langs de bank', 'Ellebogen naar achteren, niet naar buiten', 'Zak tot je bovenarmen bijna horizontaal zijn', 'Buig je knieën om het lichter te maken'], mistakes: ['Te diep zakken', 'Schouders naar je oren', 'Ver van de bank af zakken']},
+  {k: 'CABLE CURL', n: 'Cable curl', g: 'Biceps', q: 'Cable', z: 'cable curl bar kabel stang bicep', desc: 'Biceps curl aan de lage kabel. De spanning blijft de hele beweging op je biceps.', tips: ['Ga vlak voor de kabel staan', 'Ellebogen stil naast je lichaam', 'Curl helemaal omhoog', 'Laat in ongeveer twee tellen zakken'], mistakes: ['Achterover leunen', 'Ellebogen naar voren duwen', 'Onderin de schijven laten rusten']},
+  {k: 'EZ BAR CURL', n: 'EZ-bar curl', g: 'Biceps', q: 'EZ-bar', z: 'ez curl bicep', desc: 'Curl met een gebogen stang. Voor veel mensen prettiger voor de polsen dan een rechte stang.', tips: ['Pak de schuine delen van de stang', 'Ellebogen naast je lichaam', 'Strek onderin bijna helemaal', 'Rustig laten zakken'], mistakes: ['Zwaaien vanuit je heupen', 'Halve herhalingen', 'Polsen omknikken']},
+  {k: 'CABLE HAMMER CURL', n: 'Cable hammer curl', g: 'Biceps', q: 'Cable', z: 'touw rope kabel', desc: 'Curl met een touw en je duimen omhoog. Traint biceps en onderarmen.', tips: ['Zet de kabel laag en pak het touw aan de uiteinden', 'Duimen blijven omhoog wijzen', 'Ellebogen stil', 'Trek het touw bovenin iets uit elkaar'], mistakes: ['Je polsen draaien', 'Ellebogen mee omhoog tillen', 'Met een ruk beginnen']},
+  {k: 'INCLINE DUMBBELL CURL', n: 'Incline dumbbell curl', g: 'Biceps', q: 'Dumbbell', z: 'schuine bank bicep', desc: 'Curl zittend op een schuine bank. Je armen hangen achter je lichaam, dus je biceps krijgt meer rek.', tips: ['Bank op 45 tot 60 graden', 'Schouders tegen de leuning', 'Laat je armen helemaal hangen', 'Neem minder gewicht dan staand'], mistakes: ['Ellebogen naar voren brengen', 'Onderin niet strekken', 'Hoofd en schouders van de bank tillen']},
+  {k: 'REVERSE CURL', n: 'Reverse curl', g: 'Biceps', q: 'EZ-bar', z: 'bovenhands onderarmen', p: 'onda', s: ['bic'], desc: 'Curl met je handpalmen naar beneden. Traint vooral de bovenkant van je onderarmen.', tips: ['Bovenhandse greep op schouderbreedte', 'Polsen recht houden', 'Ellebogen naast je lichaam', 'Licht beginnen'], mistakes: ['Polsen laten hangen', 'Te zwaar', 'Zwaaien']},
+  {k: 'CABLE CRUNCH', n: 'Cable crunch', g: 'Core', q: 'Cable', z: 'buik kabel knielend', desc: 'Crunch op je knieën aan de hoge kabel. Je kunt het gewicht stap voor stap verhogen.', tips: ['Houd het touw naast je hoofd', 'Heupen blijven stil', 'Rol je borst richting je bekken', 'Adem uit als je aanspant'], mistakes: ['Trekken met je armen', 'Vanuit je heupen buigen', 'Te veel gewicht']},
+  {k: 'SIDE PLANK', n: 'Side plank', g: 'Core', q: 'Lichaamsgewicht', z: 'zijwaartse plank', p: 'obl', s: ['abs'], desc: 'Plank op je zij. Traint de zijkant van je buik.', tips: ['Elleboog recht onder je schouder', 'Heupen hoog', 'Lichaam in één rechte lijn', 'Maak het lichter met je onderste knie op de grond'], mistakes: ['Heupen laten zakken', 'Naar voren draaien', 'Adem inhouden']},
+  {k: 'HANGING LEG RAISE', n: 'Hanging leg raise', g: 'Core', q: 'Lichaamsgewicht', z: 'hangend benen heffen knee raise', desc: 'Hangend aan een stang til je je benen op. Zwaarder dan leg raises op de grond.', tips: ['Hang stil voordat je begint', 'Kantel je bekken bovenin', 'Begin met gebogen knieën als het te zwaar is', 'Laat langzaam zakken'], mistakes: ['Zwaaien', 'Alleen je bovenbenen optillen zonder je bekken te kantelen', 'Benen laten vallen']},
+  {k: 'DEAD BUG', n: 'Dead bug', g: 'Core', q: 'Lichaamsgewicht', z: 'rug liggend', p: 'abs', s: [], desc: 'Liggend op je rug beweeg je tegenovergestelde arm en been. Leert je je romp stil te houden.', tips: ['Druk je onderrug licht in de vloer', 'Strek arm en been langzaam', 'Adem uit bij het strekken', 'Ga niet verder dan je rug vlak blijft'], mistakes: ['Onderrug hol laten worden', 'Te snel wisselen', 'Adem inhouden']}
+];
+
+// ═══════════════════════════════════════════════════
+// OEFENINGENBIBLIOTHEEK (v1.34) — alleen kijken en lezen
+// ═══════════════════════════════════════════════════
+// Los van je eigen lijst en van een training: hier wijzigt niets. Eerst de oefeningen met uitleg (exlib_data.js), daaronder op verzoek de rest van de catalogus
+// (spieren en apparatuur, zonder tekst). De spieren komen van dezelfde regels als de Spierkaart, zonder je eigen keuzes.
+var XL = {L: null, R: null, q: '', g: 'ALL', all: false, lim: 80, cur: null, top: 0, from: null};
+function xlUp(t){ return String(t).toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+function xlMk(e){
+  var a = [e.n, e.k || '', e.g, e.q, e.z || '', e.mt || ''].concat([e.p].concat(e.s).filter(Boolean).map(function(m){ return bmUName(m, 'm'); }));
+  e.hay = xlUp(a.join(' ')); e.hay += ' ' + e.hay.replace(/[^A-Z0-9 ]/g, ''); return e;
+}
+function xlLoad(){
+  if(XL.L) return;
+  XL.L = XL_BASE.map(function(b){ return {k: b[0], n: b[1], g: b[2], q: b[3], z: b[4], s: b[5], i: EX_INFO[b[0]]}; })
+    .concat(XL_EXTRA.map(function(x){ return {k: x.k, n: x.n, g: x.g, q: x.q, z: x.z, p: x.p, s: x.s, mt: x.mt, i: x}; }));
+  XL.L.forEach(function(e){
+    if(e.p === undefined) e.p = bmMuscleSrc(e.k, e.g, true).id;
+    if(!e.s) e.s = bmSecSrc(e.k, e.g, true).ids;
+    xlMk(e);
+  });
+  XL.L.sort(function(a, b){ return a.n.localeCompare(b.n, 'nl'); });
+  var has = {}; XL.L.forEach(function(e){ has[dxKey(e.k)] = 1; });
+  XL.R = cgLoad().filter(function(e){ return !has[e.k]; }).map(function(e){ return xlMk({n: e.n, g: e.g, q: e.q, p: e.p, s: e.s, z: ''}); });
+}
+function xlHits(l, ng){
+  var w = xlUp(XL.q).trim().split(/\s+/).filter(Boolean);
+  return l.filter(function(e){ return (ng || XL.g === 'ALL' || e.g === XL.g) && w.every(function(x){ return e.hay.indexOf(x) >= 0; }); });
+}
+function xlRow(e, src, i){
+  return '<button type="button" class="gc pk-row xl-row" data-a="xlshow" data-l="' + src + '" data-i="' + i + '"><span class="pt"><span class="pn">' + esc(e.n) + '</span><span class="ps"><b>' + esc(e.p ? bmUName(e.p, 'm') : e.g) + '</b> · ' + esc(e.q) + (src === 'L' && exaFor(e.k) ? ' · met beweging' : '') + '</span></span>' + ic('chev', 18, 2.4) + '</button>';
+}
+function xlRender(){
+  var base = xlHits(XL.L, true), l = xlHits(XL.L), r = xlHits(XL.R), h = '', cnt = {};
+  base.forEach(function(e){ cnt[e.g] = (cnt[e.g] || 0) + 1; });
+  byId('xl-grp').innerHTML = cgChip('xlgrp', 'ALL', 'Alles', base.length, XL.g === 'ALL') + CAT_ORDER.filter(function(g){ return BM_FALL[g]; }).map(function(g){ return cgChip('xlgrp', g, g, cnt[g] || 0, XL.g === g); }).join('');
+  byId('xl-for').textContent = XL.L.length + ' oefeningen met uitleg';
+  if(l.length) CAT_ORDER.forEach(function(g){
+    var p = l.filter(function(e){ return e.g === g; }); if(!p.length) return;
+    h += '<div class="pk-sh"><span>' + esc(g) + '</span><small>' + p.length + '</small></div>' + p.map(function(e){ return xlRow(e, 'L', XL.L.indexOf(e)); }).join('');
+  });
+  else h += '<div class="empty"><div class="kt2">Geen uitleg gevonden</div><div class="ksub">' + (r.length ? 'Hieronder staan wel oefeningen zonder tekst.' : 'Probeer een ander woord of een andere spiergroep.') + '</div></div>';
+  if(r.length){
+    if(!XL.all && l.length) h += '<button type="button" class="pk-new" data-a="xlall">Toon ook ' + r.length + ' zonder uitleg</button>';
+    else {
+      h += '<div class="pk-sh"><span>Zonder uitleg</span><small>' + r.length + '</small></div><p class="xl-note">Alleen spieren en apparatuur, met Engelse namen.</p>' + r.slice(0, XL.lim).map(function(e){ return xlRow(e, 'R', XL.R.indexOf(e)); }).join('');
+      if(r.length > XL.lim) h += '<button type="button" class="pk-new" data-a="xlmore">Toon meer · nog ' + (r.length - XL.lim) + '</button>';
+    }
+  }
+  byId('xl-grid').innerHTML = h;
+}
+function xlOpen(){
+  xlLoad(); XL.q = ''; XL.g = 'ALL'; XL.all = false; XL.lim = 80; XL.cur = null; XL.from = document.activeElement;
+  byId('xl-q').value = ''; byId('xl-modal').classList.remove('pg'); byId('xl-modal').classList.add('on');
+  xlRender(); byId('xl-scroll').scrollTop = 0;
+}
+function xlClose(){ exaStop(); byId('xl-body').innerHTML = ''; byId('xl-modal').classList.remove('on', 'pg'); if(XL.from && XL.from.focus) XL.from.focus({preventScroll: true}); }
+function xlQ(){ XL.q = byId('xl-q').value; XL.lim = 80; xlRender(); byId('xl-scroll').scrollTop = 0; }
+function xlList(t, a, cls){ return a && a.length ? '<div class="xd-h">' + t + '</div><ul class="xl-ul ' + cls + '">' + a.map(function(x){ return '<li>' + ic(cls === 'ok' ? 'check' : 'close', 16, 2.8) + '<span>' + esc(x) + '</span></li>'; }).join('') + '</ul>' : ''; }
+function xlFig(e){
+  if(!e.p) return '';
+  var cw = BM_BOX[2], row = function(st, t, l){ return l.length ? '<div class="dn-mr"><i class="bm-dot bm-' + st + '"></i><span><b>' + t + '</b> ' + esc(l.map(function(m){ return bmUName(m, 'm'); }).join(', ')) + '</span></div>' : ''; };
+  return '<div class="gc dn-map"><div class="bm-fig"><svg class="bm-svg" viewBox="0 0 ' + (cw * 2) + ' ' + BM_BOX[3] + '" aria-hidden="true" focusable="false">' + bmDefs('x') + bmSesFig({main: [e.p], help: e.s}).replace(/#bmshf/g, '#bmshx') + '</svg></div>'
+    + '<div class="bm-lab" aria-hidden="true"><span>Voor</span><span>Achter</span></div>' + row('v4', 'Hoofdspier:', [e.p]) + row('v2', 'Helpt mee:', e.s) + '</div>';
+}
+function xlShow(e){
+  var i = e.i || exaInfo(e.n), y = i && i.youtube ? i.youtube : 'https://www.youtube.com/results?search_query=' + encodeURIComponent((e.k || e.n).toLowerCase() + ' tutorial');
+  XL.cur = e; XL.top = byId('xl-scroll').scrollTop;
+  byId('info-body').innerHTML = '';   // hetzelfde animatievenster kan maar op één plek staan
+  byId('xl-name').textContent = e.n;
+  byId('xl-meta').textContent = e.g + ' · ' + e.q;
+  byId('xl-body').innerHTML = (i ? '<p class="xl-desc">' + esc(i.desc) + '</p>' : '<p class="xl-desc">Voor deze oefening is nog geen uitleg geschreven. Je ziet wel welke spieren werken.</p>')
+    + xlFig(e) + (e.mt ? '<p class="xl-desc"><b>Hoofdspier:</b> ' + esc(e.mt) + '. Die staat niet apart op de Spierkaart.</p>' : '')
+    + (i ? xlList('Zo doe je het', i.tips, 'ok') + (i.focus ? '<div class="xd-h">Waar je op let</div><p class="xl-desc">' + esc(i.focus) + '</p>' : '') + xlList('Veelgemaakte fouten', i.mistakes, 'no') : '')
+    + '<a class="kb g xl-yt" href="' + esc(y) + '" target="_blank" rel="noopener">' + ic('play', 18, 2.2) + (y.indexOf('/results') < 0 ? 'Bekijk video op YouTube' : 'Zoek video op YouTube') + '</a>';
+  byId('xl-modal').classList.add('pg'); byId('xl-page').scrollTop = 0;
+  exaMount(e.k || e.n, byId('xl-body'));
+  byId('xl-back').focus({preventScroll: true});
+}
+function xlBack(){ exaStop(); byId('xl-body').innerHTML = ''; XL.cur = null; byId('xl-modal').classList.remove('pg'); byId('xl-scroll').scrollTop = XL.top; }
+ACT.xlopen = function(){ xlOpen(); };
+ACT.xlclose = function(){ xlClose(); };
+ACT.xlback = function(){ xlBack(); };
+ACT.xlgrp = function(el){ XL.g = el.getAttribute('data-c'); XL.lim = 80; xlRender(); byId('xl-scroll').scrollTop = 0; };
+ACT.xlall = function(){ XL.all = true; xlRender(); };
+ACT.xlmore = function(){ XL.lim += 80; xlRender(); };
+ACT.xlshow = function(el){ var e = XL[el.getAttribute('data-l')][+el.getAttribute('data-i')]; if(e) xlShow(e); };
+document.addEventListener('input', function(e){ if(e.target && e.target.id === 'xl-q') xlQ(); });
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && byId('xl-modal').classList.contains('on')){ if(XL.cur) xlBack(); else xlClose(); } });
+
 /* Spierkaart 3D, kern (v1.19.0): van de 2D-figuur (BM_*, bodypaths.js) naar hoogtekaarten en een net. Wordt pas aangeroepen als je op "3D" tikt (bm3d.js).
    ES5-stijl (var/function), geen DOM nodig: draait in de browser en in Node (tests). */
 var G3 = (function () {
@@ -14629,8 +14826,8 @@ function exaTick(now){
 }
 function exaPlay(){ if(EXP.on) return; EXP.on = true; EXP.last = performance.now(); EXP.raf = requestAnimationFrame(exaTick); exaBtn(); }
 function exaStop(){ EXP.on = false; if(EXP.raf) cancelAnimationFrame(EXP.raf); EXP.raf = 0; exaBtn(); }
-function exaMount(name){   // vanuit openExInfo, nadat de tekst er staat
-  exaStop(); var a = exaFor(name), body = byId('info-body'), calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; EXP.a = a; if(!a) return;
+function exaMount(name, host){   // vanuit openExInfo, nadat de tekst er staat
+  exaStop(); var a = exaFor(name), body = host || byId('info-body'), calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; EXP.a = a; if(!a) return;
   body.insertAdjacentHTML('afterbegin', exaHtml(a)); EXP.step = -1; EXP.s = calm ? a.still : a.s0; exaBtn();
   var go = function(){ if(EXP.a !== a || !byId('exa-cv')) return; exaDraw(); if(!calm) exaPlay(); };
   if(EXP.img && EXP.img._id === a.id && EXP.img.naturalWidth){ go(); return; }
