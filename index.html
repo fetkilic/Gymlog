@@ -2638,6 +2638,18 @@ body.lt #ms-box .ms-cmp-row{background:rgba(255,255,255,.06)!important;border-co
 #ms-box .btn-g{background:#1b1a38!important;border-color:rgba(255,255,255,.18)!important;color:#fff!important}
 #ms-box #ms-prs-wrap,#ms-box #ms-bestweek-wrap{border-radius:16px!important}
 
+/* ── v1.32.2 vensters blijven buiten statusbalk, camera-uitsparing en onderbalk (daar komen tikken niet aan) ── */
+#ms-box,#share-box,#info-box,#mm-box{top:calc(env(safe-area-inset-top) + 10px)!important;bottom:calc(env(safe-area-inset-bottom) + 10px)!important;height:fit-content;margin-top:auto;margin-bottom:auto;transform:translateX(-50%)!important;
+  max-height:calc(100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 20px)!important;max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 20px)!important}
+#share-box>div:first-child{position:sticky;top:0;z-index:5;pointer-events:none}
+#share-box>div:first-child .btn{pointer-events:auto;background:#1b1a38!important;border-color:rgba(255,255,255,.18)!important}
+#share-box>div:first-child .btn,#info-box .btn-icon,#mm-box .btn-icon{width:44px!important;height:44px!important}
+.sc-prev{max-height:calc(100vh - 300px - env(safe-area-inset-top) - env(safe-area-inset-bottom));max-height:calc(100dvh - 300px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+#ms-act{position:sticky;bottom:0;z-index:4;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px;padding:12px 0 2px;background:linear-gradient(to top,#07070f 72%,transparent)}
+#ms-act .btn{min-height:48px;padding:0 4px!important;font:700 14px 'DM Sans',sans-serif!important;text-transform:none!important;letter-spacing:0;color:#fff!important;white-space:nowrap}
+#ms-act .btn svg{margin-right:5px!important;flex:0 0 auto}
+@media (max-width:359px){#ms-act .btn svg{display:none}}
+
 </style>
 </head>
 <body>
@@ -2909,7 +2921,8 @@ body.lt #ms-box .ms-cmp-row{background:rgba(255,255,255,.06)!important;border-co
   </div>
 
   <!-- Action buttons -->
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px">
+  <div id="ms-act">
+    <button class="btn btn-g" onclick="closeMonthSummary()">Sluiten</button>
     <button class="btn btn-g" onclick="shareMonthSummary()" style="padding:13px;font-size:13px;font-weight:700">
       <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" style="margin-right:6px"><path stroke-linecap="round" stroke-linejoin="round" d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13"/></svg>
       Delen
@@ -3960,8 +3973,8 @@ var LIB_DEFAULT = {
   'Core':      ['PLANK','CRUNCHES','LEG RAISES','RUSSIAN TWIST','AB WHEEL']
 };
 
-var APP_VERSION = '1.32.1';
-var APP_BUILD = '2026.12.30c';
+var APP_VERSION = '1.32.2';
+var APP_BUILD = '2026.12.30d';
 
 var sessions  = [];
 var library   = {};
