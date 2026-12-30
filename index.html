@@ -2650,6 +2650,32 @@ body.lt #ms-box .ms-cmp-row{background:rgba(255,255,255,.06)!important;border-co
 #ms-act .btn svg{margin-right:5px!important;flex:0 0 auto}
 @media (max-width:359px){#ms-act .btn svg{display:none}}
 
+/* ── v1.33 dubbele oefeningen ── */
+.dx-ban{margin-bottom:12px}
+.dx-r{margin:8px 0;padding:6px;border-radius:16px;border:1px solid var(--hl);background:var(--fld)}
+.dx-r.on{border-color:rgba(129,140,248,.5)}
+.dx-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dx-ck,.dx-no{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 8px;border:0;background:none;color:var(--tx);font:800 13.5px 'DM Sans',sans-serif;cursor:pointer}
+.dx-ck i{display:grid;place-items:center;width:24px;height:24px;border-radius:8px;border:2px solid var(--mu);flex:0 0 auto}
+.dx-r.on .dx-ck i{background:#4f46e5;border-color:#4f46e5;color:#fff}
+.dx-r:not(.on) .dx-ck{color:var(--sub)}
+.dx-no{color:var(--sub);font-weight:700;font-size:12.5px;text-decoration:underline;text-underline-offset:3px}
+.dx-n{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:center;width:100%;min-height:48px;padding:7px 10px;border:1px solid transparent;border-radius:12px;background:none;color:var(--tx);font:inherit;text-align:left;cursor:pointer}
+.dx-n b{font-size:14px;font-weight:800;overflow-wrap:anywhere}
+.dx-n small{grid-column:1;font-size:12px;color:var(--sub)}
+.dx-n em{grid-column:2;grid-row:1/3;font-style:normal;font-size:12px;font-weight:800;color:var(--sub)}
+.dx-n.on{background:rgba(129,140,248,.16);border-color:rgba(129,140,248,.4)}
+.dx-n.on em{color:var(--ac3)}
+.dx-w{display:flex;gap:8px;margin:6px 8px;font-size:12.5px;line-height:1.4;color:var(--sub)}
+.dx-w svg{flex:0 0 auto;color:var(--warn)}
+.dx-go{position:sticky;bottom:0;padding:10px 0 2px;margin-top:8px}
+.dx-go .kb{width:100%;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.dx-go .kb:disabled{opacity:1;background:var(--s2,#333);color:var(--sub);box-shadow:none}
+.dx-dl{display:flex;flex-direction:column;gap:8px;margin:0 10px 12px}
+.dx-dl div{display:flex;flex-direction:column;gap:2px;font-size:14px;overflow-wrap:anywhere}
+.dx-dl span{color:var(--sub);text-decoration:line-through}
+.dx-dl b{color:var(--tx)}
+
 </style>
 </head>
 <body>
@@ -3152,6 +3178,7 @@ body.lt #ms-box .ms-cmp-row{background:rgba(255,255,255,.06)!important;border-co
         </div>
 
         <div id="pg-oe" class="hidden">
+          <div id="dx-ban"></div>
           <div class="gc">
             <div class="gc-h"><div class="kt2">Progressie</div>
               <div class="fp-row" id="prog-fp"></div>
@@ -3272,6 +3299,7 @@ body.lt #ms-box .ms-cmp-row{background:rgba(255,255,255,.06)!important;border-co
           <div id="notif-sub" class="ksub pad"></div>
           <button class="theme-btn" data-a="keepawake"><span id="awake-ico">☀️</span><span id="awake-lbl">Scherm blijft aan tijdens training</span></button>
           <div id="awake-sub" class="ksub pad"></div>
+          <button class="theme-btn" data-a="dxopen"><span>🔀</span><span id="dx-lbl">Dubbele oefeningen</span></button>
         </div>
 
         <div class="gc">
@@ -3973,8 +4001,8 @@ var LIB_DEFAULT = {
   'Core':      ['PLANK','CRUNCHES','LEG RAISES','RUSSIAN TWIST','AB WHEEL']
 };
 
-var APP_VERSION = '1.32.2';
-var APP_BUILD = '2026.12.30d';
+var APP_VERSION = '1.33.0';
+var APP_BUILD = '2026.12.30e';
 
 var sessions  = [];
 var library   = {};
@@ -9249,7 +9277,18 @@ function selectEx(name){
 function promptCustomEx(){
   doInput('Naam van de oefening:', '', function(n){
     if(!n || !n.trim()) return;
-    var pending = n.trim().toUpperCase(), cont = byId('cat-modal-btns');
+    var twin = dxTwin(n);
+    if(!twin){ pickCustomCat(n); return; }
+    doConfirm('"' + n.trim().toUpperCase() + '" heb je al als "' + twin.trim() + '". Die gebruiken? Zo blijft je geschiedenis bij elkaar.', function(ok){
+      B[0].textContent = 'Annuleren'; B[1].textContent = 'Bevestigen';
+      if(ok) selectEx(twin); else pickCustomCat(n);
+    });
+    var B = byId('confirm-box').querySelectorAll('button');
+    B[0].textContent = 'Toch nieuw'; B[1].textContent = 'Gebruik deze';
+  });
+}
+function pickCustomCat(n){
+  var pending = n.trim().toUpperCase(), cont = byId('cat-modal-btns');
     cont.innerHTML = '';
     Object.keys(library).forEach(function(cat){
       var b = document.createElement('button');
@@ -9259,7 +9298,6 @@ function promptCustomEx(){
       cont.appendChild(b);
     });
     byId('cat-modal').classList.add('on');
-  });
 }
 function addCustomEx(cat, name){
   if(!library[cat].some(function(x){ return x.toUpperCase() === name; })) library[cat].push(name);
@@ -10109,7 +10147,7 @@ function openExManage(name){
     h += '<button type="button" class="as-i" data-a="xmrename">' + ic('edit', 22) + '<span style="flex:1">Naam wijzigen<small>Typfout of andere schrijfwijze</small></span></button>'
       + '<button type="button" class="as-i" data-a="xmmerge">' + ic('merge', 22) + '<span style="flex:1">Samenvoegen met…<small>Twee oefeningen worden één, met samengevoegde geschiedenis</small></span></button>';
   }
-  if(u) h += '<button type="button" class="as-i" data-a="xmundo">' + ic('back', 22) + '<span style="flex:1">Laatste wijziging ongedaan maken<small>' + esc(niceEx(u.from)) + ' → ' + esc(niceEx(u.to)) + '</small></span></button>';
+  if(u) h += '<button type="button" class="as-i" data-a="xmundo">' + ic('back', 22) + '<span style="flex:1">Laatste wijziging ongedaan maken<small>' + esc(u.lab || niceEx(u.from) + ' → ' + niceEx(u.to)) + '</small></span></button>';
   h += '<button type="button" class="kb g xd-ok" data-a="xmback">Terug</button>';
   showSheetHtml(h);
 }
@@ -10218,6 +10256,208 @@ function xmDone(from, to, r, kind){
     + '<div class="xm-btns"><button type="button" class="kb g" data-a="xmundo">' + ic('back', 18) + 'Ongedaan maken</button>'
     + '<button type="button" class="kb ok" data-a="pgex" data-n="' + esc(to) + '">Bekijk</button></div>';
   showSheetHtml(h);
+}
+
+// ═══════════════════════════════════════════════════
+// DUBBELE OEFENINGEN (v1.33) — opsporen en in één keer samenvoegen
+// ═══════════════════════════════════════════════════
+// Dezelfde oefening kan onder twee namen in de app staan: zelf getypt ("REAR DELT") en uit de standaardlijst of catalogus ("REAR DELT FLY").
+// dxKey maakt van een naam een sleutel waarin schrijfwijze, meervoud, woordvolgorde en bekende synoniemen wegvallen. Gelijke sleutel = zeker dezelfde (aangevinkt).
+// DX_MAYBE en kleine typverschillen geven een voorstel dat uit staat: apparaat, houding of stang kan verschillen, dus de gewichten ook. Een andere greep of ander
+// materiaal (LAT PULLDOWN WIJD/SMAL, CABLE FLY HIGH/LOW) is nooit een voorstel. Samenvoegen zelf loopt via xmApply (exmanage.js), met één keer ongedaan maken.
+var DX_RE = [
+  [/[ÉÈËÊ]/g, 'E'], [/['’`]/g, ''], [/[^A-Z0-9]+/g, ' '],
+  [/\b(PUSH|PULL|CHIN|SIT|STEP) ?UPS?\b/g, '$1UP'], [/\b(PULL|PUSH) ?DOWNS?\b/g, '$1DOWN'], [/\bFACE ?PULLS?\b/g, 'FACEPULL'],
+  [/\b(BENCH|CHEST|SHOULDER|LEG|OVERHEAD) ?PRESS(ES)?\b/g, '$1 PRESS'], [/\b(LEG|BICEP|HAMMER|PREACHER) ?CURLS?\b/g, '$1 CURL'],
+  [/\bDEAD ?LIFTS?\b/g, 'DEADLIFT'], [/\bCROSS ?OVERS?\b/g, 'CROSSOVER'], [/\bKICK ?BACKS?\b/g, 'KICKBACK'], [/\bREAR ?DELTS?\b/g, 'REAR DELT'],
+  [/\b(FLYES|FLYE|FLYS|FLIES)\b/g, 'FLY'], [/\b(DUM+B?B?EL+S?|DB)\b/g, 'DUMBBELL'], [/\b(BARBEL+S?|BB)\b/g, 'BARBELL'], [/\b(KETTLEBEL+S?|KB)\b/g, 'KETTLEBELL'],
+  [/\bEZ ?(BAR)?\b/g, 'EZBAR '], [/\bBICEPS\b/g, 'BICEP'], [/\bTRICEPS\b/g, 'TRICEP'], [/\b(WIJDE?|BREDE?|BREED)\b/g, 'WIDE'], [/\b(SMALLE?|SMAL|NARROW)\b/g, 'CLOSE'],
+  [/\b(WIDE|CLOSE) GRIP\b/g, '$1'], [/\bRDL\b/g, 'ROMANIAN DEADLIFT'], [/\bLATERALS\b/g, 'LATERAL RAISE'], [/\b(THE|WITH|AND|EN|MET|DE|HET|A)\b/g, ' ']
+];
+// elke regel: namen voor precies dezelfde beweging op hetzelfde materiaal
+var DX_SAME = [
+  ['REAR DELT FLY', 'REAR DELT', 'REAR DELT RAISE'], ['OHP', 'OVERHEAD PRESS'], ['LATERAL RAISE', 'SIDE RAISE', 'SIDE LATERAL RAISE', 'SIDE LATERAL'],
+  ['CABLE LATERAL RAISE', 'CABLE SIDE LATERAL RAISE', 'CABLE SIDE RAISE'], ['DUMBBELL LATERAL RAISE', 'DUMBBELL SIDE LATERAL RAISE', 'DUMBBELL SIDE RAISE'],
+  ['SEATED CALF RAISE', 'SEATED CALF'], ['CABLE PUSHDOWN', 'TRICEP PUSHDOWN', 'CABLE TRICEP PUSHDOWN'], ['EZBAR CURL', 'EZBAR BICEP CURL'], ['CABLE CURL', 'CABLE BICEP CURL'],
+  ['BARBELL CURL', 'BARBELL BICEP CURL'], ['DUMBBELL CURL', 'DUMBBELL BICEP CURL'], ['OVERHEAD EXTENSION', 'OVERHEAD TRICEP EXTENSION'],
+  ['OVERHEAD CABLE EXTENSION', 'OVERHEAD CABLE TRICEP EXTENSION'], ['SKULL CRUSHER', 'SKULLCRUSHER'], ['BENT OVER ROW', 'BENTOVER ROW'],
+  ['CLOSE BENCH PRESS', 'CLOSE BENCH'], ['LEG PRESS CALF', 'CALF PRESS ON LEG PRESS', 'LEG PRESS CALF RAISE'], ['SQUAT', 'BACK SQUAT'], ['HYPEREXTENSION', 'BACK EXTENSION'], ['AB WHEEL', 'AB ROLLER', 'AB WHEEL ROLLOUT']
+];
+// [algemene naam, specifiekere namen…]: kan dezelfde zijn, dat weet alleen de gebruiker
+var DX_MAYBE = [
+  ['CRUNCH', 'ABDOMINAL CRUNCH', 'AB CRUNCH', 'AB CRUNCH MACHINE'], ['REAR DELT FLY', 'REVERSE FLY', 'REVERSE PEC DECK', 'REVERSE MACHINE FLY', 'REVERSE PEC FLY'],
+  ['SHOULDER PRESS', 'OHP', 'MILITARY PRESS', 'DUMBBELL SHOULDER PRESS', 'SEATED SHOULDER PRESS', 'MACHINE SHOULDER PRESS', 'LEVERAGE SHOULDER PRESS'], ['OHP', 'MILITARY PRESS', 'BARBELL SHOULDER PRESS'],
+  ['LEG CURL', 'SEATED LEG CURL', 'LYING LEG CURL'], ['PEC FLY', 'PEC DECK', 'BUTTERFLY', 'CHEST FLY', 'MACHINE FLY'], ['LATERAL RAISE', 'DUMBBELL LATERAL RAISE'],
+  ['FRONT RAISE', 'DUMBBELL FRONT RAISE', 'DUMBBELL FRONT SHOULDER'], ['DUMBBELL FRONT RAISE', 'DUMBBELL FRONT SHOULDER'], ['CABLE FRONT RAISE', 'CABLE FRONT SHOULDER'],
+  ['CALF RAISE', 'STANDING CALF RAISE'], ['SEATED ROW', 'SEATED CABLE ROW', 'CABLE ROW'],
+  ['BENT OVER ROW', 'BENT OVER BARBELL ROW', 'BARBELL ROW'], ['BENCH PRESS', 'BARBELL BENCH PRESS', 'FLAT BENCH PRESS', 'BARBELL BENCH PRESS MEDIUM GRIP'], ['SQUAT', 'BARBELL SQUAT', 'BARBELL FULL SQUAT'], ['DEADLIFT', 'BARBELL DEADLIFT'],
+  ['BICEP CURL', 'DUMBBELL CURL', 'BARBELL CURL'], ['CABLE CURL', 'CABLE CURL BAR', 'STANDING BICEP CABLE CURL'], ['HAMMER CURL', 'DUMBBELL HAMMER CURL'], ['CABLE HAMMER CURL', 'CABLE HAMMER CURL ROPE ATTACHMENT'],
+  ['CABLE PUSHDOWN', 'TRICEP CABLE ROPE', 'TRICEP PUSHDOWN ROPE ATTACHMENT'], ['TRICEP CABLE ROPE', 'TRICEP PUSHDOWN ROPE ATTACHMENT', 'ROPE PUSHDOWN'],
+  ['DUMBBELL SHRUG', 'DUMBBELL TRAPEZ'], ['CHEST PRESS', 'CONVERGING CHEST PRESS', 'MACHINE CHEST PRESS', 'LEVERAGE CHEST PRESS'], ['INCLINE DUMBBELL PRESS', 'INCLINE DUMBBELL BENCH PRESS'], ['LEG RAISE', 'HANGING LEG RAISE']
+];
+var DX = {c: {}, syn: null, rows: []};
+
+function dxBase(n){
+  var s = ' ' + String(n == null ? '' : n).toUpperCase() + ' ', i;
+  for(i = 0; i < DX_RE.length; i++) s = s.replace(DX_RE[i][0], DX_RE[i][1]);
+  return s.split(' ').filter(Boolean).map(function(w){
+    if(w.length < 4 || /SS$/.test(w) || !/S$/.test(w)) return w;
+    return /(CH|SH|SS|X)ES$/.test(w) ? w.slice(0, -2) : w.slice(0, -1);
+  }).sort().join(' ');
+}
+// zelfde sleutel = dezelfde oefening
+function dxKey(n){
+  n = String(n == null ? '' : n).toUpperCase();
+  if(!DX.syn){ DX.syn = {}; DX_SAME.forEach(function(g){ var k = dxBase(g[0]); g.forEach(function(x){ DX.syn['=' + dxBase(x)] = k; }); }); }
+  if(!Object.prototype.hasOwnProperty.call(DX.c, '=' + n)){ var b = dxBase(n); DX.c['=' + n] = DX.syn['=' + b] || b || n; }
+  return DX.c['=' + n];
+}
+// een kleine typfout in één woord ("LEG EXTENTION"); nooit bij cijfers of korte woorden
+function dxTypo(a, b){
+  var x = a.split(' '), y = b.split(' '), d = x.filter(function(w){ return y.indexOf(w) < 0; }), e = y.filter(function(w){ return x.indexOf(w) < 0; });
+  if(x.length !== y.length || d.length !== 1 || e.length !== 1 || /\d/.test(d[0] + e[0])) return false;
+  return d[0].length >= 5 && e[0].length >= 5 && d[0].charAt(0) === e[0].charAt(0) && xmLev(d[0], e[0]) <= (Math.min(d[0].length, e[0].length) >= 8 ? 2 : 1);
+}
+// alle namen (trainingen, lijst en templates) met hun aantal trainingen
+function dxNames(){
+  var m = {};
+  sessions.forEach(function(s){ var seen = {}; s.exercises.forEach(function(ex){ var n = String(ex.name).toUpperCase(); if(!m[n]) m[n] = {n: n, c: 0}; if(!seen['=' + n]){ seen['=' + n] = 1; m[n].c++; } }); });
+  Object.keys(library).forEach(function(c){ (library[c] || []).forEach(function(e){ var n = String(e).toUpperCase(); if(!m[n]) m[n] = {n: n, c: 0}; }); });
+  templates.forEach(function(t){ (t.exercises || []).forEach(function(e){ var n = String(e.name).toUpperCase(); if(!m[n]) m[n] = {n: n, c: 0}; }); });
+  return m;
+}
+function dxId(l){ return l.map(function(x){ return x.n; }).sort().join('|'); }
+// de naam die blijft: de meeste trainingen, dan de naam met uitleg, dan de kortste
+function dxBest(l){
+  return l.slice().sort(function(a, b){
+    return b.c - a.c || (getExInfoBy(b.n.trim()) ? 1 : 0) - (getExInfoBy(a.n.trim()) ? 1 : 0) || a.n.length - b.n.length || (a.n < b.n ? -1 : 1);
+  });
+}
+// trainingen waarin twee of meer van deze namen samen staan: dan zijn het waarschijnlijk toch twee oefeningen
+function dxBoth(l){
+  var h = {}; l.forEach(function(x){ h['=' + x.n] = 1; });
+  return sessions.filter(function(s){ var f = {}, k = 0; s.exercises.forEach(function(ex){ var n = '=' + String(ex.name).toUpperCase(); if(h[n] && !f[n]){ f[n] = 1; k++; } }); return k > 1; }).length;
+}
+function dxFind(sureOnly){
+  var m = dxNames(), by = {}, no = user.dupNo && typeof user.dupNo === 'object' ? user.dupNo : {}, out = [], keys, done = {};
+  Object.keys(m).forEach(function(n){ if(!n.trim()) return; var k = dxKey(n); (by[k] = by[k] || []).push(m[n]); });
+  keys = Object.keys(by).sort();
+  function add(l, sure){
+    l = dxBest(l);
+    var id = dxId(l); if(no[id] || done[id]) return;
+    done[id] = 1;
+    var both = dxBoth(l);
+    out.push({id: id, l: l, keep: l[0].n, sure: sure, both: both, on: sure && !both});
+  }
+  keys.forEach(function(k){ if(by[k].length > 1) add(by[k], true); });
+  if(sureOnly) return out;
+  function maybe(a, b){   // alleen als er minstens één echt gebruikt is; anders is het gewoon een lijst met varianten
+    if(a === b || !by[a] || !by[b]) return;
+    var A = dxBest(by[a])[0], B = dxBest(by[b])[0];
+    if(A.c || B.c) add([A, B], false);
+  }
+  DX_MAYBE.forEach(function(g){ var h = dxKey(g[0]); g.slice(1).forEach(function(x){ maybe(h, dxKey(x)); }); });
+  keys.forEach(function(a){
+    if(!by[a].some(function(x){ return x.c; })) return;
+    keys.forEach(function(b){ if(a !== b && Math.abs(a.length - b.length) < 3 && dxTypo(a, b)) maybe(a, b); });
+  });
+  return out.sort(function(a, b){ return (b.sure ? 1 : 0) - (a.sure ? 1 : 0) || dxSum(b) - dxSum(a); });
+}
+function dxSum(r){ return r.l.reduce(function(t, x){ return t + x.c; }, 0); }
+
+// ── melding op Voortgang › Oefeningen en regel onder JIJ ──
+function dxBanner(){
+  var el = byId('dx-ban'); if(!el) return;
+  var n = dxFind(true).length;
+  el.innerHTML = n ? '<button type="button" class="pk-cgt dx-ban" data-a="dxopen">' + ic('merge', 20, 2.2) + '<span>' + (n === 1 ? '1 dubbele oefening' : n + ' dubbele oefeningen') + ' gevonden</span><small>Bekijk</small>' + ic('chev', 18, 2.4) + '</button>' : '';
+}
+function dxRowLbl(){
+  var el = byId('dx-lbl'); if(!el) return;
+  var n = dxFind(true).length;
+  el.textContent = 'Dubbele oefeningen' + (n ? ' · ' + n + ' gevonden' : '');
+}
+
+// ── scherm ──
+ACT.dxopen = function(){ DX.rows = dxFind(); dxRender(true); };
+function dxRow(r, i){
+  var others = r.l.filter(function(x){ return x.n !== r.keep; });
+  return '<div class="dx-r' + (r.on ? ' on' : '') + '"><div class="dx-h"><button type="button" class="dx-ck" role="checkbox" aria-checked="' + (r.on ? 'true' : 'false') + '" data-a="dxtog" data-i="' + i + '" aria-label="' + esc(r.l.map(function(x){ return niceEx(x.n); }).join(' en ')) + ' samenvoegen"><i>' + (r.on ? ic('check', 16, 3) : '') + '</i><span>' + (r.on ? 'Samenvoegen' : 'Niet samenvoegen') + '</span></button>'
+    + '<button type="button" class="dx-no" data-a="dxno" data-i="' + i + '">Niet dubbel</button></div>'
+    + '<div role="radiogroup" aria-label="Welke naam blijft">' + r.l.map(function(x, j){
+      var k = x.n === r.keep;
+      return '<button type="button" class="dx-n' + (k ? ' on' : '') + '" role="radio" aria-checked="' + (k ? 'true' : 'false') + '" data-a="dxkeep" data-i="' + i + '" data-j="' + j + '"><b>' + esc(niceEx(x.n)) + '</b><small>' + (x.c ? xmPl(x.c, 'training', 'trainingen') : 'alleen in lijst') + '</small><em>' + (k ? 'Blijft' : r.on ? 'Gaat op' : '') + '</em></button>';
+    }).join('') + '</div>'
+    + (r.both ? '<p class="dx-w">' + ic('alert', 16, 2.2) + '<span>Staan samen in ' + xmPl(r.both, 'training', 'trainingen') + '. Waarschijnlijk zijn het ' + (others.length > 1 ? 'verschillende' : 'twee') + ' oefeningen.</span></p>' : '') + '</div>';
+}
+function dxRender(top){
+  var R = DX.rows, sure = '', may = '', n = 0, live = xmLive(), u = xmCanUndo() ? XM.undo : null, box = byId('as'), keep = box ? box.scrollTop : 0;
+  R.forEach(function(r, i){ if(r.on) n++; if(r.sure) sure += dxRow(r, i); else may += dxRow(r, i); });
+  var h = xmHead('Dubbele oefeningen');
+  if(live) h += '<div class="xd-bd warn">' + ic('alert', 18, 2.2) + '<span><b>Er loopt een training.</b> Rond die eerst af, daarna kun je samenvoegen.</span></div>';
+  if(!R.length) h += '<p class="xm-txt">Geen dubbele oefeningen gevonden in je trainingen, lijst en templates.</p>';
+  else h += '<p class="xm-txt">Al je sets en records blijven bewaard. Tik op een naam om te kiezen welke blijft.</p>';
+  if(sure) h += '<div class="xm-sl">Dezelfde oefening</div>' + sure;
+  if(may) h += '<div class="xm-sl">Misschien dezelfde</div><p class="xm-txt xm-mu">Alleen aanvinken als je hier dezelfde beweging op hetzelfde toestel mee bedoelt.</p>' + may;
+  if(u) h += '<button type="button" class="as-i" data-a="xmundo">' + ic('back', 22) + '<span style="flex:1">Laatste wijziging ongedaan maken<small>' + esc(u.lab || niceEx(u.from) + ' → ' + niceEx(u.to)) + '</small></span></button>';
+  var hid = user.dupNo ? Object.keys(user.dupNo).length : 0;
+  if(hid) h += '<button type="button" class="dx-no" data-a="dxall">' + xmPl(hid, 'voorstel', 'voorstellen') + ' gemarkeerd als niet dubbel · weer tonen</button>';
+  if(R.length && !live) h += '<div class="dx-go"><button type="button" class="kb ok" data-a="dxgo"' + (n ? '' : ' disabled') + '>' + (n ? xmPl(n, 'oefening', 'oefeningen') + ' samenvoegen' : 'Niets aangevinkt') + '</button></div>';
+  else h += '<button type="button" class="kb g xd-ok" data-a="asclose">Sluiten</button>';
+  showSheetHtml(h);
+  box = byId('as'); if(box) box.scrollTop = top ? 0 : keep;
+}
+function dxGet(el){ return DX.rows[+el.getAttribute('data-i')]; }
+ACT.dxtog = function(el){
+  var r = dxGet(el); if(!r) return;
+  r.on = !r.on;
+  if(r.on) DX.rows.forEach(function(o){   // één naam kan maar in één voorstel tegelijk meedoen
+    if(o !== r && o.on && !(o.sure && r.sure) && o.l.some(function(x){ return r.l.some(function(y){ return y.n === x.n; }); }) && !o.sure && !r.sure) o.on = false;
+  });
+  dxRender();
+};
+ACT.dxkeep = function(el){ var r = dxGet(el), x = r && r.l[+el.getAttribute('data-j')]; if(!x) return; r.keep = x.n; dxRender(); };
+ACT.dxno = function(el){
+  var r = dxGet(el); if(!r) return;
+  if(!user.dupNo || typeof user.dupNo !== 'object') user.dupNo = {};
+  user.dupNo[r.id] = 1; DX.rows.splice(DX.rows.indexOf(r), 1);
+  save(); renderAll(); dxRender();
+};
+// eerder weggezette voorstellen weer tonen (een toast zou achter dit blad vallen)
+ACT.dxall = function(){ delete user.dupNo; save(); renderAll(); ACT.dxopen(); };
+ACT.dxgo = function(){
+  if(xmLive()){ toast('Rond eerst je lopende training af'); return; }
+  var todo = DX.rows.filter(function(r){ return r.on; }), snap, map = {}, tot = {ses: 0, sets: 0, comb: 0, tm: 0}, list = [], k;
+  if(!todo.length) return;
+  function cur(n){ var i = 0; while(Object.prototype.hasOwnProperty.call(map, n) && i++ < 50) n = map[n]; return n; }   // een naam die eerder in deze ronde al is opgegaan
+  snap = xmSnap();
+  todo.forEach(function(r){
+    var to = cur(r.keep);
+    r.l.forEach(function(x){
+      var from = cur(x.n), q; if(from === to) return;
+      q = xmApply(from, to); map[from] = to;
+      tot.ses += q.ses; tot.sets += q.sets; tot.comb += q.comb; tot.tm += q.tm;
+      list.push([x.n, to]);
+      if(PROG.name === from) PROG.name = to;
+      if(XD.name === from) XD.name = to;
+    });
+  });
+  if(!list.length) return;
+  XM.undo = {s: snap.s, l: snap.l, t: snap.t, a: snap.a, u: snap.u, x: snap.x, from: list[0][0], to: list[0][1], lab: xmPl(list.length, 'oefening', 'oefeningen') + ' samengevoegd', fp: ''};
+  clearBwCache(); save(); renderAll();
+  XM.undo.fp = xmFp();
+  k = xmHead('Samengevoegd') + '<div class="dx-dl">' + list.map(function(x){ return '<div><span>' + esc(niceEx(x[0])) + '</span><b>→ ' + esc(niceEx(cur(x[1]))) + '</b></div>'; }).join('') + '</div>'
+    + '<p class="xm-txt">' + (tot.sets ? xmPl(tot.sets, 'set', 'sets') + ' overgezet, niets weggegooid.' : 'Alleen de lijst is opgeschoond; er waren geen sets om over te zetten.') + (tot.comb ? ' In ' + xmPl(tot.comb, 'training', 'trainingen') + ' stonden beide; die sets staan nu bij elkaar.' : '') + '</p>'
+    + '<div class="xm-btns"><button type="button" class="kb g" data-a="xmundo">' + ic('back', 18) + 'Ongedaan maken</button><button type="button" class="kb ok" data-a="asclose">Klaar</button></div>';
+  showSheetHtml(k);
+  var box = byId('as'); if(box) box.scrollTop = 0;
+};
+
+// ── voorkomen: bij zelf typen van een oefening die er onder een andere naam al is ──
+function dxTwin(name){
+  var N = String(name).trim().toUpperCase(), k = dxKey(N), m = dxNames(), l;
+  if(m[N]) return '';
+  l = Object.keys(m).filter(function(n){ return dxKey(n) === k; }).map(function(n){ return m[n]; });
+  return l.length ? dxBest(l)[0].n : '';
 }
 
 // ═══════════════════════════════════════════════════
@@ -11500,7 +11740,7 @@ function renderStats(){
   PSEGS.forEach(function(x){ var c = byId('pg-' + x[0]); if(c) c.classList.toggle('hidden', PSEG !== x[0]); });
   if(PSEG === 'ov') renderOverview(inf);
   if(PSEG === 'sp'){ renderVolumeTargets(); renderDist(PER.d); renderRadar(PER.d); renderHeatmap(); }
-  if(PSEG === 'oe'){ populateProg(); renderRecords(); renderProg(); renderFeel(PER.d); renderVolBars(PER.d); }
+  if(PSEG === 'oe'){ dxBanner(); populateProg(); renderRecords(); renderProg(); renderFeel(PER.d); renderVolBars(PER.d); }
   if(PSEG === 'li'){ renderWtLogs(); renderWtChart(WT_D, null); renderMmStats(); renderMmChart(MM_D, null); renderMmLogs(); }
 }
 ACT.pseg = function(el){ PSEG = el.getAttribute('data-s'); renderStats(); var sc = byId('scroll'); if(sc) sc.scrollTop = 0; };
@@ -11579,7 +11819,7 @@ function renderMe(){
   var nm = byId('prof-name');
   if(nm && document.activeElement !== nm) nm.value = user.name || '';
   var av = byId('me-av'); if(av) av.textContent = (user.name || '?').trim().charAt(0).toUpperCase() || '?';
-  renderXP(); renderAch(); renderChal(); renderBackup();
+  renderXP(); renderAch(); renderChal(); renderBackup(); dxRowLbl();
   setAutoTimerUI(); setGlassUI(); setNotifUI(); setSmartTimerUI(); setAwakeUI(); setNavLightUI(document.body.classList.contains('nav-lt'));
   var vEl = byId('app-version');
   if(vEl){
@@ -13035,7 +13275,7 @@ var CG_DLX = /ROMANIAN|STIFF|ONE.?LEGGED|SINGLE.?LEG/;
 var CG = {list: null, q: '', g: 'ALL', eq: 'ALL', lim: 120};
 var CG_LIM = 120;
 function cgN(){ return CG_RAW.split('\n').length; }
-function cgKey(n){ return String(n).toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+function cgKey(n){ return dxKey(n); }   // zelfde sleutel als bij Dubbele oefeningen (exdup.js): "REAR DELT" en "REAR DELT FLY" zijn er één
 
 // schouders: voor, zij of achter, op naam; een druk of tilbeweging is voorste schouder
 function cgDelt(N){ return CG_REAR.test(N) ? 'dach' : CG_LAT.test(N) ? 'dzij' : 'dvoor'; }
