@@ -1671,15 +1671,12 @@ body.lt .wk-bar,body.lt .dn-bar{background:linear-gradient(to top,rgba(255,244,2
 .pk-search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mu);pointer-events:none}
 .pk-search input{width:100%;height:50px;border-radius:16px;padding:0 14px 0 44px;border:1px solid var(--hl);background:var(--fld);color:var(--tx);font:600 16px 'DM Sans',sans-serif;outline:none}
 .pk-search input:focus{border-color:var(--ac2)}
-.pk-lh{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 8px}
-.pk-lh button{min-height:44px;padding:0 6px;background:none;border:0;color:var(--ac3);font:800 13px 'DM Sans',sans-serif;cursor:pointer}
 .pk-row{display:flex;align-items:center;gap:12px;width:100%;min-height:66px;padding:10px 12px 10px 16px;margin-bottom:8px;text-align:left;color:var(--tx);cursor:pointer;font:inherit;border-radius:20px}
 .pk-row .pt{flex:1;min-width:0}
 .pk-row .pn{font:900 italic 20px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;overflow-wrap:anywhere}
 .pk-row .ps{font-size:12px;color:var(--sub);margin-top:2px}
 .pk-row .ps.none{color:var(--mu)}
 .pk-add{width:44px;height:44px;border-radius:50%;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 6px 14px -6px rgba(99,102,241,.85)}
-.pk-del{width:44px;height:44px;border-radius:50%;background:rgba(248,113,113,.14);color:var(--bad);border:1px solid rgba(248,113,113,.4);display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;padding:0}
 .pk-new{width:100%;min-height:54px;border-radius:18px;border:1.5px dashed var(--hl);background:none;color:var(--sub);font:700 15px 'DM Sans',sans-serif;cursor:pointer;margin-top:6px}
 .pk-grp{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--mu);margin:14px 2px 8px;text-transform:uppercase}
 
@@ -2477,33 +2474,20 @@ body.b3-on #toast{z-index:1060;bottom:auto;top:calc(max(8px,env(safe-area-inset-
 /* ── meespelende spieren (v1.20): keuzescherm per spier + rij in het oefeningblad ── */
 .pk-sh{display:flex;align-items:baseline;gap:8px;margin:16px 2px 8px;font:800 12px 'DM Sans',sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--sub)}
 .pk-sh small{font-size:12px;font-weight:700;letter-spacing:0;color:var(--mu)}
-.pk-none{margin:0 2px 8px;font-size:13px;color:var(--mu)}
 .pk-row .ps{display:block}
 .pk-row .ps b{color:var(--tx);font-weight:800}
 .xd-mixr{min-height:44px}
 .bm-mixn{margin-top:8px}
 
 /* ═══ Catalogus (v1.21): krachtoefeningen uit free-exercise-db (publiek domein), per spiergroep en subspier ═══ */
-#cg-modal,#xl-modal{display:none;position:fixed;inset:0;max-width:430px;margin:0 auto;z-index:350;background:var(--bg);flex-direction:column;padding:0}
-#cg-modal.on,#xl-modal.on{display:flex}
-#cg-grp.chips,#cg-eq.chips{margin:0;flex-shrink:0}
-#cg-eq.chips{padding-top:0}
-#cg-eq .chip{min-height:36px;padding:0 13px;font-size:13px}
-#cg-scroll{overscroll-behavior:contain}
-.pk-new.pk-cg{display:flex;align-items:center;justify-content:center;gap:9px;border-style:solid;color:var(--ac3);font-weight:800}
+#xl-modal{display:none;position:fixed;inset:0;max-width:430px;margin:0 auto;z-index:350;background:var(--bg);flex-direction:column;padding:0}
+#xl-modal.on{display:flex}
 .pk-cgt{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:0 16px;margin:0 0 12px;border-radius:16px;border:1px solid var(--hl);background:var(--fld);color:var(--tx);font:800 15px 'DM Sans',sans-serif;text-align:left;cursor:pointer}
 .pk-cgt svg{flex-shrink:0;color:var(--ac3)}
 .pk-cgt span{flex:1;min-width:0}
 .pk-cgt small{font-size:12px;font-weight:700;color:var(--sub)}
-.pk-new.pk-cg small{font-size:12px;font-weight:700;color:var(--mu)}
-.pk-new.pk-cg svg{flex-shrink:0}
-.cg-row .ps.cg-sec{color:var(--sub)}
-.cg-row .ps.cg-have{color:var(--ok);font-weight:800}
-.cg-row.in{cursor:default}
-.cg-in{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--ok);border:2px solid var(--ok)}
-.cg-src{margin:18px 2px 0;font-size:12px;line-height:1.45;color:var(--mu)}
-body.glass #cg-modal,body.glass #xl-modal{border:0;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;background:radial-gradient(at 20% 8%,rgba(99,102,241,.30) 0%,transparent 45%),radial-gradient(at 85% 28%,rgba(139,92,246,.24) 0%,transparent 50%),linear-gradient(160deg,#050510 0%,#0f0a25 100%) !important}
-body.glass.lt #cg-modal,body.glass.lt #xl-modal{border:0;background:radial-gradient(at 20% 8%,rgba(99,102,241,.2) 0%,transparent 45%),linear-gradient(160deg,#f5f7ff 0%,#ffeaf5 100%) !important}
+body.glass #xl-modal{border:0;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;background:radial-gradient(at 20% 8%,rgba(99,102,241,.30) 0%,transparent 45%),radial-gradient(at 85% 28%,rgba(139,92,246,.24) 0%,transparent 50%),linear-gradient(160deg,#050510 0%,#0f0a25 100%) !important}
+body.glass.lt #xl-modal{border:0;background:radial-gradient(at 20% 8%,rgba(99,102,241,.2) 0%,transparent 45%),linear-gradient(160deg,#f5f7ff 0%,#ffeaf5 100%) !important}
 
 /* ── Tijdlijn (v1.22): paneel op de kaart en rij in het 3D-scherm ── */
 .bm-tl{box-sizing:border-box;margin:0 0 10px;padding:8px 12px 6px;border-radius:16px;background:var(--fld);border:1px solid var(--hl)}
@@ -2674,7 +2658,10 @@ body.lt #ms-box .ms-cmp-row{background:rgba(255,255,255,.06)!important;border-co
 .dx-n.on em{color:var(--ac3)}
 .dx-w{display:flex;gap:8px;margin:6px 8px;font-size:12.5px;line-height:1.4;color:var(--sub)}
 .dx-w svg{flex:0 0 auto;color:var(--warn)}
-.dx-go{position:sticky;bottom:0;padding:10px 0 2px;margin-top:8px}
+.dx-go{position:sticky;bottom:calc(-14px - env(safe-area-inset-bottom));z-index:2;display:flex;gap:8px;margin:8px -12px calc(-14px - env(safe-area-inset-bottom));padding:22px 12px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--sh) 78%,transparent)}
+#as{--sh:var(--s1)}
+body.glass #as{--sh:#1d1a38}
+body.glass.lt #as{--sh:#fdfcff}
 .dx-go .kb{width:100%;box-shadow:0 6px 24px rgba(0,0,0,.35)}
 .dx-go .kb:disabled{opacity:1;background:var(--s2,#333);color:var(--sub);box-shadow:none}
 .dx-dl{display:flex;flex-direction:column;gap:8px;margin:0 10px 12px}
@@ -2706,15 +2693,8 @@ body.lt #ms-box .ms-cmp-row{background:rgba(255,255,255,.06)!important;border-co
 .xl-ul.no svg{color:var(--bad)}
 .xl-yt{margin-top:24px;width:100%;text-decoration:none}
 #xl-modal{z-index:1090}
-.xl-jump{margin:4px 0 0}
-.xl-jump svg{transform:rotate(90deg)}
 
 /* ═══ Eén oefeningenlijst (v1.41): jouw oefeningen in de bibliotheek, koppeling per oefening ═══ */
-.pk-row .ps.xl-me{display:flex;flex-wrap:nowrap;gap:6px;align-items:flex-start;margin-top:4px;color:var(--sub);overflow-wrap:anywhere}
-.pk-row .ps.xl-me svg{flex:0 0 auto;margin-top:1px;color:var(--ok)}
-.pk-row .ps.xl-me b{color:var(--ok)}
-.pk-row .ps.xl-me span{min-width:0}
-.pk-row .ps.xl-me.tw svg,.pk-row .ps.xl-me.tw b{color:var(--warn)}
 .xl-mine{display:flex;flex-direction:column;gap:8px;margin:0 0 16px}
 .xl-mine .xd-bd,.xl-mine .xa-row{margin:0}
 .xl-mine .kb.sm{flex:0 0 auto}
@@ -2724,6 +2704,38 @@ body.lt #ms-box .ms-cmp-row{background:rgba(255,255,255,.06)!important;border-co
 .xm-r.on .ins-c{color:var(--ac3)}
 .dx-v svg{color:var(--ac3)}
 body.xl-on #toast{z-index:1095;bottom:calc(20px + env(safe-area-inset-bottom))}   /* melding (ongedaan maken) boven de bibliotheek */
+/* ── v1.42: één lijst ── */
+.xl-c{flex:0 0 auto;font:800 14px 'DM Sans',sans-serif;color:var(--ac3);font-variant-numeric:tabular-nums}
+.pk-new.xl-all{margin:0 0 6px;border-style:solid;border-width:1px;font-weight:800;color:var(--ac3)}
+.xl-src{margin-top:18px}
+.pk-sh .pk-nw{margin:-12px 0 -12px auto;min-height:44px;padding:0 6px;border:0;background:none;color:var(--ac3);font:800 13px 'DM Sans',sans-serif;letter-spacing:0;text-transform:none;cursor:pointer}
+.xl-mine .xd-bd{border:1px solid rgba(129,140,248,.4);background:rgba(129,140,248,.12)}
+.xl-mine .xd-bd svg{color:var(--ac3)}
+.mg-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
+.mg-h .xm-sl{margin-top:0}
+.mg-l{display:flex;align-items:center;gap:4px}
+.mg-r .dx-w{margin:0 12px 10px}
+.mg-r{margin:6px 0;border-radius:14px;border:1px solid var(--hl);background:var(--fld)}
+.mg-r.on{border-color:rgba(129,140,248,.5)}
+.mg-ck{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 0 8px 12px;border:0;background:none;color:var(--tx);font:inherit;text-align:left;cursor:pointer}
+.mg-ck i{display:grid;place-items:center;width:24px;height:24px;border-radius:8px;border:2px solid var(--mu);flex:0 0 auto}
+.mg-r.on .mg-ck i{background:#4f46e5;border-color:#4f46e5;color:#fff}
+.mg-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere}
+.mg-t small{font:600 12.5px 'DM Sans',sans-serif;color:var(--sub)}
+.mg-t b{font:800 14.5px/1.25 'DM Sans',sans-serif;color:var(--tx)}
+.mg-t em{font-style:normal;color:var(--ac3)}
+.mg-r:not(.on):not(.los) .mg-t b{color:var(--sub);font-weight:700}
+.mg-r.los .mg-l{padding-left:12px;min-height:56px}
+.mg-ch{flex:0 0 auto;min-width:44px;min-height:48px;padding:0 12px;border:0;background:none;color:var(--ac3);font:800 13px 'DM Sans',sans-serif;cursor:pointer}
+.mg-sp{margin-top:18px}
+.dx-go .kb.ok{flex:1;min-width:0;padding:0 10px;white-space:nowrap}
+.dx-go .kb.g{flex:0 0 auto;width:auto;padding:0 14px}
+#tmpl-modal .tm-q{margin:0 18px 10px}
+#tmpl-modal .tmpl-pick-card{display:flex;flex-direction:column;justify-content:center;gap:3px;min-height:56px;padding:9px 11px;color:var(--tx);font:inherit;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+#tmpl-modal .tmpl-pick-card b{font-size:13px;font-weight:800;line-height:1.2}
+#tmpl-modal .tmpl-pick-card small{font-size:12px;font-weight:600;color:var(--sub)}
+#tmpl-modal .tmpl-pick-card.added,#tmpl-modal .tmpl-pick-card.added small{color:#fff}
+#tmpl-modal .cp{min-height:44px;font-family:inherit}
 
 </style>
 </head>
@@ -2783,39 +2795,22 @@ body.xl-on #toast{z-index:1095;bottom:calc(20px + env(safe-area-inset-bottom))} 
     <div class="vt"><div class="kt">OEFENING KIEZEN</div><div class="ksub" id="pk-for"></div></div>
     <button class="kback" onclick="closeExModal()" aria-label="Sluiten"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
-  <div class="pk-search"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg><input id="pk-q" type="search" placeholder="Zoek oefening" oninput="renderExGrid()" autocomplete="off" aria-label="Zoek oefening"></div>
-  <div class="chips" id="cat-row"></div>
-  <div style="flex:1;overflow-y:auto;padding:4px 16px 28px;-webkit-overflow-scrolling:touch">
-    <div id="ex-grid"></div>
-    <button class="pk-new" onclick="promptCustomEx()">+ Nieuwe oefening maken</button>
-  </div>
+  <div class="pk-search"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg><input id="pk-q" type="search" placeholder="Zoek oefening" oninput="pkQ()" autocomplete="off" aria-label="Zoek oefening"></div>
+  <div class="chips" id="cat-row" role="group" aria-label="Spiergroep"></div>
+  <div id="pk-scroll" style="flex:1;overflow-y:auto;padding:4px 16px 28px;-webkit-overflow-scrolling:touch"><div id="ex-grid"></div></div>
 </div>
 
-<!-- CATALOGUS (v1.21): krachtoefeningen uit free-exercise-db, per groep en subspier -->
-<div id="xl-modal" role="dialog" aria-modal="true" aria-label="Oefeningenbibliotheek">
+<!-- OEFENINGEN BEKIJKEN (v1.34): alle oefeningen, met uitleg, beweging en spieren -->
+<div id="xl-modal" role="dialog" aria-modal="true" aria-label="Oefeningen">
   <div id="xl-list">
     <div class="pk-hd"><div class="vt"><div class="kt">OEFENINGEN</div><div class="ksub" id="xl-for"></div></div><button type="button" class="kback" data-a="xlclose" aria-label="Sluiten"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <div class="pk-search"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg><input id="xl-q" type="search" placeholder="Zoek op naam, spier of toestel" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Zoek in de bibliotheek"></div>
+    <div class="pk-search"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg><input id="xl-q" type="search" placeholder="Zoek op naam, spier of toestel" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Zoek een oefening"></div>
     <div class="chips" id="xl-grp" role="group" aria-label="Spiergroep"></div>
     <div id="xl-scroll"><div id="xl-grid"></div></div>
   </div>
   <div id="xl-page">
     <div class="pk-hd"><button type="button" class="kback" id="xl-back" data-a="xlback" aria-label="Terug naar de lijst"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg></button><div class="vt"><div class="kt" id="xl-name"></div><div class="ksub" id="xl-meta"></div></div></div>
     <div id="xl-body"></div>
-  </div>
-</div>
-
-<div id="cg-modal" role="dialog" aria-modal="true" aria-label="Catalogus">
-  <div class="pk-hd">
-    <div class="vt"><div class="kt">CATALOGUS</div><div class="ksub" id="cg-for"></div></div>
-    <button class="kback" onclick="cgClose()" aria-label="Sluiten"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg></button>
-  </div>
-  <div class="pk-search"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg><input id="cg-q" type="search" placeholder="Zoek in de catalogus" oninput="cgQ()" autocomplete="off" aria-label="Zoek in de catalogus"></div>
-  <div class="chips" id="cg-grp" aria-label="Spiergroep"></div>
-  <div class="chips" id="cg-eq" aria-label="Apparatuur"></div>
-  <div id="cg-scroll" style="flex:1;overflow-y:auto;padding:4px 16px 28px;-webkit-overflow-scrolling:touch">
-    <div id="cg-grid"></div>
-    <div class="cg-src">Bron: free-exercise-db, publiek domein. Rekken en cardio zijn weggelaten: dat zijn geen sets × reps.</div>
   </div>
 </div>
 
@@ -3127,7 +3122,8 @@ body.xl-on #toast{z-index:1095;bottom:calc(20px + env(safe-area-inset-bottom))} 
     <!-- Spiergroep tabs + oefening grid -->
     <div style="border-top:1px solid var(--b1);padding-top:10px">
       <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--mu);padding:0 18px 8px">Oefening toevoegen</div>
-      <div id="tmpl-cat-row" style="display:flex;gap:7px;overflow-x:auto;padding:0 18px 10px;scrollbar-width:none"></div>
+      <div class="pk-search tm-q"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg><input id="tmpl-q" type="search" placeholder="Zoek oefening" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Zoek oefening"></div>
+      <div id="tmpl-cat-row" role="group" aria-label="Spiergroep" style="display:flex;gap:7px;overflow-x:auto;padding:0 18px 10px;scrollbar-width:none"></div>
       <!-- Sets selectie -->
       <div style="display:flex;align-items:center;gap:8px;padding:0 18px 10px">
         <span style="font-size:11px;color:var(--mu);font-weight:600">Sets:</span>
@@ -3363,7 +3359,7 @@ body.xl-on #toast{z-index:1095;bottom:calc(20px + env(safe-area-inset-bottom))} 
           <div id="notif-sub" class="ksub pad"></div>
           <button class="theme-btn" data-a="keepawake"><span id="awake-ico">☀️</span><span id="awake-lbl">Scherm blijft aan tijdens training</span></button>
           <div id="awake-sub" class="ksub pad"></div>
-          <button class="theme-btn" data-a="dxopen"><span>🔀</span><span id="dx-lbl">Dubbele oefeningen</span></button>
+          <button class="theme-btn" data-a="dxopen"><span>🔀</span><span id="dx-lbl">Oefeningen samenvoegen</span></button>
         </div>
 
         <div class="gc">
@@ -4068,8 +4064,8 @@ var LIB_DEFAULT = {
   'Core':      ['PLANK','CRUNCHES','LEG RAISES','RUSSIAN TWIST','AB WHEEL']
 };
 
-var APP_VERSION = '1.41.0';
-var APP_BUILD = '2026.12.31h';
+var APP_VERSION = '1.42.0';
+var APP_BUILD = '2027.01.01a';
 
 var sessions  = [];
 var library   = {};
@@ -4498,7 +4494,7 @@ function openExInfo(name){
       + '<div style="font-size:13px;font-weight:700;color:var(--sub);margin-bottom:6px">Geen info beschikbaar</div>'
       + '<div style="font-size:11px;line-height:1.5">Voor deze oefening hebben we nog geen technische uitleg in onze bibliotheek.</div>'
       + '<div style="font-size:11px;color:var(--mu);margin-top:14px">Tip: Gebruik de notitie-knop (potlood-icoon) bij de oefening om je eigen techniek-tips toe te voegen.</div>'
-      + '<button type="button" class="kb g" data-a="xaopen" data-b="info" data-n="' + esc(name) + '" style="margin-top:16px;width:100%">Koppel aan een oefening met uitleg</button>'
+      + '<button type="button" class="kb g" data-a="xaopen" data-b="info" data-n="' + esc(name) + '" style="margin-top:16px;width:100%">Kies de oefening uit de lijst</button>'
       + '</div>';
   } else {
     catEl.textContent = info.cat;
@@ -6391,6 +6387,7 @@ function init() {
 
   document.getElementById('prof-name').value = user.name || '';
 
+  try{ mgRest(); }catch(e){}
   save();
   renderAll();
   setAutoTimerUI();
@@ -7144,49 +7141,8 @@ function selectTmplSets(btn, n){
   btn.classList.add('on');
 }
 
-function renderTmplCatTabs(){
-  var row = document.getElementById('tmpl-cat-row');
-  if(!row) return;
-  if(!tmplCurCat) tmplCurCat = Object.keys(library)[0];
-  row.innerHTML = '';
-  Object.keys(library).forEach(function(c){
-    var d = document.createElement('div');
-    d.className = 'cp' + (c === tmplCurCat ? ' on' : '');
-    d.textContent = c;
-    d.onclick = function(){ tmplCurCat = c; renderTmplCatTabs(); renderTmplExGrid(); };
-    row.appendChild(d);
-  });
-}
 
-function renderTmplExGrid(){
-  var grid = document.getElementById('tmpl-ex-grid');
-  if(!grid) return;
-  var items = (library[tmplCurCat] || []).slice().sort();
-  grid.innerHTML = '';
-  items.forEach(function(ex){
-    // Check if already added
-    var already = tmplExList.some(function(e){ return e.name === ex.toUpperCase(); });
-    var card = document.createElement('div');
-    card.className = 'tmpl-pick-card' + (already ? ' added' : '');
-    card.style.cssText = 'padding:11px;cursor:pointer;transition:all .15s;display:flex;flex-direction:column;gap:4px';
-    card.innerHTML = '<div style="font-size:12px;font-weight:700;color:'+(already?'#fff':'var(--tx)')+'">'+esc(ex)+'</div>'
-      +'<div style="font-size:9px;color:'+(already?'rgba(255,255,255,.7)':'var(--mu)')+'">'+tmplSelSets+' sets '+(already?'&#10003; Toegevoegd':'+ Toevoegen')+'</div>';
-    if(!already){
-      card.onclick = function(){ addTmplExFromLib(ex); };
-    } else {
-      card.onclick = function(){ removeTmplExByName(ex.toUpperCase()); };
-    }
-    grid.appendChild(card);
-  });
-}
 
-function addTmplExFromLib(exName){
-  var already = tmplExList.some(function(e){ return e.name === exName.toUpperCase(); });
-  if(already) return;
-  tmplExList.push({ name: exName.toUpperCase(), sets: tmplSelSets });
-  refreshTmplEx();
-  renderTmplExGrid(); // refresh to show checkmark
-}
 
 function removeTmplExByName(name){
   tmplExList = tmplExList.filter(function(e){ return e.name !== name; });
@@ -7202,7 +7158,7 @@ function refreshTmplEx(){
   var el = document.getElementById('tmpl-ex-list');
   if(!el) return;
   var cnt = document.getElementById('tmpl-ex-count');
-  if(cnt) cnt.textContent = tmplExList.length ? tmplExList.length + ' oefeningen' : '';
+  if(cnt) cnt.textContent = tmplExList.length ? tmplExList.length + (tmplExList.length === 1 ? ' oefening' : ' oefeningen') : '';
   var ordB = document.getElementById('tmpl-ord'); if(ordB) ordB.classList.toggle('hidden', tmplExList.length < 2);
   el.innerHTML = '';
   if(!tmplExList.length){
@@ -7787,6 +7743,7 @@ function importData(ev){
       if(imp.user)      user      = Object.assign({name:'',weightLogs:[],theme:'dark',achievements:[]}, imp.user);
       if(imp.weekPlan)  weekPlan  = imp.weekPlan;
       if(imp.templates) templates = imp.templates;
+      try{ mgRest(); }catch(e){}
 
 
       clearBwCache();
@@ -9224,14 +9181,16 @@ ACT.npgo = function(){
 };
 
 // ── oefening kiezen ──
-var PK = {q: '', edit: false};
+// Dezelfde lijst als bij "Oefeningen bekijken" (exRows in exlib.js): wat je vaak doet bovenaan, dan met uitleg, dan de rest. Zoeken gaat altijd door alles.
+var PK = {A: [], q: '', lim: 60, left: 0, open: {}};
 function exUsage(){
   var u = {};
   sessions.slice().sort(newestFirst).forEach(function(s){
+    var seen = {};   // twee keer in één training (links en rechts apart) telt als één keer gedaan
     s.exercises.forEach(function(e){
       if(!e.sets.some(setHasData)) return;
       var n = e.name.toUpperCase(), o = u[n] || (u[n] = {n: 0, last: null});
-      o.n++;
+      if(!seen['=' + n]){ seen['=' + n] = 1; o.n++; }
       if(!o.last){
         var bw = isBodyweight(n), top = null;
         e.sets.forEach(function(st){
@@ -9245,93 +9204,74 @@ function exUsage(){
   return u;
 }
 function openExModal(sId){
-  targetSess = sId; PK.q = ''; PK.edit = false;
-  if(!curCat || (curCat !== 'ALL' && !library[curCat])) curCat = 'ALL';
+  targetSess = sId; PK.q = ''; PK.lim = 60; PK.open = {}; PK.A = exRows(true);
+  if(!curCat || (curCat !== 'ALL' && !PK.A.some(function(e){ return e.g === curCat; }))) curCat = 'ALL';
   var s = getSess(sId), q = byId('pk-q'); if(q) q.value = '';
   byId('pk-for').textContent = (swapExId ? 'Wissel oefening in ' : 'Toevoegen aan ') + (s ? s.name : 'training');
   byId('ex-modal').classList.add('on');
   renderCatTabs(); renderExGrid();
-  var g = byId('ex-grid'); if(g && g.parentNode) g.parentNode.scrollTop = 0;
+  byId('pk-scroll').scrollTop = 0;
 }
 function closeExModal(){ byId('ex-modal').classList.remove('on'); swapExId = null; RO_BACK = null; }
+function pkCats(A){ return CAT_ORDER.concat('Overig').filter(function(g){ return A.some(function(e){ return e.g === g; }); }); }
 function renderCatTabs(){
-  var row = byId('cat-row'), total = 0, h = '';
-  Object.keys(library).forEach(function(c){ total += library[c].length; });
-  h += '<button class="chip' + (curCat === 'ALL' ? ' on' : '') + '" data-a="pkcat" data-c="ALL">Alles <small>' + total + '</small></button>';
-  Object.keys(library).forEach(function(c){
-    if(!library[c].length) return;
-    h += '<button class="chip' + (curCat === c ? ' on' : '') + '" data-a="pkcat" data-c="' + esc(c) + '">' + esc(c) + ' <small>' + library[c].length + '</small></button>';
-  });
-  row.innerHTML = h;
-  var q = byId('pk-q'); if(q) q.placeholder = 'Zoek in ' + total + ' oefeningen';
+  var A = PK.A, w = xlWords(byId('pk-q').value), l = w.length ? A.filter(function(e){ return xlHit(e, w); }) : A;
+  byId('cat-row').innerHTML = cgChip('pkcat', 'ALL', 'Alles', l.length, curCat === 'ALL') + pkCats(A).map(function(g){ return cgChip('pkcat', g, g, l.filter(function(e){ return e.g === g; }).length, curCat === g); }).join('');
+  byId('pk-q').placeholder = 'Zoek in ' + A.length + ' oefeningen';
 }
 // één rij van het keuzescherm; co = meespelend: {p: naam van de hoofdspier}
-function pkRowHtml(n, use, inSess, co){
-  var u = use[n], sub = u ? 'Vorige: ' + (u.last.bw ? u.last.r + ' reps' : nl(u.last.w) + ' kg × ' + u.last.r) + ' · ' + u.n + '× gedaan' : 'Nog niet gedaan';
-  return '<div class="gc pk-row' + (co ? ' co' : '') + '" data-a="' + (PK.edit ? 'noop' : 'pkpick') + '" data-n="' + esc(n) + '" role="button" tabindex="0"><div class="pt"><div class="pn">' + esc(n) + '</div>'
-    + '<div class="ps' + (u || co ? '' : ' none') + '">' + (co ? '<b>Meespelend</b> \u00b7 hoofdspier ' + esc(co.p) : esc(sub)) + (inSess.indexOf(n) >= 0 ? ' · al in deze training' : '') + '</div></div>'
-    + (PK.edit ? '<button class="pk-del" data-a="pkdel" data-n="' + esc(n) + '" aria-label="Verwijder ' + esc(n) + '">' + ic('trash', 20) + '</button>' : '<span class="pk-add">' + ic('plus', 22, 2.6) + '</span>') + '</div>';
+function pkRowHtml(e, inSess, co){
+  var u = e.u, sub = u ? 'Vorige: ' + (u.last.bw ? u.last.r + ' reps' : nl(u.last.w) + ' kg × ' + u.last.r) + ' · ' + u.n + '× gedaan' : (e.e && e.e.mt ? e.e.mt : e.p ? bmUName(e.p, 'm') : e.g) + (e.q ? ' · ' + e.q : '');
+  return '<div class="gc pk-row' + (co ? ' co' : '') + '" data-a="pkpick" data-i="' + PK.A.indexOf(e) + '" data-n="' + esc(e.K) + '" role="button" tabindex="0"><div class="pt"><div class="pn">' + esc(e.n) + '</div>'
+    + '<div class="ps' + (u || co ? '' : ' none') + '">' + (co ? '<b>Meespelend</b> \u00b7 hoofdspier ' + esc(co) : esc(sub)) + (inSess.indexOf(e.K) >= 0 ? ' · al in deze training' : '') + '</div></div><span class="pk-add">' + ic('plus', 22, 2.6) + '</span></div>';
 }
-// v1.20: kies je een spiergroep, dan staat de lijst per subspier. Een compound staat onder zijn hoofdspier en ook onder elke subspier waar hij meespeelt (alleen binnen deze groep).
-function pkSections(g, names, use, inSess){
-  var prim = {}, co = {}, seenCo = {}, byUse = function(a, b){ return ((use[b.n || b] ? use[b.n || b].n : 0) - (use[a.n || a] ? use[a.n || a].n : 0)) || (a.n || a).localeCompare(b.n || b); };
-  names.forEach(function(n){ var m = bmMuscleSrc(n, g).id; (prim[m] = prim[m] || []).push(n); });
-  Object.keys(library).forEach(function(c){
-    var cg = catKey(c); if(!BM_FALL[cg]) return;
-    (library[c] || []).forEach(function(e){
-      var n = String(e).toUpperCase(), pm = bmMuscleSrc(n, cg).id;
-      bmSecSrc(n, cg).ids.forEach(function(m){
-        if(BM_PAR[m] !== g || seenCo[m + '|' + n]) return;
-        seenCo[m + '|' + n] = 1; (co[m] = co[m] || []).push({n: n, p: bmUName(pm, 'm')});
-      });
-    });
-  });
-  var h = '', split = bmSplit(g);
-  bmKids(g).forEach(function(k){
-    var P = (prim[k[0]] || []).slice().sort(byUse), C = (co[k[0]] || []).slice().sort(byUse);
-    if(split) h += '<div class="pk-sh"><span>' + esc(k[1]) + '</span><small>' + (P.length + C.length) + '</small></div>' + (P.length + C.length ? '' : '<div class="pk-none">Nog geen oefening</div>');
-    P.forEach(function(n){ h += pkRowHtml(n, use, inSess); });
-    if(!split && C.length) h += '<div class="pk-sh"><span>Meespelend</span><small>' + C.length + '</small></div>';
-    C.forEach(function(x){ h += pkRowHtml(x.n, use, inSess, {p: x.p}); });
+// v1.20: kies je een spiergroep, dan staat de lijst per subspier. Een compound die je doet, staat onder zijn hoofdspier en ook onder elke subspier waar hij meespeelt (alleen binnen deze groep).
+// Per subspier zie je eerst wat je doet en wat uitleg heeft; de rest staat achter een knop.
+function pkHead(t, n, first){ return '<div class="pk-sh"><span>' + esc(t) + '</span>' + (n === '' ? '' : '<small>' + n + '</small>') + (first ? '<button type="button" class="pk-nw" data-a="pknew">+ Nieuw</button>' : '') + '</div>'; }
+function pkSections(g, inSess){
+  var h = '', split = bmSplit(g), A = PK.A;
+  bmKids(g).forEach(function(k, i){
+    var P = A.filter(function(e){ return e.g === g && (e.p || BM_FALL[g]) === k[0]; }), C = A.filter(function(e){ return e.c && e.s.indexOf(k[0]) >= 0 && !(e.g === g && e.p === k[0]); }), rest = P.filter(function(e){ return !xlTop(e); });
+    if(split || !i) h += pkHead(split ? k[1] : g, P.length, !i);
+    P.filter(xlTop).forEach(function(e){ h += pkRowHtml(e, inSess); });
+    if(!split && C.length) h += pkHead('Meespelend', C.length);
+    C.forEach(function(e){ h += pkRowHtml(e, inSess, bmUName(e.p, 'm')); });
+    if(rest.length && !PK.open[k[0]]) h += '<button type="button" class="pk-new xl-all" data-a="pkall" data-k="' + k[0] + '">Nog ' + xmPl(rest.length, 'oefening', 'oefeningen') + ' voor ' + esc((split ? k[1] : g).toLowerCase()) + '</button>';
+    else if(rest.length){ if(!split && C.length) h += pkHead('Meer oefeningen', rest.length); rest.forEach(function(e){ h += pkRowHtml(e, inSess); }); }
   });
   return h;
 }
-// zoeken in je lijst: op je eigen naam, en op de andere namen, het toestel en de zoekwoorden van de oefening waar hij bij hoort ("touw", "bicep hammer")
-function pkHit(n, q){
-  if(n.indexOf(q) >= 0) return true;
-  var e = exLink(n).e, h = e ? xlUp([n, e.n, e.k || '', e.z || '', e.q].concat(e.al || []).join(' ')) : xlUp(n);
-  return xlUp(q).split(/\s+/).filter(Boolean).every(function(w){ return h.indexOf(w) >= 0; });
-}
+// een platte lijst in stukken: bij het scrollen komt de rest vanzelf (ACT.pkmore). Zonder zoekwoord met tussenkoppen
+function pkPart(e){ return e.c ? 'Vaakst gedaan' : xlTop(e) ? 'Nog niet gedaan' : 'Meer oefeningen'; }
 function renderExGrid(){
-  var grid = byId('ex-grid'), qEl = byId('pk-q'), q = (qEl ? qEl.value : '').trim().toUpperCase(), map = e2cat(), use = exUsage(), s = getSess(targetSess);
-  var names = [];
-  Object.keys(library).forEach(function(c){ if(curCat === 'ALL' || curCat === c || q) library[c].forEach(function(n){ names.push(n.toUpperCase()); }); });
-  if(q) names = names.filter(function(n){ return pkHit(n, q); });
-  var seen = {}; names = names.filter(function(n){ if(seen[n]) return false; seen[n] = 1; return true; });
-  names.sort(function(a, b){ return ((use[b] ? use[b].n : 0) - (use[a] ? use[a].n : 0)) || a.localeCompare(b); });
-  var g = !q && curCat !== 'ALL' && bmMixOn() && BM_FALL[catKey(curCat)] ? catKey(curCat) : '';
-  var label = q ? 'Resultaten' : g ? curCat + ' · per spier' : (curCat === 'ALL' ? 'Alle oefeningen' : curCat) + ' · vaakst gebruikt eerst';
-  var h = '<div class="pk-lh"><div class="kl">' + esc(label) + '</div>' + (q ? '' : '<button data-a="pkedit">' + (PK.edit ? 'Klaar' : 'Bewerk') + '</button>') + '</div>';
+  var w = xlWords(byId('pk-q').value), s = getSess(targetSess), l = PK.A.filter(function(e){ return (curCat === 'ALL' || e.g === curCat) && xlHit(e, w); }), h = '', was = '', n = {};
   var inSess = s ? s.exercises.map(function(e){ return e.name.toUpperCase(); }) : [];
-  if(!q && !PK.edit) h = '<button class="pk-cgt" data-a="cgopen" data-q="">' + ic('search', 20, 2.2) + '<span>Catalogus doorzoeken</span><small>' + cgN() + ' oefeningen</small>' + ic('chev', 18, 2.4) + '</button>' + h;
-  if(g && names.length) h += pkSections(g, names, use, inSess);
-  else names.forEach(function(n){ h += pkRowHtml(n, use, inSess); });
-  if(!names.length) h += '<div class="empty"><div class="kt2">Geen oefening gevonden</div><div class="ksub">Maak hem hieronder zelf aan.</div></div>';
-  if(q){ var cn = cgCount(q); if(cn) h += '<button class="pk-new pk-cg" data-a="cgopen" data-q="' + esc(qEl.value.trim()) + '">' + ic('search', 18) + '<span>Zoek ook in de catalogus</span><small>' + cn + '</small></button>'; }
-  grid.innerHTML = h;
+  PK.left = 0;
+  if(!w.length && curCat !== 'ALL' && bmMixOn() && BM_FALL[curCat]) h = pkSections(curCat, inSess);
+  else {
+    l.forEach(function(e){ var p = pkPart(e); n[p] = (n[p] || 0) + 1; });
+    if(w.length || !l.length) h = pkHead(l.length === 1 ? '1 resultaat' : l.length + ' resultaten', '', true);
+    l.slice(0, PK.lim).forEach(function(e, i){
+      var p = pkPart(e); if(!w.length && p !== was) h += pkHead(p, n[p], !i);
+      was = p; h += pkRowHtml(e, inSess);
+    });
+    PK.left = Math.max(0, l.length - PK.lim);
+    if(PK.left) h += '<button type="button" class="pk-new" data-a="pkmore">Toon meer · nog ' + PK.left + '</button>';
+  }
+  if(!l.length) h += '<div class="empty"><div class="kt2">Geen oefening gevonden</div><div class="ksub">Probeer een ander woord, of maak hem zelf aan.</div></div><button type="button" class="pk-new" data-a="pknew">+ Nieuwe oefening maken</button>';
+  byId('ex-grid').innerHTML = h;
 }
 ACT.noop = function(){};
-ACT.pkcat = function(el){ curCat = el.getAttribute('data-c'); renderCatTabs(); renderExGrid(); };
-ACT.pkedit = function(){ PK.edit = !PK.edit; renderExGrid(); };
-ACT.pkpick = function(el){ selectEx(el.getAttribute('data-n')); };
-ACT.pkdel = function(el, ev){ ev.stopPropagation(); var n = el.getAttribute('data-n'), c = e2cat()[n]; if(c) delLibEx(c, n); };
-function delLibEx(cat, ex){
-  doConfirm('"' + ex + '" uit je oefeningenlijst verwijderen? Je trainingsgeschiedenis blijft bewaard.', function(ok){
-    if(!ok) return;
-    library[cat] = library[cat].filter(function(x){ return x.toUpperCase() !== ex.toUpperCase(); });
-    save(); renderCatTabs(); renderExGrid();
-  });
+ACT.pkcat = function(el){ curCat = el.getAttribute('data-c'); PK.lim = 60; PK.open = {}; renderCatTabs(); renderExGrid(); byId('pk-scroll').scrollTop = 0; };
+ACT.pkall = function(el){ PK.open[el.getAttribute('data-k')] = 1; renderExGrid(); };
+ACT.pkmore = function(){ PK.lim += 60; renderExGrid(); };
+ACT.pkpick = function(el){ var e = PK.A[+el.getAttribute('data-i')]; if(e) selectEx(e.own.length && e.c ? e.K : e.e ? xaTake(e.e) : e.K); };
+ACT.pknew = function(){ promptCustomEx(); };
+function pkQ(){
+  var q = byId('pk-q').value.trim(); if(q && !PK.q) curCat = 'ALL';   // begin je te zoeken, dan zoek je door alles; daarna kun je op een spiergroep verfijnen
+  PK.q = q; PK.lim = 60; renderCatTabs(); renderExGrid(); byId('pk-scroll').scrollTop = 0;
 }
+byId('pk-scroll').addEventListener('scroll', function(){ if(PK.left && this.scrollHeight - this.scrollTop - this.clientHeight < 900) ACT.pkmore(); }, {passive: true});
 function selectEx(name){
   var s = getSess(targetSess); if(!s) return;
   var back = RO_BACK && RO_BACK.sid === s.id && !swapExId ? RO_BACK : null; RO_BACK = null;
@@ -9349,7 +9289,7 @@ function selectEx(name){
   if(back) setTimeout(function(){ ACT.reorder(); }, 0);
 }
 function promptCustomEx(){
-  doInput('Naam van de oefening:', '', function(n){ if(n && n.trim()) xaNew(n); });
+  doInput('Naam van de oefening:', byId('pk-q').value.trim(), function(n){ if(n && n.trim()) xaNew(n); });
 }
 function pickCustomCat(n){
   var pending = n.trim().toUpperCase(), cont = byId('cat-modal-btns');
@@ -9364,10 +9304,45 @@ function pickCustomCat(n){
     byId('cat-modal').classList.add('on');
 }
 function addCustomEx(cat, name){
+  Object.keys(library).forEach(function(c){ if(c !== cat) library[c] = library[c].filter(function(x){ return x.toUpperCase() !== name; }); });
   if(!library[cat].some(function(x){ return x.toUpperCase() === name; })) library[cat].push(name);
   byId('cat-modal').classList.remove('on');
   save(); selectEx(name);
 }
+
+// ── template-bouwer: dezelfde lijst, op spiergroep of zoekwoord ──
+var TM = {A: [], lim: 24, q: ''};
+function tmRows(){ var w = xlWords(TM.q); return TM.A.filter(function(e){ return (w.length || e.g === tmplCurCat) && xlHit(e, w); }); }
+function renderTmplCatTabs(){
+  var row = byId('tmpl-cat-row'), q = byId('tmpl-q'); if(!row) return;
+  if(!tmplCurCat){ TM.A = exRows(true); TM.lim = 24; TM.q = ''; if(q){ q.value = ''; q.placeholder = 'Zoek in ' + TM.A.length + ' oefeningen'; } tmplCurCat = pkCats(TM.A)[0]; }
+  row.innerHTML = pkCats(TM.A).map(function(c){ return '<button type="button" class="cp' + (c === tmplCurCat && !TM.q ? ' on' : '') + '" data-a="tmcat" data-c="' + esc(c) + '" aria-pressed="' + (c === tmplCurCat && !TM.q ? 'true' : 'false') + '">' + esc(c) + '</button>'; }).join('');
+}
+function renderTmplExGrid(){
+  var grid = byId('tmpl-ex-grid'), l = tmRows(), h; if(!grid) return;
+  h = l.slice(0, TM.lim).map(function(e){
+    var on = tmplExList.some(function(x){ return x.name === e.K || (e.e && exLink(x.name).e === e.e && exLink(x.name).lv > 1 && !e.c); });
+    return '<button type="button" class="tmpl-pick-card' + (on ? ' added' : '') + '" data-a="tmpick" data-i="' + TM.A.indexOf(e) + '" aria-pressed="' + (on ? 'true' : 'false') + '"><b>' + esc(e.n) + '</b><small>' + (on ? '✓ Toegevoegd' : (e.c ? e.c + '× gedaan' : e.q || e.g)) + '</small></button>';
+  }).join('');
+  if(!l.length) h = '<div class="ksub" style="grid-column:1/-1;padding:8px 0">Geen oefening gevonden.</div>';
+  if(l.length > TM.lim) h += '<button type="button" class="pk-new" style="grid-column:1/-1" data-a="tmmore">Toon meer · nog ' + (l.length - TM.lim) + '</button>';
+  grid.innerHTML = h;
+}
+function addTmplExFromLib(name){
+  name = String(name).toUpperCase();
+  if(!tmplExList.some(function(e){ return e.name === name; })) tmplExList.push({name: name, sets: tmplSelSets});
+  refreshTmplEx(); renderTmplExGrid();
+}
+ACT.tmcat = function(el){ tmplCurCat = el.getAttribute('data-c'); TM.q = ''; byId('tmpl-q').value = ''; TM.lim = 24; renderTmplCatTabs(); renderTmplExGrid(); };
+ACT.tmmore = function(){ TM.lim += 48; renderTmplExGrid(); };
+ACT.tmpick = function(el){
+  var e = TM.A[+el.getAttribute('data-i')], cur, N; if(!e) return;
+  cur = tmplExList.filter(function(x){ return x.name === e.K || (e.e && !e.c && exLink(x.name).lv > 1 && exLink(x.name).e === e.e); })[0];
+  if(cur){ removeTmplExByName(cur.name); return; }
+  N = e.own.length && e.c ? e.K : e.e ? xaTake(e.e) : e.K;
+  addTmplExFromLib(N);
+};
+document.addEventListener('input', function(e){ if(e.target && e.target.id === 'tmpl-q'){ TM.q = e.target.value; TM.lim = 24; renderTmplCatTabs(); renderTmplExGrid(); } });
 
 // ═══════════════════════════════════════════════════
 // GRAFIEKEN — eigen SVG (geen Chart.js). Kleuren komen uit CSS-variabelen (--c1…, --k0…), dus licht/donker/glas
@@ -9572,7 +9547,7 @@ var PROG = {name: '', mode: 'weight', rng: 9999};
 var XD = {name: '', mode: 'weight', rng: 9999};
 var HM = {weeks: 10, sel: null};   // 10 weken: cellen blijven ≥ 24 px breed, ook op een smal scherm (360 px)
 
-function niceEx(n){ n = String(n || '').trim(); return n.charAt(0).toUpperCase() + n.slice(1).toLowerCase(); }
+function niceEx(n){ n = String(n || '').trim(); var e = xaExact(n); return e ? e.n : n.charAt(0).toUpperCase() + n.slice(1).toLowerCase(); }
 function dayDiff(a, b){ return Math.round((parseDay(b) - parseDay(a)) / 86400000); }
 function addDays(k, n){ var d = parseDay(k); d.setDate(d.getDate() + n); return dayKey(d); }
 function setOk(st){ return !!st && st.done !== false && (w2f(st.w) > 0 || (parseInt(st.r) || 0) > 0); }
@@ -9913,7 +9888,7 @@ function renderXD(){
   var primary = exPrimary(L), pp = exPRs(L.map(function(e){ return exVal(e, primary); })), lp = pp.lastIndexOf(true), pl = exPlateau(L);
   var h = '<div class="xd-hd"><div class="as-t">' + esc(XD.name) + '</div><button type="button" class="xd-x" data-a="xdmanage" data-n="' + esc(XD.name) + '" aria-label="Oefening hernoemen of samenvoegen">' + ic('edit', 20, 2.2) + '</button><button type="button" class="xd-x" data-a="asclose" aria-label="Sluiten">' + ic('close', 22, 2.4) + '</button></div>'
     + '<div class="ksub xd-sub">' + esc(cat) + ' · ' + L.length + (L.length === 1 ? ' sessie' : ' sessies') + ' · laatst ' + esc(agoTxt(dayDiff(last.d, dayKey()))) + '</div>'
-    + xdSubRow(XD.name) + xdMixRow(XD.name) + xaRowHtml(XD.name)
+    + xdSubRow(XD.name) + xdMixRow(XD.name)
     + (getExInfo(XD.name) || exaFor(XD.name) ? '<button type="button" class="kb g xd-mg" data-a="xdinfo">' + ic('info', 18, 2.2) + (exaFor(XD.name) ? 'Bekijk de uitvoering' : 'Uitleg bij deze oefening') + '</button>' : '')
     + '<div class="xd-rec">' + ic('trophy', 18, 2.2) + '<span>Beste set <b>' + (rec.bw ? rec.r + ' reps' : nlNum(rec.w, 1) + ' kg × ' + rec.r) + '</b>' + (!rec.bw && rec.o && rec.r > 1 ? ' · 1RM ≈ ' + rec.o + ' kg' : '') + ' · ' + esc(fmtDayLong(rec.d)) + '</span></div>'
     + '<div class="fp-row xd-chips">' + chipsHtml(modeChips(v.kind), md, 'xdmode', 'm') + '</div>'
@@ -10093,7 +10068,7 @@ function xmCount(name, to){
 // de wijziging zelf: alle oefening-entries met naam `from` krijgen naam `to`
 function xmApply(from, to){
   from = String(from).toUpperCase(); to = String(to).toUpperCase();
-  var res = {ses: 0, sets: 0, comb: 0, tm: 0, lib: false}, lf = exLink(from), lt;
+  var res = {ses: 0, sets: 0, comb: 0, tm: 0, lib: false}, lf = exLink(from), lt = exLink(to);
   sessions.forEach(function(s){
     var hasFrom = false, hasTo = false;
     s.exercises.forEach(function(ex){ var n = String(ex.name).toUpperCase(); if(n === from) hasFrom = true; if(n === to) hasTo = true; });
@@ -10141,10 +10116,11 @@ function xmApply(from, to){
   delete user.exAlias[from];
   if(src !== to && !xmHasMeta(to) && xmHasMeta(src)) user.exAlias[to] = src;
   if(!Object.keys(user.exAlias).length) delete user.exAlias;
-  // welke oefening het is, blijft gelijk (v1.41): zegt de nieuwe naam zelf niets of alleen iets vaags en regelt de bijnaam het niet, dan gaat de koppeling van de oude naam mee
+  // welke oefening het is, blijft gelijk (v1.41): zegt de nieuwe naam zelf niets of alleen iets vaags, dan gaat de koppeling van de oude naam mee, met uitleg, beweging en spieren.
   if(lf.lv === 3) xaSet(from, null);
-  lt = exLink(to);
+  if(user.mgNo && typeof user.mgNo === 'object' && user.mgNo[xaN(from)] && xaN(from) !== xaN(to)){ delete user.mgNo[xaN(from)]; if(!Object.keys(user.mgNo).length) delete user.mgNo; }
   if(lf.e && lt.lv < 2 && lt.e !== lf.e) xaSet(to, lf.e.id);
+  xaWasAdd(xaN(to), xaN(from));
   // eigen subspier meenemen: de keuze van `from` gaat mee naar `to`, tenzij `to` al een eigen keuze heeft
   var xs = user.exSub && typeof user.exSub === 'object' ? user.exSub : null, has = Object.prototype.hasOwnProperty;
   if(xs && has.call(xs, from)){
@@ -10164,11 +10140,11 @@ function xmApply(from, to){
 
 // ── ongedaan maken: een momentopname van vóór de wijziging; alleen geldig zolang er daarna niets anders is veranderd ──
 function xmHash(str){ var h = 5381; for(var i = 0; i < str.length; i++){ h = ((h << 5) + h + str.charCodeAt(i)) | 0; } return h + ':' + str.length; }
-function xmSnap(){ return {s: JSON.stringify(sessions), l: JSON.stringify(library), t: JSON.stringify(templates), a: JSON.stringify(user.exAlias || {}), u: JSON.stringify(user.exSub || {}), x: JSON.stringify(user.exSec || {}), k: JSON.stringify(user.exLink || {})}; }
-function xmFp(){ var x = xmSnap(); return xmHash(x.s + '|' + x.l + '|' + x.t + '|' + x.a + '|' + x.u + '|' + x.x + '|' + x.k); }
+function xmSnap(){ return {s: JSON.stringify(sessions), l: JSON.stringify(library), t: JSON.stringify(templates), a: JSON.stringify(user.exAlias || {}), u: JSON.stringify(user.exSub || {}), x: JSON.stringify(user.exSec || {}), k: JSON.stringify(user.exLink || {}), w: JSON.stringify([user.exWas || {}, user.mgNo || {}])}; }
+function xmFp(){ var x = xmSnap(); return xmHash(x.s + '|' + x.l + '|' + x.t + '|' + x.a + '|' + x.u + '|' + x.x + '|' + x.k + '|' + x.w); }
 function xmCanUndo(){ return !!(XM.undo && XM.undo.fp === xmFp()); }
 function xmRestore(u){
-  var S = JSON.parse(u.s), L = JSON.parse(u.l), T = JSON.parse(u.t), A = JSON.parse(u.a), U = JSON.parse(u.u || '{}'), X = JSON.parse(u.x || '{}'), K = JSON.parse(u.k || '{}');
+  var S = JSON.parse(u.s), L = JSON.parse(u.l), T = JSON.parse(u.t), A = JSON.parse(u.a), U = JSON.parse(u.u || '{}'), X = JSON.parse(u.x || '{}'), K = JSON.parse(u.k || '{}'), W = JSON.parse(u.w || '[{},{}]');
   sessions.length = 0; Array.prototype.push.apply(sessions, S);
   Object.keys(library).forEach(function(k){ delete library[k]; }); Object.keys(L).forEach(function(k){ library[k] = L[k]; });
   templates.length = 0; Array.prototype.push.apply(templates, T);
@@ -10176,6 +10152,8 @@ function xmRestore(u){
   if(Object.keys(U).length) user.exSub = U; else delete user.exSub;
   if(Object.keys(X).length) user.exSec = X; else delete user.exSec;
   if(Object.keys(K).length) user.exLink = K; else delete user.exLink;
+  if(Object.keys(W[0]).length) user.exWas = W[0]; else delete user.exWas;
+  if(Object.keys(W[1]).length) user.mgNo = W[1]; else delete user.mgNo;
 }
 function xmAfter(from, to){
   clearBwCache();
@@ -10185,8 +10163,12 @@ function xmAfter(from, to){
 }
 function xmRun(from, to, kind){
   if(xmLive()){ toast('Rond eerst je lopende training af'); return; }
-  var snap = xmSnap(), r = xmApply(from, to);
-  XM.undo = {s: snap.s, l: snap.l, t: snap.t, a: snap.a, u: snap.u, x: snap.x, k: snap.k, from: from, to: to, fp: ''};
+  var snap = xmSnap(), e, r;
+  snap.pn = PROG.name; snap.xn = XD.name; snap.from = from; snap.to = to; snap.fp = '';
+  r = xmApply(from, to); e = exLink(to).e;
+  // een eigen naam voor een oefening uit de lijst kies je bewust: die wordt niet weer voorgesteld om samen te voegen
+  if(kind === 'rename' && e && xaN(e.n) !== xaN(to)){ if(!user.mgNo || typeof user.mgNo !== 'object') user.mgNo = {}; user.mgNo[xaN(to)] = 1; }
+  XM.undo = snap;
   xmAfter(from, to);
   XM.undo.fp = xmFp();
   xmDone(from, to, r, kind);
@@ -10195,7 +10177,7 @@ ACT.xmundo = function(){
   if(!xmCanUndo()){ asClose(); toast('Ongedaan maken kan niet meer: er is sindsdien iets gewijzigd'); XM.undo = null; return; }
   var u = XM.undo; XM.undo = null;
   xmRestore(u);
-  if(PROG.name === u.to) PROG.name = u.from;
+  PROG.name = u.pn; XD.name = u.xn;
   clearBwCache(); save(); renderAll(); xlSync();
   asClose(); toast('Wijziging ongedaan gemaakt');
 };
@@ -10206,7 +10188,7 @@ function xmHead(title){
 }
 function xmPl(n, one, many){ return n + ' ' + (n === 1 ? one : many); }
 function openExManage(name){
-  XM.name = String(name || '').toUpperCase();
+  XM.name = String(name || '').toUpperCase(); XA.back = '';
   var c = xmCount(XM.name), live = xmLive(), u = xmCanUndo() ? XM.undo : null;
   var h = xmHead('Oefening beheren')
     + '<div class="ksub xd-sub"><b class="xm-nm">' + esc(niceEx(XM.name)) + '</b> · ' + xmPl(c.ses, 'sessie', 'sessies') + ' · ' + xmPl(c.sets, 'set', 'sets') + '</div>';
@@ -10263,27 +10245,32 @@ function xmSimilar(a, b){
 function xmRows(list, cnt, cat){
   return list.map(function(n){
     var k = cnt[n] || 0;
-    return '<button type="button" class="xm-r" data-a="xmpick" data-n="' + esc(n) + '"><span class="xm-n">' + esc(niceEx(n)) + '</span><span class="xm-m">' + (k ? xmPl(k, 'sessie', 'sessies') : 'alleen in lijst') + '</span><span class="ins-c">' + ic('chev', 16, 2.4) + '</span></button>';
+    return '<button type="button" class="xm-r" data-a="xmpick" data-n="' + esc(n) + '"><span class="xm-n">' + esc(niceEx(n)) + '</span><span class="xm-m">' + (k ? xmPl(k, 'sessie', 'sessies') : 'nog niet gedaan') + '</span><span class="ins-c">' + ic('chev', 16, 2.4) + '</span></button>';
   }).join('');
 }
 function xmFill(q){
   var el = byId('xm-list'); if(!el) return;
-  var A = XM.name, names = xmNames(), cnt = {}, all = exAll();
+  // wat je hebt gedaan en wat niet in de lijst voorkomt; de rest van de lijst vind je met zoeken
+  var A = XM.name, names = {}, cnt = {}, all = exAll(), m = dxNames();
+  Object.keys(m).forEach(function(n){ if(n.trim() && (m[n].c || !exLink(n).e)) names[n] = 1; });
   Object.keys(all).forEach(function(n){ cnt[n] = all[n].length; });
   var list = Object.keys(names).filter(function(n){ return n !== A; }).sort(function(a, b){ return a.localeCompare(b, 'nl'); });
   q = String(q || '').trim().toUpperCase();
   var h = '';
   if(q){
     var qq = q.replace(/\s+/g, ''), hit = list.filter(function(n){ return n.indexOf(q) !== -1 || n.replace(/\s+/g, '').indexOf(qq) !== -1; });
-    h = hit.length ? xmRows(hit, cnt) : '<div class="ksub xm-none">Geen oefening gevonden.</div>';
+    var lst = xmListHits(q, names);
+    h = hit.length || lst.length ? xmRows(hit, cnt) + lst.slice(0, 40).map(xmListRow).join('') : '<div class="ksub xm-none">Geen oefening gevonden.</div>';
   } else {
     var sim = list.filter(function(n){ return xmSimilar(A, n); }), rest = list.filter(function(n){ return sim.indexOf(n) === -1; });
-    if(sim.length) h += '<div class="xm-sl">Lijkt op</div>' + xmRows(sim, cnt);
-    h += '<div class="xm-sl">' + (sim.length ? 'Alle andere oefeningen' : 'Alle oefeningen') + '</div>' + (rest.length ? xmRows(rest, cnt) : '<div class="ksub xm-none">Geen andere oefeningen.</div>');
+    var near = xaNear(A, 5, .5).map(function(x){ return x.e; }).filter(function(e){ return !names[xaN(e.n)]; });
+    if(sim.length || near.length) h += '<div class="xm-sl">Lijkt op</div>' + xmRows(sim, cnt) + near.map(xmListRow).join('');
+    h += '<div class="xm-sl">' + (sim.length || near.length ? 'Andere oefeningen die je doet' : 'Oefeningen die je doet') + '</div><p class="xm-txt xm-mu">Zoeken gaat door alle oefeningen.</p>' + (rest.length ? xmRows(rest, cnt) : '<div class="ksub xm-none">Geen andere oefeningen.</div>');
   }
   el.innerHTML = h;
 }
 ACT.xmmerge = function(){
+  XA.back = '';
   if(xmLive()){ openExManage(XM.name); return; }
   var h = xmHead('Samenvoegen met…')
     + '<div class="ksub xd-sub"><b class="xm-nm">' + esc(niceEx(XM.name)) + '</b> gaat op in de oefening die je kiest.</div>'
@@ -10296,6 +10283,9 @@ ACT.xmmerge = function(){
 };
 ACT.xmmgback = function(){ openExManage(XM.name); };
 document.addEventListener('input', function(e){ if(e.target && e.target.id === 'xm-q') xmFill(e.target.value); });
+// oefeningen uit de lijst die nog niet in je trainingen staan, bij het samenvoegen
+function xmListHits(q, names){ return xaHits(q).filter(function(e){ return !names[xaN(e.n)] && xaN(e.n) !== XM.name; }); }
+function xmListRow(e){ return '<button type="button" class="xm-r" data-a="xmpick" data-n="' + esc(xaN(e.n)) + '"><span class="xm-n">' + esc(e.n) + '<small>' + esc(xaSub(e)) + '</small></span><span class="ins-c">' + ic('chev', 16, 2.4) + '</span></button>'; }
 ACT.xmpick = function(el){ var n = el.getAttribute('data-n'); if(n) xmReview(XM.name, n); };
 
 // bevestigingsblad met wat er precies gebeurt
@@ -10311,9 +10301,10 @@ function xmReview(from, to){
     + '<p class="xm-txt xm-mu">Je kunt dit meteen ongedaan maken.</p>'
     + '<div class="xm-btns"><button type="button" class="kb g" data-a="xmswap" data-f="' + esc(from) + '" data-t="' + esc(to) + '">' + ic('swap', 18) + 'Andersom</button>'
     + '<button type="button" class="kb ok" data-a="xmgo" data-f="' + esc(from) + '" data-t="' + esc(to) + '">Samenvoegen</button></div>'
-    + '<button type="button" class="kb g xd-ok" data-a="xmmerge">Terug</button>';
+    + '<button type="button" class="kb g xd-ok" data-a="' + (XA.back === 'page' || XA.back === 'info' ? 'xarevback' : XA.back === 'dicht' ? 'asclose' : 'xmmerge') + '">Terug</button>';
   showSheetHtml(h);
 }
+ACT.xarevback = function(){ openExPick(XA.name, XA.back); };
 ACT.xmswap = function(el){ xmReview(el.getAttribute('data-t'), el.getAttribute('data-f')); };
 ACT.xmgo = function(el){ xmRun(el.getAttribute('data-f'), el.getAttribute('data-t'), 'merge'); };
 
@@ -10329,9 +10320,10 @@ function xmDone(from, to, r, kind){
 }
 
 // ═══════════════════════════════════════════════════
-// DUBBELE OEFENINGEN (v1.33) — opsporen en in één keer samenvoegen
+// SAMENVOEGEN (v1.33, v1.42) — oude namen laten opgaan in de oefening uit de lijst, en dubbele oefeningen opsporen
 // ═══════════════════════════════════════════════════
-// Dezelfde oefening kan onder twee namen in de app staan: zelf getypt ("REAR DELT") en uit de standaardlijst of catalogus ("REAR DELT FLY").
+// Het scherm heeft twee delen. Eerst de namen die anders heten dan in de lijst (mgRows in exlink.js): die krijgen de naam uit de lijst. Daarna wat er dan nog dubbel staat (dxFind).
+// Dezelfde oefening kan onder twee namen in de app staan: zelf getypt ("REAR DELT") en uit de lijst ("REAR DELT FLY").
 // dxKey maakt van een naam een sleutel waarin schrijfwijze, meervoud, woordvolgorde en bekende synoniemen wegvallen. Gelijke sleutel = zeker dezelfde (aangevinkt).
 // DX_MAYBE en kleine typverschillen geven een voorstel dat uit staat: apparaat, houding of stang kan verschillen, dus de gewichten ook. Een andere greep of ander
 // materiaal (LAT PULLDOWN WIJD/SMAL, CABLE FLY HIGH/LOW) is nooit een voorstel. Samenvoegen zelf loopt via xmApply (exmanage.js), met één keer ongedaan maken.
@@ -10410,9 +10402,10 @@ function dxBoth(l){
   var h = {}; l.forEach(function(x){ h['=' + x.n] = 1; });
   return sessions.filter(function(s){ var f = {}, k = 0; s.exercises.forEach(function(ex){ var n = '=' + String(ex.name).toUpperCase(); if(h[n] && !f[n]){ f[n] = 1; k++; } }); return k > 1; }).length;
 }
+// laat = namen die je bij het samenvoegen bewust zo hebt gelaten: die worden hier ook niet meer voorgesteld
 function dxFind(sureOnly){
-  var m = dxNames(), by = {}, no = user.dupNo && typeof user.dupNo === 'object' ? user.dupNo : {}, out = [], keys, done = {}, lk = {}, eq = {};
-  Object.keys(m).forEach(function(n){ if(!n.trim()) return; var k = dxKey(n), l = exLink(n); (by[k] = by[k] || []).push(m[n]); if(l.e) (lk[l.e.id] = lk[l.e.id] || []).push({x: m[n], k: k, lv: l.lv}); });
+  var m = dxNames(), by = {}, no = user.dupNo && typeof user.dupNo === 'object' ? user.dupNo : {}, laat = user.mgNo && typeof user.mgNo === 'object' ? user.mgNo : {}, out = [], keys, done = {}, lk = {}, eq = {};
+  Object.keys(m).forEach(function(n){ if(!n.trim() || laat[xaN(n)]) return; var k = dxKey(n), l = exLink(n); (by[k] = by[k] || []).push(m[n]); if(l.e) (lk[l.e.id] = lk[l.e.id] || []).push({x: m[n], k: k, lv: l.lv}); });
   keys = Object.keys(by).sort();
   function add(l, sure, via){
     l = dxBest(l);
@@ -10430,7 +10423,8 @@ function dxFind(sureOnly){
     Object.keys(ks).forEach(function(q){ by[ks[q]].forEach(function(x){ if(exLink(x.n).e === null || exLink(x.n).e.id === id) l.push(x); }); eq[q] = id; });
     if(l.length > 1) add(l, true, xaById(id).n);
   });
-  keys.forEach(function(k){ if(by[k].length > 1 && !eq['=' + k]) add(by[k], true); });
+  // twee namen die allebei precies zo in de lijst staan, zijn twee oefeningen, ook als ze op elkaar lijken
+  keys.forEach(function(k){ if(by[k].length > 1 && !eq['=' + k] && by[k].filter(function(x){ return xaExact(x.n); }).length < 2) add(by[k], true); });
   if(sureOnly) return out;
   Object.keys(lk).forEach(function(id){
     var weak = lk[id].filter(function(y){ return y.lv === 1; }), rest = lk[id].filter(function(y){ return y.lv > 1; }), top;
@@ -10455,48 +10449,74 @@ function dxFind(sureOnly){
 }
 function dxSum(r){ return r.l.reduce(function(t, x){ return t + x.c; }, 0); }
 
-// ── melding op Voortgang › Oefeningen en regel onder JIJ ──
-function dxBanner(){
-  var el = byId('dx-ban'); if(!el) return;
-  var n = dxFind(true).length;
-  el.innerHTML = n ? '<button type="button" class="pk-cgt dx-ban" data-a="dxopen">' + ic('merge', 20, 2.2) + '<span>' + (n === 1 ? '1 dubbele oefening' : n + ' dubbele oefeningen') + ' gevonden</span><small>Bekijk</small>' + ic('chev', 18, 2.4) + '</button>' : '';
+// wat er na het samenvoegen met de lijst nog dubbel is. Staan er nog oude namen open, dan alleen de namen die niet in de lijst voorkomen: de rest lost het samenvoegen op
+function dxLeft(sureOnly){
+  var open = mgCount() > 0;
+  return dxFind(sureOnly || open).filter(function(r){ return !open || !r.l.some(function(x){ return exLink(x.n).e; }); });
 }
+function dxTodo(){ return mgCount() + dxLeft(true).length; }
+
+// ── melding op Voortgang › Oefeningen en in de lijst, en de regel onder JIJ ──
+function dxBanHtml(cls){
+  var n = dxTodo();
+  return n ? '<button type="button" class="pk-cgt dx-ban ' + (cls || '') + '" data-a="dxopen">' + ic('merge', 20, 2.2) + '<span>' + xmPl(n, 'oefening', 'oefeningen') + ' samenvoegen</span><small>Bekijk</small>' + ic('chev', 18, 2.4) + '</button>' : '';
+}
+function dxBanner(){ var el = byId('dx-ban'); if(el) el.innerHTML = dxBanHtml(); }
 function dxRowLbl(){
   var el = byId('dx-lbl'); if(!el) return;
-  var n = dxFind(true).length;
-  el.textContent = 'Dubbele oefeningen' + (n ? ' · ' + n + ' gevonden' : '');
+  var n = dxTodo();
+  el.textContent = 'Oefeningen samenvoegen' + (n ? ' · ' + n : '');
 }
 
 // ── scherm ──
-ACT.dxopen = function(){ DX.rows = dxFind(); dxRender(true); };
+IC.save = '<path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11M7.500 10.500L12 15l4.500-4.500M5 20h14"/>';
+ACT.dxopen = function(){ MG.ov = {}; MG.all = MG.bak = false; dxLoad(); dxRender(true); };
+function dxLoad(){ MG.rows = mgRows(MG.all); DX.rows = dxLeft(); }
+function mgRow(r, i){
+  var t = r.c ? xmPl(r.c, 'training', 'trainingen') : 'alleen in een template', kies = '<button type="button" class="mg-ch" data-a="xaopen" data-b="mg" data-n="' + esc(r.n) + '" aria-label="' + (r.e ? 'Andere oefening kiezen voor ' : 'Kies de oefening voor ') + esc(niceEx(r.n)) + '">' + (r.e ? 'Wijzig' : 'Kies') + '</button>';
+  if(!r.e) return '<div class="mg-r los"><div class="mg-l"><div class="mg-t"><b>' + esc(niceEx(r.n)) + '</b><small>' + t + '</small></div>' + kies + '</div></div>';
+  return '<div class="mg-r' + (r.on ? ' on' : '') + '"><div class="mg-l"><button type="button" class="mg-ck" role="checkbox" aria-checked="' + (r.on ? 'true' : 'false') + '" data-a="mgtog" data-i="' + i + '"><i aria-hidden="true">' + (r.on ? ic('check', 16, 3) : '') + '</i>'
+    + '<span class="mg-t"><small>' + esc(niceEx(r.n)) + ' · ' + t + '</small><b><span class="sr-only">wordt </span><em aria-hidden="true">→</em> ' + esc(r.e.n) + '</b></span></button>' + kies + '</div>'
+    + (r.both ? '<p class="dx-w">' + ic('alert', 16, 2.2) + '<span>Staat in ' + xmPl(r.both, 'training', 'trainingen') + ' samen met ' + esc(niceEx(r.met)) + '. Is het echt dezelfde oefening?</span></p>' : '') + '</div>';
+}
 function dxRow(r, i){
   var others = r.l.filter(function(x){ return x.n !== r.keep; });
   return '<div class="dx-r' + (r.on ? ' on' : '') + '"><div class="dx-h"><button type="button" class="dx-ck" role="checkbox" aria-checked="' + (r.on ? 'true' : 'false') + '" data-a="dxtog" data-i="' + i + '" aria-label="' + esc(r.l.map(function(x){ return niceEx(x.n); }).join(' en ')) + ' samenvoegen"><i>' + (r.on ? ic('check', 16, 3) : '') + '</i><span>' + (r.on ? 'Samenvoegen' : 'Niet samenvoegen') + '</span></button>'
     + '<button type="button" class="dx-no" data-a="dxno" data-i="' + i + '">Niet dubbel</button></div>'
     + '<div role="radiogroup" aria-label="Welke naam blijft">' + r.l.map(function(x, j){
       var k = x.n === r.keep;
-      return '<button type="button" class="dx-n' + (k ? ' on' : '') + '" role="radio" aria-checked="' + (k ? 'true' : 'false') + '" data-a="dxkeep" data-i="' + i + '" data-j="' + j + '"><b>' + esc(niceEx(x.n)) + '</b><small>' + (x.c ? xmPl(x.c, 'training', 'trainingen') : 'alleen in lijst') + '</small><em>' + (k ? 'Blijft' : r.on ? 'Gaat op' : '') + '</em></button>';
+      return '<button type="button" class="dx-n' + (k ? ' on' : '') + '" role="radio" aria-checked="' + (k ? 'true' : 'false') + '" data-a="dxkeep" data-i="' + i + '" data-j="' + j + '"><b>' + esc(niceEx(x.n)) + '</b><small>' + (x.c ? xmPl(x.c, 'training', 'trainingen') : 'nog niet gedaan') + '</small><em>' + (k ? 'Blijft' : r.on ? 'Gaat op' : '') + '</em></button>';
     }).join('') + '</div>'
     + (r.via ? '<p class="dx-w dx-v">' + ic('info', 16, 2.2) + '<span>' + (r.l.length > 2 ? 'Allemaal' : 'Allebei') + ' herkend als ' + esc(r.via) + '</span></p>' : '')
     + (r.both ? '<p class="dx-w">' + ic('alert', 16, 2.2) + '<span>Staan samen in ' + xmPl(r.both, 'training', 'trainingen') + '. Waarschijnlijk zijn het ' + (others.length > 1 ? 'verschillende' : 'twee') + ' oefeningen.</span></p>' : '') + '</div>';
 }
 function dxRender(top){
-  var R = DX.rows, sure = '', may = '', n = 0, live = xmLive(), u = xmCanUndo() ? XM.undo : null, box = byId('as'), keep = box ? box.scrollTop : 0;
+  var R = DX.rows, M = MG.rows, sure = '', may = '', lijst = '', los = '', n = 0, k = 0, live = xmLive(), u = xmCanUndo() ? XM.undo : null, box = byId('as'), keep = box ? box.scrollTop : 0, h, hid, laat;
+  M.forEach(function(r, i){ if(!r.e){ los += mgRow(r, i); return; } k++; if(r.on) n++; lijst += mgRow(r, i); });
   R.forEach(function(r, i){ if(r.on) n++; if(r.sure) sure += dxRow(r, i); else may += dxRow(r, i); });
-  var h = xmHead('Dubbele oefeningen');
+  h = xmHead('Oefeningen samenvoegen');
   if(live) h += '<div class="xd-bd warn">' + ic('alert', 18, 2.2) + '<span><b>Er loopt een training.</b> Rond die eerst af, daarna kun je samenvoegen.</span></div>';
-  if(!R.length) h += '<p class="xm-txt">Geen dubbele oefeningen gevonden in je trainingen, lijst en templates.</p>';
-  else h += '<p class="xm-txt">Al je sets en records blijven bewaard. Tik op een naam om te kiezen welke blijft.</p>';
+  if(lijst) h += '<p class="xm-txt">Je oude namen gaan op in de oefening uit de lijst. Al je sets, records en templates gaan mee. Klopt er een niet? Tik op Wijzig, of haal het vinkje weg.</p>'
+    + '<div class="mg-h"><div class="xm-sl">Oud → nieuw · ' + k + '</div><button type="button" class="dx-no" data-a="mgall">' + (M.some(function(r){ return r.on; }) ? 'Alles uit' : 'Alles aan') + '</button></div>' + lijst;
+  if(los) h += '<div class="xm-sl">Niet gevonden in de lijst</div><p class="xm-txt xm-mu">Kies zelf de oefening, of laat hem zo staan.</p>' + los;
+  if(!lijst && !los && !R.length) h += '<p class="xm-txt">Alles klopt. Elke oefening staat er één keer in.</p>';
+  if(R.length) h += '<p class="xm-txt' + (lijst || los ? ' mg-sp' : '') + '">' + (lijst || los ? 'Deze staan ook dubbel. Tik' : 'Al je sets en records blijven bewaard. Tik') + ' op een naam om te kiezen welke blijft.</p>';
   if(sure) h += '<div class="xm-sl">Dezelfde oefening</div>' + sure;
   if(may) h += '<div class="xm-sl">Misschien dezelfde</div><p class="xm-txt xm-mu">Alleen aanvinken als je hier dezelfde beweging op hetzelfde toestel mee bedoelt.</p>' + may;
   if(u) h += '<button type="button" class="as-i" data-a="xmundo">' + ic('back', 22) + '<span style="flex:1">Laatste wijziging ongedaan maken<small>' + esc(u.lab || niceEx(u.from) + ' → ' + niceEx(u.to)) + '</small></span></button>';
-  var hid = user.dupNo ? Object.keys(user.dupNo).length : 0;
+  hid = user.dupNo ? Object.keys(user.dupNo).length : 0;
   if(hid) h += '<button type="button" class="dx-no" data-a="dxall">' + xmPl(hid, 'voorstel', 'voorstellen') + ' gemarkeerd als niet dubbel · weer tonen</button>';
-  if(R.length && !live) h += '<div class="dx-go"><button type="button" class="kb ok" data-a="dxgo"' + (n ? '' : ' disabled') + '>' + (n ? xmPl(n, 'oefening', 'oefeningen') + ' samenvoegen' : 'Niets aangevinkt') + '</button></div>';
+  laat = MG.all ? 0 : mgRows(true).filter(function(r){ return r.e; }).length - k;
+  if(laat > 0) h += '<button type="button" class="dx-no" data-a="mgshow">' + xmPl(laat, 'naam', 'namen') + ' bewust zo gelaten · weer tonen</button>';
+  if((lijst || R.length) && !live) h += '<div class="dx-go">' + (lijst ? '<button type="button" class="kb g mg-bak" data-a="mgbak" aria-label="' + (MG.bak ? 'Back-up gemaakt' : 'Eerst een back-up maken') + '">' + ic(MG.bak ? 'check' : 'save', 18, 2.4) + 'Back-up</button>' : '') + '<button type="button" class="kb ok" data-a="dxgo"' + (n ? '' : ' disabled') + '>' + (n ? n + ' samenvoegen' : 'Niets aangevinkt') + '</button></div>';
   else h += '<button type="button" class="kb g xd-ok" data-a="asclose">Sluiten</button>';
   showSheetHtml(h);
   box = byId('as'); if(box) box.scrollTop = top ? 0 : keep;
 }
+ACT.mgtog = function(el){ var r = MG.rows[+el.getAttribute('data-i')]; if(r){ r.on = !r.on; dxRender(); } };
+ACT.mgall = function(){ var on = !MG.rows.some(function(r){ return r.on; }); MG.rows.forEach(function(r){ r.on = on && !!r.e; }); dxRender(); };
+ACT.mgshow = function(){ MG.all = true; dxLoad(); dxRender(); };
+ACT.mgbak = function(){ exportData(); MG.bak = true; dxRender(); };
 function dxGet(el){ return DX.rows[+el.getAttribute('data-i')]; }
 ACT.dxtog = function(el){
   var r = dxGet(el); if(!r) return;
@@ -10517,10 +10537,16 @@ ACT.dxno = function(el){
 ACT.dxall = function(){ delete user.dupNo; save(); renderAll(); xlSync(); ACT.dxopen(); };
 ACT.dxgo = function(){
   if(xmLive()){ toast('Rond eerst je lopende training af'); return; }
-  var todo = DX.rows.filter(function(r){ return r.on; }), snap, map = {}, tot = {ses: 0, sets: 0, comb: 0, tm: 0}, list = [], k;
-  if(!todo.length) return;
+  var mg = MG.rows.filter(function(r){ return r.on && r.e; }), todo = DX.rows.filter(function(r){ return r.on; }), snap, map = {}, tot, list, k;
+  if(!mg.length && !todo.length) return;
   function cur(n){ var i = 0; while(Object.prototype.hasOwnProperty.call(map, n) && i++ < 50) n = map[n]; return n; }   // een naam die eerder in deze ronde al is opgegaan
-  snap = xmSnap();
+  snap = xmSnap(); snap.pn = PROG.name; snap.xn = XD.name;
+  if(mg.length){   // wat je hier uitvinkt, wordt niet opnieuw voorgesteld
+    if(!user.mgNo || typeof user.mgNo !== 'object') user.mgNo = {};
+    MG.rows.forEach(function(r){ if(!r.e) return; if(r.on) delete user.mgNo[r.n]; else user.mgNo[r.n] = 1; });
+    if(!Object.keys(user.mgNo).length) delete user.mgNo;
+  }
+  tot = mgRun(mg); list = tot.list;
   todo.forEach(function(r){
     var to = cur(r.keep);
     r.l.forEach(function(x){
@@ -10533,24 +10559,15 @@ ACT.dxgo = function(){
     });
   });
   if(!list.length) return;
-  XM.undo = {s: snap.s, l: snap.l, t: snap.t, a: snap.a, u: snap.u, x: snap.x, k: snap.k, from: list[0][0], to: list[0][1], lab: xmPl(list.length, 'oefening', 'oefeningen') + ' samengevoegd', fp: ''};
-  clearBwCache(); save(); renderAll(); xlSync();
+  snap.from = list[0][0]; snap.to = list[0][1]; snap.lab = xmPl(list.length, 'oefening', 'oefeningen') + ' samengevoegd'; snap.fp = ''; XM.undo = snap;
+  MG.ov = {}; clearBwCache(); save(); renderAll(); xlSync();
   XM.undo.fp = xmFp();
-  k = xmHead('Samengevoegd') + '<div class="dx-dl">' + list.map(function(x){ return '<div><span>' + esc(niceEx(x[0])) + '</span><b>→ ' + esc(niceEx(cur(x[1]))) + '</b></div>'; }).join('') + '</div>'
-    + '<p class="xm-txt">' + (tot.sets ? xmPl(tot.sets, 'set', 'sets') + ' overgezet, niets weggegooid.' : 'Alleen de lijst is opgeschoond; er waren geen sets om over te zetten.') + (tot.comb ? ' In ' + xmPl(tot.comb, 'training', 'trainingen') + ' stonden beide; die sets staan nu bij elkaar.' : '') + '</p>'
-    + '<div class="xm-btns"><button type="button" class="kb g" data-a="xmundo">' + ic('back', 18) + 'Ongedaan maken</button><button type="button" class="kb ok" data-a="asclose">Klaar</button></div>';
+  k = xmHead('Samengevoegd') + '<p class="xm-txt"><b>' + xmPl(list.length, 'oefening', 'oefeningen') + '.</b> ' + (tot.sets ? xmPl(tot.sets, 'set', 'sets') + ' overgezet, niets weggegooid.' : 'Er waren geen sets om over te zetten.') + (tot.comb ? ' In ' + xmPl(tot.comb, 'training', 'trainingen') + ' stonden beide; die sets staan nu bij elkaar.' : '') + '</p>'
+    + '<div class="dx-dl">' + list.map(function(x){ return '<div><span>' + esc(niceEx(x[0])) + '</span><b>→ ' + esc(niceEx(cur(x[1]))) + '</b></div>'; }).join('') + '</div>'
+    + '<div class="dx-go"><button type="button" class="kb g" data-a="xmundo">' + ic('back', 18) + 'Ongedaan maken</button><button type="button" class="kb ok" data-a="asclose">Klaar</button></div>';
   showSheetHtml(k);
   var box = byId('as'); if(box) box.scrollTop = 0;
 };
-
-// ── voorkomen: bij zelf typen van een oefening die er onder een andere naam al is ──
-function dxTwin(name){
-  var N = String(name).trim().toUpperCase(), k = dxKey(N), m = dxNames(), l, e;
-  if(m[N]) return '';
-  l = Object.keys(m).filter(function(n){ return dxKey(n) === k; });
-  if(!l.length && (e = exLink(N).e)) l = Object.keys(m).filter(function(n){ return exLink(n).e === e; });   // andere naam, zelfde oefening uit de lijst
-  return l.length ? dxBest(l.map(function(n){ return m[n]; }))[0].n : '';
-}
 
 // ═══════════════════════════════════════════════════
 // TIJDLIJN PER DAG (v1.5)
@@ -11137,14 +11154,20 @@ function coTokens(q){
   return out;
 }
 function coHas(toks, stems){ return stems.some(function(w){ return toks.some(function(t){ return coTokEq(t, w); }); }); }
+// v1.42: een oefening is ook te vinden onder je oude naam ("cable fly high") en onder de andere namen die de lijst kent
 function coFindEx(q){
-  var toks = coTokens(q), all = exAll(), best = null;
+  var toks = coTokens(q), all = exAll(), best = null, Q = coNorm(q);
   Object.keys(all).forEach(function(n){
-    var words = coNorm(n).split(/[^a-z0-9]+/).filter(function(w){ return w.length >= 3; }), hit = 0, tot = 0;
-    words.forEach(function(w){ tot += w.length; if(toks.some(function(t){ return coTokEq(t, w) || (w.length >= 5 && t.length >= 5 && w.indexOf(t) === 0); })) hit += w.length; });
-    if(!hit) return;
-    var sc = hit - 0.5 * (tot - hit) + (coNorm(q).indexOf(coNorm(n)) >= 0 ? 50 : 0) + all[n].length * 0.01;
-    if(hit >= 4 && (!best || sc > best.sc)) best = {n: n, sc: sc};
+    var e = exLink(n).e, seen = {};
+    [n].concat(xaWas(xaN(n)), e ? [e.n, e.k || ''].concat(e.al || []) : []).forEach(function(v){
+      var V = coNorm(v), words, hit = 0, tot = 0, sc; if(!V || seen['=' + V]) return;
+      seen['=' + V] = 1;
+      words = V.split(/[^a-z0-9]+/).filter(function(w){ return w.length >= 3; });
+      words.forEach(function(w){ tot += w.length; if(toks.some(function(t){ return coTokEq(t, w) || (w.length >= 5 && t.length >= 5 && w.indexOf(t) === 0); })) hit += w.length; });
+      if(!hit) return;
+      sc = hit - 0.5 * (tot - hit) + (Q.indexOf(V) >= 0 ? 50 : 0) + all[n].length * 0.01;
+      if(hit >= 4 && (!best || sc > best.sc)) best = {n: n, sc: sc};
+    });
   });
   return best ? best.n : null;
 }
@@ -12010,14 +12033,15 @@ function bmNameSub(nm, cat){
   BM_NC[key] = v;
   return v;
 }
-// {id, src}: src = 'own' (door jou gekozen), 'link' (van de oefening waaraan je hem zelf hebt gekoppeld, exlink.js), 'name' (herkend op naam) of 'dflt' (naam niet herkend: standaard
-// subspier van de groep); noOwn = true: alleen de naam telt, 'auto': alleen de eigen spierkeuze negeren, 'sub': alleen de koppeling negeren
+// {id, src}: src = 'own' (door jou gekozen), 'lijst' (een oefening uit de lijst waar de naamregels iets anders van maken, xaMus in exlink.js), 'name' (herkend op naam) of 'dflt' (naam niet
+// herkend: standaard subspier van de groep); noOwn = true: alleen de naam telt, 'auto': alleen de eigen spierkeuze negeren, 'sub': alleen de lijst negeren
 function bmMuscleSrc(nm, cat, noOwn){
   nm = String(nm).toUpperCase();
-  var fb = BM_FALL[cat] || null, o = (noOwn && noOwn !== 'sub') || !fb ? '' : bmOwn(nm), m;
-  if(o && BM_PAR[o] === cat) return {id: o, src: 'own'};
-  if(noOwn !== true && noOwn !== 'sub' && (m = xaChosen(nm)) && m.p && m.g === cat) return {id: m.p, src: 'link'};
+  var fb = BM_FALL[cat] || null, o = (noOwn && noOwn !== 'sub') || !fb ? '' : bmOwn(nm), l = noOwn === true || noOwn === 'sub' || !fb ? null : xaMus(nm), m, q;
+  q = l && l.g === cat ? l.p || l.cp || '' : '';
+  if(o && BM_PAR[o] === cat) return {id: o, src: q === o ? 'lijst' : 'own'};
   m = bmNameSub(nm, cat);
+  if(q && q !== m) return {id: q, src: 'lijst'};
   if(m) return {id: m, src: 'name'};
   return {id: fb, src: fb ? 'dflt' : ''};
 }
@@ -12072,10 +12096,11 @@ function bmOwnSec(nm){
 function bmSecSrc(nm, cat, noOwn){
   nm = String(nm).toUpperCase();
   if(!BM_FALL[cat]) return {ids: [], src: ''};
-  var p = bmMuscleSrc(nm, cat, noOwn === true ? 'sub' : '').id, o = noOwn ? null : bmOwnSec(nm), a;
-  if(o) return {ids: o.filter(function(m){ return m !== p; }), src: 'own'};
-  if(noOwn !== true && (a = xaChosen(nm)) && a.g === cat) return {ids: (a.s || []).filter(function(m){ return m !== p; }), src: 'link'};
+  var p = bmMuscleSrc(nm, cat, noOwn === true ? 'sub' : '').id, o = noOwn ? null : bmOwnSec(nm), l = noOwn === true ? null : xaMus(nm), a, not = function(m){ return m !== p; };
+  l = l && l.g === cat ? l.s.filter(not) : null;
+  if(o){ o = o.filter(not); return {ids: o, src: l && cgSame(o, l) ? 'lijst' : 'own'}; }
   a = bmSecAuto(nm, p);
+  if(l && !cgSame(a, l)) return {ids: l, src: 'lijst'};
   return {ids: a, src: a.length ? 'name' : ''};
 }
 
@@ -12613,7 +12638,7 @@ ACT.bmtarget = function(el){ var c = el.getAttribute('data-m'); asClose(); editV
 // De naam van een oefening bepaalt haar subspier; klopt dat niet, dan kies je hier zelf waar ze onder valt (opgeslagen in user.exSub, mee in je back-up).
 // Alle sets van de oefening tellen dan voor die ene subspier, dus de subspieren blijven samen optellen tot de hoofdspier.
 var XS = {name: ''};
-function bmSrcTxt(src, cat){ return src === 'own' ? 'Door jou gekozen' : src === 'link' ? 'Van de gekoppelde oefening' : src === 'name' ? 'Afgeleid van de naam' : 'Naam niet herkend \u00b7 standaard voor ' + cat; }
+function bmSrcTxt(src, cat){ return src === 'own' ? 'Door jou gekozen' : src === 'lijst' ? 'Uit de lijst' : src === 'name' ? 'Afgeleid van de naam' : 'Naam niet herkend \u00b7 standaard voor ' + cat; }
 function xsCat(name){ var c = catKey(e2cat()[String(name).toUpperCase()] || 'Overig'); return BM_FALL[c] && bmSplit(c) ? c : ''; }
 // rij in het oefeningblad: onder welke subspier telt deze oefening (alleen bij een hoofdspier met meerdere subspieren)
 function xdSubRow(name){
@@ -12659,13 +12684,13 @@ ACT.xdsubset = function(el){
 // Rij in het oefeningblad en een keuzeblad: welke spieren spelen mee (halve set). Zonder eigen keuze komt het uit de naam (BM_SEC); user.exSec bewaart een eigen keuze (mee in je back-up).
 function bmXCat(name){ var c = catKey(e2cat()[String(name).toUpperCase()] || 'Overig'); return BM_FALL[c] ? c : ''; }
 function bmSecTxt(ids){ return ids.length ? ids.map(function(m){ return bmUName(m, 'm'); }).join(', ') : 'geen'; }
-function bmSecWhy(src){ return src === 'own' ? 'Door jou gekozen' : src === 'link' ? 'Van de gekoppelde oefening' : src === 'name' ? 'Afgeleid van de naam' : 'Isolatieoefening of naam niet herkend'; }
+function bmSecWhy(src, nm){ return src === 'own' ? 'Door jou gekozen' : src === 'lijst' ? 'Uit de lijst' : src === 'name' ? 'Afgeleid van de naam' : 'Isolatieoefening' + (xaMus(nm) ? '' : ' of naam niet herkend'); }
 function xdMixRow(name){
   if(!bmMixOn()) return '';
   var cat = bmXCat(name); if(!cat) return '';
   var r = bmSecSrc(name, cat);
   return '<button type="button" class="xd-subr xd-mixr" data-a="xdmix" data-n="' + esc(name) + '">' + ic('target', 18, 2.2)
-    + '<span class="xd-subt">Meespelend <b>' + esc(bmSecTxt(r.ids)) + '</b> <small>' + esc(bmSecWhy(r.src)) + '</small></span>'
+    + '<span class="xd-subt">Meespelend <b>' + esc(bmSecTxt(r.ids)) + '</b> <small>' + esc(bmSecWhy(r.src, name)) + '</small></span>'
     + '<span class="ins-c">' + ic('chev', 16, 2.4) + '</span></button>';
 }
 function openExMix(name, keep){
@@ -12677,7 +12702,7 @@ function openExMix(name, keep){
     + '<div class="ksub xd-sub"><b class="xm-nm">' + esc(niceEx(XS.name)) + '</b> \u00b7 hoofdspier ' + esc(bmUName(p, 'm')) + '</div>'
     + '<p class="xm-txt xm-mu">Spieren die bij deze oefening meewerken. Elke set telt voor zo\u2019n spier als halve set mee (Herstel, Verschil en Volume). Het weekdoel telt alleen hele sets.</p>'
     + '<button type="button" class="as-i' + (own ? '' : ' on') + '" data-a="xdmixset" data-m="" aria-pressed="' + (own ? 'false' : 'true') + '">' + (own ? '<span class="xs-sp"></span>' : ic('check', 22, 2.6))
-    + '<span style="flex:1">Automatisch <small>' + esc(bmSecTxt(a.ids) + ' \u00b7 ' + bmSecWhy(a.src).toLowerCase()) + '</small></span></button>';
+    + '<span style="flex:1">Automatisch <small>' + esc(bmSecTxt(a.ids) + ' \u00b7 ' + bmSecWhy(a.src, XS.name).toLowerCase()) + '</small></span></button>';
   CAT_ORDER.forEach(function(g){
     var kids = bmKids(g).filter(function(m){ return m[0] !== p; }); if(!kids.length) return;
     h += '<div class="xd-h">' + esc(g) + '</div>';
@@ -13327,15 +13352,14 @@ ACT.scgo = function(){
 var CG_RAW = '3/4 Sit-Up|w|c|abd|\nAb Crunch Machine|m|i|abd|\nAb Roller|o|c|abd|sho\nAdvanced Kettlebell Windmill|k|i|abd|glu,ham,sho\nAir Bike|w|c|abd|\nAlternate Hammer Curl|d|i|bic|for\nAlternate Heel Touchers|w|i|abd|\nAlternate Incline Dumbbell Curl|d|i|bic|for\nAlternate Leg Diagonal Bound|w|c|qua|abu,add,cal,glu,ham\nAlternating Cable Shoulder Press|c|c|sho|tri\nAlternating Deltoid Raise|d|i|sho|\nAlternating Floor Press|k|c|che|abd,sho,tri\nAlternating Hang Clean|k|c|ham|bic,cal,for,glu,low,tra\nAlternating Hanging Knee Raises|w|c|abd|\nAlternating Kettlebell Press|k|c|sho|tri\nAlternating Kettlebell Row|k|i|mid|bic,lat\nAlternating Renegade Row|k|c|mid|abd,bic,che,lat,tri\nAlternating Split Squat Jumps|w|c|ham|cal,glu,qua\nAnti-Gravity Press|b|c|sho|mid,tra,tri\nArnold Dumbbell Press|d|c|sho|tri\nAround The Worlds|d|c|che|sho\nAtlas Stone Trainer|o|c|low|bic,for,glu,ham,qua\nAtlas Stones|o|c|low|abd,add,bic,cal,for,glu,ham,mid,qua,tra\nAxle Deadlift|o|c|low|for,glu,ham,mid,qua,tra\nBack Flyes - With Bands|n|c|sho|mid,tri\nBackward Drag|o|c|qua|cal,for,glu,ham,low\nBackward Medicine Ball Throw|a|c|sho|\nBalance Board|o|c|cal|ham,qua\nBall Leg Curl|x|i|ham|cal,glu\nBand Assisted Pull-Up|o|c|lat|abd,for,mid\nBand Good Morning|n|c|ham|glu,low\nBand Good Morning (Pull Through)|n|c|ham|glu,low\nBand Hip Adductions|n|i|add|\nBand Pull Apart|n|i|sho|mid,tra\nBand Skull Crusher|n|i|tri|\nBarbell Ab Rollout|b|c|abd|low,sho\nBarbell Ab Rollout - On Knees|b|c|abd|low,sho\nBarbell Bench Press - Medium Grip|b|c|che|sho,tri\nBarbell Curl|b|i|bic|for\nBarbell Curls Lying Against An Incline|b|i|bic|\nBarbell Deadlift|b|c|glu|ham,qua,cal,for,lat,low,mid,tra\nBarbell Full Squat|b|c|qua|cal,glu,ham,low\nBarbell Glute Bridge|b|c|glu|cal,ham\nBarbell Guillotine Bench Press|b|c|che|sho,tri\nBarbell Hack Squat|b|c|qua|cal,for,ham\nBarbell Hip Thrust|b|c|glu|cal,ham\nBarbell Incline Bench Press - Medium Grip|b|c|che|sho,tri\nBarbell Incline Shoulder Raise|b|c|sho|che\nBarbell Lunge|b|c|qua|cal,glu,ham\nBarbell Rear Delt Row|b|c|sho|bic,lat,mid\nBarbell Rollout from Bench|b|c|abd|glu,ham,lat,sho\nBarbell Seated Calf Raise|b|i|cal|\nBarbell Shoulder Press|b|c|sho|che,tri\nBarbell Shrug|b|i|tra|\nBarbell Shrug Behind The Back|b|i|tra|for,mid\nBarbell Side Bend|b|i|abd|low\nBarbell Side Split Squat|b|c|qua|cal,ham,low\nBarbell Squat|b|c|qua|cal,glu,ham,low\nBarbell Squat To A Bench|b|c|qua|cal,glu,ham,low\nBarbell Step Ups|b|c|qua|cal,glu,ham\nBarbell Walking Lunge|b|c|qua|cal,glu,ham\nBattling Ropes|o|c|sho|che,for\nBear Crawl Sled Drags|o|c|qua|cal,glu,ham\nBench Dips|w|c|tri|che,sho\nBench Jump|w|c|qua|cal,glu,ham\nBench Press - Powerlifting|b|c|tri|che,for,lat,sho\nBench Press - With Bands|n|c|che|sho,tri\nBench Press with Chains|b|c|tri|che,lat,sho\nBench Sprint|o|c|qua|cal,glu,ham\nBent Over Barbell Row|b|c|mid|bic,lat,sho\nBent Over Dumbbell Rear Delt Raise With Head On Bench|d|i|sho|\nBent Over Low-Pulley Side Lateral|c|i|sho|low,mid,tra\nBent Over One-Arm Long Bar Row|b|c|mid|bic,lat,low,tra\nBent Over Two-Arm Long Bar Row|b|c|mid|bic,lat\nBent Over Two-Dumbbell Row|d|c|mid|bic,lat,sho\nBent Over Two-Dumbbell Row With Palms In|d|c|mid|bic,lat\nBent Press|k|c|abd|glu,ham,low,qua,sho,tri\nBent-Arm Barbell Pullover|b|c|lat|che,sho,tri\nBent-Arm Dumbbell Pullover|d|c|che|lat,sho,tri\nBent-Knee Hip Raise|w|c|abd|\nBoard Press|b|c|tri|che,for,lat,sho\nBody Tricep Press|w|i|tri|\nBody-Up|w|i|tri|abd,for\nBodyweight Flyes|e|i|che|abd,sho,tri\nBodyweight Mid Row|o|c|mid|bic,lat\nBodyweight Squat|w|c|qua|glu,ham\nBodyweight Walking Lunge|w|c|qua|cal,glu,ham\nBosu Ball Cable Crunch With Side Bends|c|i|abd|\nBottoms Up|w|c|abd|\nBottoms-Up Clean From The Hang Position|k|c|for|bic,sho\nBox Jump (Multiple Response)|o|c|ham|abu,add,cal,glu,qua\nBox Skip|o|c|ham|abu,add,cal,glu,qua\nBox Squat|b|c|qua|add,cal,glu,ham,low\nBox Squat with Bands|b|c|qua|abu,add,cal,glu,ham,low\nBox Squat with Chains|b|c|qua|abu,add,cal,glu,ham,low\nBradford/Rocky Presses|b|c|sho|tri\nButt Lift (Bridge)|w|i|glu|ham\nButt-Ups|w|c|abd|\nButterfly|m|i|che|\nCable Chest Press|c|c|che|sho,tri\nCable Crossover|c|i|che|sho\nCable Crunch|c|i|abd|\nCable Deadlifts|c|c|qua|for,glu,ham,low\nCable Hammer Curls - Rope Attachment|c|i|bic|\nCable Hip Adduction|c|i|add|\nCable Incline Pushdown|c|i|lat|\nCable Incline Triceps Extension|c|i|tri|\nCable Internal Rotation|c|c|sho|\nCable Iron Cross|c|i|che|\nCable Judo Flip|c|c|abd|\nCable Lying Triceps Extension|c|i|tri|\nCable One Arm Tricep Extension|c|i|tri|\nCable Preacher Curl|c|i|bic|for\nCable Rear Delt Fly|c|i|sho|\nCable Reverse Crunch|c|i|abd|\nCable Rope Overhead Triceps Extension|c|i|tri|\nCable Rope Rear-Delt Rows|c|c|sho|bic,mid\nCable Russian Twists|c|c|abd|\nCable Seated Crunch|c|i|abd|\nCable Seated Lateral Raise|c|i|sho|mid,tra\nCable Shoulder Press|c|c|sho|tri\nCable Shrugs|c|i|tra|\nCable Wrist Curl|c|i|for|\nCalf Press|m|i|cal|\nCalf Press On The Leg Press Machine|m|i|cal|\nCalf Raise On A Dumbbell|d|i|cal|\nCalf Raises - With Bands|n|i|cal|\nCalf-Machine Shoulder Shrug|m|i|tra|\nCar Deadlift|o|c|qua|for,glu,ham,low,tra\nCar Drivers|b|i|sho|for\nCarioca Quick Step|w|c|add|abd,abu,cal,glu,ham,qua\nCatch and Overhead Throw|a|c|lat|abd,che,sho\nChain Handle Extension|o|i|tri|\nChain Press|o|c|che|sho,tri\nChair Squat|m|c|qua|cal,glu,ham\nChest Push (multiple response)|a|c|che|abd,sho,tri\nChest Push (single response)|a|c|che|abd,sho,tri\nChest Push from 3 point stance|a|c|che|abd,sho,tri\nChest Push with Run Release|a|c|che|abd,sho,tri\nChin-Up|w|c|lat|bic,for,mid\nCircus Bell|o|c|sho|for,glu,ham,low,tra,tri\nClean|b|c|ham|cal,for,glu,low,qua,sho,tra\nClean and Jerk|b|c|sho|abd,glu,ham,low,qua,tra,tri\nClean and Press|b|c|sho|abd,cal,glu,ham,low,mid,qua,tra,tri\nClean Deadlift|b|c|ham|for,glu,low,mid,qua,tra\nClean from Blocks|b|c|qua|cal,glu,ham,sho,tra\nClean Pull|b|c|qua|for,glu,ham,low,tra\nClean Shrug|b|c|tra|for,sho\nClock Push-Up|w|c|che|sho,tri\nClose-Grip Barbell Bench Press|b|c|tri|che,sho\nClose-Grip Dumbbell Press|d|c|tri|che,sho\nClose-Grip EZ Bar Curl|b|i|bic|for\nClose-Grip EZ-Bar Curl with Band|e|i|bic|for\nClose-Grip EZ-Bar Press|e|c|tri|che,sho\nClose-Grip Front Lat Pulldown|c|c|lat|bic,mid,sho\nClose-Grip Push-Up off of a Dumbbell|w|c|tri|abd,che,sho\nClose-Grip Standing Barbell Curl|b|i|bic|for\nCocoons|w|c|abd|\nConan\'s Wheel|o|c|qua|abd,bic,cal,for,low,sho,tra\nConcentration Curls|d|i|bic|for\nCross Body Hammer Curl|d|i|bic|for\nCross Over - With Bands|n|c|che|bic,sho\nCross-Body Crunch|w|c|abd|\nCrucifix|o|i|sho|for\nCrunch - Hands Overhead|w|i|abd|\nCrunch - Legs On Exercise Ball|x|i|abd|\nCrunches|w|i|abd|\nCuban Press|d|c|sho|tra\nDead Bug|w|c|abd|\nDeadlift with Bands|b|c|low|for,glu,ham,mid,qua,tra\nDeadlift with Chains|b|c|low|for,glu,ham,mid,qua,tra\nDecline Barbell Bench Press|b|c|che|sho,tri\nDecline Close-Grip Bench To Skull Crusher|b|c|tri|che,sho\nDecline Crunch|w|i|abd|\nDecline Dumbbell Bench Press|d|c|che|sho,tri\nDecline Dumbbell Flyes|d|c|che|\nDecline Dumbbell Triceps Extension|d|i|tri|\nDecline EZ Bar Triceps Extension|b|i|tri|\nDecline Oblique Crunch|w|c|abd|\nDecline Push-Up|w|c|che|sho,tri\nDecline Reverse Crunch|w|c|abd|\nDecline Smith Press|m|c|che|sho,tri\nDeficit Deadlift|b|c|low|for,glu,ham,mid,qua,tra\nDepth Jump Leap|o|c|qua|abu,add,cal,glu,ham\nDip Machine|m|c|tri|che,sho\nDips - Chest Version|o|c|che|sho,tri\nDips - Triceps Version|w|c|tri|che,sho\nDonkey Calf Raises|o|i|cal|\nDouble Kettlebell Alternating Hang Clean|k|c|ham|bic,cal,for,glu,low,qua,tra\nDouble Kettlebell Jerk|k|c|sho|cal,qua,tri\nDouble Kettlebell Push Press|k|c|sho|cal,qua,tri\nDouble Kettlebell Snatch|k|c|sho|glu,ham,qua\nDouble Kettlebell Windmill|k|c|abd|glu,ham,sho,tri\nDouble Leg Butt Kick|w|c|qua|abu,add,cal,glu,ham\nDownward Facing Balance|x|i|glu|abd,ham\nDrag Curl|b|c|bic|for\nDrop Push|o|c|che|sho,tri\nDumbbell Alternate Bicep Curl|d|i|bic|for\nDumbbell Bench Press|d|c|che|sho,tri\nDumbbell Bench Press with Neutral Grip|d|c|che|sho,tri\nDumbbell Bicep Curl|d|i|bic|for\nDumbbell Clean|d|c|ham|cal,for,glu,low,qua,sho,tra\nDumbbell Floor Press|d|c|tri|che,sho\nDumbbell Flyes|d|i|che|\nDumbbell Incline Row|d|c|mid|bic,for,lat,sho\nDumbbell Incline Shoulder Raise|d|i|sho|tri\nDumbbell Lunges|d|c|qua|cal,glu,ham\nDumbbell Lying One-Arm Rear Lateral Raise|d|i|sho|mid\nDumbbell Lying Pronation|d|i|for|\nDumbbell Lying Rear Lateral Raise|d|i|sho|\nDumbbell Lying Supination|d|i|for|\nDumbbell One-Arm Shoulder Press|d|c|sho|tri\nDumbbell One-Arm Triceps Extension|d|i|tri|\nDumbbell One-Arm Upright Row|d|c|sho|bic,tra\nDumbbell Prone Incline Curl|d|i|bic|\nDumbbell Raise|d|c|sho|bic\nDumbbell Rear Lunge|d|c|qua|cal,glu,ham\nDumbbell Scaption|d|i|sho|tra\nDumbbell Seated Box Jump|d|c|qua|cal,glu,ham\nDumbbell Seated One-Leg Calf Raise|d|i|cal|\nDumbbell Shoulder Press|d|c|sho|tri\nDumbbell Shrug|d|i|tra|\nDumbbell Side Bend|d|i|abd|\nDumbbell Squat|d|c|qua|cal,glu,ham,low\nDumbbell Squat To A Bench|d|c|qua|cal,glu,ham,low\nDumbbell Step Ups|d|c|qua|cal,glu,ham\nDumbbell Tricep Extension -Pronated Grip|d|i|tri|\nElbow to Knee|w|c|abd|\nElevated Back Lunge|b|c|qua|glu,ham\nElevated Cable Rows|c|c|lat|mid,tra\nExercise Ball Crunch|x|i|abd|\nExercise Ball Pull-In|x|c|abd|\nExtended Range One-Arm Kettlebell Floor Press|k|c|che|sho,tri\nExternal Rotation|d|i|sho|\nExternal Rotation with Band|n|c|sho|\nExternal Rotation with Cable|c|i|sho|\nEZ-Bar Curl|e|i|bic|\nEZ-Bar Skullcrusher|e|i|tri|for\nFace Pull|c|c|sho|mid\nFarmer\'s Walk|o|c|for|abd,glu,ham,low,qua,tra\nFast Skipping|w|c|qua|abu,add,cal,glu,ham\nFinger Curls|b|i|for|\nFlat Bench Cable Flyes|c|i|che|\nFlat Bench Leg Pull-In|w|c|abd|\nFlat Bench Lying Leg Raise|w|i|abd|\nFlexor Incline Dumbbell Curls|d|i|bic|\nFloor Glute-Ham Raise|w|i|ham|cal,glu\nFloor Press|b|c|tri|che,sho\nFloor Press with Chains|b|c|tri|che,sho\nFlutter Kicks|w|c|glu|ham\nForward Drag with Press|o|c|che|cal,glu,ham,qua,sho,tri\nFrankenstein Squat|b|c|qua|abd,cal,glu,ham\nFreehand Jump Squat|w|c|qua|cal,glu,ham\nFrog Hops|w|c|qua|cal,glu,ham\nFrog Sit-Ups|w|i|abd|\nFront Barbell Squat|b|c|qua|cal,glu,ham\nFront Barbell Squat To A Bench|b|c|qua|cal,glu,ham\nFront Box Jump|o|c|ham|abu,add,cal,glu,qua\nFront Cable Raise|c|i|sho|\nFront Cone Hops (or hurdle hops)|o|c|qua|abu,add,cal,glu,ham\nFront Dumbbell Raise|d|i|sho|\nFront Incline Dumbbell Raise|d|i|sho|\nFront Plate Raise|o|i|sho|\nFront Raise And Pullover|b|c|che|lat,sho,tri\nFront Squat (Clean Grip)|b|c|qua|abd,glu,ham\nFront Squats With Two Kettlebells|k|c|qua|cal,glu\nFront Two-Dumbbell Raise|d|i|sho|\nFull Range-Of-Motion Lat Pulldown|c|c|lat|bic,mid,sho\nGironda Sternum Chins|o|c|lat|bic,mid\nGlute Ham Raise|m|c|ham|cal,glu\nGlute Kickback|w|c|glu|ham\nGoblet Squat|k|c|qua|cal,glu,ham,sho\nGood Morning|b|c|ham|abd,glu,low\nGood Morning off Pins|b|c|ham|abd,glu,low\nGorilla Chin/Crunch|w|c|abd|bic,lat\nHack Squat|m|c|qua|cal,glu,ham\nHammer Curls|d|i|bic|\nHammer Grip Incline DB Bench Press|d|c|che|sho,tri\nHandstand Push-Ups|w|c|sho|tri\nHang Clean|b|c|qua|cal,for,glu,ham,low,sho,tra\nHang Clean - Below the Knees|b|c|qua|cal,for,glu,ham,low,sho,tra\nHang Snatch|b|c|ham|abd,cal,for,glu,low,qua,sho,tra\nHang Snatch - Below Knees|b|c|ham|abd,cal,for,glu,low,qua,sho,tra\nHanging Bar Good Morning|b|c|ham|abd,glu,low\nHanging Leg Raise|w|i|abd|\nHanging Pike|w|c|abd|\nHeaving Snatch Balance|b|c|qua|abd,for,glu,ham,sho,tri\nHeavy Bag Thrust|o|c|che|abd,sho,tri\nHigh Cable Curls|c|c|bic|\nHip Extension with Bands|n|c|glu|ham\nHip Flexion with Band|n|c|qua|\nHip Lift with Band|n|c|glu|cal,ham\nHurdle Hops|o|c|ham|abu,add,cal,glu\nHyperextensions (Back Extensions)|o|i|low|glu,ham\nHyperextensions With No Hyperextension Bench|w|c|low|glu,ham\nIncline Barbell Triceps Extension|b|i|tri|for\nIncline Bench Pull|b|i|mid|lat,sho\nIncline Cable Chest Press|c|c|che|sho,tri\nIncline Cable Flye|c|i|che|sho\nIncline Dumbbell Bench With Palms Facing In|d|c|che|sho,tri\nIncline Dumbbell Curl|d|i|bic|\nIncline Dumbbell Flyes|d|c|che|sho\nIncline Dumbbell Flyes - With A Twist|d|c|che|sho\nIncline Dumbbell Press|d|c|che|sho,tri\nIncline Hammer Curls|d|i|bic|\nIncline Inner Biceps Curl|d|i|bic|\nIncline Push-Up|w|c|che|sho,tri\nIncline Push-Up Close-Grip|w|c|tri|che,sho\nIncline Push-Up Depth Jump|o|c|che|sho,tri\nIncline Push-Up Medium|w|c|che|abd,sho,tri\nIncline Push-Up Reverse Grip|w|c|che|abd,sho,tri\nIncline Push-Up Wide|w|c|che|abd,sho,tri\nInternal Rotation with Band|n|i|sho|\nInverted Row|o|c|mid|lat\nInverted Row with Straps|o|c|mid|bic,lat\nIron Cross|d|c|sho|che,glu,ham,low,qua,tra\nIsometric Chest Squeezes|w|c|che|sho,tri\nIsometric Neck Exercise - Front And Back|w|i|nec|\nIsometric Neck Exercise - Sides|w|i|nec|\nIsometric Wipers|w|c|che|abd,sho,tri\nJackknife Sit-Up|w|c|abd|\nJanda Sit-Up|w|i|abd|\nJefferson Squats|b|c|qua|cal,glu,ham,low,tra\nJerk Balance|b|c|sho|glu,ham,qua,tri\nJerk Dip Squat|b|c|qua|abd,cal\nJM Press|b|c|tri|che,sho\nKeg Load|o|c|low|abd,bic,cal,for,glu,ham,mid,qua,sho,tra\nKettlebell Arnold Press|k|c|sho|tri\nKettlebell Dead Clean|k|c|ham|cal,glu,low,qua,tra\nKettlebell Figure 8|k|c|abd|ham,sho\nKettlebell Halo|k|c|sho|tra,mid,abd,tri\nKettlebell Halo with Overhead Extension|k|c|sho|tri,tra,mid,abd\nKettlebell Hang Clean|k|c|ham|cal,glu,low,sho,tra\nKettlebell One-Legged Deadlift|k|c|ham|glu,low\nKettlebell Overhead Triceps Extension|k|i|tri|sho,abd\nKettlebell Pass Between The Legs|k|c|abd|glu,ham,sho\nKettlebell Pirate Ships|k|c|sho|abd\nKettlebell Pistol Squat|k|c|qua|cal,glu,ham,sho\nKettlebell Seated Press|k|c|sho|tri\nKettlebell Seesaw Press|k|c|sho|tri\nKettlebell Sumo High Pull|k|c|tra|add,glu,ham,qua,sho\nKettlebell Thruster|k|c|sho|qua,tri\nKettlebell Turkish Get-Up (Lunge style)|k|c|sho|abd,ham,qua,tri\nKettlebell Turkish Get-Up (Squat style)|k|c|sho|abd,cal,ham,qua,tri\nKettlebell Windmill|k|c|abd|glu,ham,sho,tri\nKipping Muscle Up|o|c|lat|abd,bic,for,mid,sho,tra,tri\nKnee Tuck Jump|w|c|ham|abu,add,cal,glu,qua\nKnee/Hip Raise On Parallel Bars|o|i|abd|\nKneeling Arm Drill|w|i|sho|abd\nKneeling Cable Crunch With Alternating Oblique Twists|c|i|abd|\nKneeling Cable Triceps Extension|c|i|tri|\nKneeling High Pulley Row|c|c|lat|bic,mid\nKneeling Jump Squat|b|c|glu|cal,ham,qua\nKneeling Single-Arm High Pulley Row|c|c|lat|bic,mid\nKneeling Squat|b|c|glu|abd,ham,low\nLandmine 180\'s|b|c|abd|glu,low,sho\nLandmine Linear Jammer|b|c|sho|abd,cal,che,ham,qua,tri\nLateral Bound|w|c|add|abu,cal,glu,ham,qua\nLateral Box Jump|o|c|add|abu,cal,glu,ham,qua\nLateral Cone Hops|o|c|add|abu,cal,glu,ham,qua\nLateral Raise - With Bands|n|i|sho|\nLeg Extensions|m|i|qua|\nLeg Lift|w|i|glu|ham\nLeg Press|m|c|qua|cal,glu,ham\nLeg Pull-In|w|c|abd|\nLeg-Over Floor Press|k|c|che|sho,tri\nLeverage Chest Press|m|c|che|sho,tri\nLeverage Deadlift|m|c|qua|glu,ham\nLeverage Decline Chest Press|m|c|che|sho,tri\nLeverage High Row|m|c|mid|lat\nLeverage Incline Chest Press|m|c|che|sho,tri\nLeverage Iso Row|m|c|lat|bic,mid\nLeverage Shoulder Press|m|c|sho|tri\nLeverage Shrug|m|i|tra|for\nLinear 3-Part Start Technique|w|c|ham|cal,qua\nLinear Acceleration Wall Drill|w|c|ham|cal,glu,qua\nLinear Depth Jump|o|c|qua|cal,glu,ham\nLog Lift|o|c|sho|abd,che,glu,ham,low,mid,qua,tra,tri\nLondon Bridges|o|c|lat|bic,for,mid\nLow Cable Crossover|c|i|che|sho\nLow Cable Triceps Extension|c|i|tri|\nLow Pulley Row To Neck|c|c|sho|bic,mid,tra\nLunge Pass Through|k|c|ham|cal,glu,qua\nLunge Sprint|m|c|qua|cal,glu,ham\nLying Cable Curl|c|i|bic|\nLying Cambered Barbell Row|b|i|mid|bic,lat,tra\nLying Close-Grip Bar Curl On High Pulley|c|i|bic|\nLying Close-Grip Barbell Triceps Extension Behind The Head|b|i|tri|\nLying Close-Grip Barbell Triceps Press To Chin|e|i|tri|\nLying Dumbbell Tricep Extension|d|i|tri|che,sho\nLying Face Down Plate Neck Resistance|o|i|nec|\nLying Face Up Plate Neck Resistance|o|i|nec|\nLying High Bench Barbell Curl|b|i|bic|\nLying Leg Curls|m|i|ham|\nLying Machine Squat|m|c|qua|cal,glu,ham\nLying One-Arm Lateral Raise|d|i|sho|\nLying Rear Delt Raise|d|i|sho|\nLying Supine Dumbbell Curl|d|i|bic|\nLying T-Bar Row|m|c|mid|bic,lat\nLying Triceps Press|e|i|tri|\nMachine Bench Press|m|c|che|sho,tri\nMachine Bicep Curl|m|i|bic|\nMachine Preacher Curls|m|i|bic|\nMachine Shoulder (Military) Press|m|c|sho|tri\nMachine Triceps Extension|m|i|tri|\nMedicine Ball Chest Pass|a|c|che|sho,tri\nMedicine Ball Full Twist|a|c|abd|sho\nMedicine Ball Scoop Throw|a|c|sho|abd,ham,qua\nMiddle Back Shrug|d|i|mid|\nMixed Grip Chin|o|c|mid|bic,lat\nMonster Walk|n|c|abu|\nMountain Climbers|w|c|qua|che,ham,sho\nMoving Claw Series|w|c|ham|cal,qua\nMuscle Snatch|b|c|ham|glu,low,qua,sho,tri\nMuscle Up|o|c|lat|abd,bic,for,mid,sho,tra,tri\nNarrow Stance Hack Squats|m|c|qua|cal,glu,ham\nNarrow Stance Leg Press|m|c|qua|cal,glu,ham\nNarrow Stance Squats|b|c|qua|cal,glu,ham,low\nNatural Glute Ham Raise|w|c|ham|cal,glu,low\nNeck Press|b|c|che|sho,tri\nOblique Crunches|w|i|abd|\nOblique Crunches - On The Floor|w|i|abd|\nOlympic Squat|b|c|qua|cal,glu,ham\nOne Arm Chin-Up|o|c|mid|bic,for,lat\nOne Arm Dumbbell Bench Press|d|c|che|sho,tri\nOne Arm Dumbbell Preacher Curl|d|i|bic|\nOne Arm Floor Press|b|c|tri|che,sho\nOne Arm Lat Pulldown|c|c|lat|bic,mid\nOne Arm Pronated Dumbbell Triceps Extension|d|i|tri|\nOne Arm Supinated Dumbbell Triceps Extension|d|i|tri|\nOne Leg Barbell Squat|b|c|qua|cal,glu,ham\nOne-Arm Dumbbell Row|d|c|mid|bic,lat,sho\nOne-Arm Flat Bench Dumbbell Flye|d|i|che|\nOne-Arm High-Pulley Cable Side Bends|c|i|abd|\nOne-Arm Incline Lateral Raise|d|i|sho|\nOne-Arm Kettlebell Clean|k|c|ham|glu,low,sho,tra\nOne-Arm Kettlebell Clean and Jerk|k|c|sho|\nOne-Arm Kettlebell Floor Press|k|c|che|tri\nOne-Arm Kettlebell Jerk|k|c|sho|cal,qua,tri\nOne-Arm Kettlebell Military Press To The Side|k|c|sho|tri\nOne-Arm Kettlebell Para Press|k|c|sho|tri\nOne-Arm Kettlebell Push Press|k|c|sho|cal,qua,tri\nOne-Arm Kettlebell Row|k|c|mid|bic,lat\nOne-Arm Kettlebell Snatch|k|c|sho|cal,glu,ham,low,tra,tri\nOne-Arm Kettlebell Split Jerk|k|c|sho|glu,ham,qua,tri\nOne-Arm Kettlebell Split Snatch|k|c|sho|ham,qua\nOne-Arm Kettlebell Swings|k|c|ham|cal,glu,low,sho\nOne-Arm Long Bar Row|b|c|mid|bic,lat\nOne-Arm Medicine Ball Slam|a|c|abd|lat,sho\nOne-Arm Open Palm Kettlebell Clean|k|c|ham|for,glu,low,qua,sho\nOne-Arm Overhead Kettlebell Squats|k|c|qua|cal,glu,ham,sho\nOne-Arm Side Deadlift|b|c|qua|abd,cal,glu,ham,low,tra\nOne-Arm Side Laterals|d|i|sho|\nOne-Legged Cable Kickback|c|i|glu|ham\nOpen Palm Kettlebell Clean|k|c|ham|glu,low,qua,sho\nOtis-Up|o|c|abd|che,sho,tri\nOverhead Cable Curl|c|i|bic|\nOverhead Slam|a|c|lat|\nOverhead Squat|b|c|qua|abd,cal,glu,ham,low,sho,tri\nPallof Press|c|i|abd|che,sho,tri\nPallof Press With Rotation|c|c|abd|che,sho,tri\nPalms-Down Dumbbell Wrist Curl Over A Bench|d|i|for|\nPalms-Down Wrist Curl Over A Bench|b|i|for|\nPalms-Up Barbell Wrist Curl Over A Bench|b|i|for|\nPalms-Up Dumbbell Wrist Curl Over A Bench|d|i|for|\nParallel Bar Dip|o|c|tri|che,sho\nPhysioball Hip Bridge|x|c|glu|ham\nPin Presses|b|c|tri|che,for,lat,mid,sho\nPlank|w|i|abd|\nPlate Pinch|o|i|for|\nPlate Twist|o|c|abd|\nPlatform Hamstring Slides|o|i|ham|glu\nPlie Dumbbell Squat|d|c|qua|abd,cal,glu,ham\nPlyo Kettlebell Pushups|k|c|che|sho,tri\nPlyo Push-up|w|c|che|sho,tri\nPower Clean|b|c|ham|cal,for,glu,low,mid,qua,sho,tra,tri\nPower Clean from Blocks|b|c|ham|qua\nPower Jerk|b|c|qua|abd,cal,glu,ham,sho,tri\nPower Partials|d|i|sho|\nPower Snatch|b|c|ham|cal,glu,low,qua,sho,tra,tri\nPower Snatch from Blocks|b|c|qua|cal,for,glu,ham,low,sho,tra,tri\nPower Stairs|o|c|ham|add,cal,glu,low,qua,sho,tra\nPreacher Curl|b|i|bic|\nPreacher Hammer Dumbbell Curl|d|i|bic|for\nPress Sit-Up|b|c|abd|che,sho,tri\nProne Manual Hamstring|w|i|ham|\nPull Through|c|c|glu|ham,low\nPullups|w|c|lat|bic,mid\nPush Press|b|c|sho|qua,tri\nPush Press - Behind the Neck|b|c|sho|cal,qua,tri\nPush Up to Side Plank|w|c|che|abd,sho,tri\nPush-Up Wide|w|c|che|abd,sho,tri\nPush-Ups - Close Triceps Position|w|c|tri|che,sho\nPush-Ups With Feet Elevated|w|c|che|sho,tri\nPush-Ups With Feet On An Exercise Ball|x|c|che|sho,tri\nPushups|w|c|che|sho,tri\nPushups (Close and Wide Hand Positions)|w|c|che|sho,tri\nQuick Leap|o|c|qua|cal,ham\nRack Delivery|b|c|sho|for,tra\nRack Pull with Bands|b|c|low|for,glu,ham,qua,tra\nRack Pulls|b|c|low|for,glu,ham,tra\nReturn Push from Stance|a|c|sho|che,tri\nReverse Band Bench Press|b|c|tri|che,for,lat,mid,sho\nReverse Band Box Squat|b|c|qua|abu,add,cal,for,glu,ham,low\nReverse Band Deadlift|b|c|low|abu,add,cal,glu,ham,qua\nReverse Band Power Squat|b|c|qua|add,cal,glu,ham,low\nReverse Band Sumo Deadlift|b|c|ham|abu,add,cal,for,glu,low,qua,tra\nReverse Barbell Curl|b|i|bic|for\nReverse Barbell Preacher Curls|e|i|bic|for\nReverse Cable Curl|c|i|bic|for\nReverse Crunch|w|i|abd|\nReverse Flyes|d|i|sho|\nReverse Flyes With External Rotation|d|i|sho|\nReverse Grip Bent-Over Rows|b|c|mid|bic,lat,sho\nReverse Grip Triceps Pushdown|c|i|tri|\nReverse Hyperextension|m|i|ham|cal,glu\nReverse Machine Flyes|m|i|sho|\nReverse Plate Curls|o|i|bic|for\nReverse Triceps Bench Press|b|c|tri|che,sho\nRickshaw Carry|o|c|for|abd,cal,glu,ham,low,qua,tra\nRickshaw Deadlift|o|c|qua|for,glu,ham,low,tra\nRing Dips|o|c|tri|che,sho\nRocket Jump|w|c|qua|cal,ham\nRocking Standing Calf Raise|b|i|cal|\nRocky Pull-Ups/Pulldowns|o|c|lat|bic,mid,sho\nRomanian Deadlift|b|c|ham|cal,glu,low\nRomanian Deadlift from Deficit|b|c|ham|for,glu,low,tra\nRope Climb|o|c|lat|bic,for,mid,sho\nRope Crunch|c|i|abd|\nRope Straight-Arm Pulldown|c|i|lat|\nRussian Twist|w|c|abd|low\nSandbag Load|o|c|qua|abd,bic,cal,for,glu,ham,low,mid,sho,tra\nScapular Pull-Up|w|i|tra|lat,mid\nScissors Jump|w|c|qua|glu,ham\nSeated Band Hamstring Curl|o|i|ham|\nSeated Barbell Military Press|b|c|sho|tri\nSeated Barbell Twist|b|i|abd|\nSeated Bent-Over One-Arm Dumbbell Triceps Extension|d|i|tri|\nSeated Bent-Over Rear Delt Raise|d|i|sho|\nSeated Bent-Over Two-Arm Dumbbell Triceps Extension|d|i|tri|\nSeated Cable Rows|c|c|mid|bic,lat,sho\nSeated Cable Shoulder Press|c|c|sho|tri\nSeated Calf Raise|m|i|cal|\nSeated Close-Grip Concentration Barbell Curl|b|i|bic|\nSeated Dumbbell Curl|d|i|bic|\nSeated Dumbbell Inner Biceps Curl|d|i|bic|\nSeated Dumbbell Palms-Down Wrist Curl|d|i|for|\nSeated Dumbbell Palms-Up Wrist Curl|d|i|for|\nSeated Dumbbell Press|d|c|sho|tri\nSeated Flat Bench Leg Pull-In|w|c|abd|\nSeated Good Mornings|b|c|low|glu\nSeated Head Harness Neck Resistance|o|i|nec|\nSeated Leg Curl|m|i|ham|\nSeated Leg Tucks|w|i|abd|\nSeated One-arm Cable Pulley Rows|c|c|mid|bic,lat,tra\nSeated One-Arm Dumbbell Palms-Down Wrist Curl|d|i|for|\nSeated One-Arm Dumbbell Palms-Up Wrist Curl|d|i|for|\nSeated Palm-Up Barbell Wrist Curl|b|i|for|\nSeated Palms-Down Barbell Wrist Curl|b|i|for|\nSeated Side Lateral Raise|d|i|sho|\nSeated Triceps Press|d|i|tri|\nSeated Two-Arm Palms-Up Low-Pulley Wrist Curl|c|i|for|\nSee-Saw Press (Alternating Side Press)|d|c|sho|abd,tri\nShotgun Row|c|c|lat|bic,mid\nShoulder Press - With Bands|n|c|sho|tri\nSide Bridge|w|i|abd|sho\nSide Hop-Sprint|o|c|qua|abu,add,cal,ham\nSide Jackknife|w|c|abd|\nSide Lateral Raise|d|i|sho|\nSide Laterals to Front Raise|d|i|sho|tra\nSide Standing Long Jump|w|c|qua|cal,glu,ham\nSide to Side Box Shuffle|o|c|qua|abu,add,cal,ham\nSide To Side Chins|o|c|lat|bic,for,mid,sho\nSingle Dumbbell Raise|d|i|sho|for,tra\nSingle Leg Butt Kick|w|c|qua|cal,ham\nSingle Leg Glute Bridge|w|i|glu|ham\nSingle Leg Push-off|o|c|qua|cal,ham\nSingle-Arm Cable Crossover|c|i|che|\nSingle-Arm Linear Jammer|b|c|sho|che,tri\nSingle-Arm Push-Up|w|c|che|sho,tri\nSingle-Cone Sprint Drill|o|c|qua|cal,glu,ham\nSingle-Leg High Box Squat|o|c|qua|glu,ham\nSingle-Leg Hop Progression|o|c|qua|abu,add,cal,ham\nSingle-Leg Lateral Hop|o|c|qua|abu,add,cal,ham\nSingle-Leg Leg Extension|m|i|qua|\nSingle-Leg Stride Jump|o|c|qua|abu,add,cal,ham\nSit-Up|w|i|abd|\nSled Drag - Harness|o|c|qua|cal,glu,ham\nSled Overhead Backward Walk|o|c|sho|cal,mid,qua\nSled Overhead Triceps Extension|o|i|tri|\nSled Push|o|c|qua|cal,che,glu,ham,tri\nSled Reverse Flye|o|i|sho|\nSled Row|o|c|mid|bic,lat\nSledgehammer Swings|o|c|abd|cal,for,lat,mid,sho\nSmith Incline Shoulder Raise|b|i|sho|che\nSmith Machine Behind the Back Shrug|m|i|tra|sho\nSmith Machine Bench Press|m|c|che|sho,tri\nSmith Machine Bent Over Row|m|c|mid|bic,lat,sho\nSmith Machine Calf Raise|m|i|cal|\nSmith Machine Close-Grip Bench Press|m|c|tri|che,sho\nSmith Machine Decline Press|m|c|che|sho,tri\nSmith Machine Hang Power Clean|m|c|ham|glu,low,qua,sho,tra\nSmith Machine Hip Raise|m|i|abd|\nSmith Machine Incline Bench Press|m|c|che|sho,tri\nSmith Machine Leg Press|m|c|qua|cal,glu,ham\nSmith Machine One-Arm Upright Row|m|c|sho|bic,tra\nSmith Machine Overhead Shoulder Press|m|c|sho|tri\nSmith Machine Pistol Squat|m|c|qua|cal,glu,ham\nSmith Machine Reverse Calf Raises|m|i|cal|\nSmith Machine Squat|m|c|qua|cal,glu,ham,low\nSmith Machine Stiff-Legged Deadlift|m|c|ham|glu,low\nSmith Machine Upright Row|m|c|tra|bic,mid,sho\nSmith Single-Leg Split Squat|m|c|qua|cal,glu,ham\nSnatch|b|c|qua|bic,glu,ham,low,sho,tra,tri\nSnatch Balance|b|c|qua|cal,glu,ham,sho,tri\nSnatch Deadlift|b|c|ham|for,glu,low,qua,tra\nSnatch from Blocks|b|c|qua|cal,for,glu,ham,low,sho,tra,tri\nSnatch Pull|b|c|ham|cal,glu,low,qua,tra\nSnatch Shrug|b|c|tra|for,sho\nSpeed Band Overhead Triceps|n|i|tri|\nSpeed Box Squat|b|c|qua|cal,glu,ham\nSpeed Squats|b|c|qua|cal,glu,ham,low\nSpell Caster|d|c|abd|glu,sho\nSpider Crawl|w|c|abd|che,sho,tri\nSpider Curl|e|i|bic|\nSplit Clean|b|c|qua|cal,for,glu,ham,low,sho,tra\nSplit Jerk|b|c|qua|glu,ham,sho,tri\nSplit Jump|w|c|qua|cal,glu,ham\nSplit Snatch|b|c|ham|cal,for,glu,low,qua,sho,tra,tri\nSplit Squat with Dumbbells|d|c|qua|glu,ham\nSquat Jerk|b|c|qua|cal,glu,ham,sho,tri\nSquat with Bands|b|c|qua|add,cal,glu,ham,low\nSquat with Chains|b|c|qua|add,cal,glu,ham,low\nSquat with Plate Movers|b|c|qua|abu,add,cal,glu,ham\nSquats - With Bands|n|c|qua|cal,glu,ham,low\nStanding Alternating Dumbbell Press|d|c|sho|tri\nStanding Barbell Calf Raise|b|i|cal|\nStanding Barbell Press Behind Neck|b|c|sho|tri\nStanding Bent-Over One-Arm Dumbbell Triceps Extension|d|i|tri|sho\nStanding Bent-Over Two-Arm Dumbbell Triceps Extension|d|i|tri|\nStanding Biceps Cable Curl|c|i|bic|\nStanding Bradford Press|b|c|sho|tri\nStanding Cable Chest Press|c|c|che|sho,tri\nStanding Cable Lift|c|c|abd|sho\nStanding Cable Wood Chop|c|c|abd|sho\nStanding Calf Raises|m|i|cal|\nStanding Concentration Curl|d|i|bic|for\nStanding Dumbbell Calf Raise|d|i|cal|\nStanding Dumbbell Press|d|c|sho|tri\nStanding Dumbbell Reverse Curl|d|i|bic|for\nStanding Dumbbell Straight-Arm Front Delt Raise Above Head|d|i|sho|\nStanding Dumbbell Triceps Extension|d|i|tri|\nStanding Dumbbell Upright Row|d|c|tra|bic,sho\nStanding Front Barbell Raise Over Head|b|i|sho|\nStanding Inner-Biceps Curl|d|i|bic|\nStanding Leg Curl|m|i|ham|\nStanding Long Jump|w|c|qua|cal,glu,ham\nStanding Low-Pulley Deltoid Raise|c|i|sho|for\nStanding Low-Pulley One-Arm Triceps Extension|c|i|tri|che,sho\nStanding Military Press|b|c|sho|tri\nStanding Olympic Plate Hand Squeeze|o|i|for|bic\nStanding One-Arm Cable Curl|c|i|bic|\nStanding One-Arm Dumbbell Curl Over Incline Bench|d|i|bic|\nStanding One-Arm Dumbbell Triceps Extension|d|i|tri|che,sho\nStanding Overhead Barbell Triceps Extension|b|i|tri|sho\nStanding Palm-In One-Arm Dumbbell Press|d|c|sho|tri\nStanding Palms-In Dumbbell Press|d|c|sho|tri\nStanding Palms-Up Barbell Behind The Back Wrist Curl|b|i|for|\nStanding Rope Crunch|c|i|abd|\nStanding Towel Triceps Extension|w|i|tri|\nStanding Two-Arm Overhead Throw|a|c|sho|che,lat\nStar Jump|w|c|qua|cal,glu,ham,sho\nStep-up with Knee Raise|w|c|glu|ham,qua\nStiff Leg Barbell Good Morning|b|c|low|glu,ham\nStiff-Legged Barbell Deadlift|b|c|ham|glu,low\nStiff-Legged Dumbbell Deadlift|d|c|ham|glu,low\nStraight Bar Bench Mid Rows|b|c|mid|bic,lat\nStraight Raises on Incline Bench|b|i|sho|tra\nStraight-Arm Dumbbell Pullover|d|c|che|lat,sho,tri\nStraight-Arm Pulldown|c|i|lat|\nStride Jump Crossover|o|c|qua|abu,add,cal,ham\nSumo Deadlift|b|c|ham|add,for,glu,low,mid,qua,tra\nSumo Deadlift with Bands|b|c|ham|add,for,glu,low,mid,qua,tra\nSumo Deadlift with Chains|b|c|ham|abu,add,for,glu,low,mid,qua,tra\nSupine Chest Throw|a|c|tri|che,sho\nSupine One-Arm Overhead Throw|a|c|abd|che,lat,sho\nSupine Two-Arm Overhead Throw|a|c|abd|che,lat,sho\nSuspended Fallout|o|i|abd|che,low,sho\nSuspended Push-Up|o|c|che|sho,tri\nSuspended Reverse Crunch|o|i|abd|\nSuspended Row|o|c|mid|bic,lat\nSuspended Split Squat|o|c|qua|abu,add,cal,glu,ham\nSvend Press|o|c|che|for,sho,tri\nT-Bar Row with Handle|b|c|mid|bic,lat\nTate Press|d|i|tri|che,sho\nThigh Abductor|m|i|abu|glu\nThigh Adductor|m|i|add|glu,ham\nTire Flip|o|c|qua|cal,che,for,glu,ham,low,sho,tra,tri\nTrap Bar Deadlift|o|c|qua|glu,ham\nTricep Dumbbell Kickback|d|i|tri|\nTriceps Overhead Extension with Rope|c|i|tri|\nTriceps Pushdown|c|i|tri|\nTriceps Pushdown - Rope Attachment|c|i|tri|\nTriceps Pushdown - V-Bar Attachment|c|i|tri|\nTuck Crunch|w|i|abd|\nTwo-Arm Dumbbell Preacher Curl|d|i|bic|\nTwo-Arm Kettlebell Clean|k|c|sho|cal,glu,ham,low,tra\nTwo-Arm Kettlebell Jerk|k|c|sho|cal,qua,tri\nTwo-Arm Kettlebell Military Press|k|c|sho|tri\nTwo-Arm Kettlebell Row|k|c|mid|bic,lat\nUnderhand Cable Pulldowns|c|c|lat|bic,mid,sho\nUpright Barbell Row|b|c|sho|tra\nUpright Cable Row|c|c|tra|sho\nUpright Row - With Bands|n|c|tra|sho\nV-Bar Pulldown|c|c|lat|bic,mid,sho\nV-Bar Pullup|w|c|lat|bic,mid,sho\nVertical Swing|d|c|ham|glu,qua,sho\nWeighted Ball Hyperextension|x|c|low|glu,ham,mid\nWeighted Ball Side Bend|x|i|abd|\nWeighted Bench Dip|o|c|tri|che,sho\nWeighted Crunches|a|i|abd|\nWeighted Jump Squat|b|c|qua|cal,glu,ham,low\nWeighted Pull Ups|o|c|lat|bic,mid\nWeighted Sissy Squat|b|c|qua|cal,glu,ham\nWeighted Sit-Ups - With Bands|o|i|abd|\nWeighted Squat|o|c|qua|cal,glu,ham\nWide Stance Barbell Squat|b|c|qua|cal,glu,ham,low\nWide Stance Stiff Legs|b|c|ham|add,glu,low\nWide-Grip Barbell Bench Press|b|c|che|sho,tri\nWide-Grip Decline Barbell Bench Press|b|c|che|sho,tri\nWide-Grip Decline Barbell Pullover|b|c|che|sho,tri\nWide-Grip Lat Pulldown|c|c|lat|bic,mid,sho\nWide-Grip Pulldown Behind The Neck|c|c|lat|bic,mid,sho\nWide-Grip Rear Pull-Up|w|c|lat|bic,mid,sho\nWide-Grip Standing Barbell Curl|b|i|bic|\nWrist Roller|o|i|for|sho\nWrist Rotations with Straight Bar|b|i|for|\nYoke Walk|o|c|qua|abd,abu,add,cal,glu,ham,low\nZercher Squats|b|c|qua|cal,glu,ham\nZottman Curl|d|i|bic|for\nZottman Preacher Curl|d|i|bic|for';
 
 // ═══════════════════════════════════════════════════
-// CATALOGUS (v1.21) — krachtoefeningen uit free-exercise-db (publiek domein) bij de juiste spiergroep
+// CATALOGUS (v1.21, v1.42) — krachtoefeningen uit free-exercise-db (publiek domein) bij de juiste spiergroep
 // ═══════════════════════════════════════════════════
 // De data (catalog_data.js) kent per oefening: apparatuur, compound/isolation, één hoofdspier en tweede spieren, in de grove spiernamen van de bron (chest, lats, ...).
 // Hier worden die gekoppeld aan jouw spiermodel: hoofdspier → groep + subspier, tweede spieren → meespelende subspieren (halve set, zie bodymap.js).
-// De catalogus staat los van je lijst: pas bij toevoegen komt een oefening in je library, in de categorie van de groep. Alleen als de catalogus iets anders zegt
-// dan de naamregels van de Spierkaart komt er een eigen keuze bij (user.exSub / user.exSec); anders blijft de oefening "afgeleid van de naam".
+// Sinds v1.42 is er geen apart catalogusscherm meer: deze oefeningen staan gewoon tussen de andere, in "Oefeningen bekijken" en bij het kiezen van een oefening (cgList).
+// De spieren van een oefening uit de lijst komen uit de lijst zelf (xaMus in exlink.js); er wordt niets meer als "eigen keuze" bij je gegevens gezet.
 // Rekken en cardio zitten er bewust niet in: een "set" rekken zou het spiervolume vervuilen.
 var CG_EQ = {b: 'Barbell', d: 'Dumbbell', c: 'Cable', m: 'Machine', w: 'Lichaamsgewicht', k: 'Kettlebell', e: 'EZ-bar', n: 'Overig', a: 'Overig', x: 'Overig', o: 'Overig'};
-var CG_EQS = ['Barbell', 'Dumbbell', 'Cable', 'Machine', 'Lichaamsgewicht', 'Kettlebell', 'EZ-bar', 'Overig'];
 // hoofdspier in de bron → [groep, vaste subspier]; een lege subspier wordt op naam bepaald (borst, schouders en buik hebben meer dan één subspier waar de bron niets over zegt)
 var CG_PRI = {
   che: ['Borst', ''], lat: ['Rug', 'lats'], mid: ['Rug', 'lats'], low: ['Rug', 'onder'],
@@ -13353,17 +13377,15 @@ var CG_LAT = /LATERAL|SIDE RAISE|UPRIGHT|SCAPTION/;
 var CG_OBL = /WINDMILL|SIDE BRIDGE|SIDE JACKKNIFE|CROSS.?BODY|HEEL TOUCH|LANDMINE 180|JUDO FLIP|SPELL CASTER|WOOD ?CHOP|TWIST|OBLIQUE|SIDE BEND|PALLOF/;
 var CG_DL = /\bDEADLIFT/;
 var CG_DLX = /ROMANIAN|STIFF|ONE.?LEGGED|SINGLE.?LEG/;
-var CG = {list: null, q: '', g: 'ALL', eq: 'ALL', lim: 120};
-var CG_LIM = 120;
-// v1.41: de catalogus toont dezelfde oefeningen als "Oefeningen bekijken": die met uitleg plus de rest van de bron, elke oefening één keer (exlink.js)
+var CG = {list: null, all: null};
+// alle oefeningen, elke oefening één keer (exlink.js): eerst die met uitleg, dan de rest, op naam
 function cgList(){
   if(CG.all) return CG.all;
   xlLoad();
   CG.all = XL.L.concat(XL.R).map(function(e){
     var N = xaN(e.n);
     return {id: e.id, e: e, n: e.n, N: N, k: cgKey(e.n), g: e.g, q: e.q, p: e.p || e.cp || '', s: e.s, mt: e.mt, hay: xlUp([N, e.k || '', e.z || '', e.g, e.q, e.mt || bmUName(e.p, 'm')].concat(e.al || []).join(' '))};
-  }).sort(function(a, b){ return a.N < b.N ? -1 : a.N > b.N ? 1 : 0; });
-  CG.all.forEach(function(x, j){ x.i = j; });
+  }).sort(function(a, b){ return (a.e.i ? 0 : 1) - (b.e.i ? 0 : 1) || a.n.localeCompare(b.n, 'nl'); });
   return CG.all;
 }
 function cgN(){ return cgList().length; }
@@ -13395,12 +13417,20 @@ function cgMap(e){
   }
   return {g: g, p: p, s: s};
 }
+var CG_CAPS = /^\(?(DB|EZ|Smith|Arnold|Bradford|Turkish|Russian|Olympic|A)\)?$/;
+function cgNice(n){
+  return n.split(' ').map(function(w, i){
+    if(CG_CAPS.test(w) || /^JM$/.test(w)) return w;
+    if(/^\(?(EZ|T|V)-/.test(w)) return w.replace(/-.*/, function(x){ return x.toLowerCase(); });
+    return i ? w.toLowerCase() : w.charAt(0) + w.slice(1).toLowerCase();
+  }).join(' ');
+}
 function cgLoad(){
   if(CG.list) return CG.list;
   var raw = CG_RAW.split('\n'), out = [], i, f, e, m;
   for(i = 0; i < raw.length; i++){
     f = raw[i].split('|'); if(f.length < 5) continue;
-    e = {n: f[0], N: f[0].toUpperCase(), q: CG_EQ[f[1]] || 'Overig', c: f[2], pc: f[3], sc: f[4] ? f[4].split(',') : []};
+    e = {n: cgNice(f[0]), N: f[0].toUpperCase(), q: CG_EQ[f[1]] || 'Overig', c: f[2], pc: f[3], sc: f[4] ? f[4].split(',') : []};
     m = cgMap(e); e.g = m.g; e.p = m.p; e.s = m.s; e.k = cgKey(f[0]);
     e.hay = e.N + ' ' + e.g.toUpperCase() + ' ' + bmUName(e.p, 'm').toUpperCase() + ' ' + e.q.toUpperCase();
     out.push(e);
@@ -13411,14 +13441,7 @@ function cgLoad(){
   return out;
 }
 
-// ── jouw lijst ──
-// welke oefening → jouw naam ervoor: op genormaliseerde naam ("PUSH-UPS" en "PUSHUPS") en, met # ervoor, op de koppeling uit exlink.js ("BICEP HAMMER CURL" en "Cable hammer curl")
-function cgHave(){
-  var m = {};
-  Object.keys(library).forEach(function(c){ (library[c] || []).forEach(function(x){ var l = exLink(x).e; m[cgKey(x)] = String(x).toUpperCase(); if(l && !m['#' + l.id]) m['#' + l.id] = String(x).toUpperCase(); }); });
-  return m;
-}
-function cgMine(e, have){ return e.id ? have['#' + e.id] || '' : have[e.k] || ''; }
+// ── bij welke spiergroep in je gegevens ──
 // de categorie in je lijst waar deze groep thuishoort (jouw eigen naam, bijv. "Chest"); null = bestaat nog niet
 function cgHome(g){
   var keys = Object.keys(library), h = CG_HOME[g] || [g], i, j;
@@ -13430,148 +13453,26 @@ function cgSame(a, b){
   for(var i = 0; i < a.length; i++) if(b.indexOf(a[i]) < 0) return false;
   return true;
 }
-// zet één catalogus-oefening in je lijst; geeft het terugdraai-record, of null als hij er al in zit
-function cgAddEntry(e){ return cgMine(e, cgHave()) ? null : cgPut(e.N, e); }
-// N = de naam waaronder hij in je lijst komt (bij zelf typen je eigen naam, zie xaMake)
+// een oefening in gebruik nemen: N = de naam (altijd die uit de lijst), e = de oefening
 function cgPut(N, e){
-  var home = cgHome(e.g), rec = {n: N, cat: home, created: false, sub: false, sec: false}, p = e.p || e.cp;
-  if(!home){ home = e.g; library[home] = []; rec.cat = home; rec.created = true; }
+  var home = cgHome(e.g);
+  if(!home){ home = e.g; library[home] = []; }
   library[home].push(N);
-  if(p && bmMuscleSrc(N, e.g, true).id !== p){
-    if(!user.exSub || typeof user.exSub !== 'object') user.exSub = {};
-    user.exSub[N] = p; rec.sub = true;
-  }
-  if(!cgSame(bmSecSrc(N, e.g, true).ids, e.s)){
-    if(!user.exSec || typeof user.exSec !== 'object') user.exSec = {};
-    user.exSec[N] = e.s.slice(); rec.sec = true;
-  }
-  return rec;
-}
-function cgUndo(recs){
-  recs.forEach(function(r){
-    if(library[r.cat]) library[r.cat] = library[r.cat].filter(function(x){ return String(x).toUpperCase() !== r.n; });
-    if(r.created && library[r.cat] && !library[r.cat].length) delete library[r.cat];
-    if(r.sub && user.exSub) delete user.exSub[r.n];
-    if(r.sec && user.exSec) delete user.exSec[r.n];
-  });
-  if(curCat !== 'ALL' && !library[curCat]) curCat = 'ALL';
-  save(); cgRefresh();
-}
-// kiezer en catalogus ververst, na toevoegen of terugdraaien
-function cgRefresh(){
-  if(byId('ex-modal')){ renderCatTabs(); renderExGrid(); }
-  if(CG.list && byId('cg-modal').classList.contains('on')) cgRender();
 }
 
-// ── zoeken en filteren ──
-function cgWords(q){ q = xlUp(q || '').trim().replace(/\s+/g, ' '); return q ? q.split(' ') : []; }
-function cgHit(e, w){ for(var i = 0; i < w.length; i++) if(e.hay.indexOf(w[i]) < 0) return false; return true; }
-// aantal catalogus-oefeningen dat bij deze zoekterm past en nog niet in je lijst staat (voor de verwijzing vanuit de kiezer)
-function cgCount(q){
-  var w = cgWords(q), have = cgHave();
-  if(!w.length) return 0;
-  return cgList().filter(function(e){ return !cgMine(e, have) && cgHit(e, w); }).length;
-}
-function cgBase(){   // zoekterm + apparatuur; de groep komt er in cgRender bij (de groepschips tellen over dit resultaat)
-  var w = cgWords(CG.q);
-  return cgList().filter(function(e){ return (CG.eq === 'ALL' || e.q === CG.eq) && cgHit(e, w); });
-}
-
-// ── scherm ──
 function cgChip(a, k, label, n, on){
   return '<button class="chip' + (on ? ' on' : '') + '" data-a="' + a + '" data-c="' + esc(k) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(label) + (n == null ? '' : ' <small>' + n + '</small>') + '</button>';
 }
-function cgRowHtml(e, have, flat){
-  var mine = cgMine(e, have), sub = e.mt || bmUName(e.p, 'm'), sec = '', m1, txt = e.e && e.e.i ? (xaExa(e.e) ? ' \u00b7 met beweging' : ' \u00b7 met uitleg') : '';
-  if(bmMixOn() && e.s.length) sec = '<div class="ps cg-sec">Meespelend: ' + esc(e.s.map(function(m){ return bmUName(m, 'm'); }).join(', ')) + '</div>';
-  m1 = '<div class="ps"><b>' + esc(flat ? e.g + ' \u00b7 ' + sub : sub) + '</b> \u00b7 ' + esc(e.q) + txt + '</div>';
-  if(mine) return '<div class="gc pk-row cg-row in"><div class="pt"><div class="pn">' + esc(e.N) + '</div>' + m1 + sec
-    + '<div class="ps cg-have">' + (mine === e.N ? 'In je lijst' : 'In je lijst als ' + esc(mine)) + '</div></div><span class="cg-in" aria-label="Staat al in je lijst">' + ic('check', 22, 2.6) + '</span></div>';
-  return '<div class="gc pk-row cg-row" data-a="cgadd" data-i="' + e.i + '" role="button" tabindex="0" aria-label="Voeg ' + esc(e.N) + ' toe aan je lijst"><div class="pt"><div class="pn">' + esc(e.N) + '</div>' + m1 + sec
-    + '</div><span class="pk-add">' + ic('plus', 22, 2.6) + '</span></div>';
-}
-function cgRender(){
-  var grid = byId('cg-grid'); if(!grid) return;
-  var base = cgBase(), have = cgHave(), cnt = {}, list, h, todo = 0, flat, shown;
-  base.forEach(function(e){ cnt[e.g] = (cnt[e.g] || 0) + 1; });
-  list = CG.g === 'ALL' ? base : base.filter(function(e){ return e.g === CG.g; });
-  list.forEach(function(e){ if(!cgMine(e, have)) todo++; });
-  // chips
-  var gh = cgChip('cggrp', 'ALL', 'Alles', base.length, CG.g === 'ALL');
-  CAT_ORDER.forEach(function(g){ if(cnt[g] || CG.g === g) gh += cgChip('cggrp', g, g, cnt[g] || 0, CG.g === g); });
-  byId('cg-grp').innerHTML = gh;
-  var eh = cgChip('cgeq', 'ALL', 'Alle apparatuur', null, CG.eq === 'ALL');
-  CG_EQS.forEach(function(q){ eh += cgChip('cgeq', q, q, null, CG.eq === q); });
-  byId('cg-eq').innerHTML = eh;
-  byId('cg-for').textContent = cgN() + ' krachtoefeningen';
-  var qi = byId('cg-q'); if(qi) qi.placeholder = 'Zoek in ' + cgN() + ' oefeningen';
-  // lijst
-  flat = CG.g === 'ALL' || !bmSplit(CG.g);
-  h = '<div class="pk-lh"><div class="kl">' + list.length + (list.length === 1 ? ' oefening' : ' oefeningen') + (CG.g !== 'ALL' && !flat ? ' \u00b7 per spier' : '') + '</div>'
-    + (todo ? '<button data-a="cgall">' + (todo === 1 ? 'Voeg 1 toe' : 'Voeg alle ' + todo + ' toe') + '</button>' : '') + '</div>';
-  if(!list.length){
-    h += '<div class="empty"><div class="kt2">Niets gevonden</div><div class="ksub">Probeer een andere zoekterm of haal een filter weg.</div></div>'
-      + '<button class="pk-new" data-a="cgclear">Filters wissen</button>';
-  } else if(!flat){
-    bmKids(CG.g).forEach(function(k){
-      var P = list.filter(function(e){ return e.p === k[0]; });
-      h += '<div class="pk-sh"><span>' + esc(k[1]) + '</span><small>' + P.length + '</small></div>' + (P.length ? '' : '<div class="pk-none">Geen oefening bij deze selectie</div>');
-      P.forEach(function(e){ h += cgRowHtml(e, have, false); });
-    });
-  } else {
-    shown = list.slice(0, CG.lim);
-    shown.forEach(function(e){ h += cgRowHtml(e, have, CG.g === 'ALL'); });
-    if(list.length > shown.length) h += '<button class="pk-new" data-a="cgmore">Toon meer \u00b7 nog ' + (list.length - shown.length) + '</button>';
-  }
-  grid.innerHTML = h;
-}
-function cgOpen(q, g){
-  cgList();
-  var pq = byId('pk-q');
-  CG.q = q != null ? String(q) : (pq ? pq.value.trim() : '');
-  CG.g = g || (!CG.q && curCat && curCat !== 'ALL' && BM_FALL[catKey(curCat)] ? catKey(curCat) : 'ALL');   // met een zoekterm zoekt de kiezer in alle groepen, dus de catalogus ook
-  CG.eq = 'ALL'; CG.lim = CG_LIM;
-  var qi = byId('cg-q'); if(qi) qi.value = CG.q;
-  byId('cg-modal').classList.add('on');
-  cgRender();
-  byId('cg-scroll').scrollTop = 0;
-}
-function cgClose(){ byId('cg-modal').classList.remove('on'); cgRefresh(); }
-function cgQ(){ CG.q = byId('cg-q').value; CG.lim = CG_LIM; cgRender(); }
-ACT.cgopen = function(el){ cgOpen(el.getAttribute('data-q')); };
-ACT.cggrp = function(el){ CG.g = el.getAttribute('data-c'); CG.lim = CG_LIM; cgRender(); byId('cg-scroll').scrollTop = 0; };
-ACT.cgeq = function(el){ CG.eq = el.getAttribute('data-c'); CG.lim = CG_LIM; cgRender(); byId('cg-scroll').scrollTop = 0; };
-ACT.cgmore = function(){ CG.lim += CG_LIM; cgRender(); };
-ACT.cgclear = function(){ CG.q = ''; CG.g = 'ALL'; CG.eq = 'ALL'; CG.lim = CG_LIM; byId('cg-q').value = ''; cgRender(); };
-ACT.cgadd = function(el){
-  var e = cgList()[+el.getAttribute('data-i')], rec = e ? cgAddEntry(e) : null;
-  if(!rec) return;
-  save(); cgRefresh();
-  toast('Toegevoegd \u00b7 ' + bmUName(e.p, 'm'), {label: 'Ongedaan maken', fn: function(){ cgUndo([rec]); }});
-};
-ACT.cgall = function(){
-  var have = cgHave(), w = cgWords(CG.q), todo = cgList().filter(function(e){
-    return !cgMine(e, have) && (CG.g === 'ALL' || e.g === CG.g) && (CG.eq === 'ALL' || e.q === CG.eq) && cgHit(e, w);
-  });
-  if(!todo.length) return;
-  doConfirm(todo.length + (todo.length === 1 ? ' oefening' : ' oefeningen') + ' uit deze selectie toevoegen aan je lijst?' + (todo.length > 60 ? ' Je kiezer wordt een stuk langer; verwijderen kan daarna per oefening (Bewerk).' : ''), function(ok){
-    if(!ok) return;
-    var recs = [];
-    todo.forEach(function(e){ var r = cgAddEntry(e); if(r) recs.push(r); });
-    save(); cgRefresh();
-    toast(recs.length + (recs.length === 1 ? ' oefening' : ' oefeningen') + ' toegevoegd', {label: 'Ongedaan maken', fn: function(){ cgUndo(recs); }});
-  });
-};
 
 // ═══════════════════════════════════════════════════
 // BIBLIOTHEEK-DATA (v1.34) — welke oefeningen met uitleg er in de bibliotheek staan
 // ═══════════════════════════════════════════════════
-// [sleutel in EX_INFO, naam in de bibliotheek, groep, apparatuur, extra zoekwoorden, eigen keuze van meehelpers]
+// [sleutel in EX_INFO, naam in de lijst, groep, apparatuur, extra zoekwoorden, eigen keuze van meehelpers]. Geen komma's in de namen: de app zet ze achter elkaar in zinnen en in gedeelde tekst
 var XL_BASE = [
   ['BENCH PRESS', 'Bench press', 'Borst', 'Barbell', 'bankdrukken'], ['INCLINE DB PRESS', 'Incline dumbbell press', 'Borst', 'Dumbbell', 'schuin bankdrukken'],
-  ['CABLE CROSSOVER', 'Cable crossover', 'Borst', 'Cable', 'kabel'], ['PEC FLY', 'Pec fly (butterfly)', 'Borst', 'Machine', 'pec deck vlinder toestel', ['dvoor']],
-  ['CABLE FLY HIGH', 'Cable fly, van hoog naar laag', 'Borst', 'Cable', 'kabel'], ['CABLE FLY LOW', 'Cable fly, van laag naar hoog', 'Borst', 'Cable', 'kabel'],
-  ['CONVERGING CHESTPRESS', 'Chest press op het toestel', 'Borst', 'Machine', 'borst drukken'], ['CHEST HAMMER DUMBBELL', 'Dumbbell press, neutrale greep', 'Borst', 'Dumbbell', 'hammer press', ['dvoor', 'tri']],
+  ['CABLE CROSSOVER', 'Cable crossover', 'Borst', 'Cable', 'kabel'], ['PEC FLY', 'Pec fly (butterfly)', 'Borst', 'Machine', 'pec deck vlinder toestel'],
+  ['CABLE FLY HIGH', 'Cable fly hoog naar laag', 'Borst', 'Cable', 'kabel van hoog naar laag high to low'], ['CABLE FLY LOW', 'Cable fly laag naar hoog', 'Borst', 'Cable', 'kabel van laag naar hoog low to high'],
+  ['CONVERGING CHESTPRESS', 'Chest press op het toestel', 'Borst', 'Machine', 'borst drukken'], ['CHEST HAMMER DUMBBELL', 'Dumbbell press neutrale greep', 'Borst', 'Dumbbell', 'hammer press', ['dvoor', 'tri']],
   ['DIPS', 'Dips', 'Borst', 'Lichaamsgewicht', 'opdrukken brug'], ['PUSH UPS', 'Push-ups', 'Borst', 'Lichaamsgewicht', 'pushups opdrukken'],
   ['LAT PULLDOWN', 'Lat pulldown', 'Rug', 'Cable', 'multigrip wijd smal'], ['PULL UPS', 'Pull-ups', 'Rug', 'Lichaamsgewicht', 'pullups optrekken'],
   ['SEATED ROW', 'Seated row', 'Rug', 'Machine', 'roeien zittend cable'], ['BENT OVER ROW', 'Bent over row', 'Rug', 'Barbell', 'barbell row roeien voorover'],
@@ -13582,12 +13483,12 @@ var XL_BASE = [
   ['OHP', 'Overhead press (OHP)', 'Schouders', 'Barbell', 'military press'], ['DB SHOULDER PRESS', 'Dumbbell shoulder press', 'Schouders', 'Dumbbell', 'shoulderpress'],
   ['SHOULDERPRESS', 'Shoulder press', 'Schouders', 'Machine', 'schouder drukken'], ['LATERAL RAISE', 'Lateral raise', 'Schouders', 'Dumbbell', 'dumbell side lateral raises zijwaarts heffen'],
   ['FRONT RAISE', 'Front raise', 'Schouders', 'Dumbbell', 'dumbell front shoulder voorwaarts heffen'], ['CABLE FRONT SHOULDERS', 'Cable front raise', 'Schouders', 'Cable', 'front shoulder kabel'],
-  ['FACE PULLS', 'Face pull', 'Schouders', 'Cable', 'facepull kabel'], ['REAR DELT FLY', 'Rear delt fly', 'Schouders', 'Dumbbell', 'achterste schouder reverse fly'],
+  ['FACE PULLS', 'Face pull', 'Schouders', 'Cable', 'facepull kabel touw'], ['REAR DELT FLY', 'Rear delt fly', 'Schouders', 'Dumbbell', 'achterste schouder reverse fly'],
   ['DUMBELL TRAPEZ', 'Dumbbell shrug', 'Schouders', 'Dumbbell', 'trapezius traps nek'], ['TRAPEZ CABLE (BAR)', 'Cable shrug', 'Schouders', 'Cable', 'trapezius traps kabel'],
   ['CABLE PUSHDOWN', 'Cable pushdown', 'Triceps', 'Cable', 'triceps push down kabel'], ['TRICEP CABLE ROPE', 'Pushdown met touw', 'Triceps', 'Cable', 'tricep rope kabel'],
   ['TRICEP CABLE SINGLE L & R', 'Pushdown met één arm', 'Triceps', 'Cable', 'single een kabel'], ['TRICEP CABLE V STEAL', 'Pushdown met V-stang', 'Triceps', 'Cable', 'v-bar kabel'],
   ['SKULL CRUSHERS', 'Skull crushers', 'Triceps', 'EZ-bar', 'french press'], ['OVERHEAD EXTENSION', 'Overhead extension', 'Triceps', 'Dumbbell', ''],
-  ['OVERHEAD CABLE EXTENSION', 'Overhead cable extension', 'Triceps', 'Cable', 'kabel'], ['CLOSE GRIP BENCH', 'Close grip bench press', 'Triceps', 'Barbell', 'smal bankdrukken'],
+  ['OVERHEAD CABLE EXTENSION', 'Overhead cable extension', 'Triceps', 'Cable', 'kabel touw'], ['CLOSE GRIP BENCH', 'Close grip bench press', 'Triceps', 'Barbell', 'smal bankdrukken'],
   ['SEATED TRICEP PRESS', 'Seated triceps press', 'Triceps', 'Machine', 'zittend tricep'],
   ['BICEP CURL', 'Biceps curl', 'Biceps', 'Dumbbell', 'bicep armbuigen'], ['HAMMER CURL', 'Hammer curl', 'Biceps', 'Dumbbell', ''], ['PREACHER CURL', 'Preacher curl', 'Biceps', 'EZ-bar', 'scott bank'],
   ['CONCENTRATION CURL', 'Concentration curl', 'Biceps', 'Dumbbell', ''],
@@ -13601,6 +13502,9 @@ var XL_EXTRA = [
   {k: 'DUMBBELL BENCH PRESS', n: 'Dumbbell bench press', g: 'Borst', q: 'Dumbbell', z: 'bankdrukken', desc: 'Bankdrukken met dumbbells. Je armen werken los van elkaar en je kunt dieper zakken dan met een stang.', tips: ['Breng de dumbbells met je knieën omhoog', 'Ellebogen schuin naast je lichaam, niet recht opzij', 'Zak tot je een lichte rek in je borst voelt', 'Druk omhoog en iets naar elkaar toe'], mistakes: ['Dumbbells tegen elkaar slaan', 'Polsen naar achteren laten knikken', 'Halve herhalingen omdat het te zwaar is'], focus: 'Denk aan je bovenarmen die naar elkaar toe gaan, niet aan je handen. Zo doet je borst het werk.'},
   {k: 'ONE ARM DUMBBELL ROW', n: 'One-arm dumbbell row', g: 'Rug', q: 'Dumbbell', z: 'roeien een arm eenarmig', desc: 'Roeien met één arm, steunend op een bank. Zo train je links en rechts apart.', tips: ['Steun met hand en knie op de bank', 'Houd je rug vlak', 'Trek je elleboog richting je heup', 'Laat de dumbbell helemaal zakken'], mistakes: ['Met je bovenlichaam meedraaien', 'Alleen met je biceps trekken', 'Schouder naar je oor trekken']},
   {k: 'STRAIGHT ARM PULLDOWN', n: 'Straight-arm pulldown', g: 'Rug', q: 'Cable', z: 'kabel gestrekte armen', p: 'lats', s: [], desc: 'Je trekt de kabel met bijna gestrekte armen naar je bovenbenen. Zo werken je lats met weinig hulp van je biceps.', tips: ['Buig licht voorover vanuit je heupen', 'Houd je ellebogen in dezelfde lichte buiging', 'Trek de stang in een boog naar je bovenbenen', 'Ga rustig terug tot je rek in je lats voelt'], mistakes: ['Ellebogen buigen, dan wordt het een pushdown', 'Met je bovenlichaam zwaaien', 'Te veel gewicht']},
+  {k: 'LAT PULLDOWN WIDE', n: 'Lat pulldown wijde greep', g: 'Rug', q: 'Cable', z: 'wijd breed brede wide grip kabel', desc: 'Lat pulldown met je handen ruim buiten je schouders. Je ellebogen gaan verder opzij en je pakt meestal iets minder gewicht dan met een smallere greep.', tips: ['Pak de stang ruim buiten je schouders', 'Borst omhoog, licht achterover', 'Trek je ellebogen naar beneden en naar je zij', 'Ga rustig terug tot je armen bijna gestrekt zijn'], mistakes: ['De stang achter je nek trekken', 'Schommelen met je bovenlichaam', 'Te zwaar, dan worden het halve herhalingen'], focus: 'Denk aan je ellebogen die naar je broekzakken gaan, niet aan je handen.', youtube: 'https://youtube.com/shorts/pbfjcArPnHs'},
+  {k: 'LAT PULLDOWN CLOSE', n: 'Lat pulldown smalle greep', g: 'Rug', q: 'Cable', z: 'smal small close narrow grip kabel', desc: 'Lat pulldown met je handen op schouderbreedte of smaller. Je ellebogen blijven voor je lichaam en je maakt een lange beweging.', tips: ['Pak de stang op schouderbreedte of iets smaller', 'Borst omhoog, licht achterover', 'Trek de stang naar je bovenborst', 'Laat bovenin je schouders iets meekomen, zodat je rek voelt'], mistakes: ['Achterover hangen om het gewicht te halen', 'Polsen omknikken', 'Halve herhalingen'], focus: 'Houd je ellebogen onder je handen en trek ze langs je ribben naar beneden.', youtube: 'https://youtube.com/shorts/pbfjcArPnHs'},
+  {k: 'LAT PULLDOWN NEUTRAL', n: 'Lat pulldown neutrale greep', g: 'Rug', q: 'Cable', z: 'multigrip v-bar parallelgreep handpalmen naar elkaar kabel', desc: 'Lat pulldown met je handpalmen naar elkaar, met een V-greep of een multigrip-stang. Voor veel mensen prettig voor schouders en polsen.', tips: ['Handpalmen naar elkaar', 'Borst omhoog, licht achterover', 'Trek je ellebogen langs je zij naar beneden', 'Ga rustig terug tot je armen bijna gestrekt zijn'], mistakes: ['Schommelen met je bovenlichaam', 'Onderin je schouders optrekken', 'Halve herhalingen'], focus: 'Knijp onderin je schouderbladen even naar elkaar.', youtube: 'https://youtube.com/shorts/pbfjcArPnHs'},
   {k: 'CHIN UPS', n: 'Chin-ups', g: 'Rug', q: 'Lichaamsgewicht', z: 'chinups optrekken onderhands', desc: 'Optrekken met je handpalmen naar je toe. Je biceps helpen meer mee dan bij pull-ups.', tips: ['Pak de stang op schouderbreedte', 'Begin met je schouders naar beneden trekken', 'Trek tot je kin boven de stang is', 'Laat je beheerst zakken'], mistakes: ['Zwaaien met je benen', 'Niet volledig uithangen', 'Je kin naar de stang strekken in plaats van hoger te komen']},
   {k: 'HYPEREXTENSION', n: 'Back extension', g: 'Rug', q: 'Lichaamsgewicht', z: 'hyperextension rug strekken onderrug', p: 'onder', s: ['bil', 'ham'], desc: 'Je strekt je heupen op een schuine bank. Traint onderrug, billen en hamstrings.', tips: ['Zet het kussen net onder je heupen', 'Scharnier vanuit je heupen', 'Kom omhoog tot je lichaam een rechte lijn is', 'Houd je nek in het verlengde van je rug'], mistakes: ['Bovenin te ver naar achteren hangen', 'Met een zwaai omhoogkomen', 'Meteen extra gewicht gebruiken']},
   {k: 'FRONT SQUAT', n: 'Front squat', g: 'Benen', q: 'Barbell', z: 'kniebuiging', desc: 'Squat met de stang voor op je schouders. Je blijft rechter op en je bovenbenen werken harder.', tips: ['Laat de stang op je schouders rusten, niet op je polsen', 'Houd je ellebogen hoog', 'Zak recht naar beneden', 'Knieën in de richting van je tenen'], mistakes: ['Ellebogen laten zakken, dan rolt de stang weg', 'Bovenlichaam naar voren laten vallen', 'Hielen van de grond']},
@@ -13609,6 +13513,8 @@ var XL_EXTRA = [
   {k: 'GOBLET SQUAT', n: 'Goblet squat', g: 'Benen', q: 'Dumbbell', z: 'kniebuiging kettlebell', desc: 'Squat met een dumbbell of kettlebell voor je borst. Goede manier om de squat te leren.', tips: ['Houd het gewicht dicht tegen je borst', 'Voeten iets breder dan je heupen', 'Zak met je ellebogen tussen je knieën', 'Borst omhoog'], mistakes: ['Gewicht van je lichaam af laten komen', 'Rug bol maken onderin', 'Hielen optillen']},
   {k: 'HIP THRUST', n: 'Hip thrust', g: 'Benen', q: 'Barbell', z: 'billen heup glute', p: 'bil', s: ['ham'], desc: 'Je duwt je heupen omhoog met je bovenrug op een bank. Een van de meest gerichte oefeningen voor de billen.', tips: ['Schouderbladen op de rand van de bank', 'Gebruik een kussen om de stang', 'Schenen bovenin recht omhoog', 'Knijp je billen bovenin even aan', 'Kin licht naar je borst'], mistakes: ['Je onderrug hol trekken om hoger te komen', 'Voeten te ver weg of te dichtbij', 'Te snel laten zakken']},
   {k: 'SEATED CALF RAISE', n: 'Seated calf raise', g: 'Benen', q: 'Machine', z: 'kuiten zittend', desc: 'Kuiten trainen met gebogen knieën. De nadruk ligt op de diepe kuitspier (soleus).', tips: ['Bal van je voet op de rand', 'Laat je hiel diep zakken', 'Wacht onderin een tel', 'Kom zo hoog mogelijk'], mistakes: ['Veren in plaats van heffen', 'Halve beweging met veel gewicht', 'Op de buitenkant van je voet drukken']},
+  {k: 'LEG PRESS CALF', n: 'Kuiten op de leg press', g: 'Benen', q: 'Machine', z: 'leg press calf raise calves kuit beenpers', p: 'kuit', s: [], desc: 'Kuiten trainen op de leg press. Alleen je enkels bewegen, je knieën blijven bijna gestrekt.', tips: ['Zet de bal van je voeten op de onderrand van het platform', 'Knieën licht gebogen en stil', 'Laat je tenen naar je toe komen tot je rek voelt', 'Duw door tot je op je tenen staat'], mistakes: ['Meeveren met je knieën', 'Zo ver op de rand dat je kunt wegglijden', 'Korte, snelle herhalingen'], focus: 'Houd de hoogste stand een tel vast en ga langzaam terug.', youtube: 'https://youtube.com/shorts/hdWdMTAC0yU'},
+  {k: 'SEATED LEG CURL', n: 'Seated leg curl', g: 'Benen', q: 'Machine', z: 'zittend hamstrings beenbuigen toestel', p: 'ham', s: [], desc: 'Je buigt je knieën zittend tegen de weerstand in. Doordat je zit, staan je hamstrings op lengte.', tips: ['Rug en billen tegen de leuning', 'Zet het bovenste kussen strak op je bovenbenen', 'Trek je hielen naar beneden en naar achteren', 'Ga rustig terug tot bijna gestrekt'], mistakes: ['Met je heupen van de zitting komen', 'Het gewicht terug laten schieten', 'Halve beweging'], focus: 'Houd de gebogen stand een tel vast.'},
   {k: 'HIP ABDUCTION', n: 'Hip abduction', g: 'Benen', q: 'Machine', z: 'benen naar buiten billen toestel', p: 'bil', s: [], desc: 'Je duwt je benen naar buiten op het toestel. Traint de zijkant van je billen.', tips: ['Rug tegen de leuning', 'Duw vanuit je knieën naar buiten', 'Houd de buitenste stand een tel vast', 'Ga langzaam terug'], mistakes: ['Het gewicht terug laten klappen', 'Heen en weer wiegen', 'Korte, snelle herhalingen']},
   {k: 'HIP ADDUCTION', cp: 'bil', n: 'Hip adduction', g: 'Benen', q: 'Machine', z: 'benen naar binnen binnenkant bovenbeen adductoren toestel', p: null, s: [], mt: 'Binnenkant bovenbeen (adductoren)', desc: 'Je duwt je benen naar elkaar toe op het toestel. Traint de binnenkant van je bovenbenen.', tips: ['Begin in een stand zonder pijn in je lies', 'Duw rustig naar elkaar toe', 'Knijp een tel aan', 'Laat beheerst openen'], mistakes: ['Te wijd beginnen', 'Gewicht laten vallen', 'Meteen zwaar starten']},
   {k: 'STEP UPS', n: 'Step-ups', g: 'Benen', q: 'Dumbbell', z: 'opstappen bank', desc: 'Opstappen op een bank of kist, met of zonder dumbbells.', tips: ['Zet je hele voet op de bank', 'Duw vanuit je bovenste been', 'Stap langzaam terug', 'Kies een hoogte waarbij je heupen recht blijven'], mistakes: ['Afzetten met je onderste been', 'Voorover hangen', 'Naar beneden vallen in plaats van zakken']},
@@ -13619,30 +13525,32 @@ var XL_EXTRA = [
   {k: 'TRICEP KICKBACK', n: 'Triceps kickback', g: 'Triceps', q: 'Dumbbell', z: 'tricep', desc: 'Je strekt je arm naar achteren terwijl je voorover leunt. Lichte oefening om af te ronden.', tips: ['Bovenarm evenwijdig aan je lichaam', 'Alleen je onderarm beweegt', 'Strek helemaal en houd een tel vast'], mistakes: ['Zwaaien met je bovenarm', 'Te zwaar gewicht', 'Rug bol maken']},
   {k: 'BENCH DIPS', n: 'Bench dips', g: 'Triceps', q: 'Lichaamsgewicht', z: 'bank dips tricep', p: 'tri', s: ['dvoor', 'borst'], desc: 'Dips met je handen op een bank achter je. Kan overal zonder toestel.', tips: ['Blijf met je rug dicht langs de bank', 'Ellebogen naar achteren, niet naar buiten', 'Zak tot je bovenarmen bijna horizontaal zijn', 'Buig je knieën om het lichter te maken'], mistakes: ['Te diep zakken', 'Schouders naar je oren', 'Ver van de bank af zakken']},
   {k: 'BARBELL CURL', n: 'Barbell curl', g: 'Biceps', q: 'Barbell', z: 'dumbell met bar rechte stang korte stang bicep armbuigen', desc: 'Curl met een rechte stang en je handpalmen naar boven. Je traint beide armen tegelijk.', tips: ['Pak de stang op schouderbreedte', 'Ellebogen stil naast je lichaam', 'Strek onderin bijna helemaal', 'Laat in ongeveer twee tellen zakken'], mistakes: ['Zwaaien vanuit je heupen', 'Ellebogen naar voren duwen', 'Polsen naar achteren laten knikken'], focus: 'Sta stevig en houd je romp stil. Lukt dat niet zonder te zwaaien, dan is de stang te zwaar.'},
-  {k: 'CABLE CURL', n: 'Cable curl', g: 'Biceps', q: 'Cable', z: 'cable curl bar kabel stang bicep', desc: 'Biceps curl aan de lage kabel. De spanning blijft de hele beweging op je biceps.', tips: ['Ga vlak voor de kabel staan', 'Ellebogen stil naast je lichaam', 'Curl helemaal omhoog', 'Laat in ongeveer twee tellen zakken'], mistakes: ['Achterover leunen', 'Ellebogen naar voren duwen', 'Onderin de schijven laten rusten'], focus: 'De stang beweegt in een boog om je elleboog. Alles daarboven staat stil en je polsen blijven recht.'},
-  {k: 'EZ BAR CURL', n: 'EZ-bar curl', g: 'Biceps', q: 'EZ-bar', z: 'ez curl bicep', desc: 'Curl met een gebogen stang. Voor veel mensen prettiger voor de polsen dan een rechte stang.', tips: ['Pak de schuine delen van de stang', 'Ellebogen naast je lichaam', 'Strek onderin bijna helemaal', 'Rustig laten zakken'], mistakes: ['Zwaaien vanuit je heupen', 'Halve herhalingen', 'Polsen omknikken'], focus: 'Door de schuine greep staan je polsen iets gedraaid. Houd ze recht, dan doet je biceps het werk en niet je onderarm.'},
+  {k: 'CABLE CURL', n: 'Cable curl', g: 'Biceps', q: 'Cable', z: 'cable curl bar kabel stang bicep', desc: 'Biceps curl aan de lage kabel. De spanning blijft de hele beweging op je biceps.', tips: ['Ga vlak voor de kabel staan', 'Ellebogen stil naast je lichaam', 'Curl helemaal omhoog', 'Laat in ongeveer twee tellen zakken'], mistakes: ['Achterover leunen', 'Ellebogen naar voren duwen', 'Onderin de schijven laten rusten'], focus: 'De stang beweegt in een boog om je elleboog. Alles daarboven staat stil en je polsen blijven recht.', youtube: 'https://youtube.com/shorts/XbMjFPHAHek'},
+  {k: 'EZ BAR CURL', n: 'EZ-bar curl', g: 'Biceps', q: 'EZ-bar', z: 'ez curl bicep', desc: 'Curl met een gebogen stang. Voor veel mensen prettiger voor de polsen dan een rechte stang.', tips: ['Pak de schuine delen van de stang', 'Ellebogen naast je lichaam', 'Strek onderin bijna helemaal', 'Rustig laten zakken'], mistakes: ['Zwaaien vanuit je heupen', 'Halve herhalingen', 'Polsen omknikken'], focus: 'Door de schuine greep staan je polsen iets gedraaid. Houd ze recht, dan doet je biceps het werk en niet je onderarm.', youtube: 'https://youtube.com/shorts/XbMjFPHAHek'},
   {k: 'CABLE HAMMER CURL', n: 'Cable hammer curl', g: 'Biceps', q: 'Cable', z: 'touw rope kabel bicep hammer curl', desc: 'Je staat met je gezicht naar de kabelpaal en trekt het touw vanaf de laagste stand omhoog, met je duimen boven. Traint biceps en onderarmen.', tips: ['Zet de katrol helemaal onderaan en pak het touw aan de uiteinden', 'Duimen blijven omhoog wijzen', 'Ellebogen stil', 'Trek het touw bovenin iets uit elkaar'], mistakes: ['Je polsen draaien', 'Ellebogen mee omhoog tillen', 'Met een ruk beginnen'], focus: 'Knijp in het touw en houd je polsen recht. Je voelt het aan de buitenkant van je bovenarm en boven op je onderarm.'},
   {k: 'INCLINE DUMBBELL CURL', n: 'Incline dumbbell curl', g: 'Biceps', q: 'Dumbbell', z: 'schuine bank bicep', desc: 'Curl zittend op een schuine bank. Je armen hangen achter je lichaam, dus je biceps krijgt meer rek.', tips: ['Bank op 45 tot 60 graden', 'Schouders tegen de leuning', 'Laat je armen helemaal hangen', 'Neem minder gewicht dan staand'], mistakes: ['Ellebogen naar voren brengen', 'Onderin niet strekken', 'Hoofd en schouders van de bank tillen']},
-  {k: 'CABLE WRIST CURL', n: 'Wrist curl, palmen omhoog', g: 'Biceps', q: 'Cable', z: 'onderarmen up aan de kabel stang pols optrekken achter je rug behind the back', p: 'onda', s: [], muscle: 'Onderarmen (binnenkant)', desc: 'Je staat met je rug naar de kabelpaal en houdt de stang achter je lichaam vast. Alleen je polsen bewegen. Traint de binnenkant van je onderarmen.', tips: ['Zet de kabel laag en ga met je rug naar de paal staan', 'Handpalmen naar achteren, armen lang', 'Laat de stang naar je vingers rollen', 'Krul je polsen zo ver mogelijk omhoog', 'Hoge reps (15-25)'], mistakes: ['Ellebogen buigen of schouders optrekken', 'Te zwaar, waardoor de beweging kort wordt', 'De stang onderin laten vallen'], focus: 'Voel het in de binnenkant van je onderarm (palmzijde). Je armen hangen stil, alleen je handen bewegen.'},
-  {k: 'CABLE WRIST PUSHDOWN', n: 'Wrist curl, palmen omlaag', g: 'Biceps', q: 'Cable', z: 'onderarmen down aan de kabel stang pols naar beneden drukken', p: 'onda', s: [], muscle: 'Onderarmen (binnenkant)', desc: 'Je staat met je gezicht naar de kabelpaal, katrol hoog, handpalmen op de stang. Je drukt de stang naar beneden met alleen je polsen. Traint de binnenkant van je onderarmen, net als de versie met palmen omhoog.', tips: ['Zet de katrol hoog en ga vlak voor de paal staan', 'Handpalmen naar beneden, onderarmen ongeveer vlak', 'Laat je handen eerst rustig omhoog komen', 'Druk de stang omlaag door je polsen te buigen'], mistakes: ['Vanuit je ellebogen drukken, dan wordt het een triceps pushdown', 'Met je schouders of lichaam meeduwen', 'De stang omhoog laten schieten'], focus: 'Voel het in de binnenkant van je onderarm (palmzijde). Je ellebogen en onderarmen staan stil, alleen je handen gaan op en neer.'},
+  {k: 'CABLE WRIST CURL', n: 'Wrist curl palmen omhoog', g: 'Biceps', q: 'Cable', z: 'onderarmen up aan de kabel stang pols optrekken achter je rug behind the back', p: 'onda', s: [], muscle: 'Onderarmen (binnenkant)', desc: 'Je staat met je rug naar de kabelpaal en houdt de stang achter je lichaam vast. Alleen je polsen bewegen. Traint de binnenkant van je onderarmen.', tips: ['Zet de kabel laag en ga met je rug naar de paal staan', 'Handpalmen naar achteren, armen lang', 'Laat de stang naar je vingers rollen', 'Krul je polsen zo ver mogelijk omhoog', 'Hoge reps (15-25)'], mistakes: ['Ellebogen buigen of schouders optrekken', 'Te zwaar, waardoor de beweging kort wordt', 'De stang onderin laten vallen'], focus: 'Voel het in de binnenkant van je onderarm (palmzijde). Je armen hangen stil, alleen je handen bewegen.', youtube: 'https://youtube.com/shorts/4dzPwW9Mf-Q'},
+  {k: 'CABLE WRIST PUSHDOWN', n: 'Wrist curl palmen omlaag', g: 'Biceps', q: 'Cable', z: 'onderarmen down aan de kabel stang pols naar beneden drukken', p: 'onda', s: [], muscle: 'Onderarmen (binnenkant)', desc: 'Je staat met je gezicht naar de kabelpaal, katrol hoog, handpalmen op de stang. Je drukt de stang naar beneden met alleen je polsen. Traint de binnenkant van je onderarmen, net als de versie met palmen omhoog.', tips: ['Zet de katrol hoog en ga vlak voor de paal staan', 'Handpalmen naar beneden, onderarmen ongeveer vlak', 'Laat je handen eerst rustig omhoog komen', 'Druk de stang omlaag door je polsen te buigen'], mistakes: ['Vanuit je ellebogen drukken, dan wordt het een triceps pushdown', 'Met je schouders of lichaam meeduwen', 'De stang omhoog laten schieten'], focus: 'Voel het in de binnenkant van je onderarm (palmzijde). Je ellebogen en onderarmen staan stil, alleen je handen gaan op en neer.', youtube: 'https://youtube.com/shorts/4dzPwW9Mf-Q'},
   {k: 'WRIST CURL', n: 'Wrist curl op een bank', g: 'Biceps', q: 'Dumbbell', z: 'onderarmen up pols palmen omhoog', p: 'onda', s: [], desc: 'Wrist curl met je onderarmen op een bank. Bouwt de binnenkant van je onderarmen.', tips: ['Onderarmen op de bank, polsen over de rand', 'Palmen omhoog', 'Laat het gewicht naar je vingers rollen', 'Krul je polsen omhoog', 'Hoge reps (15-25)'], mistakes: ['Onderarm meebewegen', 'Te zwaar gewicht', 'Halve herhalingen'], focus: 'Voel het in de binnenkant van je onderarm (palmzijde). Laat het gewicht helemaal naar je vingers rollen voor je curlt.', youtube: 'https://youtube.com/shorts/4dzPwW9Mf-Q'},
   {k: 'REVERSE WRIST CURL', n: 'Reverse wrist curl', g: 'Biceps', q: 'Dumbbell', z: 'onderarmen pols bank palmen omlaag handruggen omhoog', p: 'onda', s: [], desc: 'Je onderarmen liggen op een bank met je palmen omlaag en je tilt je handruggen op. Bouwt de bovenkant van je onderarmen.', tips: ['Onderarmen op de bank, palmen omlaag', 'Laat je handen rustig zakken', 'Til je handruggen zo ver mogelijk op', 'Neem minder gewicht dan bij palmen omhoog'], mistakes: ['Te zwaar, dat is vervelend voor je polsen', 'Onderarm meebewegen', 'Halve herhalingen'], focus: 'Voel het in de bovenkant van je onderarm. Die spieren zijn zwakker, dus ga licht en langzaam.', youtube: 'https://youtube.com/shorts/4dzPwW9Mf-Q'},
   {k: 'REVERSE CURL', n: 'Reverse curl', g: 'Biceps', q: 'EZ-bar', z: 'bovenhands onderarmen', p: 'onda', s: ['bic'], desc: 'Curl met je handpalmen naar beneden. Traint vooral de bovenkant van je onderarmen.', tips: ['Bovenhandse greep op schouderbreedte', 'Polsen recht houden', 'Ellebogen naast je lichaam', 'Licht beginnen'], mistakes: ['Polsen laten hangen', 'Te zwaar', 'Zwaaien']},
-  {k: 'CABLE CRUNCH', n: 'Cable crunch', g: 'Core', q: 'Cable', z: 'buik kabel knielend', desc: 'Crunch op je knieën aan de hoge kabel. Je kunt het gewicht stap voor stap verhogen.', tips: ['Houd het touw naast je hoofd', 'Heupen blijven stil', 'Rol je borst richting je bekken', 'Adem uit als je aanspant'], mistakes: ['Trekken met je armen', 'Vanuit je heupen buigen', 'Te veel gewicht']},
+  {k: 'AB CRUNCH MACHINE', n: 'Crunch op het toestel', g: 'Core', q: 'Machine', z: 'abdominal crunch machine buik buikspieren', p: 'abs', s: [], desc: 'Crunch zittend op het toestel, met gewicht. Je rolt je borst richting je bekken.', tips: ['Stel de zitting zo in dat het draaipunt bij je middel zit', 'Rol je borst naar je bekken', 'Adem uit terwijl je aanspant', 'Kom rustig terug tot je buik weer op lengte is'], mistakes: ['Trekken met je armen', 'Vanuit je heupen buigen', 'Het gewicht laten klappen'], focus: 'Maak je ribben en je bekken korter naar elkaar toe. Je armen houden alleen vast.'},
+  {k: 'CABLE CRUNCH', n: 'Cable crunch', g: 'Core', q: 'Cable', z: 'buik kabel knielend touw', desc: 'Crunch op je knieën aan de hoge kabel. Je kunt het gewicht stap voor stap verhogen.', tips: ['Houd het touw naast je hoofd', 'Heupen blijven stil', 'Rol je borst richting je bekken', 'Adem uit als je aanspant'], mistakes: ['Trekken met je armen', 'Vanuit je heupen buigen', 'Te veel gewicht']},
   {k: 'SIDE PLANK', n: 'Side plank', g: 'Core', q: 'Lichaamsgewicht', z: 'zijwaartse plank', p: 'obl', s: ['abs'], desc: 'Plank op je zij. Traint de zijkant van je buik.', tips: ['Elleboog recht onder je schouder', 'Heupen hoog', 'Lichaam in één rechte lijn', 'Maak het lichter met je onderste knie op de grond'], mistakes: ['Heupen laten zakken', 'Naar voren draaien', 'Adem inhouden']},
   {k: 'HANGING LEG RAISE', n: 'Hanging leg raise', g: 'Core', q: 'Lichaamsgewicht', z: 'hangend benen heffen knee raise', desc: 'Hangend aan een stang til je je benen op. Zwaarder dan leg raises op de grond.', tips: ['Hang stil voordat je begint', 'Kantel je bekken bovenin', 'Begin met gebogen knieën als het te zwaar is', 'Laat langzaam zakken'], mistakes: ['Zwaaien', 'Alleen je bovenbenen optillen zonder je bekken te kantelen', 'Benen laten vallen']},
   {k: 'DEAD BUG', n: 'Dead bug', g: 'Core', q: 'Lichaamsgewicht', z: 'rug liggend', p: 'abs', s: [], desc: 'Liggend op je rug beweeg je tegenovergestelde arm en been. Leert je je romp stil te houden.', tips: ['Druk je onderrug licht in de vloer', 'Strek arm en been langzaam', 'Adem uit bij het strekken', 'Ga niet verder dan je rug vlak blijft'], mistakes: ['Onderrug hol laten worden', 'Te snel wisselen', 'Adem inhouden']}
 ];
 
 // ═══════════════════════════════════════════════════
-// OEFENINGENBIBLIOTHEEK (v1.34) — alleen kijken en lezen
+// DE OEFENINGENLIJST (v1.34, v1.42) — alle oefeningen op één plek, om te bekijken en om te kiezen
 // ═══════════════════════════════════════════════════
-// Alle oefeningen op één plek, elke oefening één keer (v1.41): per spiergroep eerst die van jou, onder je eigen naam (XL.M), dan de andere met uitleg (XL.L, exlib_data.js),
-// en onderaan de rest van de catalogus (XL.R: spieren en apparatuur, zonder tekst). Welke bij elkaar horen staat in exlink.js. Aan je lijst en trainingen wijzigt hier niets.
-var XL = {L: null, R: null, M: [], q: '', g: 'ALL', left: 0, lim: 80, cur: null, top: 0, from: null};
+// Er is één lijst: XL.L (met uitleg, exlib_data.js) en XL.R (de rest, met spieren en apparatuur). exRows maakt daar de rijen van die je ziet, met erbij hoe vaak je een oefening hebt gedaan.
+// Dezelfde rijen staan in "Oefeningen bekijken" (dit bestand), bij het kiezen in een training en in de template-bouwer (lists.js). Volgorde: wat je vaak doet, dan met uitleg, dan de rest.
+var XL = {L: null, R: null, A: [], q: '', g: 'ALL', left: 0, lim: 80, cur: null, top: 0, from: null};
 function xlUp(t){ return String(t).toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+var XL_NL = {Cable: 'kabel', Dumbbell: 'dumbell halter', Barbell: 'stang', Machine: 'toestel', Lichaamsgewicht: 'bodyweight'};   // zoeken in het Nederlands werkt dan voor elke oefening
 function xlMk(e){
-  var a = [e.n, e.k || '', e.g, e.q, e.z || '', e.mt || ''].concat(e.al || [], [e.p].concat(e.s).filter(Boolean).map(function(m){ return bmUName(m, 'm'); }));
+  var a = [e.n, e.k || '', e.g, e.q, XL_NL[e.q] || '', /\bROPE\b/i.test(e.n + ' ' + (e.k || '')) ? 'touw' : '', e.z || '', e.mt || ''].concat(e.al || [], [e.p].concat(e.s).filter(Boolean).map(function(m){ return bmUName(m, 'm'); }));
   e.hay = xlUp(a.join(' ')); e.hay += ' ' + e.hay.replace(/[^A-Z0-9 ]/g, ''); return e;
 }
 function xlLoad(){
@@ -13657,49 +13565,82 @@ function xlLoad(){
   xaBuild();
   XL.L.concat(XL.R).forEach(xlMk);
 }
-// jouw oefeningen opnieuw ophalen; een oefening die je hebt, staat onder jouw naam en niet nog eens onder de naam van de bibliotheek
-function xlMine(){ XL.M = exMine(); XL.have = {}; XL.M.forEach(function(e){ if(e.l) XL.have['=' + e.l.id] = 1; }); }
-function xlFree(e){ return !XL.have['=' + e.id]; }
-function xlHits(l, ng){
-  var w = xlUp(XL.q).trim().split(/\s+/).filter(Boolean);
-  return l.filter(function(e){ return (ng || XL.g === 'ALL' || (XL.g === 'MINE' ? e.own : e.g === XL.g)) && w.every(function(x){ return e.hay.indexOf(x) >= 0; }); });
+// Eén rij per oefening: {K: de naam in je trainingen, n: de naam op het scherm, e: de oefening uit de lijst (null = staat er niet in), g, q, p, s, i: uitleg, c: keer gedaan, u: laatste keer,
+// own: de namen waaronder hij in je gegevens staat, hay: zoektekst}. Staat hij nog onder een oude naam in je trainingen, dan zie je die naam tot je hem samenvoegt.
+// pick = om te kiezen: elke naam met een geschiedenis houdt dan zijn eigen rij, anders kun je bij die geschiedenis niet meer komen.
+function exRows(pick){
+  xlLoad();
+  var m = dxNames(), use = exUsage(), map = e2cat(), by = {}, out = [];
+  function row(K, e){
+    var N = xaN(K), g = catKey(map[K] || ''), u = use[K] || null, r;
+    if(!BM_FALL[g]) g = e ? e.g : 'Overig';
+    r = {K: K, n: niceEx(N), e: e, g: g, q: e ? e.q : xaGear(N), p: BM_FALL[g] ? bmMuscleSrc(K, g).id : '', s: BM_FALL[g] ? bmSecSrc(K, g).ids : [], i: e ? e.i : null, c: u ? u.n : 0, u: u, own: [K]};
+    r.hay = xlUp([N, g, r.q, r.p ? bmUName(r.p, 'm') : ''].concat(xaWas(N)).join(' ')); r.hay += ' ' + r.hay.replace(/[^A-Z0-9 ]/g, '') + (e ? ' ' + e.hay : '');
+    return r;
+  }
+  Object.keys(m).forEach(function(K){
+    var l = xaN(K) ? exLink(K) : null, e = l && l.lv > 1 ? l.e : null, r;
+    if(!l || (!m[K].c && (e || (pick && !map[K]))) || (pick && !e && !map[K])) return;   // nooit gedaan: dan staat alleen de oefening uit de lijst er
+    r = row(K, e);
+    if(e && !pick && by[e.id]){   // bekijken: twee oude namen voor dezelfde oefening zijn één rij, onder de naam die je het vaakst gebruikte
+      var o = by[e.id], w = r.c > o.c ? r : o;
+      o.own.push(K); o.hay += ' ' + r.hay; o.c += r.c;
+      if(w === r){ o.K = r.K; o.n = r.n; o.g = r.g; o.p = r.p; o.s = r.s; o.u = r.u; }
+      return;
+    }
+    if(e) by[e.id] = r;
+    out.push(r);
+  });
+  XL.L.concat(XL.R).forEach(function(e){
+    if(by[e.id]) return;
+    var N = xaN(e.n);
+    out.push(map[N] ? row(N, e) : {K: N, n: e.n, e: e, g: e.g, q: e.q, p: e.p || e.cp || '', s: e.s, i: e.i, c: 0, u: null, own: [], hay: e.hay});
+  });
+  return out.sort(function(a, b){ return b.c - a.c || (a.i || !a.e ? 0 : 1) - (b.i || !b.e ? 0 : 1) || a.n.localeCompare(b.n, 'nl'); });
 }
-function xlRow(e, src, i){
-  var me = '', alt = e.own && e.l && xaN(e.l.n) !== e.n ? e.l.n : '';
-  if(e.own) me = '<span class="ps xl-me' + (e.tw.length ? ' tw' : '') + '">' + ic(e.tw.length ? 'merge' : 'check', 14, 2.8) + '<span><b>' + (e.c ? 'Van jou' : 'In je lijst') + '</b>' + (e.tw.length ? ' · dubbel met ' + esc(e.tw.map(function(x){ return x.n; }).join(', ')) : alt ? ' · ook: ' + esc(alt) : e.l ? '' : ' · eigen oefening') + '</span></span>';
-  return '<button type="button" class="gc pk-row xl-row' + (e.own ? ' own' : '') + '" data-a="xlshow" data-l="' + src + '" data-i="' + i + '"><span class="pt"><span class="pn">' + esc(e.n) + '</span><span class="ps"><b>' + esc(e.p ? bmUName(e.p, 'm') : e.g) + '</b>' + (e.q ? ' · ' + esc(e.q) : '') + (src !== 'R' && exaFor(e.own ? e.n : e.k) ? ' · met beweging' : '') + '</span>' + me + '</span>' + ic('chev', 18, 2.4) + '</button>';
+// hoort de rij bij de zoekwoorden?
+function xlWords(q){ return xlUp(q || '').trim().split(/\s+/).filter(Boolean); }
+function xlHit(e, w){ return w.every(function(x){ return e.hay.indexOf(x) >= 0; }); }
+function xlTop(e){ return !!(e.c || e.i || !e.e); }   // gedaan, met uitleg of zelf toegevoegd: staat bovenaan
+function xlRow(e, i){
+  return '<button type="button" class="gc pk-row xl-row" data-a="xlshow" data-i="' + i + '"><span class="pt"><span class="pn">' + esc(e.n) + '</span><span class="ps"><b>' + esc(e.e && e.e.mt ? e.e.mt : e.p ? bmUName(e.p, 'm') : e.g) + '</b>' + (e.q ? ' · ' + esc(e.q) : '') + (e.i ? (exaFor(e.K) ? ' · met beweging' : ' · met uitleg') : '') + '</span></span>'
+    + (e.c ? '<span class="xl-c">' + e.c + '×<span class="sr-only"> gedaan</span></span>' : '') + ic('chev', 18, 2.4) + '</button>';
 }
 function xlRender(){
-  var M = XL.M, L = XL.L.filter(xlFree), R = XL.R.filter(xlFree), bm = xlHits(M, true), base = bm.concat(xlHits(L, true), xlHits(R, true)), l = xlHits(M).concat(xlHits(L)), r = xlHits(R), h = '', cnt = {}, dub;
-  base.forEach(function(e){ cnt[e.g] = (cnt[e.g] || 0) + 1; });
-  byId('xl-grp').innerHTML = cgChip('xlgrp', 'ALL', 'Alles', base.length, XL.g === 'ALL') + (M.length ? cgChip('xlgrp', 'MINE', 'Van jou', bm.length, XL.g === 'MINE') : '')
+  var A = XL.A, w = xlWords(XL.q), base = A.filter(function(e){ return xlHit(e, w); }), kort = XL.g === 'ALL' && !w.length, cnt = {}, done = 0, any = false, h = '', n = 0, tot = 0;
+  A.forEach(function(e){ if(e.c) any = true; });
+  base.forEach(function(e){ cnt[e.g] = (cnt[e.g] || 0) + 1; if(e.c) done++; });
+  byId('xl-grp').innerHTML = cgChip('xlgrp', 'ALL', 'Alles', base.length, XL.g === 'ALL') + (any ? cgChip('xlgrp', 'DONE', 'Gedaan', done, XL.g === 'DONE') : '')
     + CAT_ORDER.filter(function(g){ return BM_FALL[g]; }).map(function(g){ return cgChip('xlgrp', g, g, cnt[g] || 0, XL.g === g); }).join('');
-  byId('xl-for').textContent = (M.length + L.length + R.length) + ' oefeningen' + (M.length ? ' · ' + M.length + ' van jou' : '');
-  if(l.length) CAT_ORDER.concat('Overig').forEach(function(g){
-    var p = l.filter(function(e){ return e.g === g; }); if(!p.length) return;
-    h += '<div class="pk-sh"><span>' + esc(g) + '</span><small>' + p.length + '</small></div>' + p.map(function(e){ return e.own ? xlRow(e, 'M', M.indexOf(e)) : xlRow(e, 'L', XL.L.indexOf(e)); }).join('');
+  byId('xl-for').textContent = A.length + ' oefeningen';
+  CAT_ORDER.concat('Overig').forEach(function(g){
+    var l = base.filter(function(e){ return e.g === g && (XL.g === 'ALL' || XL.g === g || (XL.g === 'DONE' && e.c)); }), top = l.filter(xlTop), zien = kort ? top : l, k = XL.lim - n;
+    if(!l.length) return;
+    tot += zien.length; if(k <= 0) return;
+    h += '<div class="pk-sh"><span>' + esc(g) + '</span><small>' + l.length + '</small></div>';
+    zien.slice(0, k).forEach(function(e, x){
+      if(XL.g === g && !w.length && x === top.length && x) h += '<div class="pk-sh" id="xl-meer"><span>Meer oefeningen</span><small>' + (l.length - x) + '</small></div>';
+      h += xlRow(e, A.indexOf(e));
+    });
+    n += Math.min(k, zien.length);
+    if(kort && k >= top.length && top.length < l.length) h += '<button type="button" class="pk-new xl-all" data-a="xlgrp" data-c="' + esc(g) + '" data-m="1">Alle ' + l.length + ' oefeningen voor ' + esc(g.toLowerCase()) + '</button>';
   });
-  else h += '<div class="empty"><div class="kt2">' + (r.length ? 'Geen oefening met uitleg' : 'Geen oefening gevonden') + '</div><div class="ksub">' + (r.length ? 'In de catalogus staan er wel, zonder uitleg.' : 'Probeer een ander woord of een andere spiergroep.') + '</div></div>';
-  if(r.length){   // de catalogus staat er altijd direct onder; de volgende rijen komen vanzelf bij het scrollen (xlMore)
-    h += '<div class="pk-sh" id="xl-cat"><span>Catalogus</span><small>' + r.length + '</small></div><p class="xl-note">Spieren en apparatuur, nog zonder uitleg. Namen in het Engels.</p>' + r.slice(0, XL.lim).map(function(e){ return xlRow(e, 'R', XL.R.indexOf(e)); }).join('');
-    if(r.length > XL.lim) h += '<button type="button" class="pk-new" data-a="xlmore">Toon meer · nog ' + (r.length - XL.lim) + '</button>';
-    if(l.length > 6) h = '<button type="button" class="pk-cgt xl-jump" data-a="xljump"><span>Naar de catalogus</span><small>' + r.length + ' oefeningen</small>' + ic('chev', 18, 2.4) + '</button>' + h;
-  }
-  XL.left = Math.max(0, r.length - XL.lim);
-  dub = !XL.q ? dxFind(true).length : 0;
-  if(dub) h = '<button type="button" class="pk-cgt dx-ban xl-dub" data-a="dxopen">' + ic('merge', 20, 2.2) + '<span>' + (dub === 1 ? '1 dubbele oefening' : dub + ' dubbele oefeningen') + '</span><small>Bekijk</small>' + ic('chev', 18, 2.4) + '</button>' + h;
-  byId('xl-grid').innerHTML = h;
+  if(!tot) h = '<div class="empty"><div class="kt2">Geen oefening gevonden</div><div class="ksub">Probeer een ander woord of een andere spiergroep.</div></div>';
+  XL.left = Math.max(0, tot - n);
+  if(XL.left) h += '<button type="button" class="pk-new" data-a="xlmore">Toon meer · nog ' + XL.left + '</button>';
+  else if(tot) h += '<p class="xl-note xl-src">Namen en spieren van een deel van de lijst komen uit free-exercise-db (publiek domein).</p>';
+  byId('xl-grid').innerHTML = (w.length ? '' : dxBanHtml('xl-dub')) + h;
 }
 // na een wijziging (koppeling, samenvoegen, hernoemen, ongedaan maken) terwijl de bibliotheek open staat: zelfde plek, nieuwe inhoud
 function xlSync(){
   if(!XL.L || !byId('xl-modal').classList.contains('on')) return;
   var c = XL.cur, s = byId('xl-scroll'), t = s.scrollTop, n;
-  xlMine();
-  if(c && c.own){ n = XL.M.filter(function(e){ return e.n === c.n; })[0] || (c.l ? XL.M.filter(function(e){ return e.l === c.l; })[0] : null); t = XL.top; if(n) xlShow(n); else xlBack(); XL.top = t; }
+  XL.A = exRows();
+  if(c){ n = XL.A.filter(function(e){ return c.e ? e.e === c.e : e.K === c.K; })[0] || (XM.undo && XM.undo.from === c.K ? XL.A.filter(function(e){ return e.K === XM.undo.to; })[0] : null); t = XL.top; if(n) xlShow(n); else xlBack(); XL.top = t; }
   xlRender(); if(!XL.cur) s.scrollTop = t;
 }
 function xlOpen(){
-  xlLoad(); xlMine(); XL.q = ''; XL.g = 'ALL'; XL.lim = 80; XL.cur = null; XL.from = document.activeElement;
+  XL.A = exRows(); XL.q = ''; XL.g = 'ALL'; XL.lim = 80; XL.cur = null; XL.from = document.activeElement;
   byId('xl-q').value = ''; byId('xl-modal').classList.remove('pg'); byId('xl-modal').classList.add('on'); document.body.classList.add('xl-on');
   xlRender(); byId('xl-scroll').scrollTop = 0;
 }
@@ -13712,57 +13653,74 @@ function xlFig(e){
   return '<div class="gc dn-map"><div class="bm-fig">' + bmPic(bmSesFig({main: [e.p], help: e.s})) + '</div>'
     + '<div class="bm-lab" aria-hidden="true"><span>Voor</span><span>Achter</span></div>' + row('v4', 'Hoofdspier:', [e.p]) + row('v2', 'Helpt mee:', e.s) + '</div>';
 }
-// uitleg die van een verwante oefening komt ("LAT PULLDOWN (WIJD)" → Lat pulldown): zeg dat erbij
+// uitleg die van een verwante oefening komt ("LAT PULLDOWN VAN MIJ" → Lat pulldown): zeg dat erbij
 function xlVia(e, i){
-  if(!e.own || (e.l && e.l.i) || !i) return '';
+  if(e.e || !i) return '';
   var k = Object.keys(EX_INFO).filter(function(x){ return EX_INFO[x] === i; })[0], b = k && XA.ix.x['=' + k];
-  return b && xaN(b.n) !== e.n ? '<p class="xl-note">Uitleg van ' + esc(b.n) + '</p>' : '';
+  return b && xaN(b.n) !== e.K ? '<p class="xl-note">Uitleg van ' + esc(b.n) + '</p>' : '';
 }
+// bovenaan de pagina: je trainingen, en wat er nog samen te voegen is
 function xlMeHtml(e){
-  if(!e.own) return '';
-  var h = '<div class="xl-mine">' + (e.c ? '<button type="button" class="xa-row" data-a="xlprog" data-n="' + esc(e.K) + '">' + ic('trend', 18, 2.2) + '<span class="xd-subt"><b>' + xmPl(e.c, 'training', 'trainingen') + '</b> <small>Bekijk je voortgang</small></span><span class="ins-c">' + ic('chev', 16, 2.4) + '</span></button>' : '') + xaRowHtml(e.n);
-  e.tw.forEach(function(x){
-    var a = x.c > e.c ? e : x, b = a === x ? e : x;   // de naam met de meeste trainingen blijft
-    h += '<div class="xd-bd warn">' + ic('merge', 18, 2.2) + '<span style="flex:1">Je hebt deze ook als <b>' + esc(x.n) + '</b>' + (x.c ? ' (' + xmPl(x.c, 'training', 'trainingen') + ')' : '') + '</span><button type="button" class="kb g sm" data-a="xlmerge" data-f="' + esc(a.K) + '" data-t="' + esc(b.K) + '">Samenvoegen</button></div>';
+  var no = user.mgNo && typeof user.mgNo === 'object' ? user.mgNo : {}, h = '';
+  if(e.c) h += '<button type="button" class="xa-row" data-a="xlprog" data-n="' + esc(e.K) + '">' + ic('trend', 18, 2.2) + '<span class="xd-subt"><b>' + e.c + '× gedaan</b> <small>Bekijk je voortgang</small></span><span class="ins-c">' + ic('chev', 16, 2.4) + '</span></button>';
+  if(e.e) e.own.forEach(function(K){
+    var N = xaN(K); if(N === xaN(e.e.n) || no[N]) return;
+    h += '<div class="xd-bd">' + ic('merge', 18, 2.2) + '<span style="flex:1"><b>' + esc(niceEx(K)) + '</b> gaat op in <b>' + esc(e.e.n) + '</b>, met al je sets</span><button type="button" class="kb g sm" data-a="xlmerge" data-f="' + esc(K) + '" data-t="' + esc(xaN(e.e.n)) + '">Samenvoegen</button></div>';
   });
-  return h + '</div>';
+  else h += '<button type="button" class="xa-row" data-a="xaopen" data-b="page" data-n="' + esc(e.K) + '">' + ic('merge', 18, 2.2) + '<span class="xd-subt"><b>Kies de oefening uit de lijst</b> <small>Dan krijgt hij uitleg en de juiste spieren</small></span><span class="ins-c">' + ic('chev', 16, 2.4) + '</span></button>'
+    + (e.c ? '' : '<button type="button" class="xa-row" data-a="xldel" data-n="' + esc(e.K) + '">' + ic('trash', 18, 2.2) + '<span class="xd-subt"><b>Verwijderen</b> <small>Je hebt hem nog niet gedaan</small></span></button>');
+  return h ? '<div class="xl-mine">' + h + '</div>' : '';
 }
 function xlShow(e){
-  var i = e.own ? exaInfo(e.n) || getExInfo(e.n) : e.i || exaInfo(e.n), y = i && i.youtube ? i.youtube : 'https://www.youtube.com/results?search_query=' + encodeURIComponent((e.k || e.n).toLowerCase() + ' tutorial');
+  var x = e.e, i = x ? x.i || exaInfo(e.K) : exaInfo(e.K) || getExInfo(e.K), key = x && x.k || e.K, y = i && i.youtube ? i.youtube : 'https://www.youtube.com/results?search_query=' + encodeURIComponent(key.toLowerCase() + ' tutorial'), mt = x && x.mt;
   XL.cur = e; XL.top = byId('xl-scroll').scrollTop;
   byId('info-body').innerHTML = '';   // hetzelfde animatievenster kan maar op één plek staan
   byId('xl-name').textContent = e.n;
   byId('xl-meta').textContent = e.g + (e.q ? ' · ' + e.q : '');
-  byId('xl-body').innerHTML = xlMeHtml(e) + xlVia(e, i) + (i ? '<p class="xl-desc">' + esc(i.desc) + '</p>' : '<p class="xl-desc">Voor deze oefening is nog geen uitleg geschreven. Je ziet wel welke spieren werken.</p>')
-    + xlFig(e) + (e.mt ? '<p class="xl-desc"><b>Hoofdspier:</b> ' + esc(e.mt) + '. Die staat niet apart op de Spierkaart.</p>' : '')
+  byId('xl-body').innerHTML = xlMeHtml(e) + xlVia(e, i) + (i ? '<p class="xl-desc">' + esc(i.desc) + '</p>' : '<p class="xl-desc">Voor deze oefening is nog geen uitleg geschreven.' + (e.p ? ' Je ziet wel welke spieren werken.' : '') + '</p>')
+    + (mt ? '' : xlFig(e)) + (mt ? '<p class="xl-desc"><b>Hoofdspier:</b> ' + esc(mt) + '. Die staat niet apart op de Spierkaart.</p>' : '')
     + (i ? xlList('Zo doe je het', i.tips, 'ok') + (i.focus ? '<div class="xd-h">Waar je op let</div><p class="xl-desc">' + esc(i.focus) + '</p>' : '') + xlList('Veelgemaakte fouten', i.mistakes, 'no') : '')
     + '<a class="kb g xl-yt" href="' + esc(y) + '" target="_blank" rel="noopener">' + ic('play', 18, 2.2) + (y.indexOf('/results') < 0 ? 'Bekijk video op YouTube' : 'Zoek video op YouTube') + '</a>';
   byId('xl-modal').classList.add('pg'); byId('xl-page').scrollTop = 0;
-  exaMount(e.k || e.n, byId('xl-body'));
+  exaMount(key, byId('xl-body'));
   byId('xl-back').focus({preventScroll: true});
 }
 function xlBack(){ exaStop(); byId('xl-body').innerHTML = ''; XL.cur = null; byId('xl-modal').classList.remove('pg'); byId('xl-scroll').scrollTop = XL.top; }
 ACT.xlopen = function(){ xlOpen(); };
 ACT.xlclose = function(){ xlClose(); };
 ACT.xlback = function(){ xlBack(); };
-ACT.xlgrp = function(el){ XL.g = el.getAttribute('data-c'); XL.lim = 80; xlRender(); byId('xl-scroll').scrollTop = 0; };
-ACT.xljump = function(){ var c = byId('xl-cat'), b = byId('xl-scroll'); if(c) b.scrollTop += c.getBoundingClientRect().top - b.getBoundingClientRect().top - 8; };
+// data-m: vanaf "Alle 96 oefeningen voor borst" ga je verder waar de korte lijst ophield
+ACT.xlgrp = function(el){
+  var b = byId('xl-scroll'), m;
+  XL.g = el.getAttribute('data-c'); XL.lim = 80; m = el.getAttribute('data-m'); xlRender(); b.scrollTop = 0;
+  m = m ? byId('xl-meer') : null; if(m) b.scrollTop = m.getBoundingClientRect().top - b.getBoundingClientRect().top - 8;
+  m = byId('xl-grp').querySelector('.chip.on'); if(m) byId('xl-grp').scrollLeft = m.offsetLeft - 16;
+};
 ACT.xlmore = function(){ XL.lim += 80; xlRender(); };
 ACT.xlprog = function(el){ var n = el.getAttribute('data-n'); xlClose(); openExDetail(n); };
-ACT.xlmerge = function(el){ xmReview(el.getAttribute('data-f'), el.getAttribute('data-t')); };
-ACT.xlshow = function(el){ var e = XL[el.getAttribute('data-l')][+el.getAttribute('data-i')]; if(e) xlShow(e); };
+ACT.xlmerge = function(el){ XA.back = 'dicht'; xmReview(el.getAttribute('data-f'), el.getAttribute('data-t')); };
+ACT.xldel = function(el){   // alleen voor een zelf getypte naam die niet in de lijst staat en nooit is gedaan
+  var K = el.getAttribute('data-n');
+  doConfirm('"' + niceEx(K) + '" verwijderen?', function(ok){
+    if(!ok || (dxNames()[K] || {}).c) return;
+    Object.keys(library).forEach(function(c){ library[c] = library[c].filter(function(x){ return String(x).toUpperCase() !== K; }); });
+    templates.forEach(function(t){ t.exercises = (t.exercises || []).filter(function(x){ return String(x.name).toUpperCase() !== K; }); });
+    xaSet(K, null); save(); renderAll(); xlSync(); toast('Verwijderd');
+  });
+};
+ACT.xlshow = function(el){ var e = XL.A[+el.getAttribute('data-i')]; if(e) xlShow(e); };
 byId('xl-scroll').addEventListener('scroll', function(){ if(XL.left && !XL.cur && this.scrollHeight - this.scrollTop - this.clientHeight < 900) ACT.xlmore(); }, {passive: true});
 document.addEventListener('input', function(e){ if(e.target && e.target.id === 'xl-q') xlQ(); });
 document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && byId('xl-modal').classList.contains('on') && byId('as').classList.contains('hidden')){ if(XL.cur) xlBack(); else xlClose(); } });
 
 // ═══════════════════════════════════════════════════
-// ÉÉN OEFENINGENLIJST (v1.41) — welke oefening hoort bij welke naam
+// ÉÉN OEFENINGENLIJST (v1.41, v1.42) — welke oefening hoort bij welke naam, en oude namen daarin laten opgaan
 // ═══════════════════════════════════════════════════
-// Dezelfde oefening stond op drie plekken onder een eigen naam: jouw lijst ("CABLE FLY LOW"), de bibliotheek ("Cable fly, van laag naar hoog") en de catalogus ("Low Cable Crossover").
-// exLink(naam) zegt bij welke oefening uit bibliotheek of catalogus een naam hoort, en hoe zeker dat is:
-//   3 = zelf gekoppeld (user.exLink)   2 = zelfde naam, andere schrijfwijze of een bekende andere naam (XA_SAME)   1 = herkend aan de regels van de animaties   0 = geen
-// Je eigen naam blijft overal de naam die je ziet. Uitleg, beweging, het vinkje in de catalogus en Dubbele oefeningen gebruiken allemaal deze ene koppeling.
-var XA = {ix: null, c: {}, name: '', back: '', near: []};
+// Er is één lijst met oefeningen: die met uitleg (exlib_data.js) plus de rest van de catalogus (catalog_data.js), elke oefening één keer. Of je een oefening ooit zelf hebt getypt of uit de
+// lijst koos, maakt nergens verschil: een zelf getypte naam ("CABLE FLY LOW") gaat met al zijn sets op in de oefening uit de lijst ("Cable fly laag naar hoog"), zie mgRows en exdup.js.
+// exLink(naam) zegt bij welke oefening een naam hoort, en hoe zeker dat is:
+//   3 = zelf gekozen (user.exLink)   2 = zelfde naam, andere schrijfwijze of een bekende andere naam (XA_SAME)   1 = herkend aan de regels van de animaties   0 = geen
+var XA = {ix: null, c: {}, m: {}, name: '', back: '', near: []};
 IC.link = '<path stroke-linecap="round" stroke-linejoin="round" d="M10 13.5a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.700M14 10.500a5 5 0 00-7.500-.500l-3 3a5 5 0 007 7l1.700-1.700"/>';
 
 // [sleutel in de bibliotheek of naam in de catalogus, andere namen voor precies dezelfde beweging op hetzelfde materiaal]
@@ -13775,8 +13733,8 @@ var XA_SAME = [
   ['CHEST HAMMER DUMBBELL', 'Dumbbell Bench Press with Neutral Grip|Neutral Grip Dumbbell Press|Neutral Grip Dumbbell Bench Press|Dumbbell Hammer Press|Chest Hammer Press Dumbbell'],
   ['PEC FLY', 'Butterfly|Butterfly Machine|Pec Deck|Pec Deck Fly|Pec Fly Machine|Machine Fly|Machine Chest Fly'],
   ['CABLE CROSSOVER', 'Cable Fly|Cable Chest Fly|Standing Cable Fly'],
-  ['CABLE FLY HIGH', 'Cable Fly High to Low|High to Low Cable Fly'],
-  ['CABLE FLY LOW', 'Low Cable Crossover|Cable Fly Low to High|Low to High Cable Fly'],
+  ['CABLE FLY HIGH', 'Cable Fly High to Low|High to Low Cable Fly|Cable fly, van hoog naar laag'],
+  ['CABLE FLY LOW', 'Low Cable Crossover|Cable Fly Low to High|Low to High Cable Fly|Cable fly, van laag naar hoog'],
   ['CONVERGING CHESTPRESS', 'Leverage Chest Press|Machine Bench Press|Machine Chest Press|Chest Press'],
   ['DIPS', 'Dips - Chest Version|Chest Dips|Dip'],
   ['SEATED ROW', 'Leverage Iso Row|Seated Row Machine|Machine Row'],
@@ -13785,12 +13743,15 @@ var XA_SAME = [
   ['DEADLIFT', 'Barbell Deadlift|Conventional Deadlift'],
   ['ONE ARM DUMBBELL ROW', 'Single Arm Dumbbell Row'],
   ['HYPEREXTENSION', 'Hyperextensions (Back Extensions)|Back Extensions'],
-  ['Close-Grip Front Lat Pulldown', 'Lat Pulldown (Small)|Close Grip Lat Pulldown'],
+  ['LAT PULLDOWN WIDE', 'Wide-Grip Lat Pulldown|Lat Pulldown (Wijd)'],
+  ['LAT PULLDOWN CLOSE', 'Close-Grip Front Lat Pulldown|Lat Pulldown (Small)|Close Grip Lat Pulldown'],
+  ['LAT PULLDOWN NEUTRAL', 'V-Bar Pulldown|Lat Pulldown Multigrip|Neutral Grip Lat Pulldown|Lat Pulldown V-Bar'],
   ['SQUAT', 'Barbell Squat|Barbell Full Squat|Back Squat|Barbell Back Squat'],
   ['FRONT SQUAT', 'Front Barbell Squat|Front Squat (Clean Grip)'],
   ['LEG CURL', 'Lying Leg Curls'],
   ['CALF RAISES', 'Standing Calf Raises|Calf Raise Machine|Standing Calf Raise Machine'],
-  ['Calf Press On The Leg Press Machine', 'Leg Press (Calf)|Leg Press Calf Raise|Calf Press on Leg Press'],
+  ['LEG PRESS CALF', 'Calf Press On The Leg Press Machine|Leg Press (Calf)|Leg Press Calf Raise|Calf Press on Leg Press'],
+  ['SEATED LEG CURL', 'Seated Leg Curl Machine'],
   ['LUNGES', 'Dumbbell Lunges'],
   ['BULGARIAN SPLIT SQUAT', 'Split Squat with Dumbbells|Dumbbell Bulgarian Split Squat'],
   ['HIP THRUST', 'Barbell Hip Thrust'],
@@ -13825,6 +13786,7 @@ var XA_SAME = [
   ['HAMMER CURL', 'Dumbbell Hammer Curl'],
   ['BARBELL CURL', 'Barbell Bicep Curl|Standing Barbell Curl|Dumbell met bar|Dumbell Curl (Bar)|Bicep Curl Bar|Bicep Curl Barbell'],
   ['CABLE CURL', 'Standing Biceps Cable Curl|Cable Curl (Bar)|Bicep Cable Curl Bar|Cable met Bar'],
+  ['EZ BAR CURL', 'EZ Curl Bicep|EZ Curl'],
   ['CABLE HAMMER CURL', 'Cable Hammer Curls - Rope Attachment|Bicep Hammer Curl|Cable Hammer Curl Rope|Rope Hammer Curl|Cable Rope Hammer Curl|Cable Rope Curl|Rope Curl|Bicep Rope Curl|Cable met Rope (hammer curl)'],
   ['PREACHER CURL', 'EZ Bar Preacher Curl|Scott Curl'],
   ['CABLE WRIST CURL', 'Onderarmen Up|Onderarm Up|Behind the Back Cable Wrist Curl|Cable optrekken met onderarmen'],
@@ -13833,6 +13795,7 @@ var XA_SAME = [
   ['REVERSE WRIST CURL', 'Palms-Down Dumbbell Wrist Curl Over A Bench|Dumbbell Reverse Wrist Curl'],
   ['REVERSE CURL', 'Reverse Barbell Curl|EZ Bar Reverse Curl'],
   ['CRUNCHES', 'Crunch'],
+  ['AB CRUNCH MACHINE', 'Abdominal Crunch|Abdominal Crunches|Crunch Machine|Abdominal Crunch Machine'],
   ['LEG RAISES', 'Flat Bench Lying Leg Raise|Lying Leg Raise'],
   ['CABLE CRUNCH', 'Rope Crunch|Kneeling Cable Crunch'],
   ['SIDE PLANK', 'Side Bridge|Plank Side'],
@@ -13874,11 +13837,19 @@ function exLink(name){
   XA.c[k] = {e: e || null, lv: e ? (a ? 1 : 2) : 0};
   return XA.c[k];
 }
-// zelf gekozen koppeling, voor de spieren van een oefening (bodymap.js); een automatische koppeling verandert daar niets aan
-function xaChosen(nm){
-  var o = xaOwn(); if(!o) return null;
-  nm = Object.prototype.hasOwnProperty.call(o, nm) ? nm : xaN(nm);
-  return o[nm] ? xaById(o[nm]) : null;
+// spieren van een oefening (bodymap.js): heet hij precies zoals in de lijst, of hoort hij daar door jouw keuze bij, dan komen ze uit de lijst en niet uit de naamregels
+function xaMus(nm){
+  var o = xaOwn(), has = Object.prototype.hasOwnProperty, N, v, e;
+  if(o){ N = xaN(nm); v = has.call(o, nm) ? o[nm] : has.call(o, N) ? o[N] : null; if(v === '') return null; if(v && (e = xaById(v))) return e; }
+  return xaExact(nm);
+}
+// heet een naam precies zoals een oefening uit de lijst? Dan die oefening, anders null
+function xaExact(nm){
+  var N, e;
+  if(Object.prototype.hasOwnProperty.call(XA.m, nm)) return XA.m[nm];
+  xlLoad(); if(!XA.ix) return null;
+  N = xaN(nm); e = XA.ix.x['=' + N];
+  return XA.m[nm] = e && xaN(e.n) === N ? e : null;
 }
 function xaSet(name, id){   // id = sleutel, '' = hoort nergens bij, null = weer automatisch
   var N = xaN(name);
@@ -13900,22 +13871,22 @@ function xaGear(N){
   for(i = 0; i < R.length; i++) if(R[i][0].test(N)) return R[i][1];
   return nameMatchesAny(N, BW_STRICT) ? 'Lichaamsgewicht' : '';
 }
-// jouw oefeningen: alles in je lijst, je trainingen en je templates, met de oefening waar ze bij horen. tw = andere namen van jou voor dezelfde oefening, precies zoals
-// Dubbele oefeningen ze vindt (dus niet wat je daar als "niet dubbel" hebt weggezet)
-function exMine(){
-  var m = dxNames(), map = e2cat(), by = {}, out = [];
-  Object.keys(m).forEach(function(K){
-    var N = xaN(K), g, l, e, r; if(!N) return;
-    g = catKey(map[K] || ''); l = exLink(N); e = l.e;
-    if(!BM_FALL[g]) g = e ? e.g : 'Overig';
-    r = {own: true, K: K, n: N, g: g, q: e ? e.q : xaGear(N), p: BM_FALL[g] ? bmMuscleSrc(K, g).id : '', s: BM_FALL[g] ? bmSecSrc(K, g).ids : [], c: m[K].c, l: e, lv: l.lv, tw: []};
-    r.hay = xlUp([N, g, r.q, r.p ? bmUName(r.p, 'm') : ''].join(' ')); r.hay += ' ' + r.hay.replace(/[^A-Z0-9 ]/g, '') + (e ? ' ' + e.hay : '');
-    by['=' + K] = r; out.push(r);
-  });
-  dxFind().forEach(function(d){
-    if(d.sure || d.via) d.l.forEach(function(a){ d.l.forEach(function(b){ var r = by['=' + a.n], x = by['=' + b.n]; if(r && x && r !== x && r.tw.indexOf(x) < 0) r.tw.push(x); }); });
-  });
-  return out.sort(function(a, b){ return b.c - a.c || a.n.localeCompare(b.n, 'nl'); });
+// eerdere namen van een oefening (na samenvoegen of hernoemen), zodat zoeken op je oude naam blijft werken
+function xaWas(N){ var w = user.exWas; return w && typeof w === 'object' && Array.isArray(w[N]) ? w[N] : []; }
+function xaWasAdd(to, from){
+  if(to === from) return;
+  if(!user.exWas || typeof user.exWas !== 'object') user.exWas = {};
+  var l = xaWas(to).concat(from, xaWas(from)).filter(function(x, i, a){ return x !== to && a.indexOf(x) === i; }).slice(-8);
+  delete user.exWas[from]; if(l.length) user.exWas[to] = l;
+  if(!Object.keys(user.exWas).length) delete user.exWas;
+}
+// de naam waaronder je een oefening uit de lijst gebruikt. Doe je hem al onder een oude naam, dan die (tot je samenvoegt); anders de naam uit de lijst, bij de goede spiergroep
+function xaTake(e){
+  var N = xaN(e.n), m = dxNames(), l = Object.keys(m).filter(function(n){ return exLink(n).e === e; }), b = l.length ? dxBest(l.map(function(n){ return m[n]; }))[0] : null;
+  if(b && b.c) return b.n;
+  l.forEach(function(n){ if(n !== N) xmApply(n, N); });   // alleen een naam in je lijst of een template, nog nooit gedaan
+  if(!e2cat()[N]) cgPut(N, e);
+  return N;
 }
 
 // ── lijkt op: woorden vergelijken, een kleine typfout telt bijna mee ──
@@ -13939,99 +13910,144 @@ function xaNear(name, n, min){   // [{e, v}] uit bibliotheek en catalogus, meest
   return out.sort(function(x, y){ return y.v - x.v || x.e.n.localeCompare(y.e.n, 'nl'); }).slice(0, n || 6);
 }
 
-// ── rij en blad: welke oefening is dit? ──
-function xaRowHtml(name){
-  var l = exLink(name), t = l.e ? 'Hoort bij <b>' + esc(l.e.n) + '</b>' : 'Eigen oefening, <b>niet gekoppeld</b>';
-  return '<button type="button" class="xa-row" data-a="xaopen" data-n="' + esc(xaN(name)) + '">' + ic('link', 18, 2.2)
-    + '<span class="xd-subt">' + t + ' <small>' + (l.lv === 3 ? 'Door jou gekozen' : l.e ? 'Herkend aan de naam' : 'Koppel hem voor uitleg en spieren') + '</small></span><span class="ins-c">' + ic('chev', 16, 2.4) + '</span></button>';
+// ── samenvoegen met de lijst (scherm: exdup.js) ──
+// Een rij per naam uit je trainingen of templates die anders heet dan in de lijst: {K: jouw naam, e: oefening uit de lijst (null = niet gevonden), c: trainingen, on, both/met: samen in een training}.
+// MG.ov = in dit scherm een andere oefening gekozen; user.mgNo = namen die je bewust zo laat. Namen die je nooit hebt gedaan hoeven geen rij: die gaan stil mee (mgRest).
+var MG = {rows: [], ov: {}, all: false};
+function mgRows(all){
+  var m = dxNames(), no = user.mgNo && typeof user.mgNo === 'object' ? user.mgNo : {}, tm = {}, out = [];
+  templates.forEach(function(t){ (t.exercises || []).forEach(function(x){ tm[String(x.name).toUpperCase()] = 1; }); });
+  Object.keys(m).forEach(function(K){
+    var N = xaN(K), l = exLink(K), e = MG.ov[N] ? xaById(MG.ov[N]) : l.e;
+    if(!N || (!m[K].c && !tm[K]) || (e && xaN(e.n) === N) || (no[N] && !all)) return;
+    if(!e && l.lv === 3) return;   // zelf gezegd: hoort nergens bij
+    out.push({K: K, n: N, e: e, c: m[K].c, on: !!e && !no[N] && (l.lv > 1 || !!MG.ov[N]), both: 0});
+  });
+  // twee namen voor dezelfde oefening in één training: dan zijn het waarschijnlijk toch twee oefeningen. Het vinkje staat dan uit, met de reden erbij
+  out.forEach(function(r){
+    if(!r.e || !r.c) return;
+    var N = xaN(r.e.n), l = out.filter(function(o){ return o !== r && o.e === r.e && o.c; }).map(function(o){ return o.K; });
+    if(m[N] && m[N].c && N !== r.K) l.push(N);
+    if(!l.length) return;
+    sessions.forEach(function(s){ var h = {}; s.exercises.forEach(function(x){ h['=' + String(x.name).toUpperCase()] = 1; }); if(h['=' + r.K] && l.some(function(n){ return h['=' + n] && (r.met = n); })) r.both++; });
+    if(r.both) r.on = false;
+  });
+  return out.sort(function(a, b){ return (b.e ? 1 : 0) - (a.e ? 1 : 0) || b.c - a.c || (a.n < b.n ? -1 : 1); });
 }
-function openExLink(name, back){
+function mgCount(){ return mgRows().filter(function(r){ return !!r.e; }).length; }
+// laat de gekozen namen opgaan in hun oefening. Is een naam zelf het doel van een andere rij, dan gaat hij eerst weg, anders zou hij die sets meenemen
+function mgRun(rows){
+  var tot = {ses: 0, sets: 0, comb: 0, tm: 0, list: []}, rest = rows.slice(), i;
+  function free(r){ var N = xaN(r.e.n); return !rest.some(function(o){ return o !== r && o.K === N; }); }
+  function one(r){
+    var N = xaN(r.e.n), map = e2cat(), m = dxNames(), q, a, was, cls;
+    // had je hem bij een andere spiergroep staan dan de lijst, dan blijft dat zo: samenvoegen verandert niets aan je cijfers
+    if(map[r.K] && map[N] && map[N] !== map[r.K] && !(m[N] && m[N].c)) library[map[N]] = library[map[N]].filter(function(x){ return String(x).toUpperCase() !== N; });
+    q = xmApply(r.K, N); a = user.exAlias; cls = mgBw(N);
+    xaSet(N, null);   // de naam uit de lijst zegt genoeg
+    if(a && a[N]){ was = a[N]; delete a[N]; if(mgBw(N) !== cls) a[N] = was; if(!Object.keys(a).length) delete user.exAlias; }
+    tot.ses += q.ses; tot.sets += q.sets; tot.comb += q.comb; tot.tm += q.tm; tot.list.push([r.n, N]);
+    if(PROG.name === r.K) PROG.name = N;
+    if(XD.name === r.K) XD.name = N;
+  }
+  while(rest.length){
+    for(i = 0; i < rest.length && !free(rest[i]); i++);
+    if(i === rest.length) break;   // een kring (A wordt B en B wordt A): die laten we staan
+    one(rest.splice(i, 1)[0]);
+  }
+  mgRest();
+  return tot;
+}
+function mgBw(n){ return nameMatchesAny(n, BW_STRICT) ? 2 : nameMatchesAny(n, BW_AMBIGUOUS) ? 1 : 0; }
+// namen die je nooit hebt gedaan en die ook in geen template staan: de naam uit de lijst, bij de spiergroep van die oefening
+function mgRest(){
+  var tm = {}, m = dxNames(), no = user.mgNo && typeof user.mgNo === 'object' ? user.mgNo : {};
+  templates.forEach(function(t){ (t.exercises || []).forEach(function(x){ tm[String(x.name).toUpperCase()] = 1; }); });
+  Object.keys(m).forEach(function(K){
+    var l = exLink(K), N = l.e ? xaN(l.e.n) : '';
+    if(m[K].c || tm[K] || !l.e || l.lv === 1 || N === K || no[xaN(K)]) return;
+    Object.keys(library).forEach(function(c){ library[c] = library[c].filter(function(x){ return String(x).toUpperCase() !== K; }); });
+    if(!e2cat()[N]) cgPut(N, l.e);
+  });
+}
+
+// ── blad: welke oefening is dit? (bij Wijzig en Kies in het samenvoegscherm, en op de pagina van een oefening die niet in de lijst staat) ──
+function openExPick(name, back){
   XA.name = xaN(name); XA.back = back || '';
   XA.near = xaNear(XA.name, 6, .4).map(function(x){ return x.e; });
   var h = xmHead('Welke oefening is dit?')
     + '<div class="ksub xd-sub"><b class="xm-nm">' + esc(niceEx(XA.name)) + '</b></div>'
-    + '<p class="xm-txt xm-mu">Kies de oefening die je hier doet. Je krijgt dan de juiste uitleg, spieren en beweging. Je naam, sets en records veranderen niet.</p>'
-    + '<div class="pk-search">' + ic('search', 20, 2) + '<input id="xa-q" type="search" placeholder="Zoek oefening" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Zoek oefening"></div>'
+    + '<div class="pk-search">' + ic('search', 20, 2) + '<input id="xa-q" type="search" placeholder="Zoek op naam, spier of toestel" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Zoek oefening"></div>'
     + '<div id="xa-list" class="xm-list"></div>'
     + '<button type="button" class="kb g xd-ok" data-a="xaback">Terug</button>';
   showSheetHtml(h); xaFill('');
   var box = byId('as'); if(box) box.scrollTop = 0;
 }
+function xaSub(e){ return e.g + ' · ' + e.q + (e.i ? (xaExa(e) ? ' · met beweging' : ' · met uitleg') : ''); }
 function xaPick(e, on){
-  return '<button type="button" class="xm-r' + (on ? ' on' : '') + '" data-a="xapick" data-id="' + esc(e.id) + '"' + (on ? ' aria-pressed="true"' : '') + '><span class="xm-n">' + esc(e.n) + '<small>' + esc(e.g + ' · ' + e.q) + (e.i ? (xaExa(e) ? ' · met beweging' : ' · met uitleg') : '') + '</small></span><span class="ins-c">' + (on ? ic('check', 18, 2.8) : ic('chev', 16, 2.4)) + '</span></button>';
+  return '<button type="button" class="xm-r' + (on ? ' on' : '') + '" data-a="xapick" data-id="' + esc(e.id) + '"' + (on ? ' aria-pressed="true"' : '') + '><span class="xm-n">' + esc(e.n) + '<small>' + esc(xaSub(e)) + '</small></span><span class="ins-c">' + (on ? ic('check', 18, 2.8) : ic('chev', 16, 2.4)) + '</span></button>';
 }
+function xaHits(q){ var w = xlUp(q || '').trim().split(/\s+/).filter(Boolean); xlLoad(); return w.length ? XL.L.concat(XL.R).filter(function(e){ return w.every(function(x){ return e.hay.indexOf(x) >= 0; }); }) : []; }
 function xaFill(q){
-  var el = byId('xa-list'), l = exLink(XA.name), w = xlUp(q || '').trim().split(/\s+/).filter(Boolean), h = '', hit; if(!el) return;
-  if(w.length){
-    hit = XL.L.concat(XL.R).filter(function(e){ return w.every(function(x){ return e.hay.indexOf(x) >= 0; }); });
-    h = hit.length ? hit.slice(0, 40).map(function(e){ return xaPick(e, l.e === e); }).join('') + (hit.length > 40 ? '<div class="ksub xm-none">Nog ' + (hit.length - 40) + '. Typ een extra woord om te verfijnen.</div>' : '') : '<div class="ksub xm-none">Geen oefening gevonden.</div>';
+  var el = byId('xa-list'), cur = MG.ov[XA.name] ? xaById(MG.ov[XA.name]) : exLink(XA.name).e, h = '', hit; if(!el) return;
+  if(String(q || '').trim()){
+    hit = xaHits(q);
+    h = hit.length ? hit.slice(0, 40).map(function(e){ return xaPick(e, cur === e); }).join('') + (hit.length > 40 ? '<div class="ksub xm-none">Nog ' + (hit.length - 40) + '. Typ een extra woord om te verfijnen.</div>' : '') : '<div class="ksub xm-none">Geen oefening gevonden.</div>';
   } else {
-    hit = XA.near.filter(function(e){ return e !== l.e; });
-    if(l.e) h += '<div class="xm-sl">Nu gekoppeld</div>' + xaPick(l.e, true);
+    hit = XA.near.filter(function(e){ return e !== cur; });
+    if(cur) h += '<div class="xm-sl">Nu gekozen</div>' + xaPick(cur, true);
     if(hit.length) h += '<div class="xm-sl">Lijkt op</div>' + hit.map(function(e){ return xaPick(e, false); }).join('');
-    h += '<div class="xm-sl">Anders</div>';
-    if(l.e || l.lv !== 3) h += '<button type="button" class="xm-r" data-a="xanone"><span class="xm-n">Geen van deze<small>Blijft een eigen oefening, zonder koppeling</small></span></button>';
-    if(l.lv === 3) h += '<button type="button" class="xm-r" data-a="xaauto"><span class="xm-n">Weer automatisch<small>Op basis van de naam</small></span></button>';
+    if(!h) h = '<div class="ksub xm-none">Zoek de oefening op naam, spier of toestel.</div>';
   }
   el.innerHTML = h;
 }
-function xaDone(){   // koppeling gewijzigd: opslaan en terug naar waar je was
-  var n = XA.name, b = XA.back;
-  save(); renderAll(); xlSync();
-  if(b === 'xd'){ XD.name = n; renderXD(); } else { asClose(); if(b === 'info') openExInfo(n); }
-}
-ACT.xaopen = function(el){ var n = el.getAttribute('data-n'), b = byId('xl-modal').classList.contains('on') ? 'xl' : el.getAttribute('data-b') || 'xd'; if(b === 'info') closeExInfo(); openExLink(n, b); };
-ACT.xaback = function(){ if(XA.back === 'xd'){ XD.name = XA.name; renderXD(); } else { asClose(); if(XA.back === 'info') openExInfo(XA.name); } };
-ACT.xapick = function(el){ var id = el.getAttribute('data-id'), e = xaById(id); if(!e) return; xaSet(XA.name, null); if(exLink(XA.name).e !== e) xaSet(XA.name, id); xaDone(); };
-ACT.xanone = function(){ xaSet(XA.name, null); if(exLink(XA.name).e) xaSet(XA.name, ''); xaDone(); };
-ACT.xaauto = function(){ xaSet(XA.name, null); xaDone(); };
+ACT.xaopen = function(el){ var b = el.getAttribute('data-b') || ''; if(b === 'info') closeExInfo(); openExPick(el.getAttribute('data-n'), b); };
+ACT.xaback = function(){ if(XA.back === 'mg') dxRender(); else { asClose(); if(XA.back === 'info') openExInfo(XA.name); } };
+ACT.xapick = function(el){
+  var id = el.getAttribute('data-id'), e = xaById(id), i; if(!e) return;
+  if(XA.back !== 'mg' && xmLive()){   // tijdens een training: nu alleen de uitleg erbij, samenvoegen kan erna
+    xaSet(XA.name, id); clearBwCache(); save(); renderAll(); xlSync(); asClose(); if(XA.back === 'info') openExInfo(XA.name);
+    toast('Uitleg toegevoegd. Samenvoegen kan na je training'); return;
+  }
+  if(XA.back !== 'mg'){ xmReview(XA.name, xaN(e.n)); return; }
+  MG.ov[XA.name] = id;
+  for(i = 0; i < MG.rows.length; i++) if(MG.rows[i].n === XA.name){ MG.rows[i].e = e; MG.rows[i].on = xaN(e.n) !== MG.rows[i].K; MG.rows[i].both = 0; }
+  dxRender();
+};
 document.addEventListener('input', function(e){ if(e.target && e.target.id === 'xa-q') xaFill(e.target.value); });
 
-// ── een nieuwe naam typen: eerst kijken of je de oefening al hebt of dat hij in de lijst staat ──
+// ── een naam typen die nog niet bestaat: eerst kijken of hij in de lijst staat of ergens op lijkt ──
 function xaNew(raw){
-  var N = xmNorm(raw), lib = e2cat(), twin = dxTwin(N), near, m;
-  if(lib[N]){ selectEx(N); return; }
-  if(twin){
-    doConfirm('"' + N + '" heb je al als "' + xaN(twin) + '". Die gebruiken? Zo blijft je geschiedenis bij elkaar.', function(ok){
+  var N = xmNorm(raw), e = exLink(N).e, m = dxNames()[N], near, was, B; if(!N) return;
+  if(m && (m.c || !e)){ selectEx(N); return; }   // die doe je al, of hij staat er al onder precies deze naam
+  was = Object.keys(user.exWas && typeof user.exWas === 'object' ? user.exWas : {}).filter(function(n){ return xaWas(n).indexOf(N) >= 0; })[0];   // je oude naam van iets dat al is samengevoegd
+  if(was){ selectEx(was); toast('Heet nu ' + niceEx(was)); return; }
+  if(e && xaN(e.n) === N){ selectEx(xaTake(e)); return; }
+  if(e){
+    doConfirm('"' + N + '" staat in de lijst als "' + e.n + '". Die gebruiken?', function(ok){
       B[0].textContent = 'Annuleren'; B[1].textContent = 'Bevestigen';
-      if(ok) selectEx(twin); else xaMake(N);
+      if(ok) selectEx(xaTake(e)); else xaMake(N);
     });
-    var B = byId('confirm-box').querySelectorAll('button');
+    B = byId('confirm-box').querySelectorAll('button');
     B[0].textContent = 'Toch nieuw'; B[1].textContent = 'Gebruik deze';
     return;
   }
-  if(!exLink(N).e){
-    m = exMine(); near = [];
-    m.forEach(function(r){ var v = xaLike(xaTok(N), xaTok(r.n)); if(v >= .66) near.push({own: r, v: v + .05}); });
-    xaNear(N, 5, .6).forEach(function(x){ var o = m.filter(function(r){ return r.l === x.e; })[0]; if(o){ if(!near.some(function(y){ return y.own === o; })) near.push({own: o, v: x.v}); } else near.push(x); });
-    near.sort(function(a, b){ return b.v - a.v; });
-    if(near.length){ xaAsk(N, near.slice(0, 5)); return; }
-  }
-  xaMake(N);
+  m = exRows(true).filter(function(r){ return !r.e; }); near = [];
+  m.forEach(function(r){ var v = dxKey(r.K) === dxKey(N) ? 2 : xaLike(xaTok(N), xaTok(r.K)); if(v >= .66) near.push({own: r, v: v + .05}); });
+  near = near.concat(xaNear(N, 5, .6)).sort(function(a, b){ return b.v - a.v; }).slice(0, 5);
+  if(near.length) xaAsk(N, near); else xaMake(N);
 }
-// maken onder je eigen naam: is de oefening herkend, dan weten we de spiergroep en de spieren al
-function xaMake(N){
-  var e = exLink(N).e;
-  if(!e){ pickCustomCat(N); return; }
-  cgPut(N, e); save(); selectEx(N);
-  toast('Herkend als ' + e.n);
-}
+// echt een nieuwe oefening, onder de naam die je typte: die hoort dan nergens bij
+function xaMake(N){ if(exLink(N).e) xaSet(N, ''); pickCustomCat(N); }
 function xaAsk(N, near){
   XA.name = N; XA.near = near;
   showSheetHtml(xmHead('Bedoel je een van deze?')
     + '<p class="xm-txt">Je typte <b>' + esc(niceEx(N)) + '</b>. Kies een bestaande oefening, dan blijft alles bij elkaar.</p><div class="xm-list">'
-    + near.map(function(x, i){ var o = x.own, e = x.e;
-      return '<button type="button" class="xm-r" data-a="xause" data-i="' + i + '"><span class="xm-n">' + esc(o ? niceEx(o.n) : e.n) + '<small>' + (o ? 'In je lijst' + (o.c ? ' · ' + xmPl(o.c, 'training', 'trainingen') : '') : esc(e.g + ' · ' + e.q) + (e.i ? (xaExa(e) ? ' · met beweging' : ' · met uitleg') : '')) + '</small></span><span class="ins-c">' + ic('chev', 16, 2.4) + '</span></button>'; }).join('')
+    + near.map(function(x, i){ return '<button type="button" class="xm-r" data-a="xause" data-i="' + i + '"><span class="xm-n">' + esc(x.own ? x.own.n : x.e.n) + '<small>' + esc(x.own ? x.own.g + (x.own.c ? ' · ' + xmPl(x.own.c, 'training', 'trainingen') : '') : xaSub(x.e)) + '</small></span><span class="ins-c">' + ic('chev', 16, 2.4) + '</span></button>'; }).join('')
     + '</div><button type="button" class="kb g xd-ok" data-a="xamake">Nee, maak ' + esc(niceEx(N)) + ' aan</button>');
   var box = byId('as'); if(box) box.scrollTop = 0;
 }
-ACT.xause = function(el){
-  var x = XA.near[+el.getAttribute('data-i')], c; if(!x) return;
-  asClose();
-  if(x.own){ selectEx(x.own.K); return; }
-  c = cgList().filter(function(e){ return e.id === x.e.id; })[0]; if(!c) return;
-  cgAddEntry(c); selectEx(c.N);
-};
+ACT.xause = function(el){ var x = XA.near[+el.getAttribute('data-i')]; if(!x) return; asClose(); selectEx(x.own ? x.own.K : xaTake(x.e)); };
 ACT.xamake = function(){ asClose(); xaMake(XA.name); };
 
 // GEGENEREERD door tools/anat/bake.js — niet met de hand aanpassen (schaduw en spiergrenzen voor src/anat.js, 45865 punten)
