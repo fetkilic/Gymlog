@@ -2700,6 +2700,8 @@ body.lt #ms-box .ms-cmp-row{background:rgba(255,255,255,.06)!important;border-co
 .xl-ul.no svg{color:var(--bad)}
 .xl-yt{margin-top:24px;width:100%;text-decoration:none}
 #xl-modal{z-index:1090}
+.xl-jump{margin:4px 0 0}
+.xl-jump svg{transform:rotate(90deg)}
 
 </style>
 </head>
@@ -4041,8 +4043,8 @@ var LIB_DEFAULT = {
   'Core':      ['PLANK','CRUNCHES','LEG RAISES','RUSSIAN TWIST','AB WHEEL']
 };
 
-var APP_VERSION = '1.34.0';
-var APP_BUILD = '2026.12.30f';
+var APP_VERSION = '1.34.1';
+var APP_BUILD = '2026.12.31a';
 
 var sessions  = [];
 var library   = {};
@@ -13580,9 +13582,9 @@ var XL_EXTRA = [
 // ═══════════════════════════════════════════════════
 // OEFENINGENBIBLIOTHEEK (v1.34) — alleen kijken en lezen
 // ═══════════════════════════════════════════════════
-// Los van je eigen lijst en van een training: hier wijzigt niets. Eerst de oefeningen met uitleg (exlib_data.js), daaronder op verzoek de rest van de catalogus
+// Los van je eigen lijst en van een training: hier wijzigt niets. Eerst de oefeningen met uitleg (exlib_data.js), daaronder de rest van de catalogus
 // (spieren en apparatuur, zonder tekst). De spieren komen van dezelfde regels als de Spierkaart, zonder je eigen keuzes.
-var XL = {L: null, R: null, q: '', g: 'ALL', all: false, lim: 80, cur: null, top: 0, from: null};
+var XL = {L: null, R: null, q: '', g: 'ALL', left: 0, lim: 80, cur: null, top: 0, from: null};
 function xlUp(t){ return String(t).toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
 function xlMk(e){
   var a = [e.n, e.k || '', e.g, e.q, e.z || '', e.mt || ''].concat([e.p].concat(e.s).filter(Boolean).map(function(m){ return bmUName(m, 'm'); }));
@@ -13609,26 +13611,25 @@ function xlRow(e, src, i){
   return '<button type="button" class="gc pk-row xl-row" data-a="xlshow" data-l="' + src + '" data-i="' + i + '"><span class="pt"><span class="pn">' + esc(e.n) + '</span><span class="ps"><b>' + esc(e.p ? bmUName(e.p, 'm') : e.g) + '</b> · ' + esc(e.q) + (src === 'L' && exaFor(e.k) ? ' · met beweging' : '') + '</span></span>' + ic('chev', 18, 2.4) + '</button>';
 }
 function xlRender(){
-  var base = xlHits(XL.L, true), l = xlHits(XL.L), r = xlHits(XL.R), h = '', cnt = {};
+  var base = xlHits(XL.L, true).concat(xlHits(XL.R, true)), l = xlHits(XL.L), r = xlHits(XL.R), h = '', cnt = {};
   base.forEach(function(e){ cnt[e.g] = (cnt[e.g] || 0) + 1; });
   byId('xl-grp').innerHTML = cgChip('xlgrp', 'ALL', 'Alles', base.length, XL.g === 'ALL') + CAT_ORDER.filter(function(g){ return BM_FALL[g]; }).map(function(g){ return cgChip('xlgrp', g, g, cnt[g] || 0, XL.g === g); }).join('');
-  byId('xl-for').textContent = XL.L.length + ' oefeningen met uitleg';
+  byId('xl-for').textContent = (XL.L.length + XL.R.length) + ' oefeningen · ' + XL.L.length + ' met uitleg';
   if(l.length) CAT_ORDER.forEach(function(g){
     var p = l.filter(function(e){ return e.g === g; }); if(!p.length) return;
     h += '<div class="pk-sh"><span>' + esc(g) + '</span><small>' + p.length + '</small></div>' + p.map(function(e){ return xlRow(e, 'L', XL.L.indexOf(e)); }).join('');
   });
-  else h += '<div class="empty"><div class="kt2">Geen uitleg gevonden</div><div class="ksub">' + (r.length ? 'Hieronder staan wel oefeningen zonder tekst.' : 'Probeer een ander woord of een andere spiergroep.') + '</div></div>';
-  if(r.length){
-    if(!XL.all && l.length) h += '<button type="button" class="pk-new" data-a="xlall">Toon ook ' + r.length + ' zonder uitleg</button>';
-    else {
-      h += '<div class="pk-sh"><span>Zonder uitleg</span><small>' + r.length + '</small></div><p class="xl-note">Alleen spieren en apparatuur, met Engelse namen.</p>' + r.slice(0, XL.lim).map(function(e){ return xlRow(e, 'R', XL.R.indexOf(e)); }).join('');
-      if(r.length > XL.lim) h += '<button type="button" class="pk-new" data-a="xlmore">Toon meer · nog ' + (r.length - XL.lim) + '</button>';
-    }
+  else h += '<div class="empty"><div class="kt2">Geen uitleg gevonden</div><div class="ksub">' + (r.length ? 'In de catalogus staan wel oefeningen, zonder uitleg.' : 'Probeer een ander woord of een andere spiergroep.') + '</div></div>';
+  if(r.length){   // de catalogus staat er altijd direct onder; de volgende rijen komen vanzelf bij het scrollen (xlMore)
+    h += '<div class="pk-sh" id="xl-cat"><span>Catalogus</span><small>' + r.length + '</small></div><p class="xl-note">Spieren en apparatuur, nog zonder uitleg. Namen in het Engels.</p>' + r.slice(0, XL.lim).map(function(e){ return xlRow(e, 'R', XL.R.indexOf(e)); }).join('');
+    if(r.length > XL.lim) h += '<button type="button" class="pk-new" data-a="xlmore">Toon meer · nog ' + (r.length - XL.lim) + '</button>';
+    if(l.length > 6) h = '<button type="button" class="pk-cgt xl-jump" data-a="xljump"><span>Naar de catalogus</span><small>' + r.length + ' oefeningen</small>' + ic('chev', 18, 2.4) + '</button>' + h;
   }
+  XL.left = Math.max(0, r.length - XL.lim);
   byId('xl-grid').innerHTML = h;
 }
 function xlOpen(){
-  xlLoad(); XL.q = ''; XL.g = 'ALL'; XL.all = false; XL.lim = 80; XL.cur = null; XL.from = document.activeElement;
+  xlLoad(); XL.q = ''; XL.g = 'ALL'; XL.lim = 80; XL.cur = null; XL.from = document.activeElement;
   byId('xl-q').value = ''; byId('xl-modal').classList.remove('pg'); byId('xl-modal').classList.add('on');
   xlRender(); byId('xl-scroll').scrollTop = 0;
 }
@@ -13660,9 +13661,10 @@ ACT.xlopen = function(){ xlOpen(); };
 ACT.xlclose = function(){ xlClose(); };
 ACT.xlback = function(){ xlBack(); };
 ACT.xlgrp = function(el){ XL.g = el.getAttribute('data-c'); XL.lim = 80; xlRender(); byId('xl-scroll').scrollTop = 0; };
-ACT.xlall = function(){ XL.all = true; xlRender(); };
+ACT.xljump = function(){ var c = byId('xl-cat'), b = byId('xl-scroll'); if(c) b.scrollTop += c.getBoundingClientRect().top - b.getBoundingClientRect().top - 8; };
 ACT.xlmore = function(){ XL.lim += 80; xlRender(); };
 ACT.xlshow = function(el){ var e = XL[el.getAttribute('data-l')][+el.getAttribute('data-i')]; if(e) xlShow(e); };
+byId('xl-scroll').addEventListener('scroll', function(){ if(XL.left && !XL.cur && this.scrollHeight - this.scrollTop - this.clientHeight < 900) ACT.xlmore(); }, {passive: true});
 document.addEventListener('input', function(e){ if(e.target && e.target.id === 'xl-q') xlQ(); });
 document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && byId('xl-modal').classList.contains('on')){ if(XL.cur) xlBack(); else xlClose(); } });
 
