@@ -2744,6 +2744,23 @@ body.xl-on #toast{z-index:1095;bottom:calc(20px + env(safe-area-inset-bottom))} 
 #tmpl-modal .tmpl-pick-card.added,#tmpl-modal .tmpl-pick-card.added small{color:#fff}
 #tmpl-modal .cp{min-height:44px;font-family:inherit}
 
+/* ── label met het materiaal van een oefening (v1.45): elk materiaal zijn eigen kleur, in beide thema's gelijk. De naam staat er altijd in.
+   Kleuren gekozen op verschil, ook bij kleurenblindheid (rood-groen); tekst op label minstens 5 op 1. ── */
+.eq{display:inline-block;margin-right:3px;padding:0 8px;border-radius:999px;font:800 11px/18px 'DM Sans',sans-serif;letter-spacing:0;text-transform:none;white-space:nowrap;color:#e2e2ec;background:#55556b}
+.eq-ca{color:#04202f;background:#4fbdf5}
+.eq-ma{color:#3d0722;background:#f27cb9}
+.eq-bb{color:#331003;background:#f07d30}
+.eq-ez{color:#332600;background:#fbdc4e}
+.eq-db{color:#03260e;background:#7ceba3}
+.eq-kb{color:#fff;background:#8b46e0}
+.eq-wb{color:#fff;background:#c93030}
+.eq-bw{color:#17171c;background:#e6e6ef}
+.xl-nw{white-space:nowrap}
+body.lt .eq{box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+.pk-row .ps{margin-top:4px}
+#xl-meta{margin-top:4px}
+.xm-n small .eq,#tmpl-modal .tmpl-pick-card small .eq{margin-top:2px}
+
 </style>
 </head>
 <body>
@@ -3498,7 +3515,7 @@ var EX_INFO = {
     youtube:'https://youtube.com/shorts/VJKA7R_oqzo'
   },
   'INCLINE DB PRESS': {
-    cat:'Borst', muscle:'Bovenste borst, voorste deltoid',
+    cat:'Borst', muscle:'Bovenste borst, voorste deltoid, triceps',
     desc:'Schuine bankdruk met dumbbells voor de bovenste borstvezels.',
     tips:['Bank op 30-45°, niet steiler','Dumbbells boven schouders in start','Knijp bovenste borst samen in top','Laat dumbbells neer tot ellebogen licht onder bankhoek'],
     focus:'Richt je blik op het punt waar de dumbbells boven je hoofd samenkomen. Voel de bovenste borst samentrekken alsof je een pen tussen je sleutelbeenderen vastklemt.',
@@ -3508,13 +3525,13 @@ var EX_INFO = {
   'CABLE CROSSOVER': {
     cat:'Borst', muscle:'Pectoralis major (isolatie), voorste deltoid',
     desc:'Cable fly voor maximale borstcontractie en spanning over hele bewegingsbaan.',
-    tips:['Kabels hoog instellen voor onderste borst','Lichte voorovergebogen stand','Lichte buiging in ellebogen vasthouden','Trek diagonaal naar beneden en naar binnen','Knijp borst samen in eindpositie'],
+    tips:['Kabels op schouderhoogte','Lichte voorovergebogen stand','Lichte buiging in ellebogen vasthouden','Breng je handen voor je borst bij elkaar','Knijp borst samen in eindpositie'],
     focus:'Denk niet aan je handen bewegen — denk aan je ellebogen naar elkaar toe trekken. Zo schakel je de borst in en omzeil je de armen.',
     mistakes:['Armen strekken (wordt bicep-beweging)','Te zwaar waardoor schouders mee trekken','Niet knijpen in eindpositie'],
     youtube:'https://youtube.com/shorts/ImJdbpy5cMg'
   },
   'PEC FLY': {
-    cat:'Borst', muscle:'Pectoralis major (stretch en contractie)',
+    cat:'Borst', muscle:'Pectoralis major (stretch en contractie), voorste deltoid',
     desc:'Isolatie-oefening die de borst oprekt en samenknijpt. Ideaal als finisher na pressing.',
     tips:['Lichte buiging in elleboog vasthouden door hele beweging','Rek voelen bij opening (niet pijn)','Knijp borst hard samen boven','Langzaam neerlaten (excentrisch telt!)'],
     focus:'Stel je voor dat je een grote boom omhelst — armen om elkaar heen, niet handen. Je borst doet het werk, niet je armen.',
@@ -3530,7 +3547,7 @@ var EX_INFO = {
     youtube:'https://www.youtube.com/results?search_query=high+to+low+cable+fly+tutorial'
   },
   'CABLE FLY LOW': {
-    cat:'Borst', muscle:'Bovenste borst (clavicula deel)',
+    cat:'Borst', muscle:'Bovenste borst (clavicula deel), voorste deltoid',
     desc:'Cable fly van laag naar hoog. Activeert specifiek de bovenste borstvezels.',
     tips:['Kabels op laagste stand','Lichte achterovergebogen houding','Trek diagonaal omhoog naar schouderhoogte','Knijp bovenste borst in top','Lichte elleboog-buiging vasthouden'],
     focus:'Denk aan je sleutelbeenderen naar elkaar schuiven. Trek je ellebogen omhoog en naar binnen — de bovenste borst werkt.',
@@ -3554,7 +3571,7 @@ var EX_INFO = {
     youtube:'https://www.youtube.com/results?search_query=hammer+dumbbell+press+tutorial'
   },
   'DIPS': {
-    cat:'Borst', muscle:'Borst (breed), triceps, voorste deltoid',
+    cat:'Borst', muscle:'Borst (nadruk op de onderkant), triceps, voorste deltoid',
     desc:'Compound beweging die borst of triceps traint afhankelijk van je lichaamshoek.',
     tips:['Voorover leunen voor meer borstactivatie','Rechte romp voor meer triceps','Zakken tot ellebogen ~90°','Niet te ver zakken (schouderblessure)'],
     focus:'Lean bewust voorover en voel hoe de borst de push overneemt. Als je rechtop blijft, is het een tricep-oefening — kies bewust.',
@@ -3614,7 +3631,7 @@ var EX_INFO = {
 
   // ═══ BENEN ═══
   'SQUAT': {
-    cat:'Benen', muscle:'Quadriceps en billen. Hamstrings en adductoren helpen mee; onderrug, buik en kuiten houden je stabiel',
+    cat:'Benen', muscle:'Quadriceps en billen. Adductoren helpen mee; hamstrings, onderrug, buik en kuiten houden je stabiel',
     desc:'Je zakt met een stang op je rug. Je quadriceps strekken je knieën en je billen strekken je heupen. Hoe dieper je zakt, hoe meer je billen doen.',
     tips:['Voeten schouderbreedte, licht naar buiten','Knieën volgen teenlijn','Heupen dieper dan knieën indien mogelijk','Borst omhoog, rug recht'],
     focus:'Duw de grond uiteen met je voeten (extern roteren). Voel hoe de heupen openen en de glutes activeren. Drive omhoog vanuit je hiel.',
@@ -3622,7 +3639,7 @@ var EX_INFO = {
     youtube:'https://www.youtube.com/results?search_query=barbell+squat+tutorial'
   },
   'LEG PRESS': {
-    cat:'Benen', muscle:'Quadriceps (primair), glutes, hamstrings',
+    cat:'Benen', muscle:'Quadriceps (primair), glutes',
     desc:'Machine equivalent van squat. Veilig en geïsoleerd.',
     tips:['Voeten op schouderbreedte','Knieën volgen teenlijn naar buiten','Niet helemaal strekken (knie-lock)','Lage voetpositie = meer quads, hoge = meer glutes'],
     focus:'Duw vanuit je hiel en de buitenkant van je voet, niet van je teen. Voel de quad de knie strekken. Houd je onderrug tegen het pad gedrukt.',
@@ -3638,7 +3655,7 @@ var EX_INFO = {
     youtube:'https://youtube.com/shorts/zshBP6FyH0Q'
   },
   'LEG CURL': {
-    cat:'Benen', muscle:'Hamstrings (isolatie)',
+    cat:'Benen', muscle:'Hamstrings (isolatie), kuiten',
     desc:'Isolatie voor hamstrings. Essentieel voor balans met quads.',
     tips:['Heupen op pad houden','Volledig strekken voor je begint','Knijp hamstrings in top','Langzaam en gecontroleerd'],
     focus:'Probeer je hiel naar je bil te trekken zonder je knie te bewegen — alsof je knie de spil is. Voel de hamstring aan de achterkant van je dij werken.',
@@ -3680,7 +3697,7 @@ var EX_INFO = {
     youtube:'https://www.youtube.com/results?search_query=overhead+press+OHP+tutorial'
   },
   'DB SHOULDER PRESS': {
-    cat:'Schouders', muscle:'Alle drie deltoid-koppen, triceps',
+    cat:'Schouders', muscle:'Voorste en middelste deltoid, triceps',
     desc:'Dumbbell shoulder press. Grotere range of motion dan barbell-versie.',
     tips:['Dumbbells op schouderhoogte beginnen','Duw recht omhoog tot bijna vergrendeld','Licht naar binnen komen in top','Niet te snel laten zakken'],
     focus:'Duw je ellebogen naar buiten terwijl je omhoog duwt — niet naar voren. Voel de zijkant van de schouder activeren naast de voorkant.',
@@ -3688,23 +3705,23 @@ var EX_INFO = {
     youtube:'https://www.youtube.com/results?search_query=dumbbell+shoulder+press+tutorial'
   },
   'SHOULDERPRESS': {
-    cat:'Schouders', muscle:'Hele deltoid, triceps',
-    desc:'Algemene schouder-press, kan met machine, dumbbells of barbell.',
+    cat:'Schouders', muscle:'Voorste en middelste deltoid, triceps',
+    desc:'Schouders drukken op het toestel. Het toestel stuurt de beweging, dus je hoeft het gewicht niet in balans te houden. Met dumbbells of een stang zijn het aparte oefeningen.',
     tips:['Schouderbladen samen en naar beneden','Polsen recht boven ellebogen','Volledige strek zonder schouderpijn','Geen lendenboog'],
     focus:'Span je core aan alsof je een klap verwacht. Duw dan de gewichten weg — niet omhoog, weg van je lichaam. Schouder blijft stabiel.',
     mistakes:['Te diep laten zakken','Lendenboog overdrijven','Half-rep'],
-    youtube:'https://www.youtube.com/results?search_query=shoulder+press+tutorial'
+    youtube:'https://www.youtube.com/results?search_query=machine+shoulder+press+tutorial'
   },
   'LATERAL RAISE': {
-    cat:'Schouders', muscle:'Middelste deltoid (isolatie)',
-    desc:'Dé oefening voor brede schouders. Pure middelste delt-isolatie.',
+    cat:'Schouders', muscle:'Middelste deltoid, met voorste en achterste deltoid',
+    desc:'Dé oefening voor brede schouders. De nadruk ligt op de middelste deltoid; de voorkant en achterkant werken mee.',
     tips:['Lichte buiging in elleboog','Pinkzijde iets omhoog (pinky up)','Lift tot schouderhoogte, niet hoger','Langzaam laten zakken (excentrisch!)'],
     focus:'Stel je voor je draagt een dienblad — til je ellebogen op, niet je handen. Voel de zijkant van je schouder (niet de bovenkant/traps) het gewicht heffen.',
     mistakes:['Schouders optrekken (traps compensatie)','Te zwaar (momentum)','Handen hoger dan ellebogen'],
     youtube:'https://www.youtube.com/results?search_query=lateral+raise+tutorial'
   },
   'FRONT RAISE': {
-    cat:'Schouders', muscle:'Voorste deltoid (isolatie)',
+    cat:'Schouders', muscle:'Voorste deltoid, bovenste borst',
     desc:'Isolatie voor de voorste schouder. Aanvullend op press-oefeningen.',
     tips:['Lichte buiging in elleboog','Lift tot schouderhoogte','Langzaam laten zakken','Een hand tegelijk of beide'],
     focus:'Til je elleboog, niet je hand. Voel de voorkant van je schouder (net boven je borstspier) het gewicht heffen.',
@@ -3834,7 +3851,7 @@ var EX_INFO = {
     youtube:'https://www.youtube.com/results?search_query=overhead+cable+tricep+extension+tutorial'
   },
   'CLOSE GRIP BENCH': {
-    cat:'Triceps', muscle:'Triceps (alle koppen), borst binnenste',
+    cat:'Triceps', muscle:'Triceps (alle koppen), borst, voorste deltoid',
     desc:'Close grip bench press. Compound tricep-builder.',
     tips:['Grip schouderbreedte of iets smaller','Ellebogen langs lichaam houden','Volledige beweging','Pols recht houden'],
     focus:'Duw de stang niet omhoog maar weg van je. Ellebogen strak langs het lichaam — voel hoe de triceps dan de hoofdrol nemen over de borst.',
@@ -3843,16 +3860,16 @@ var EX_INFO = {
   },
   'SEATED TRICEP PRESS': {
     cat:'Triceps', muscle:'Triceps (alle koppen)',
-    desc:'Zittend tricep extension met dumbbell of machine.',
-    tips:['Rug stevig tegen pad','Dumbbell achter hoofd','Ellebogen wijzen omhoog en niet flaren','Volledige strek in top'],
-    focus:'Houd je bovenarmen als pijlen die recht naar het plafond wijzen — die bewegen niet. Voel je onderarmen als een scharnier op en neer gaan.',
+    desc:'Zittend op het toestel duw je de grepen weg tot je armen gestrekt zijn. Traint je hele triceps.',
+    tips:['Rug en billen stevig tegen de leuning','Ellebogen dicht langs je lichaam','Strek je armen helemaal en houd een tel vast','Ga rustig terug tot je ellebogen ongeveer haaks zijn'],
+    focus:'Denk aan je ellebogen strekken, niet aan duwen met je schouders. Houd je schouders laag.',
     mistakes:['Ellebogen wijken naar buiten','Half-rep','Lichaam meebuigen'],
-    youtube:'https://www.youtube.com/results?search_query=seated+overhead+tricep+extension+tutorial'
+    youtube:'https://www.youtube.com/results?search_query=seated+triceps+press+machine+tutorial'
   },
 
   // ═══ BICEPS ═══
   'BICEP CURL': {
-    cat:'Biceps', muscle:'Biceps brachii, brachialis',
+    cat:'Biceps', muscle:'Biceps brachii, brachialis, brachioradialis',
     desc:'De klassieke bicep curl. Fundamentele arm-oefening.',
     tips:['Ellebogen vast langs lichaam','Volledig strekken onderaan','Bovenkant: draai pols licht naar buiten (supinatie)','Knijp bicep in top'],
     focus:'Houd je ellebogen als ankers naast je lichaam. Draai je pols naar buiten terwijl je omhoog gaat — die supinatie-beweging activeert de bicep maximaal.',
@@ -3868,7 +3885,7 @@ var EX_INFO = {
     youtube:'https://www.youtube.com/results?search_query=hammer+curl+tutorial'
   },
   'PREACHER CURL': {
-    cat:'Biceps', muscle:'Biceps (lange kop isolatie)',
+    cat:'Biceps', muscle:'Biceps, brachialis',
     desc:'Op bank gesteunde curl. Elimineert momentum volledig.',
     tips:['Bovenarm plat op bank','Volledig strekken onderaan','Knijp bicep in top','Langzaam, gecontroleerd'],
     focus:'De bank is je vriend — laat hem het cheatwerk voorkomen. Voel hoe de bicep zonder hulp de volledige last draagt. Focus op de rek onderaan.',
@@ -3918,7 +3935,7 @@ var EX_INFO = {
     youtube:'https://www.youtube.com/results?search_query=plank+exercise+tutorial'
   },
   'CRUNCHES': {
-    cat:'Core', muscle:'Rectus abdominis (bovenste deel)',
+    cat:'Core', muscle:'Rectus abdominis, obliques',
     desc:'Basis buikspieroefening. Hoge reps, gecontroleerd.',
     tips:['Alleen schouderbladen van grond','Handen achter hoofd, niet trekken','Uitademen bij omhoog','Kin van borst houden'],
     focus:'Rol je ribbenkast naar je heupen — niet je hoofd naar je knieën. Stel je voor een touwtje trekt je borstbeen naar je navel. Adem uit bij elke contractie.',
@@ -3926,8 +3943,8 @@ var EX_INFO = {
     youtube:'https://www.youtube.com/results?search_query=ab+crunch+tutorial'
   },
   'LEG RAISES': {
-    cat:'Core', muscle:'Rectus abdominis (onderste deel), hip flexors',
-    desc:'Onderste buikspieroefening. Hangen of liggend.',
+    cat:'Core', muscle:'Rectus abdominis, obliques, hip flexors',
+    desc:'Buikspieroefening met je benen als gewicht. Hangend of liggend.',
     tips:['Kleine lendenboog houden','Benen samen houden','Gecontroleerd laten zakken','Adem uit omhoog'],
     focus:'Het gaat om pelvic tilt, niet been-beweging. Draai je heupen naar je ribbenkast toe als je omhoog gaat — dán voelt de onderbuik het. Niet je benen opzwaaien.',
     mistakes:['Lendenboog te groot','Zwaaien met benen','Snelheid ipv controle'],
@@ -3942,7 +3959,7 @@ var EX_INFO = {
     youtube:'https://www.youtube.com/results?search_query=russian+twist+tutorial'
   },
   'AB WHEEL': {
-    cat:'Core', muscle:'Hele core, lats, schouders',
+    cat:'Core', muscle:'Hele core, lats',
     desc:'Extreem zware core anti-extensie. Voor gevorderden.',
     tips:['Begin op knieën','Rol uit tot bijna gestrekt','Geen doorzakkende rug','Trek terug met core, niet armen'],
     focus:'Span je core aan als een harnas voor je begint. Rol uit terwijl je core uitgerekt blijft maar strak. De abs werken als rem — ze stoppen je van doorzakken.',
@@ -3950,7 +3967,7 @@ var EX_INFO = {
     youtube:'https://www.youtube.com/results?search_query=ab+wheel+rollout+tutorial'
   },
   'ROTARY TORSO': {
-    cat:'Core', muscle:'Schuine buikspieren (obliques), serratus',
+    cat:'Core', muscle:'Schuine buikspieren (obliques)',
     desc:'Machine voor torso-rotatie. Traint de schuine buikspieren.',
     tips:['Heupen vast op pad','Roteer alleen vanuit core','Knijp 1 sec in eindpositie','Langzaam terugbewegen','Beide kanten gelijke reps'],
     focus:'Blokkeer je heupen bewust — ze mogen niet mee draaien. Voel hoe de oblique aan de zijkant van je buik de rotatie stuurt.',
@@ -4071,8 +4088,8 @@ var LIB_DEFAULT = {
   'Core':      ['PLANK','CRUNCHES','LEG RAISES','RUSSIAN TWIST','AB WHEEL']
 };
 
-var APP_VERSION = '1.44.0';
-var APP_BUILD = '2027.01.01d';
+var APP_VERSION = '1.46.0';
+var APP_BUILD = '2027.01.01h';
 
 var sessions  = [];
 var library   = {};
@@ -4154,10 +4171,10 @@ function isBodyweight(name){
   if(_bwCache.hasOwnProperty(n)) return _bwCache[n];
 
   // 1. Always bodyweight
-  if(nameMatchesAny(n, BW_STRICT)){ _bwCache[n] = true; return true; }
+  if(nameMatchesAny(n, BW_STRICT) && !/\bWEIGHTED\b/.test(n)){ _bwCache[n] = true; return true; }
 
   // 2. Ambiguous: check if user has ever logged weight for this exercise
-  if(nameMatchesAny(n, BW_AMBIGUOUS)){
+  if(nameMatchesAny(n, BW_AMBIGUOUS) && !/\bWEIGHTED\b/.test(n) && !xaKg(n)){
     var hasWeight = false;
     for(var i = 0; i < sessions.length; i++){
       var sess = sessions[i];
@@ -9228,9 +9245,9 @@ function renderCatTabs(){
 }
 // één rij van het keuzescherm; co = meespelend: {p: naam van de hoofdspier}
 function pkRowHtml(e, inSess, co){
-  var u = e.u, sub = u ? 'Vorige: ' + (u.last.bw ? u.last.r + ' reps' : nl(u.last.w) + ' kg × ' + u.last.r) + ' · ' + u.n + '× gedaan' : (e.e && e.e.mt ? e.e.mt : e.p ? bmUName(e.p, 'm') : e.g) + (e.q ? ' · ' + e.q : '');
+  var u = e.u, sub = u ? 'Vorige: ' + (u.last.bw ? u.last.r + ' reps' : nl(u.last.w) + ' kg × ' + u.last.r) + ' · ' + u.n + '× gedaan' : e.e && e.e.mt ? e.e.mt : e.p ? bmUName(e.p, 'm') : e.g;
   return '<div class="gc pk-row' + (co ? ' co' : '') + '" data-a="pkpick" data-i="' + PK.A.indexOf(e) + '" data-n="' + esc(e.K) + '" role="button" tabindex="0"><div class="pt"><div class="pn">' + esc(e.n) + '</div>'
-    + '<div class="ps' + (u || co ? '' : ' none') + '">' + (co ? '<b>Meespelend</b> \u00b7 hoofdspier ' + esc(co) : esc(sub)) + (inSess.indexOf(e.K) >= 0 ? ' · al in deze training' : '') + '</div></div><span class="pk-add">' + ic('plus', 22, 2.6) + '</span></div>';
+    + '<div class="ps' + (u || co ? '' : ' none') + '">' + eqLb(e.q) + (co ? '<b>Meespelend</b> \u00b7 hoofdspier ' + esc(co) : esc(sub)) + (inSess.indexOf(e.K) >= 0 ? ' · al in deze training' : '') + '</div></div><span class="pk-add">' + ic('plus', 22, 2.6) + '</span></div>';
 }
 // v1.20: kies je een spiergroep, dan staat de lijst per subspier. Een compound die je doet, staat onder zijn hoofdspier en ook onder elke subspier waar hij meespeelt (alleen binnen deze groep).
 // Per subspier zie je eerst wat je doet en wat uitleg heeft; de rest staat achter een knop.
@@ -9329,7 +9346,7 @@ function renderTmplExGrid(){
   var grid = byId('tmpl-ex-grid'), l = tmRows(), h; if(!grid) return;
   h = l.slice(0, TM.lim).map(function(e){
     var on = tmplExList.some(function(x){ return x.name === e.K || (e.e && exLink(x.name).e === e.e && exLink(x.name).lv > 1 && !e.c); });
-    return '<button type="button" class="tmpl-pick-card' + (on ? ' added' : '') + '" data-a="tmpick" data-i="' + TM.A.indexOf(e) + '" aria-pressed="' + (on ? 'true' : 'false') + '"><b>' + esc(e.n) + '</b><small>' + (on ? '✓ Toegevoegd' : (e.c ? e.c + '× gedaan' : e.q || e.g)) + '</small></button>';
+    return '<button type="button" class="tmpl-pick-card' + (on ? ' added' : '') + '" data-a="tmpick" data-i="' + TM.A.indexOf(e) + '" aria-pressed="' + (on ? 'true' : 'false') + '"><b>' + esc(e.n) + '</b><small>' + (on ? '✓ Toegevoegd' : eqLb(e.q) + (e.c ? e.c + '× gedaan' : e.q ? '' : esc(e.g))) + '</small></button>';
   }).join('');
   if(!l.length) h = '<div class="ksub" style="grid-column:1/-1;padding:8px 0">Geen oefening gevonden.</div>';
   if(l.length > TM.lim) h += '<button type="button" class="pk-new" style="grid-column:1/-1" data-a="tmmore">Toon meer · nog ' + (l.length - TM.lim) + '</button>';
@@ -10299,7 +10316,7 @@ ACT.xmmgback = function(){ if(XM.van && !xmCanUndo() && xmNieuw(XM.name)) asClos
 document.addEventListener('input', function(e){ if(e.target && e.target.id === 'xm-q') xmFill(e.target.value); });
 // oefeningen uit de lijst die nog niet in je trainingen staan, bij het samenvoegen
 function xmListHits(q, names){ return xaHits(q).filter(function(e){ return !names[xaN(e.n)] && xaN(e.n) !== XM.name; }); }
-function xmListRow(e){ return '<button type="button" class="xm-r" data-a="xmpick" data-n="' + esc(xaN(e.n)) + '"><span class="xm-n">' + esc(e.n) + '<small>' + esc(xaSub(e)) + '</small></span><span class="ins-c">' + ic('chev', 16, 2.4) + '</span></button>'; }
+function xmListRow(e){ return '<button type="button" class="xm-r" data-a="xmpick" data-n="' + esc(xaN(e.n)) + '"><span class="xm-n">' + esc(e.n) + '<small>' + xaSub(e) + '</small></span><span class="ins-c">' + ic('chev', 16, 2.4) + '</span></button>'; }
 ACT.xmpick = function(el){ var n = el.getAttribute('data-n'); if(n) xmReview(XM.name, n); };
 
 // bevestigingsblad met wat er precies gebeurt
@@ -12010,10 +12027,10 @@ function bmSplit(g){ return bmKids(g).length > 1; }   // Triceps heeft maar éé
 // geen treffer → standaard subspier van de groep. Zo tellen de subspieren altijd op tot de hoofdspier.
 var BM_RULES = [
   ['kuit', /CALF|KUIT|SOLEUS/],
-  ['ham', /LEG CURL|HAMSTRING|\bRDL\b|ROMANIAN|STIFF.?LEG|NORDIC|GOOD ?MORNING/],
+  ['ham', /LEG CURL|HAMSTRING|\bRDL\b|ROMANIAN|STIFF.?LEG|NORDIC|GOOD ?MORNING|GLUTE.?HAM|(KETTLEBELL|\bKB).*SWING/],
   ['quad', /LEG EXT|QUAD|SQUAT|LEG PRESS|LUNGE|HACK|STEP.?UP|SISSY/],
-  ['bil', /GLUTE|HIP THRUST|BRIDGE|BILLEN|ABDUCT|DONKEY/],
-  ['obl', /ROTARY|TWIST|WOOD ?CHOP|OBLIQUE|SIDE BEND|SCHUIN|PALLOF/],
+  ['bil', /GLUTE|HIP (THRUST|EXT)|BRIDGE|BILLEN|ABDUCT|ADDUCT|DONKEY/],
+  ['obl', /ROTARY|TWIST|WOOD ?CHOP|OBLIQUE|SIDE (BEND|PLANK|BRIDGE)|ZIJ\w* PLANK|SCHUIN|PALLOF|WINDMILL|HEEL TOUCH/],
   ['abs', /CRUNCH|ABDOMINAL|\bABS\b|PLANK|SIT.?UP|LEG RAISE|KNEE RAISE|AB WHEEL|HANGING|BUIK|\bCORE\b/],
   ['onda', /ONDERARM|FOREARM|WRIST|POLS|FARMER/],
   ['onder', /BACK EXT|HYPEREXT|DEADLIFT|ONDERRUG|GOOD ?MORNING/],
@@ -12021,13 +12038,25 @@ var BM_RULES = [
   ['onb', /CHEST.?DIP/],
   ['tri', /TRICEP|PUSH.?DOWN|SKULL|FRENCH|CLOSE.?GRIP|KICK.?BACK|OVERHEAD (CABLE )?EXT|\bDIPS?\b|EXTENSION/],
   ['bic', /BICEP|CURL|CHIN.?UP/],
-  ['dach', /REAR DELT|ACHTERSTE|REVERSE (FLY|PEC)|FACE.?PULL|BENT.?OVER (LATERAL|RAISE|FLY)/],
-  ['dzij', /LATERAL|SIDE RAISE|ZIJ(DELT|WAARTS)|UPRIGHT/],
-  ['dvoor', /FRONT (SHOULDER|RAISE)|VOORSTE|SHOULDER ?PRESS|OVERHEAD PRESS|MILITARY|ARNOLD|PUSH PRESS|\bOHP\b/],
+  ['dach', /REAR (DELT|LATERAL|RAISE)|ACHTERSTE|REVERSE (FLY|PEC)|FACE.?PULL|PULL.?APART|BENT.?OVER (LATERAL|RAISE|FLY)|EXTERN\w* ROT/],
+  ['dzij', /LATERAL|SIDE RAISE|ZIJ(DELT|WAARTS)|UPRIGHT|SCAPTION|CRUCIFIX/],
+  ['dvoor', /FRONT (SHOULDER|RAISE)|VOORSTE|SHOULDER ?PRESS|OVERHEAD PRESS|MILITARY|ARNOLD|PUSH PRESS|\bOHP\b|INTERN\w* ROT/],
   ['trap', /TRAPEZ|TRAPS?\b|SHRUG/],
-  ['bovb', /INCLINE|CABLE FLY LOW|LOW.?TO.?HIGH|UPPER CHEST|BOVENBORST/],
-  // onderborst: decline (behalve push-ups: voeten omhoog belast juist de bovenborst), hoge kabel (high-to-low, fly/crossover met hoge katrol), dips onder Borst
-  ['onb', /DECLINE(?!.*PUSH)|HIGH.?TO.?LOW|(FLY|FLYE|CROSS.?OVER).*\bHIGH\b|\bHIGH\b.*(FLY|FLYE|CROSS.?OVER)|LOWER CHEST|ONDERBORST|\bDIPS?\b/],
+  // ── borst (v1.45.2) ── De drie delen trekken elk een andere kant op (Ackland e.a. 2008, J Anat): de bovenborst heft de arm naar voren, de middenborst brengt hem naar binnen,
+  // de onderborst trekt hem omlaag. De richting waarin de bovenarm beweegt ten opzichte van de romp bepaalt dus waar de nadruk ligt. Het blijft een nadruk: bij elke borstoefening werkt de hele borst.
+  // front raise + pullover: eerst heffen (boven), dan omlaag trekken (onder), samen het midden
+  ['borst', /RAISE.*PULLOVER|PULLOVER.*RAISE/],
+  // armen van boven je hoofd of van opzij omlaag trekken
+  ['onb', /HIGH.?TO.?LOW|HOOG NAAR LAAG|PULLOVER|CABLE IRON CROSS/],
+  // push-ups werken andersom dan drukken op een bank (v1.45.1): voeten hoog (decline) of heupen hoog (pike) legt de nadruk op de bovenborst, handen hoog (incline) op de onderborst. Bij de depth jump staan de voeten op een kist.
+  ['bovb', /DECLINE.*PUSH.?UP|PUSH.?UP.*(DECLINE|FEET|VOETEN|PIKE)|(FEET|VOETEN|PIKE).*PUSH.?UP|INCLINE PUSH.?UP DEPTH/],
+  // handen hoog (omlaag) en een onderhandse greep (omhoog) heffen elkaar op
+  ['borst', /INCLINE.*PUSH.?UP.*REVERSE|REVERSE.*INCLINE.*PUSH.?UP/],
+  ['onb', /INCLINE.*PUSH.?UP|PUSH.?UP.*(INCLINE|HANDS (ELEVATED|ON|UP)|HANDEN (HOOG|OP))|HAND(S ELEVATED|EN HOOG).*PUSH.?UP/],
+  // schuine bank, kabel van laag naar hoog, en bankdrukken met een onderhandse greep (meer bovenborst: Lehman 2005)
+  ['bovb', /INCLINE|LOW.?TO.?HIGH|LAAG NAAR HOOG|(FLY|FLYE|CROSS.?OVER).*\b(LOW|LAAG)\b|\b(LOW|LAAG)\b.*(FLY|FLYE|CROSS.?OVER)|REVERSE.?GRIP.*(BENCH|BANKDRUK|CHEST)|(BENCH|BANKDRUK|CHEST).*REVERSE.?GRIP|LANDMINE.*(CHEST|PRESS)|UPPER CHEST|BOVENBORST/],
+  // onderborst: decline (niet bij push-ups, zie hierboven), hoge kabel (high-to-low, fly/crossover met hoge katrol), dips onder Borst
+  ['onb', /DECLINE(?!.*PUSH)|HIGH.?TO.?LOW|(FLY|FLYE|CROSS.?OVER).*\b(HIGH|HOOG)\b|\b(HIGH|HOOG)\b.*(FLY|FLYE|CROSS.?OVER)|LOWER CHEST|ONDERBORST|\bDIPS?\b/],
   ['borst', /CHEST|\bPEC\b|BENCH|BORST|\bFLY|FLYE|PUSH.?UPS?|CROSS.?OVER/],
   ['lats', /\bLATS?\b|PULL.?DOWN|PULL.?UPS?|\bROW\b|ROEI|PULLOVER/]
 ];
@@ -12074,32 +12103,80 @@ var BM_HALF = 0.5;
 function bmMixOn(){ return !(typeof user !== 'undefined' && user && user.bmMix === 0); }
 // [hoofdspieren waarvoor de regel geldt, naamregel, meespelende subspieren]; de eerste regel die past wint, geen treffer = geen meespelende spieren (isolatieoefening)
 var BM_SEC = [
-  [['bovb', 'borst', 'onb'], /FLY|FLYE|CROSS.?OVER|PEC.?DECK|PULLOVER/, []],
-  [['bovb', 'borst', 'onb'], /PRESS|BENCH|PUSH.?UPS?|\bDIPS?\b|BANKDRUK|OPDRUK/, ['dvoor', 'tri']],
-  [['dvoor'], /PRESS|ARNOLD|\bOHP\b|MILITARY/, ['dzij', 'tri']],
+  // borst (v1.45.2). Pullover en iron cross: de arm gaat omlaag, dan helpen de lats (en bij de pullover de lange kop van de triceps) en niet de voorste schouder
+  [['borst'], /RAISE.*PULLOVER|PULLOVER.*RAISE/, ['lats', 'dvoor', 'tri']],
+  [['bovb', 'borst', 'onb'], /PULLOVER/, ['lats', 'tri']],
+  [['onb'], /IRON CROSS/, ['lats']],
+  // fly: de ellebogen blijven stil, dus geen triceps. De voorste schouder werkt wel mee (peck deck net zo veel als bankdrukken: Rocha Júnior 2007), behalve bij de kabel van hoog naar laag: daar trekt hij de verkeerde kant op
+  [['onb'], /^(?!.*DECLINE).*(FLY|FLYE|CROSS.?OVER)/, []],
+  [['bovb', 'borst', 'onb'], /FLY|FLYE|CROSS.?OVER|PEC.?DECK|BUTTERFLY/, ['dvoor']],
+  [['bovb', 'borst', 'onb'], /PRESS|BENCH|PUSH.?UPS?|\bDIPS?\b|BANKDRUK|OPDRUK|HAMMER|NEUTRA/, ['dvoor', 'tri']],
+  // ── de andere groepen (v1.45.3) ── Een meehelper is een spier die in metingen echt meewerkt aan de beweging; wat alleen stilhoudt (buik bij een push-up, rug bij een squat) telt niet.
+  // schouders. Drukken boven je hoofd: de zijkant werkt bijna net zo hard als bij zijwaarts heffen (28 tegen 30% van het maximum: Campos 2020)
+  [['dvoor'], /PUSH ?PRESS/, ['tri', 'quad', 'dzij']],
+  [['dvoor'], /JAMMER|LANDMINE/, ['bovb', 'tri']],
+  [['dvoor'], /PRESS|ARNOLD|\bOHP\b|MILITARY|HANDSTAND/, ['dzij', 'tri']],
+  // voorwaarts heffen: voorste schouder en borst (Coratella 2020). De bovenborst is het deel dat de arm heft
+  [['dvoor'], /RAISE|FRONT|VOORSTE|VOORWAARTS/, ['bovb']],
   [['dzij'], /UPRIGHT/, ['trap', 'dvoor']],
-  [['dach'], /FACE.?PULL/, ['trap']],
-  [['lats'], /STRAIGHT.?ARM|PULLOVER/, []],
-  [['lats'], /\bROW\b|ROEI|T.?BAR/, ['dach', 'bic', 'trap']],
-  [['lats'], /PULL.?UPS?|CHIN|PULL.?DOWN|LAT PULL|INVERTED/, ['bic', 'dach']],
-  [['onder'], /DEADLIFT/, ['ham', 'bil', 'trap']],
+  // zijwaarts heffen: zijkant 30%, achterkant 24%, voorkant 21% van het maximum (Campos 2020)
+  [['dzij'], /LATERAL|RAISE|ZIJ|SIDE/, ['dvoor', 'dach']],
+  [['dach'], /ROTATI/, []],
+  [['dach'], /\bROWS?\b/, ['trap', 'bic']],
+  // armen naar achteren openen: de traps trekken de schouderbladen naar elkaar
+  [['dach'], /REAR|REVERSE|ACHTERSTE|FACE.?PULL|PULL.?APART|BENT.?OVER|FLY|FLYE/, ['trap']],
+  // rug
+  [['lats'], /STRAIGHT.?ARM|GESTREKTE ARM|PULLOVER/, ['tri', 'dach']],
+  [['lats'], /MUSCLE.?UP/, ['bic', 'tri', 'onb']],
+  [['lats'], /\bROWS?\b|ROEI|\bT.?BAR|BENCH PULL/, ['dach', 'bic', 'trap']],
+  [['lats'], /PULL.?UPS?|CHIN|PULL.?DOWN|LAT PULL/, ['bic', 'dach']],
+  // deadlift: bovenbenen meten hoger dan billen en hamstrings (overzicht Martín-Fuentes 2020); traps en onderarmen houden alleen vast
+  [['onder'], /RACK PULL/, ['bil', 'ham']],
+  [['onder'], /DEADLIFT/, ['bil', 'ham', 'quad']],
   [['onder'], /BACK EXT|HYPEREXT|GOOD ?MORNING/, ['bil', 'ham']],
+  // armen. Bij elke curl buigt de bovenkant van je onderarm (brachioradialis) mee, met palmen omhoog zelfs iets meer dan bij een hammer curl (Coratella 2023)
   [['bic'], /CHIN.?UP/, ['lats', 'onda']],
-  [['bic'], /HAMMER|REVERSE CURL/, ['onda']],
+  [['bic'], /CURL|BICEP|HAMMER|PREACHER|SCOTT|ARMBUIG|\bMET (BAR|STANG)\b/, ['onda']],
+  [['onda'], /SUPINATION/, ['bic']],
+  [['onda'], /FARMER|CARRY/, ['trap', 'bil', 'quad']],
   [['tri'], /\bDIPS?\b/, ['onb', 'dvoor']],
-  [['tri'], /CLOSE.?GRIP|DIAMOND|PUSH.?UPS?/, ['borst', 'dvoor']],
+  [['tri'], /REVERSE.*BENCH|REVERSE.?GRIP.*(BENCH|PRESS\b)/, ['bovb', 'dvoor']],
+  [['tri'], /EXTENSION|SKULL|PUSH.?DOWN|KICK.?BACK|TO CHIN|TATE|OVERHEAD/, []],
+  [['tri'], /CLOSE.?GRIP|DIAMOND|PUSH.?UPS?|(FLOOR|BOARD|PIN|JM|BENCH) PRESS/, ['borst', 'dvoor']],
+  // benen
   [['quad'], /SISSY|LEG EXT/, []],
-  [['quad'], /SQUAT|LEG PRESS|HACK|LUNGE|STEP.?UP|SPLIT|BELG/, ['bil', 'ham']],
-  [['ham'], /RDL|ROMANIAN|STIFF|DEADLIFT|GOOD ?MORNING/, ['bil', 'onder']],
-  [['bil'], /THRUST|BRIDGE/, ['ham']]
+  // springen: bovenbenen en billen leveren de meeste kracht, de kuiten maken het af (Pandy en Zajac 1991)
+  [['quad'], /JUMP|\bHOPS?\b|BOUND|\bLEAP|SKIP|BUTT KICK|PUSH.?OFF/, ['bil', 'kuit']],
+  [['quad'], /\bJERK/, ['bil', 'dvoor', 'tri']],
+  [['quad'], /\bCLEAN|SNATCH/, ['bil', 'ham', 'trap']],
+  // op één been moeten de hamstrings meer doen dan op twee
+  [['quad'], /LUNGE|SPLIT|STEP.?UP|BULGAR|BELG|PISTOL|ONE.?LEG|SINGLE.?LEG/, ['bil', 'ham']],
+  // squat en leg press: na tien weken squatten waren bovenbenen, billen en adductoren gegroeid en de hamstrings niet (Kubo 2019)
+  [['quad'], /SQUAT|KNIEBUIG|LEG PRESS|BEENPERS|HACK/, ['bil']],
+  [['ham'], /\bRDL\b|ROMANIAN|STIFF|DEADLIFT|GOOD ?MORNING|SWING|CLEAN|HYPEREXT/, ['bil', 'onder']],
+  [['ham'], /GLUTE.?HAM/, ['bil', 'kuit']],
+  // leg curl: de kuitspier loopt over de knie en buigt mee (Gallucci en Challis 2002)
+  [['ham'], /LEG CURL|HAMSTRING (CURL|SLIDE)|NORDIC/, ['kuit']],
+  [['bil'], /PULL.?THROUGH/, ['ham', 'onder']],
+  [['bil'], /THRUST|BRIDGE|KICK.?BACK|HIP (EXT|LIFT)|LEG LIFT/, ['ham']],
+  // core: bij crunches, sit-ups en knieheffen werken de schuine buikspieren flink mee, bij uitrollen ook de lats (Escamilla 2006 en 2010)
+  [['abs'], /ROLL.?OUT|WHEEL|BUIKWIEL|FALL.?OUT/, ['obl', 'lats']],
+  [['abs'], /CRUNCH|SIT.?UP|RAISE|PLANK|PULL.?IN|TUCK|PIKE|JACK|BIKE|\bBUG\b|COCOON|BOTTOMS UP|BUTT.?UP|ABDOMINAL|\bABS\b|BUIK/, ['obl']],
+  [['obl'], /SIDE (PLANK|BRIDGE)|ZIJ\w* PLANK/, ['bil', 'abs']],
+  [['obl'], /SIDE BEND|ROTARY/, []],
+  [['obl'], /TWIST|CRUNCH|CHOP|PALLOF|HEEL|OBLIQUE|SCHUIN/, ['abs']]
 ];
+// de regel die bij een naam hoort (index), of -1 als geen regel past. Een regel met een lege lijst betekent: bewust geen meehelpers
+function bmSecHit(nm, p){
+  for(var i = 0; i < BM_SEC.length; i++) if(BM_SEC[i][0].indexOf(p) >= 0 && BM_SEC[i][1].test(nm)) return i;
+  return -1;
+}
 var BM_SC = {};
 function bmSecAuto(nm, p){
   if(!p) return [];
   var key = p + '|' + nm, v = BM_SC[key], i;
   if(v !== undefined) return v;
-  v = [];
-  for(i = 0; i < BM_SEC.length; i++) if(BM_SEC[i][0].indexOf(p) >= 0 && BM_SEC[i][1].test(nm)){ v = BM_SEC[i][2]; break; }
+  i = bmSecHit(nm, p); v = i < 0 ? [] : BM_SEC[i][2];
   BM_SC[key] = v;
   return v;
 }
@@ -12170,6 +12247,8 @@ function bmKey(lv, nm, map){
 }
 // [[eenheid, gewicht]] voor één oefening: de hoofdspier (of -groep) telt 1; met mix ook de meespelende spieren, elk een halve set.
 // Op groepsniveau krijgt een andere groep per set één halve set (de eigen groep telt al volledig).
+// alle hoofdspieren en meehelpers van een oefening zoals op de oefeningpagina (xlRol): bankdrukken = boven-, midden- en onderborst, een deadlift = billen, hamstrings en onderrug
+function bmRol(nm, c){ return xlRol({K: nm, n: nm, e: null, g: c, p: bmMuscle(nm, c), s: bmSecSrc(nm, c).ids}); }
 function bmKeys(lv, nm, map, mix){
   var c = map[nm]; if(!c) return [];
   c = catKey(c);
@@ -12180,6 +12259,11 @@ function bmKeys(lv, nm, map, mix){
     if(!k || k === c || seen[k]) return;
     seen[k] = 1; out.push([k, BM_HALF]);
   });
+  // borst (v1.46): de andere twee delen werken mee en tellen een halve set; op groepsniveau verandert er niets
+  if(lv === 'm' && c === 'Borst' && p){
+    var R = bmRol(nm, c);
+    R.m.concat(R.h).forEach(function(k){ if(k !== p && BM_PAR[k] === 'Borst' && !seen[k]){ seen[k] = 1; out.push([k, BM_HALF]); } });
+  }
   return out;
 }
 // n = (gewogen) sets, vol = (gewogen) volume, ns = trainingen waarin de eenheid meedeed. mix = meespelende spieren tellen een halve set mee
@@ -12207,6 +12291,10 @@ function bmLastBy(lv, mix){
     if(!s.rawDate) return;
     s.exercises.forEach(function(ex){
       var ks = bmKeys(lv, String(ex.name).toUpperCase(), map, mix); if(!ks.length || !ex.sets.some(setOk)) return;
+      if(lv === 'm' && !mix && bmMixOn()){   // herstel: alle hoofdspieren van de oefening zijn belast, niet alleen de spier die de hele set krijgt
+        var nm = String(ex.name).toUpperCase(), c = catKey(map[nm]);
+        if(BM_FALL[c]) ks = ks.concat(bmRol(nm, c).m.map(function(m){ return [m, 1]; }));
+      }
       ks.forEach(function(kw){ var k = kw[0]; if(!out[k] || s.rawDate > out[k]) out[k] = s.rawDate; });
     });
   });
@@ -13198,6 +13286,10 @@ function bmSesMuscles(s){   // {main: [ids], help: [ids]} op spierniveau, in de 
     if(!ex.sets.some(setHasData)) return;
     var nm = String(ex.name).toUpperCase(), ks = bmKeys('m', nm, map, true), c = map[nm] && catKey(map[nm]);
     if(c && !ks.some(function(k){ return k[1] === 1; })) BM_MU.forEach(function(m){ if(BM_PAR[m[0]] === c) w[m[0]] = 1; });   // spier niet te bepalen: de hele groep
+    if(c && BM_FALL[c] && bmMixOn()){   // dezelfde verdeling als op de oefeningpagina (v1.46)
+      var R = bmRol(nm, c);
+      if(R.m[0]) ks = R.m.map(function(m){ return [m, 1]; }).concat(R.h.filter(function(m){ return BM_PAR[m]; }).map(function(m){ return [m, BM_HALF]; }));
+    }
     ks.forEach(function(k){
       w[k[0]] = Math.max(w[k[0]] || 0, k[1]);
       if(k[1] < 1){ var l = by[k[0]] || (by[k[0]] = []), t = niceEx(ex.name); if(l.indexOf(t) < 0) l.push(t); }
@@ -13367,7 +13459,7 @@ ACT.scgo = function(){
 // Bron: free-exercise-db (https://github.com/yuhonas/free-exercise-db), publiek domein (Unlicense).
 // 741 krachtoefeningen (strength, powerlifting, olympic weightlifting, strongman, plyometrics); rekken en cardio zijn weggelaten.
 // Regel: naam|apparatuur|c (compound) of i (isolation)|hoofdspier|tweede spieren. Codes en koppeling aan GymLog-spieren: src/catalog.js.
-var CG_RAW = '3/4 Sit-Up|w|c|abd|\nAb Crunch Machine|m|i|abd|\nAb Roller|o|c|abd|sho\nAdvanced Kettlebell Windmill|k|i|abd|glu,ham,sho\nAir Bike|w|c|abd|\nAlternate Hammer Curl|d|i|bic|for\nAlternate Heel Touchers|w|i|abd|\nAlternate Incline Dumbbell Curl|d|i|bic|for\nAlternate Leg Diagonal Bound|w|c|qua|abu,add,cal,glu,ham\nAlternating Cable Shoulder Press|c|c|sho|tri\nAlternating Deltoid Raise|d|i|sho|\nAlternating Floor Press|k|c|che|abd,sho,tri\nAlternating Hang Clean|k|c|ham|bic,cal,for,glu,low,tra\nAlternating Hanging Knee Raises|w|c|abd|\nAlternating Kettlebell Press|k|c|sho|tri\nAlternating Kettlebell Row|k|i|mid|bic,lat\nAlternating Renegade Row|k|c|mid|abd,bic,che,lat,tri\nAlternating Split Squat Jumps|w|c|ham|cal,glu,qua\nAnti-Gravity Press|b|c|sho|mid,tra,tri\nArnold Dumbbell Press|d|c|sho|tri\nAround The Worlds|d|c|che|sho\nAtlas Stone Trainer|o|c|low|bic,for,glu,ham,qua\nAtlas Stones|o|c|low|abd,add,bic,cal,for,glu,ham,mid,qua,tra\nAxle Deadlift|o|c|low|for,glu,ham,mid,qua,tra\nBack Flyes - With Bands|n|c|sho|mid,tri\nBackward Drag|o|c|qua|cal,for,glu,ham,low\nBackward Medicine Ball Throw|a|c|sho|\nBalance Board|o|c|cal|ham,qua\nBall Leg Curl|x|i|ham|cal,glu\nBand Assisted Pull-Up|o|c|lat|abd,for,mid\nBand Good Morning|n|c|ham|glu,low\nBand Good Morning (Pull Through)|n|c|ham|glu,low\nBand Hip Adductions|n|i|add|\nBand Pull Apart|n|i|sho|mid,tra\nBand Skull Crusher|n|i|tri|\nBarbell Ab Rollout|b|c|abd|low,sho\nBarbell Ab Rollout - On Knees|b|c|abd|low,sho\nBarbell Bench Press - Medium Grip|b|c|che|sho,tri\nBarbell Curl|b|i|bic|for\nBarbell Curls Lying Against An Incline|b|i|bic|\nBarbell Deadlift|b|c|glu|ham,qua,cal,for,lat,low,mid,tra\nBarbell Full Squat|b|c|qua|cal,glu,ham,low\nBarbell Glute Bridge|b|c|glu|cal,ham\nBarbell Guillotine Bench Press|b|c|che|sho,tri\nBarbell Hack Squat|b|c|qua|cal,for,ham\nBarbell Hip Thrust|b|c|glu|cal,ham\nBarbell Incline Bench Press - Medium Grip|b|c|che|sho,tri\nBarbell Incline Shoulder Raise|b|c|sho|che\nBarbell Lunge|b|c|qua|cal,glu,ham\nBarbell Rear Delt Row|b|c|sho|bic,lat,mid\nBarbell Rollout from Bench|b|c|abd|glu,ham,lat,sho\nBarbell Seated Calf Raise|b|i|cal|\nBarbell Shoulder Press|b|c|sho|che,tri\nBarbell Shrug|b|i|tra|\nBarbell Shrug Behind The Back|b|i|tra|for,mid\nBarbell Side Bend|b|i|abd|low\nBarbell Side Split Squat|b|c|qua|cal,ham,low\nBarbell Squat|b|c|qua|cal,glu,ham,low\nBarbell Squat To A Bench|b|c|qua|cal,glu,ham,low\nBarbell Step Ups|b|c|qua|cal,glu,ham\nBarbell Walking Lunge|b|c|qua|cal,glu,ham\nBattling Ropes|o|c|sho|che,for\nBear Crawl Sled Drags|o|c|qua|cal,glu,ham\nBench Dips|w|c|tri|che,sho\nBench Jump|w|c|qua|cal,glu,ham\nBench Press - Powerlifting|b|c|tri|che,for,lat,sho\nBench Press - With Bands|n|c|che|sho,tri\nBench Press with Chains|b|c|tri|che,lat,sho\nBench Sprint|o|c|qua|cal,glu,ham\nBent Over Barbell Row|b|c|mid|bic,lat,sho\nBent Over Dumbbell Rear Delt Raise With Head On Bench|d|i|sho|\nBent Over Low-Pulley Side Lateral|c|i|sho|low,mid,tra\nBent Over One-Arm Long Bar Row|b|c|mid|bic,lat,low,tra\nBent Over Two-Arm Long Bar Row|b|c|mid|bic,lat\nBent Over Two-Dumbbell Row|d|c|mid|bic,lat,sho\nBent Over Two-Dumbbell Row With Palms In|d|c|mid|bic,lat\nBent Press|k|c|abd|glu,ham,low,qua,sho,tri\nBent-Arm Barbell Pullover|b|c|lat|che,sho,tri\nBent-Arm Dumbbell Pullover|d|c|che|lat,sho,tri\nBent-Knee Hip Raise|w|c|abd|\nBoard Press|b|c|tri|che,for,lat,sho\nBody Tricep Press|w|i|tri|\nBody-Up|w|i|tri|abd,for\nBodyweight Flyes|e|i|che|abd,sho,tri\nBodyweight Mid Row|o|c|mid|bic,lat\nBodyweight Squat|w|c|qua|glu,ham\nBodyweight Walking Lunge|w|c|qua|cal,glu,ham\nBosu Ball Cable Crunch With Side Bends|c|i|abd|\nBottoms Up|w|c|abd|\nBottoms-Up Clean From The Hang Position|k|c|for|bic,sho\nBox Jump (Multiple Response)|o|c|ham|abu,add,cal,glu,qua\nBox Skip|o|c|ham|abu,add,cal,glu,qua\nBox Squat|b|c|qua|add,cal,glu,ham,low\nBox Squat with Bands|b|c|qua|abu,add,cal,glu,ham,low\nBox Squat with Chains|b|c|qua|abu,add,cal,glu,ham,low\nBradford/Rocky Presses|b|c|sho|tri\nButt Lift (Bridge)|w|i|glu|ham\nButt-Ups|w|c|abd|\nButterfly|m|i|che|\nCable Chest Press|c|c|che|sho,tri\nCable Crossover|c|i|che|sho\nCable Crunch|c|i|abd|\nCable Deadlifts|c|c|qua|for,glu,ham,low\nCable Hammer Curls - Rope Attachment|c|i|bic|\nCable Hip Adduction|c|i|add|\nCable Incline Pushdown|c|i|lat|\nCable Incline Triceps Extension|c|i|tri|\nCable Internal Rotation|c|c|sho|\nCable Iron Cross|c|i|che|\nCable Judo Flip|c|c|abd|\nCable Lying Triceps Extension|c|i|tri|\nCable One Arm Tricep Extension|c|i|tri|\nCable Preacher Curl|c|i|bic|for\nCable Rear Delt Fly|c|i|sho|\nCable Reverse Crunch|c|i|abd|\nCable Rope Overhead Triceps Extension|c|i|tri|\nCable Rope Rear-Delt Rows|c|c|sho|bic,mid\nCable Russian Twists|c|c|abd|\nCable Seated Crunch|c|i|abd|\nCable Seated Lateral Raise|c|i|sho|mid,tra\nCable Shoulder Press|c|c|sho|tri\nCable Shrugs|c|i|tra|\nCable Wrist Curl|c|i|for|\nCalf Press|m|i|cal|\nCalf Press On The Leg Press Machine|m|i|cal|\nCalf Raise On A Dumbbell|d|i|cal|\nCalf Raises - With Bands|n|i|cal|\nCalf-Machine Shoulder Shrug|m|i|tra|\nCar Deadlift|o|c|qua|for,glu,ham,low,tra\nCar Drivers|b|i|sho|for\nCarioca Quick Step|w|c|add|abd,abu,cal,glu,ham,qua\nCatch and Overhead Throw|a|c|lat|abd,che,sho\nChain Handle Extension|o|i|tri|\nChain Press|o|c|che|sho,tri\nChair Squat|m|c|qua|cal,glu,ham\nChest Push (multiple response)|a|c|che|abd,sho,tri\nChest Push (single response)|a|c|che|abd,sho,tri\nChest Push from 3 point stance|a|c|che|abd,sho,tri\nChest Push with Run Release|a|c|che|abd,sho,tri\nChin-Up|w|c|lat|bic,for,mid\nCircus Bell|o|c|sho|for,glu,ham,low,tra,tri\nClean|b|c|ham|cal,for,glu,low,qua,sho,tra\nClean and Jerk|b|c|sho|abd,glu,ham,low,qua,tra,tri\nClean and Press|b|c|sho|abd,cal,glu,ham,low,mid,qua,tra,tri\nClean Deadlift|b|c|ham|for,glu,low,mid,qua,tra\nClean from Blocks|b|c|qua|cal,glu,ham,sho,tra\nClean Pull|b|c|qua|for,glu,ham,low,tra\nClean Shrug|b|c|tra|for,sho\nClock Push-Up|w|c|che|sho,tri\nClose-Grip Barbell Bench Press|b|c|tri|che,sho\nClose-Grip Dumbbell Press|d|c|tri|che,sho\nClose-Grip EZ Bar Curl|b|i|bic|for\nClose-Grip EZ-Bar Curl with Band|e|i|bic|for\nClose-Grip EZ-Bar Press|e|c|tri|che,sho\nClose-Grip Front Lat Pulldown|c|c|lat|bic,mid,sho\nClose-Grip Push-Up off of a Dumbbell|w|c|tri|abd,che,sho\nClose-Grip Standing Barbell Curl|b|i|bic|for\nCocoons|w|c|abd|\nConan\'s Wheel|o|c|qua|abd,bic,cal,for,low,sho,tra\nConcentration Curls|d|i|bic|for\nCross Body Hammer Curl|d|i|bic|for\nCross Over - With Bands|n|c|che|bic,sho\nCross-Body Crunch|w|c|abd|\nCrucifix|o|i|sho|for\nCrunch - Hands Overhead|w|i|abd|\nCrunch - Legs On Exercise Ball|x|i|abd|\nCrunches|w|i|abd|\nCuban Press|d|c|sho|tra\nDead Bug|w|c|abd|\nDeadlift with Bands|b|c|low|for,glu,ham,mid,qua,tra\nDeadlift with Chains|b|c|low|for,glu,ham,mid,qua,tra\nDecline Barbell Bench Press|b|c|che|sho,tri\nDecline Close-Grip Bench To Skull Crusher|b|c|tri|che,sho\nDecline Crunch|w|i|abd|\nDecline Dumbbell Bench Press|d|c|che|sho,tri\nDecline Dumbbell Flyes|d|c|che|\nDecline Dumbbell Triceps Extension|d|i|tri|\nDecline EZ Bar Triceps Extension|b|i|tri|\nDecline Oblique Crunch|w|c|abd|\nDecline Push-Up|w|c|che|sho,tri\nDecline Reverse Crunch|w|c|abd|\nDecline Smith Press|m|c|che|sho,tri\nDeficit Deadlift|b|c|low|for,glu,ham,mid,qua,tra\nDepth Jump Leap|o|c|qua|abu,add,cal,glu,ham\nDip Machine|m|c|tri|che,sho\nDips - Chest Version|o|c|che|sho,tri\nDips - Triceps Version|w|c|tri|che,sho\nDonkey Calf Raises|o|i|cal|\nDouble Kettlebell Alternating Hang Clean|k|c|ham|bic,cal,for,glu,low,qua,tra\nDouble Kettlebell Jerk|k|c|sho|cal,qua,tri\nDouble Kettlebell Push Press|k|c|sho|cal,qua,tri\nDouble Kettlebell Snatch|k|c|sho|glu,ham,qua\nDouble Kettlebell Windmill|k|c|abd|glu,ham,sho,tri\nDouble Leg Butt Kick|w|c|qua|abu,add,cal,glu,ham\nDownward Facing Balance|x|i|glu|abd,ham\nDrag Curl|b|c|bic|for\nDrop Push|o|c|che|sho,tri\nDumbbell Alternate Bicep Curl|d|i|bic|for\nDumbbell Bench Press|d|c|che|sho,tri\nDumbbell Bench Press with Neutral Grip|d|c|che|sho,tri\nDumbbell Bicep Curl|d|i|bic|for\nDumbbell Clean|d|c|ham|cal,for,glu,low,qua,sho,tra\nDumbbell Floor Press|d|c|tri|che,sho\nDumbbell Flyes|d|i|che|\nDumbbell Incline Row|d|c|mid|bic,for,lat,sho\nDumbbell Incline Shoulder Raise|d|i|sho|tri\nDumbbell Lunges|d|c|qua|cal,glu,ham\nDumbbell Lying One-Arm Rear Lateral Raise|d|i|sho|mid\nDumbbell Lying Pronation|d|i|for|\nDumbbell Lying Rear Lateral Raise|d|i|sho|\nDumbbell Lying Supination|d|i|for|\nDumbbell One-Arm Shoulder Press|d|c|sho|tri\nDumbbell One-Arm Triceps Extension|d|i|tri|\nDumbbell One-Arm Upright Row|d|c|sho|bic,tra\nDumbbell Prone Incline Curl|d|i|bic|\nDumbbell Raise|d|c|sho|bic\nDumbbell Rear Lunge|d|c|qua|cal,glu,ham\nDumbbell Scaption|d|i|sho|tra\nDumbbell Seated Box Jump|d|c|qua|cal,glu,ham\nDumbbell Seated One-Leg Calf Raise|d|i|cal|\nDumbbell Shoulder Press|d|c|sho|tri\nDumbbell Shrug|d|i|tra|\nDumbbell Side Bend|d|i|abd|\nDumbbell Squat|d|c|qua|cal,glu,ham,low\nDumbbell Squat To A Bench|d|c|qua|cal,glu,ham,low\nDumbbell Step Ups|d|c|qua|cal,glu,ham\nDumbbell Tricep Extension -Pronated Grip|d|i|tri|\nElbow to Knee|w|c|abd|\nElevated Back Lunge|b|c|qua|glu,ham\nElevated Cable Rows|c|c|lat|mid,tra\nExercise Ball Crunch|x|i|abd|\nExercise Ball Pull-In|x|c|abd|\nExtended Range One-Arm Kettlebell Floor Press|k|c|che|sho,tri\nExternal Rotation|d|i|sho|\nExternal Rotation with Band|n|c|sho|\nExternal Rotation with Cable|c|i|sho|\nEZ-Bar Curl|e|i|bic|\nEZ-Bar Skullcrusher|e|i|tri|for\nFace Pull|c|c|sho|mid\nFarmer\'s Walk|o|c|for|abd,glu,ham,low,qua,tra\nFast Skipping|w|c|qua|abu,add,cal,glu,ham\nFinger Curls|b|i|for|\nFlat Bench Cable Flyes|c|i|che|\nFlat Bench Leg Pull-In|w|c|abd|\nFlat Bench Lying Leg Raise|w|i|abd|\nFlexor Incline Dumbbell Curls|d|i|bic|\nFloor Glute-Ham Raise|w|i|ham|cal,glu\nFloor Press|b|c|tri|che,sho\nFloor Press with Chains|b|c|tri|che,sho\nFlutter Kicks|w|c|glu|ham\nForward Drag with Press|o|c|che|cal,glu,ham,qua,sho,tri\nFrankenstein Squat|b|c|qua|abd,cal,glu,ham\nFreehand Jump Squat|w|c|qua|cal,glu,ham\nFrog Hops|w|c|qua|cal,glu,ham\nFrog Sit-Ups|w|i|abd|\nFront Barbell Squat|b|c|qua|cal,glu,ham\nFront Barbell Squat To A Bench|b|c|qua|cal,glu,ham\nFront Box Jump|o|c|ham|abu,add,cal,glu,qua\nFront Cable Raise|c|i|sho|\nFront Cone Hops (or hurdle hops)|o|c|qua|abu,add,cal,glu,ham\nFront Dumbbell Raise|d|i|sho|\nFront Incline Dumbbell Raise|d|i|sho|\nFront Plate Raise|o|i|sho|\nFront Raise And Pullover|b|c|che|lat,sho,tri\nFront Squat (Clean Grip)|b|c|qua|abd,glu,ham\nFront Squats With Two Kettlebells|k|c|qua|cal,glu\nFront Two-Dumbbell Raise|d|i|sho|\nFull Range-Of-Motion Lat Pulldown|c|c|lat|bic,mid,sho\nGironda Sternum Chins|o|c|lat|bic,mid\nGlute Ham Raise|m|c|ham|cal,glu\nGlute Kickback|w|c|glu|ham\nGoblet Squat|k|c|qua|cal,glu,ham,sho\nGood Morning|b|c|ham|abd,glu,low\nGood Morning off Pins|b|c|ham|abd,glu,low\nGorilla Chin/Crunch|w|c|abd|bic,lat\nHack Squat|m|c|qua|cal,glu,ham\nHammer Curls|d|i|bic|\nHammer Grip Incline DB Bench Press|d|c|che|sho,tri\nHandstand Push-Ups|w|c|sho|tri\nHang Clean|b|c|qua|cal,for,glu,ham,low,sho,tra\nHang Clean - Below the Knees|b|c|qua|cal,for,glu,ham,low,sho,tra\nHang Snatch|b|c|ham|abd,cal,for,glu,low,qua,sho,tra\nHang Snatch - Below Knees|b|c|ham|abd,cal,for,glu,low,qua,sho,tra\nHanging Bar Good Morning|b|c|ham|abd,glu,low\nHanging Leg Raise|w|i|abd|\nHanging Pike|w|c|abd|\nHeaving Snatch Balance|b|c|qua|abd,for,glu,ham,sho,tri\nHeavy Bag Thrust|o|c|che|abd,sho,tri\nHigh Cable Curls|c|c|bic|\nHip Extension with Bands|n|c|glu|ham\nHip Flexion with Band|n|c|qua|\nHip Lift with Band|n|c|glu|cal,ham\nHurdle Hops|o|c|ham|abu,add,cal,glu\nHyperextensions (Back Extensions)|o|i|low|glu,ham\nHyperextensions With No Hyperextension Bench|w|c|low|glu,ham\nIncline Barbell Triceps Extension|b|i|tri|for\nIncline Bench Pull|b|i|mid|lat,sho\nIncline Cable Chest Press|c|c|che|sho,tri\nIncline Cable Flye|c|i|che|sho\nIncline Dumbbell Bench With Palms Facing In|d|c|che|sho,tri\nIncline Dumbbell Curl|d|i|bic|\nIncline Dumbbell Flyes|d|c|che|sho\nIncline Dumbbell Flyes - With A Twist|d|c|che|sho\nIncline Dumbbell Press|d|c|che|sho,tri\nIncline Hammer Curls|d|i|bic|\nIncline Inner Biceps Curl|d|i|bic|\nIncline Push-Up|w|c|che|sho,tri\nIncline Push-Up Close-Grip|w|c|tri|che,sho\nIncline Push-Up Depth Jump|o|c|che|sho,tri\nIncline Push-Up Medium|w|c|che|abd,sho,tri\nIncline Push-Up Reverse Grip|w|c|che|abd,sho,tri\nIncline Push-Up Wide|w|c|che|abd,sho,tri\nInternal Rotation with Band|n|i|sho|\nInverted Row|o|c|mid|lat\nInverted Row with Straps|o|c|mid|bic,lat\nIron Cross|d|c|sho|che,glu,ham,low,qua,tra\nIsometric Chest Squeezes|w|c|che|sho,tri\nIsometric Neck Exercise - Front And Back|w|i|nec|\nIsometric Neck Exercise - Sides|w|i|nec|\nIsometric Wipers|w|c|che|abd,sho,tri\nJackknife Sit-Up|w|c|abd|\nJanda Sit-Up|w|i|abd|\nJefferson Squats|b|c|qua|cal,glu,ham,low,tra\nJerk Balance|b|c|sho|glu,ham,qua,tri\nJerk Dip Squat|b|c|qua|abd,cal\nJM Press|b|c|tri|che,sho\nKeg Load|o|c|low|abd,bic,cal,for,glu,ham,mid,qua,sho,tra\nKettlebell Arnold Press|k|c|sho|tri\nKettlebell Dead Clean|k|c|ham|cal,glu,low,qua,tra\nKettlebell Figure 8|k|c|abd|ham,sho\nKettlebell Halo|k|c|sho|tra,mid,abd,tri\nKettlebell Halo with Overhead Extension|k|c|sho|tri,tra,mid,abd\nKettlebell Hang Clean|k|c|ham|cal,glu,low,sho,tra\nKettlebell One-Legged Deadlift|k|c|ham|glu,low\nKettlebell Overhead Triceps Extension|k|i|tri|sho,abd\nKettlebell Pass Between The Legs|k|c|abd|glu,ham,sho\nKettlebell Pirate Ships|k|c|sho|abd\nKettlebell Pistol Squat|k|c|qua|cal,glu,ham,sho\nKettlebell Seated Press|k|c|sho|tri\nKettlebell Seesaw Press|k|c|sho|tri\nKettlebell Sumo High Pull|k|c|tra|add,glu,ham,qua,sho\nKettlebell Thruster|k|c|sho|qua,tri\nKettlebell Turkish Get-Up (Lunge style)|k|c|sho|abd,ham,qua,tri\nKettlebell Turkish Get-Up (Squat style)|k|c|sho|abd,cal,ham,qua,tri\nKettlebell Windmill|k|c|abd|glu,ham,sho,tri\nKipping Muscle Up|o|c|lat|abd,bic,for,mid,sho,tra,tri\nKnee Tuck Jump|w|c|ham|abu,add,cal,glu,qua\nKnee/Hip Raise On Parallel Bars|o|i|abd|\nKneeling Arm Drill|w|i|sho|abd\nKneeling Cable Crunch With Alternating Oblique Twists|c|i|abd|\nKneeling Cable Triceps Extension|c|i|tri|\nKneeling High Pulley Row|c|c|lat|bic,mid\nKneeling Jump Squat|b|c|glu|cal,ham,qua\nKneeling Single-Arm High Pulley Row|c|c|lat|bic,mid\nKneeling Squat|b|c|glu|abd,ham,low\nLandmine 180\'s|b|c|abd|glu,low,sho\nLandmine Linear Jammer|b|c|sho|abd,cal,che,ham,qua,tri\nLateral Bound|w|c|add|abu,cal,glu,ham,qua\nLateral Box Jump|o|c|add|abu,cal,glu,ham,qua\nLateral Cone Hops|o|c|add|abu,cal,glu,ham,qua\nLateral Raise - With Bands|n|i|sho|\nLeg Extensions|m|i|qua|\nLeg Lift|w|i|glu|ham\nLeg Press|m|c|qua|cal,glu,ham\nLeg Pull-In|w|c|abd|\nLeg-Over Floor Press|k|c|che|sho,tri\nLeverage Chest Press|m|c|che|sho,tri\nLeverage Deadlift|m|c|qua|glu,ham\nLeverage Decline Chest Press|m|c|che|sho,tri\nLeverage High Row|m|c|mid|lat\nLeverage Incline Chest Press|m|c|che|sho,tri\nLeverage Iso Row|m|c|lat|bic,mid\nLeverage Shoulder Press|m|c|sho|tri\nLeverage Shrug|m|i|tra|for\nLinear 3-Part Start Technique|w|c|ham|cal,qua\nLinear Acceleration Wall Drill|w|c|ham|cal,glu,qua\nLinear Depth Jump|o|c|qua|cal,glu,ham\nLog Lift|o|c|sho|abd,che,glu,ham,low,mid,qua,tra,tri\nLondon Bridges|o|c|lat|bic,for,mid\nLow Cable Crossover|c|i|che|sho\nLow Cable Triceps Extension|c|i|tri|\nLow Pulley Row To Neck|c|c|sho|bic,mid,tra\nLunge Pass Through|k|c|ham|cal,glu,qua\nLunge Sprint|m|c|qua|cal,glu,ham\nLying Cable Curl|c|i|bic|\nLying Cambered Barbell Row|b|i|mid|bic,lat,tra\nLying Close-Grip Bar Curl On High Pulley|c|i|bic|\nLying Close-Grip Barbell Triceps Extension Behind The Head|b|i|tri|\nLying Close-Grip Barbell Triceps Press To Chin|e|i|tri|\nLying Dumbbell Tricep Extension|d|i|tri|che,sho\nLying Face Down Plate Neck Resistance|o|i|nec|\nLying Face Up Plate Neck Resistance|o|i|nec|\nLying High Bench Barbell Curl|b|i|bic|\nLying Leg Curls|m|i|ham|\nLying Machine Squat|m|c|qua|cal,glu,ham\nLying One-Arm Lateral Raise|d|i|sho|\nLying Rear Delt Raise|d|i|sho|\nLying Supine Dumbbell Curl|d|i|bic|\nLying T-Bar Row|m|c|mid|bic,lat\nLying Triceps Press|e|i|tri|\nMachine Bench Press|m|c|che|sho,tri\nMachine Bicep Curl|m|i|bic|\nMachine Preacher Curls|m|i|bic|\nMachine Shoulder (Military) Press|m|c|sho|tri\nMachine Triceps Extension|m|i|tri|\nMedicine Ball Chest Pass|a|c|che|sho,tri\nMedicine Ball Full Twist|a|c|abd|sho\nMedicine Ball Scoop Throw|a|c|sho|abd,ham,qua\nMiddle Back Shrug|d|i|mid|\nMixed Grip Chin|o|c|mid|bic,lat\nMonster Walk|n|c|abu|\nMountain Climbers|w|c|qua|che,ham,sho\nMoving Claw Series|w|c|ham|cal,qua\nMuscle Snatch|b|c|ham|glu,low,qua,sho,tri\nMuscle Up|o|c|lat|abd,bic,for,mid,sho,tra,tri\nNarrow Stance Hack Squats|m|c|qua|cal,glu,ham\nNarrow Stance Leg Press|m|c|qua|cal,glu,ham\nNarrow Stance Squats|b|c|qua|cal,glu,ham,low\nNatural Glute Ham Raise|w|c|ham|cal,glu,low\nNeck Press|b|c|che|sho,tri\nOblique Crunches|w|i|abd|\nOblique Crunches - On The Floor|w|i|abd|\nOlympic Squat|b|c|qua|cal,glu,ham\nOne Arm Chin-Up|o|c|mid|bic,for,lat\nOne Arm Dumbbell Bench Press|d|c|che|sho,tri\nOne Arm Dumbbell Preacher Curl|d|i|bic|\nOne Arm Floor Press|b|c|tri|che,sho\nOne Arm Lat Pulldown|c|c|lat|bic,mid\nOne Arm Pronated Dumbbell Triceps Extension|d|i|tri|\nOne Arm Supinated Dumbbell Triceps Extension|d|i|tri|\nOne Leg Barbell Squat|b|c|qua|cal,glu,ham\nOne-Arm Dumbbell Row|d|c|mid|bic,lat,sho\nOne-Arm Flat Bench Dumbbell Flye|d|i|che|\nOne-Arm High-Pulley Cable Side Bends|c|i|abd|\nOne-Arm Incline Lateral Raise|d|i|sho|\nOne-Arm Kettlebell Clean|k|c|ham|glu,low,sho,tra\nOne-Arm Kettlebell Clean and Jerk|k|c|sho|\nOne-Arm Kettlebell Floor Press|k|c|che|tri\nOne-Arm Kettlebell Jerk|k|c|sho|cal,qua,tri\nOne-Arm Kettlebell Military Press To The Side|k|c|sho|tri\nOne-Arm Kettlebell Para Press|k|c|sho|tri\nOne-Arm Kettlebell Push Press|k|c|sho|cal,qua,tri\nOne-Arm Kettlebell Row|k|c|mid|bic,lat\nOne-Arm Kettlebell Snatch|k|c|sho|cal,glu,ham,low,tra,tri\nOne-Arm Kettlebell Split Jerk|k|c|sho|glu,ham,qua,tri\nOne-Arm Kettlebell Split Snatch|k|c|sho|ham,qua\nOne-Arm Kettlebell Swings|k|c|ham|cal,glu,low,sho\nOne-Arm Long Bar Row|b|c|mid|bic,lat\nOne-Arm Medicine Ball Slam|a|c|abd|lat,sho\nOne-Arm Open Palm Kettlebell Clean|k|c|ham|for,glu,low,qua,sho\nOne-Arm Overhead Kettlebell Squats|k|c|qua|cal,glu,ham,sho\nOne-Arm Side Deadlift|b|c|qua|abd,cal,glu,ham,low,tra\nOne-Arm Side Laterals|d|i|sho|\nOne-Legged Cable Kickback|c|i|glu|ham\nOpen Palm Kettlebell Clean|k|c|ham|glu,low,qua,sho\nOtis-Up|o|c|abd|che,sho,tri\nOverhead Cable Curl|c|i|bic|\nOverhead Slam|a|c|lat|\nOverhead Squat|b|c|qua|abd,cal,glu,ham,low,sho,tri\nPallof Press|c|i|abd|che,sho,tri\nPallof Press With Rotation|c|c|abd|che,sho,tri\nPalms-Down Dumbbell Wrist Curl Over A Bench|d|i|for|\nPalms-Down Wrist Curl Over A Bench|b|i|for|\nPalms-Up Barbell Wrist Curl Over A Bench|b|i|for|\nPalms-Up Dumbbell Wrist Curl Over A Bench|d|i|for|\nParallel Bar Dip|o|c|tri|che,sho\nPhysioball Hip Bridge|x|c|glu|ham\nPin Presses|b|c|tri|che,for,lat,mid,sho\nPlank|w|i|abd|\nPlate Pinch|o|i|for|\nPlate Twist|o|c|abd|\nPlatform Hamstring Slides|o|i|ham|glu\nPlie Dumbbell Squat|d|c|qua|abd,cal,glu,ham\nPlyo Kettlebell Pushups|k|c|che|sho,tri\nPlyo Push-up|w|c|che|sho,tri\nPower Clean|b|c|ham|cal,for,glu,low,mid,qua,sho,tra,tri\nPower Clean from Blocks|b|c|ham|qua\nPower Jerk|b|c|qua|abd,cal,glu,ham,sho,tri\nPower Partials|d|i|sho|\nPower Snatch|b|c|ham|cal,glu,low,qua,sho,tra,tri\nPower Snatch from Blocks|b|c|qua|cal,for,glu,ham,low,sho,tra,tri\nPower Stairs|o|c|ham|add,cal,glu,low,qua,sho,tra\nPreacher Curl|b|i|bic|\nPreacher Hammer Dumbbell Curl|d|i|bic|for\nPress Sit-Up|b|c|abd|che,sho,tri\nProne Manual Hamstring|w|i|ham|\nPull Through|c|c|glu|ham,low\nPullups|w|c|lat|bic,mid\nPush Press|b|c|sho|qua,tri\nPush Press - Behind the Neck|b|c|sho|cal,qua,tri\nPush Up to Side Plank|w|c|che|abd,sho,tri\nPush-Up Wide|w|c|che|abd,sho,tri\nPush-Ups - Close Triceps Position|w|c|tri|che,sho\nPush-Ups With Feet Elevated|w|c|che|sho,tri\nPush-Ups With Feet On An Exercise Ball|x|c|che|sho,tri\nPushups|w|c|che|sho,tri\nPushups (Close and Wide Hand Positions)|w|c|che|sho,tri\nQuick Leap|o|c|qua|cal,ham\nRack Delivery|b|c|sho|for,tra\nRack Pull with Bands|b|c|low|for,glu,ham,qua,tra\nRack Pulls|b|c|low|for,glu,ham,tra\nReturn Push from Stance|a|c|sho|che,tri\nReverse Band Bench Press|b|c|tri|che,for,lat,mid,sho\nReverse Band Box Squat|b|c|qua|abu,add,cal,for,glu,ham,low\nReverse Band Deadlift|b|c|low|abu,add,cal,glu,ham,qua\nReverse Band Power Squat|b|c|qua|add,cal,glu,ham,low\nReverse Band Sumo Deadlift|b|c|ham|abu,add,cal,for,glu,low,qua,tra\nReverse Barbell Curl|b|i|bic|for\nReverse Barbell Preacher Curls|e|i|bic|for\nReverse Cable Curl|c|i|bic|for\nReverse Crunch|w|i|abd|\nReverse Flyes|d|i|sho|\nReverse Flyes With External Rotation|d|i|sho|\nReverse Grip Bent-Over Rows|b|c|mid|bic,lat,sho\nReverse Grip Triceps Pushdown|c|i|tri|\nReverse Hyperextension|m|i|ham|cal,glu\nReverse Machine Flyes|m|i|sho|\nReverse Plate Curls|o|i|bic|for\nReverse Triceps Bench Press|b|c|tri|che,sho\nRickshaw Carry|o|c|for|abd,cal,glu,ham,low,qua,tra\nRickshaw Deadlift|o|c|qua|for,glu,ham,low,tra\nRing Dips|o|c|tri|che,sho\nRocket Jump|w|c|qua|cal,ham\nRocking Standing Calf Raise|b|i|cal|\nRocky Pull-Ups/Pulldowns|o|c|lat|bic,mid,sho\nRomanian Deadlift|b|c|ham|cal,glu,low\nRomanian Deadlift from Deficit|b|c|ham|for,glu,low,tra\nRope Climb|o|c|lat|bic,for,mid,sho\nRope Crunch|c|i|abd|\nRope Straight-Arm Pulldown|c|i|lat|\nRussian Twist|w|c|abd|low\nSandbag Load|o|c|qua|abd,bic,cal,for,glu,ham,low,mid,sho,tra\nScapular Pull-Up|w|i|tra|lat,mid\nScissors Jump|w|c|qua|glu,ham\nSeated Band Hamstring Curl|o|i|ham|\nSeated Barbell Military Press|b|c|sho|tri\nSeated Barbell Twist|b|i|abd|\nSeated Bent-Over One-Arm Dumbbell Triceps Extension|d|i|tri|\nSeated Bent-Over Rear Delt Raise|d|i|sho|\nSeated Bent-Over Two-Arm Dumbbell Triceps Extension|d|i|tri|\nSeated Cable Rows|c|c|mid|bic,lat,sho\nSeated Cable Shoulder Press|c|c|sho|tri\nSeated Calf Raise|m|i|cal|\nSeated Close-Grip Concentration Barbell Curl|b|i|bic|\nSeated Dumbbell Curl|d|i|bic|\nSeated Dumbbell Inner Biceps Curl|d|i|bic|\nSeated Dumbbell Palms-Down Wrist Curl|d|i|for|\nSeated Dumbbell Palms-Up Wrist Curl|d|i|for|\nSeated Dumbbell Press|d|c|sho|tri\nSeated Flat Bench Leg Pull-In|w|c|abd|\nSeated Good Mornings|b|c|low|glu\nSeated Head Harness Neck Resistance|o|i|nec|\nSeated Leg Curl|m|i|ham|\nSeated Leg Tucks|w|i|abd|\nSeated One-arm Cable Pulley Rows|c|c|mid|bic,lat,tra\nSeated One-Arm Dumbbell Palms-Down Wrist Curl|d|i|for|\nSeated One-Arm Dumbbell Palms-Up Wrist Curl|d|i|for|\nSeated Palm-Up Barbell Wrist Curl|b|i|for|\nSeated Palms-Down Barbell Wrist Curl|b|i|for|\nSeated Side Lateral Raise|d|i|sho|\nSeated Triceps Press|d|i|tri|\nSeated Two-Arm Palms-Up Low-Pulley Wrist Curl|c|i|for|\nSee-Saw Press (Alternating Side Press)|d|c|sho|abd,tri\nShotgun Row|c|c|lat|bic,mid\nShoulder Press - With Bands|n|c|sho|tri\nSide Bridge|w|i|abd|sho\nSide Hop-Sprint|o|c|qua|abu,add,cal,ham\nSide Jackknife|w|c|abd|\nSide Lateral Raise|d|i|sho|\nSide Laterals to Front Raise|d|i|sho|tra\nSide Standing Long Jump|w|c|qua|cal,glu,ham\nSide to Side Box Shuffle|o|c|qua|abu,add,cal,ham\nSide To Side Chins|o|c|lat|bic,for,mid,sho\nSingle Dumbbell Raise|d|i|sho|for,tra\nSingle Leg Butt Kick|w|c|qua|cal,ham\nSingle Leg Glute Bridge|w|i|glu|ham\nSingle Leg Push-off|o|c|qua|cal,ham\nSingle-Arm Cable Crossover|c|i|che|\nSingle-Arm Linear Jammer|b|c|sho|che,tri\nSingle-Arm Push-Up|w|c|che|sho,tri\nSingle-Cone Sprint Drill|o|c|qua|cal,glu,ham\nSingle-Leg High Box Squat|o|c|qua|glu,ham\nSingle-Leg Hop Progression|o|c|qua|abu,add,cal,ham\nSingle-Leg Lateral Hop|o|c|qua|abu,add,cal,ham\nSingle-Leg Leg Extension|m|i|qua|\nSingle-Leg Stride Jump|o|c|qua|abu,add,cal,ham\nSit-Up|w|i|abd|\nSled Drag - Harness|o|c|qua|cal,glu,ham\nSled Overhead Backward Walk|o|c|sho|cal,mid,qua\nSled Overhead Triceps Extension|o|i|tri|\nSled Push|o|c|qua|cal,che,glu,ham,tri\nSled Reverse Flye|o|i|sho|\nSled Row|o|c|mid|bic,lat\nSledgehammer Swings|o|c|abd|cal,for,lat,mid,sho\nSmith Incline Shoulder Raise|b|i|sho|che\nSmith Machine Behind the Back Shrug|m|i|tra|sho\nSmith Machine Bench Press|m|c|che|sho,tri\nSmith Machine Bent Over Row|m|c|mid|bic,lat,sho\nSmith Machine Calf Raise|m|i|cal|\nSmith Machine Close-Grip Bench Press|m|c|tri|che,sho\nSmith Machine Decline Press|m|c|che|sho,tri\nSmith Machine Hang Power Clean|m|c|ham|glu,low,qua,sho,tra\nSmith Machine Hip Raise|m|i|abd|\nSmith Machine Incline Bench Press|m|c|che|sho,tri\nSmith Machine Leg Press|m|c|qua|cal,glu,ham\nSmith Machine One-Arm Upright Row|m|c|sho|bic,tra\nSmith Machine Overhead Shoulder Press|m|c|sho|tri\nSmith Machine Pistol Squat|m|c|qua|cal,glu,ham\nSmith Machine Reverse Calf Raises|m|i|cal|\nSmith Machine Squat|m|c|qua|cal,glu,ham,low\nSmith Machine Stiff-Legged Deadlift|m|c|ham|glu,low\nSmith Machine Upright Row|m|c|tra|bic,mid,sho\nSmith Single-Leg Split Squat|m|c|qua|cal,glu,ham\nSnatch|b|c|qua|bic,glu,ham,low,sho,tra,tri\nSnatch Balance|b|c|qua|cal,glu,ham,sho,tri\nSnatch Deadlift|b|c|ham|for,glu,low,qua,tra\nSnatch from Blocks|b|c|qua|cal,for,glu,ham,low,sho,tra,tri\nSnatch Pull|b|c|ham|cal,glu,low,qua,tra\nSnatch Shrug|b|c|tra|for,sho\nSpeed Band Overhead Triceps|n|i|tri|\nSpeed Box Squat|b|c|qua|cal,glu,ham\nSpeed Squats|b|c|qua|cal,glu,ham,low\nSpell Caster|d|c|abd|glu,sho\nSpider Crawl|w|c|abd|che,sho,tri\nSpider Curl|e|i|bic|\nSplit Clean|b|c|qua|cal,for,glu,ham,low,sho,tra\nSplit Jerk|b|c|qua|glu,ham,sho,tri\nSplit Jump|w|c|qua|cal,glu,ham\nSplit Snatch|b|c|ham|cal,for,glu,low,qua,sho,tra,tri\nSplit Squat with Dumbbells|d|c|qua|glu,ham\nSquat Jerk|b|c|qua|cal,glu,ham,sho,tri\nSquat with Bands|b|c|qua|add,cal,glu,ham,low\nSquat with Chains|b|c|qua|add,cal,glu,ham,low\nSquat with Plate Movers|b|c|qua|abu,add,cal,glu,ham\nSquats - With Bands|n|c|qua|cal,glu,ham,low\nStanding Alternating Dumbbell Press|d|c|sho|tri\nStanding Barbell Calf Raise|b|i|cal|\nStanding Barbell Press Behind Neck|b|c|sho|tri\nStanding Bent-Over One-Arm Dumbbell Triceps Extension|d|i|tri|sho\nStanding Bent-Over Two-Arm Dumbbell Triceps Extension|d|i|tri|\nStanding Biceps Cable Curl|c|i|bic|\nStanding Bradford Press|b|c|sho|tri\nStanding Cable Chest Press|c|c|che|sho,tri\nStanding Cable Lift|c|c|abd|sho\nStanding Cable Wood Chop|c|c|abd|sho\nStanding Calf Raises|m|i|cal|\nStanding Concentration Curl|d|i|bic|for\nStanding Dumbbell Calf Raise|d|i|cal|\nStanding Dumbbell Press|d|c|sho|tri\nStanding Dumbbell Reverse Curl|d|i|bic|for\nStanding Dumbbell Straight-Arm Front Delt Raise Above Head|d|i|sho|\nStanding Dumbbell Triceps Extension|d|i|tri|\nStanding Dumbbell Upright Row|d|c|tra|bic,sho\nStanding Front Barbell Raise Over Head|b|i|sho|\nStanding Inner-Biceps Curl|d|i|bic|\nStanding Leg Curl|m|i|ham|\nStanding Long Jump|w|c|qua|cal,glu,ham\nStanding Low-Pulley Deltoid Raise|c|i|sho|for\nStanding Low-Pulley One-Arm Triceps Extension|c|i|tri|che,sho\nStanding Military Press|b|c|sho|tri\nStanding Olympic Plate Hand Squeeze|o|i|for|bic\nStanding One-Arm Cable Curl|c|i|bic|\nStanding One-Arm Dumbbell Curl Over Incline Bench|d|i|bic|\nStanding One-Arm Dumbbell Triceps Extension|d|i|tri|che,sho\nStanding Overhead Barbell Triceps Extension|b|i|tri|sho\nStanding Palm-In One-Arm Dumbbell Press|d|c|sho|tri\nStanding Palms-In Dumbbell Press|d|c|sho|tri\nStanding Palms-Up Barbell Behind The Back Wrist Curl|b|i|for|\nStanding Rope Crunch|c|i|abd|\nStanding Towel Triceps Extension|w|i|tri|\nStanding Two-Arm Overhead Throw|a|c|sho|che,lat\nStar Jump|w|c|qua|cal,glu,ham,sho\nStep-up with Knee Raise|w|c|glu|ham,qua\nStiff Leg Barbell Good Morning|b|c|low|glu,ham\nStiff-Legged Barbell Deadlift|b|c|ham|glu,low\nStiff-Legged Dumbbell Deadlift|d|c|ham|glu,low\nStraight Bar Bench Mid Rows|b|c|mid|bic,lat\nStraight Raises on Incline Bench|b|i|sho|tra\nStraight-Arm Dumbbell Pullover|d|c|che|lat,sho,tri\nStraight-Arm Pulldown|c|i|lat|\nStride Jump Crossover|o|c|qua|abu,add,cal,ham\nSumo Deadlift|b|c|ham|add,for,glu,low,mid,qua,tra\nSumo Deadlift with Bands|b|c|ham|add,for,glu,low,mid,qua,tra\nSumo Deadlift with Chains|b|c|ham|abu,add,for,glu,low,mid,qua,tra\nSupine Chest Throw|a|c|tri|che,sho\nSupine One-Arm Overhead Throw|a|c|abd|che,lat,sho\nSupine Two-Arm Overhead Throw|a|c|abd|che,lat,sho\nSuspended Fallout|o|i|abd|che,low,sho\nSuspended Push-Up|o|c|che|sho,tri\nSuspended Reverse Crunch|o|i|abd|\nSuspended Row|o|c|mid|bic,lat\nSuspended Split Squat|o|c|qua|abu,add,cal,glu,ham\nSvend Press|o|c|che|for,sho,tri\nT-Bar Row with Handle|b|c|mid|bic,lat\nTate Press|d|i|tri|che,sho\nThigh Abductor|m|i|abu|glu\nThigh Adductor|m|i|add|glu,ham\nTire Flip|o|c|qua|cal,che,for,glu,ham,low,sho,tra,tri\nTrap Bar Deadlift|o|c|qua|glu,ham\nTricep Dumbbell Kickback|d|i|tri|\nTriceps Overhead Extension with Rope|c|i|tri|\nTriceps Pushdown|c|i|tri|\nTriceps Pushdown - Rope Attachment|c|i|tri|\nTriceps Pushdown - V-Bar Attachment|c|i|tri|\nTuck Crunch|w|i|abd|\nTwo-Arm Dumbbell Preacher Curl|d|i|bic|\nTwo-Arm Kettlebell Clean|k|c|sho|cal,glu,ham,low,tra\nTwo-Arm Kettlebell Jerk|k|c|sho|cal,qua,tri\nTwo-Arm Kettlebell Military Press|k|c|sho|tri\nTwo-Arm Kettlebell Row|k|c|mid|bic,lat\nUnderhand Cable Pulldowns|c|c|lat|bic,mid,sho\nUpright Barbell Row|b|c|sho|tra\nUpright Cable Row|c|c|tra|sho\nUpright Row - With Bands|n|c|tra|sho\nV-Bar Pulldown|c|c|lat|bic,mid,sho\nV-Bar Pullup|w|c|lat|bic,mid,sho\nVertical Swing|d|c|ham|glu,qua,sho\nWeighted Ball Hyperextension|x|c|low|glu,ham,mid\nWeighted Ball Side Bend|x|i|abd|\nWeighted Bench Dip|o|c|tri|che,sho\nWeighted Crunches|a|i|abd|\nWeighted Jump Squat|b|c|qua|cal,glu,ham,low\nWeighted Pull Ups|o|c|lat|bic,mid\nWeighted Sissy Squat|b|c|qua|cal,glu,ham\nWeighted Sit-Ups - With Bands|o|i|abd|\nWeighted Squat|o|c|qua|cal,glu,ham\nWide Stance Barbell Squat|b|c|qua|cal,glu,ham,low\nWide Stance Stiff Legs|b|c|ham|add,glu,low\nWide-Grip Barbell Bench Press|b|c|che|sho,tri\nWide-Grip Decline Barbell Bench Press|b|c|che|sho,tri\nWide-Grip Decline Barbell Pullover|b|c|che|sho,tri\nWide-Grip Lat Pulldown|c|c|lat|bic,mid,sho\nWide-Grip Pulldown Behind The Neck|c|c|lat|bic,mid,sho\nWide-Grip Rear Pull-Up|w|c|lat|bic,mid,sho\nWide-Grip Standing Barbell Curl|b|i|bic|\nWrist Roller|o|i|for|sho\nWrist Rotations with Straight Bar|b|i|for|\nYoke Walk|o|c|qua|abd,abu,add,cal,glu,ham,low\nZercher Squats|b|c|qua|cal,glu,ham\nZottman Curl|d|i|bic|for\nZottman Preacher Curl|d|i|bic|for';
+var CG_RAW = '3/4 Sit-Up|w|c|abd|\nAb Crunch Machine|m|i|abd|\nAb Roller|o|c|abd|sho\nAdvanced Kettlebell Windmill|k|i|abd|glu,ham,sho\nAir Bike|w|c|abd|\nAlternate Hammer Curl|d|i|bic|for\nAlternate Heel Touchers|w|i|abd|\nAlternate Incline Dumbbell Curl|d|i|bic|for\nAlternate Leg Diagonal Bound|w|c|qua|abu,add,cal,glu,ham\nAlternating Cable Shoulder Press|c|c|sho|tri\nAlternating Deltoid Raise|d|i|sho|\nAlternating Floor Press|k|c|che|abd,sho,tri\nAlternating Hang Clean|k|c|ham|bic,cal,for,glu,low,tra\nAlternating Hanging Knee Raises|w|c|abd|\nAlternating Kettlebell Press|k|c|sho|tri\nAlternating Kettlebell Row|k|i|mid|bic,lat\nAlternating Renegade Row|k|c|mid|abd,bic,che,lat,tri\nAlternating Split Squat Jumps|w|c|ham|cal,glu,qua\nAnti-Gravity Press|b|c|sho|mid,tra,tri\nArnold Dumbbell Press|d|c|sho|tri\nAround The Worlds|d|c|che|sho\nAtlas Stone Trainer|o|c|low|bic,for,glu,ham,qua\nAtlas Stones|o|c|low|abd,add,bic,cal,for,glu,ham,mid,qua,tra\nAxle Deadlift|b|c|low|for,glu,ham,mid,qua,tra\nBack Flyes - With Bands|n|c|sho|mid,tri\nBackward Drag|o|c|qua|cal,for,glu,ham,low\nBackward Medicine Ball Throw|a|c|sho|\nBalance Board|w|c|cal|ham,qua\nBall Leg Curl|x|i|ham|cal,glu\nBand Assisted Pull-Up|n|c|lat|abd,for,mid\nBand Good Morning|n|c|ham|glu,low\nBand Good Morning (Pull Through)|n|c|ham|glu,low\nBand Hip Adductions|n|i|add|\nBand Pull Apart|n|i|sho|mid,tra\nBand Skull Crusher|n|i|tri|\nBarbell Ab Rollout|b|c|abd|low,sho\nBarbell Ab Rollout - On Knees|b|c|abd|low,sho\nBarbell Bench Press - Medium Grip|b|c|che|sho,tri\nBarbell Curl|b|i|bic|for\nBarbell Curls Lying Against An Incline|b|i|bic|\nBarbell Deadlift|b|c|glu|ham,qua,cal,for,lat,low,mid,tra\nBarbell Full Squat|b|c|qua|cal,glu,ham,low\nBarbell Glute Bridge|b|c|glu|cal,ham\nBarbell Guillotine Bench Press|b|c|che|sho,tri\nBarbell Hack Squat|b|c|qua|cal,for,ham\nBarbell Hip Thrust|b|c|glu|cal,ham\nBarbell Incline Bench Press - Medium Grip|b|c|che|sho,tri\nBarbell Incline Shoulder Raise|b|c|sho|che\nBarbell Lunge|b|c|qua|cal,glu,ham\nBarbell Rear Delt Row|b|c|sho|bic,lat,mid\nBarbell Rollout from Bench|b|c|abd|glu,ham,lat,sho\nBarbell Seated Calf Raise|b|i|cal|\nBarbell Shoulder Press|b|c|sho|che,tri\nBarbell Shrug|b|i|tra|\nBarbell Shrug Behind The Back|b|i|tra|for,mid\nBarbell Side Bend|b|i|abd|low\nBarbell Side Split Squat|b|c|qua|cal,ham,low\nBarbell Squat|b|c|qua|cal,glu,ham,low\nBarbell Squat To A Bench|b|c|qua|cal,glu,ham,low\nBarbell Step Ups|b|c|qua|cal,glu,ham\nBarbell Walking Lunge|b|c|qua|cal,glu,ham\nBattling Ropes|o|c|sho|che,for\nBear Crawl Sled Drags|o|c|qua|cal,glu,ham\nBench Dips|w|c|tri|che,sho\nBench Jump|w|c|qua|cal,glu,ham\nBench Press - Powerlifting|b|c|tri|che,for,lat,sho\nBench Press - With Bands|n|c|che|sho,tri\nBench Press with Chains|b|c|tri|che,lat,sho\nBench Sprint|w|c|qua|cal,glu,ham\nBent Over Barbell Row|b|c|mid|bic,lat,sho\nBent Over Dumbbell Rear Delt Raise With Head On Bench|d|i|sho|\nBent Over Low-Pulley Side Lateral|c|i|sho|low,mid,tra\nBent Over One-Arm Long Bar Row|b|c|mid|bic,lat,low,tra\nBent Over Two-Arm Long Bar Row|b|c|mid|bic,lat\nBent Over Two-Dumbbell Row|d|c|mid|bic,lat,sho\nBent Over Two-Dumbbell Row With Palms In|d|c|mid|bic,lat\nBent Press|k|c|abd|glu,ham,low,qua,sho,tri\nBent-Arm Barbell Pullover|b|c|lat|che,sho,tri\nBent-Arm Dumbbell Pullover|d|c|che|lat,sho,tri\nBent-Knee Hip Raise|w|c|abd|\nBoard Press|b|c|tri|che,for,lat,sho\nBody Tricep Press|w|i|tri|\nBody-Up|w|i|tri|abd,for\nBodyweight Flyes|w|i|che|abd,sho,tri\nBodyweight Mid Row|w|c|mid|bic,lat\nBodyweight Squat|w|c|qua|glu,ham\nBodyweight Walking Lunge|w|c|qua|cal,glu,ham\nBosu Ball Cable Crunch With Side Bends|c|i|abd|\nBottoms Up|w|c|abd|\nBottoms-Up Clean From The Hang Position|k|c|for|bic,sho\nBox Jump (Multiple Response)|w|c|ham|abu,add,cal,glu,qua\nBox Skip|w|c|ham|abu,add,cal,glu,qua\nBox Squat|b|c|qua|add,cal,glu,ham,low\nBox Squat with Bands|b|c|qua|abu,add,cal,glu,ham,low\nBox Squat with Chains|b|c|qua|abu,add,cal,glu,ham,low\nBradford/Rocky Presses|b|c|sho|tri\nButt Lift (Bridge)|w|i|glu|ham\nButt-Ups|w|c|abd|\nButterfly|m|i|che|\nCable Chest Press|c|c|che|sho,tri\nCable Crossover|c|i|che|sho\nCable Crunch|c|i|abd|\nCable Deadlifts|c|c|qua|for,glu,ham,low\nCable Hammer Curls - Rope Attachment|c|i|bic|\nCable Hip Adduction|c|i|add|\nCable Incline Pushdown|c|i|lat|\nCable Incline Triceps Extension|c|i|tri|\nCable Internal Rotation|c|c|sho|\nCable Iron Cross|c|i|che|\nCable Judo Flip|c|c|abd|\nCable Lying Triceps Extension|c|i|tri|\nCable One Arm Tricep Extension|c|i|tri|\nCable Preacher Curl|c|i|bic|for\nCable Rear Delt Fly|c|i|sho|\nCable Reverse Crunch|c|i|abd|\nCable Rope Overhead Triceps Extension|c|i|tri|\nCable Rope Rear-Delt Rows|c|c|sho|bic,mid\nCable Russian Twists|c|c|abd|\nCable Seated Crunch|c|i|abd|\nCable Seated Lateral Raise|c|i|sho|mid,tra\nCable Shoulder Press|c|c|sho|tri\nCable Shrugs|c|i|tra|\nCable Wrist Curl|c|i|for|\nCalf Press|m|i|cal|\nCalf Press On The Leg Press Machine|m|i|cal|\nCalf Raise On A Dumbbell|d|i|cal|\nCalf Raises - With Bands|n|i|cal|\nCalf-Machine Shoulder Shrug|m|i|tra|\nCar Deadlift|o|c|qua|for,glu,ham,low,tra\nCar Drivers|p|i|sho|for\nCarioca Quick Step|w|c|add|abd,abu,cal,glu,ham,qua\nCatch and Overhead Throw|a|c|lat|abd,che,sho\nChain Handle Extension|o|i|tri|\nChain Press|o|c|che|sho,tri\nChair Squat|m|c|qua|cal,glu,ham\nChest Push (multiple response)|a|c|che|abd,sho,tri\nChest Push (single response)|a|c|che|abd,sho,tri\nChest Push from 3 point stance|a|c|che|abd,sho,tri\nChest Push with Run Release|a|c|che|abd,sho,tri\nChin-Up|w|c|lat|bic,for,mid\nCircus Bell|o|c|sho|for,glu,ham,low,tra,tri\nClean|b|c|ham|cal,for,glu,low,qua,sho,tra\nClean and Jerk|b|c|sho|abd,glu,ham,low,qua,tra,tri\nClean and Press|b|c|sho|abd,cal,glu,ham,low,mid,qua,tra,tri\nClean Deadlift|b|c|ham|for,glu,low,mid,qua,tra\nClean from Blocks|b|c|qua|cal,glu,ham,sho,tra\nClean Pull|b|c|qua|for,glu,ham,low,tra\nClean Shrug|b|c|tra|for,sho\nClock Push-Up|w|c|che|sho,tri\nClose-Grip Barbell Bench Press|b|c|tri|che,sho\nClose-Grip Dumbbell Press|d|c|tri|che,sho\nClose-Grip EZ Bar Curl|e|i|bic|for\nClose-Grip EZ-Bar Curl with Band|e|i|bic|for\nClose-Grip EZ-Bar Press|e|c|tri|che,sho\nClose-Grip Front Lat Pulldown|c|c|lat|bic,mid,sho\nClose-Grip Push-Up off of a Dumbbell|w|c|tri|abd,che,sho\nClose-Grip Standing Barbell Curl|b|i|bic|for\nCocoons|w|c|abd|\nConan\'s Wheel|o|c|qua|abd,bic,cal,for,low,sho,tra\nConcentration Curls|d|i|bic|for\nCross Body Hammer Curl|d|i|bic|for\nCross Over - With Bands|n|c|che|bic,sho\nCross-Body Crunch|w|c|abd|\nCrucifix|o|i|sho|for\nCrunch - Hands Overhead|w|i|abd|\nCrunch - Legs On Exercise Ball|x|i|abd|\nCrunches|w|i|abd|\nCuban Press|d|c|sho|tra\nDead Bug|w|c|abd|\nDeadlift with Bands|b|c|low|for,glu,ham,mid,qua,tra\nDeadlift with Chains|b|c|low|for,glu,ham,mid,qua,tra\nDecline Barbell Bench Press|b|c|che|sho,tri\nDecline Close-Grip Bench To Skull Crusher|b|c|tri|che,sho\nDecline Crunch|w|i|abd|\nDecline Dumbbell Bench Press|d|c|che|sho,tri\nDecline Dumbbell Flyes|d|c|che|\nDecline Dumbbell Triceps Extension|d|i|tri|\nDecline EZ Bar Triceps Extension|e|i|tri|\nDecline Oblique Crunch|w|c|abd|\nDecline Push-Up|w|c|che|sho,tri\nDecline Reverse Crunch|w|c|abd|\nDecline Smith Press|m|c|che|sho,tri\nDeficit Deadlift|b|c|low|for,glu,ham,mid,qua,tra\nDepth Jump Leap|w|c|qua|abu,add,cal,glu,ham\nDip Machine|m|c|tri|che,sho\nDips - Chest Version|o|c|che|sho,tri\nDips - Triceps Version|w|c|tri|che,sho\nDonkey Calf Raises|m|i|cal|\nDouble Kettlebell Alternating Hang Clean|k|c|ham|bic,cal,for,glu,low,qua,tra\nDouble Kettlebell Jerk|k|c|sho|cal,qua,tri\nDouble Kettlebell Push Press|k|c|sho|cal,qua,tri\nDouble Kettlebell Snatch|k|c|sho|glu,ham,qua\nDouble Kettlebell Windmill|k|c|abd|glu,ham,sho,tri\nDouble Leg Butt Kick|w|c|qua|abu,add,cal,glu,ham\nDownward Facing Balance|x|i|glu|abd,ham\nDrag Curl|b|c|bic|for\nDrop Push|w|c|che|sho,tri\nDumbbell Alternate Bicep Curl|d|i|bic|for\nDumbbell Bench Press|d|c|che|sho,tri\nDumbbell Bench Press with Neutral Grip|d|c|che|sho,tri\nDumbbell Bicep Curl|d|i|bic|for\nDumbbell Clean|d|c|ham|cal,for,glu,low,qua,sho,tra\nDumbbell Floor Press|d|c|tri|che,sho\nDumbbell Flyes|d|i|che|\nDumbbell Incline Row|d|c|mid|bic,for,lat,sho\nDumbbell Incline Shoulder Raise|d|i|sho|tri\nDumbbell Lunges|d|c|qua|cal,glu,ham\nDumbbell Lying One-Arm Rear Lateral Raise|d|i|sho|mid\nDumbbell Lying Pronation|d|i|for|\nDumbbell Lying Rear Lateral Raise|d|i|sho|\nDumbbell Lying Supination|d|i|for|\nDumbbell One-Arm Shoulder Press|d|c|sho|tri\nDumbbell One-Arm Triceps Extension|d|i|tri|\nDumbbell One-Arm Upright Row|d|c|sho|bic,tra\nDumbbell Prone Incline Curl|d|i|bic|\nDumbbell Raise|d|c|sho|bic\nDumbbell Rear Lunge|d|c|qua|cal,glu,ham\nDumbbell Scaption|d|i|sho|tra\nDumbbell Seated Box Jump|d|c|qua|cal,glu,ham\nDumbbell Seated One-Leg Calf Raise|d|i|cal|\nDumbbell Shoulder Press|d|c|sho|tri\nDumbbell Shrug|d|i|tra|\nDumbbell Side Bend|d|i|abd|\nDumbbell Squat|d|c|qua|cal,glu,ham,low\nDumbbell Squat To A Bench|d|c|qua|cal,glu,ham,low\nDumbbell Step Ups|d|c|qua|cal,glu,ham\nDumbbell Tricep Extension -Pronated Grip|d|i|tri|\nElbow to Knee|w|c|abd|\nElevated Back Lunge|b|c|qua|glu,ham\nElevated Cable Rows|c|c|lat|mid,tra\nExercise Ball Crunch|x|i|abd|\nExercise Ball Pull-In|x|c|abd|\nExtended Range One-Arm Kettlebell Floor Press|k|c|che|sho,tri\nExternal Rotation|d|i|sho|\nExternal Rotation with Band|n|c|sho|\nExternal Rotation with Cable|c|i|sho|\nEZ-Bar Curl|e|i|bic|\nEZ-Bar Skullcrusher|e|i|tri|for\nFace Pull|c|c|sho|mid\nFarmer\'s Walk|o|c|for|abd,glu,ham,low,qua,tra\nFast Skipping|w|c|qua|abu,add,cal,glu,ham\nFinger Curls|b|i|for|\nFlat Bench Cable Flyes|c|i|che|\nFlat Bench Leg Pull-In|w|c|abd|\nFlat Bench Lying Leg Raise|w|i|abd|\nFlexor Incline Dumbbell Curls|d|i|bic|\nFloor Glute-Ham Raise|w|i|ham|cal,glu\nFloor Press|b|c|tri|che,sho\nFloor Press with Chains|b|c|tri|che,sho\nFlutter Kicks|w|c|glu|ham\nForward Drag with Press|o|c|che|cal,glu,ham,qua,sho,tri\nFrankenstein Squat|b|c|qua|abd,cal,glu,ham\nFreehand Jump Squat|w|c|qua|cal,glu,ham\nFrog Hops|w|c|qua|cal,glu,ham\nFrog Sit-Ups|w|i|abd|\nFront Barbell Squat|b|c|qua|cal,glu,ham\nFront Barbell Squat To A Bench|b|c|qua|cal,glu,ham\nFront Box Jump|w|c|ham|abu,add,cal,glu,qua\nFront Cable Raise|c|i|sho|\nFront Cone Hops (or hurdle hops)|w|c|qua|abu,add,cal,glu,ham\nFront Dumbbell Raise|d|i|sho|\nFront Incline Dumbbell Raise|d|i|sho|\nFront Plate Raise|p|i|sho|\nFront Raise And Pullover|b|c|che|lat,sho,tri\nFront Squat (Clean Grip)|b|c|qua|abd,glu,ham\nFront Squats With Two Kettlebells|k|c|qua|cal,glu\nFront Two-Dumbbell Raise|d|i|sho|\nFull Range-Of-Motion Lat Pulldown|c|c|lat|bic,mid,sho\nGironda Sternum Chins|w|c|lat|bic,mid\nGlute Ham Raise|w|c|ham|cal,glu\nGlute Kickback|w|c|glu|ham\nGoblet Squat|k|c|qua|cal,glu,ham,sho\nGood Morning|b|c|ham|abd,glu,low\nGood Morning off Pins|b|c|ham|abd,glu,low\nGorilla Chin/Crunch|w|c|abd|bic,lat\nHack Squat|m|c|qua|cal,glu,ham\nHammer Curls|d|i|bic|\nHammer Grip Incline DB Bench Press|d|c|che|sho,tri\nHandstand Push-Ups|w|c|sho|tri\nHang Clean|b|c|qua|cal,for,glu,ham,low,sho,tra\nHang Clean - Below the Knees|b|c|qua|cal,for,glu,ham,low,sho,tra\nHang Snatch|b|c|ham|abd,cal,for,glu,low,qua,sho,tra\nHang Snatch - Below Knees|b|c|ham|abd,cal,for,glu,low,qua,sho,tra\nHanging Bar Good Morning|b|c|ham|abd,glu,low\nHanging Leg Raise|w|i|abd|\nHanging Pike|w|c|abd|\nHeaving Snatch Balance|b|c|qua|abd,for,glu,ham,sho,tri\nHeavy Bag Thrust|o|c|che|abd,sho,tri\nHigh Cable Curls|c|c|bic|\nHip Extension with Bands|n|c|glu|ham\nHip Flexion with Band|n|c|qua|\nHip Lift with Band|n|c|glu|cal,ham\nHurdle Hops|w|c|ham|abu,add,cal,glu\nHyperextensions (Back Extensions)|o|i|low|glu,ham\nHyperextensions With No Hyperextension Bench|w|c|low|glu,ham\nIncline Barbell Triceps Extension|b|i|tri|for\nIncline Bench Pull|d|i|mid|lat,sho\nIncline Cable Chest Press|c|c|che|sho,tri\nIncline Cable Flye|c|i|che|sho\nIncline Dumbbell Bench With Palms Facing In|d|c|che|sho,tri\nIncline Dumbbell Curl|d|i|bic|\nIncline Dumbbell Flyes|d|c|che|sho\nIncline Dumbbell Flyes - With A Twist|d|c|che|sho\nIncline Dumbbell Press|d|c|che|sho,tri\nIncline Hammer Curls|d|i|bic|\nIncline Inner Biceps Curl|d|i|bic|\nIncline Push-Up|w|c|che|sho,tri\nIncline Push-Up Close-Grip|w|c|tri|che,sho\nIncline Push-Up Depth Jump|w|c|che|sho,tri\nIncline Push-Up Medium|w|c|che|abd,sho,tri\nIncline Push-Up Reverse Grip|w|c|che|abd,sho,tri\nIncline Push-Up Wide|w|c|che|abd,sho,tri\nInternal Rotation with Band|n|i|sho|\nInverted Row|w|c|mid|lat\nInverted Row with Straps|w|c|mid|bic,lat\nIron Cross|d|c|sho|che,glu,ham,low,qua,tra\nIsometric Chest Squeezes|w|c|che|sho,tri\nIsometric Neck Exercise - Front And Back|w|i|nec|\nIsometric Neck Exercise - Sides|w|i|nec|\nIsometric Wipers|w|c|che|abd,sho,tri\nJackknife Sit-Up|w|c|abd|\nJanda Sit-Up|w|i|abd|\nJefferson Squats|b|c|qua|cal,glu,ham,low,tra\nJerk Balance|b|c|sho|glu,ham,qua,tri\nJerk Dip Squat|b|c|qua|abd,cal\nJM Press|b|c|tri|che,sho\nKeg Load|o|c|low|abd,bic,cal,for,glu,ham,mid,qua,sho,tra\nKettlebell Arnold Press|k|c|sho|tri\nKettlebell Dead Clean|k|c|ham|cal,glu,low,qua,tra\nKettlebell Figure 8|k|c|abd|ham,sho\nKettlebell Halo|k|c|sho|tra,mid,abd,tri\nKettlebell Halo with Overhead Extension|k|c|sho|tri,tra,mid,abd\nKettlebell Hang Clean|k|c|ham|cal,glu,low,sho,tra\nKettlebell One-Legged Deadlift|k|c|ham|glu,low\nKettlebell Overhead Triceps Extension|k|i|tri|sho,abd\nKettlebell Pass Between The Legs|k|c|abd|glu,ham,sho\nKettlebell Pirate Ships|k|c|sho|abd\nKettlebell Pistol Squat|k|c|qua|cal,glu,ham,sho\nKettlebell Seated Press|k|c|sho|tri\nKettlebell Seesaw Press|k|c|sho|tri\nKettlebell Sumo High Pull|k|c|tra|add,glu,ham,qua,sho\nKettlebell Thruster|k|c|sho|qua,tri\nKettlebell Turkish Get-Up (Lunge style)|k|c|sho|abd,ham,qua,tri\nKettlebell Turkish Get-Up (Squat style)|k|c|sho|abd,cal,ham,qua,tri\nKettlebell Windmill|k|c|abd|glu,ham,sho,tri\nKipping Muscle Up|w|c|lat|abd,bic,for,mid,sho,tra,tri\nKnee Tuck Jump|w|c|ham|abu,add,cal,glu,qua\nKnee/Hip Raise On Parallel Bars|w|i|abd|\nKneeling Arm Drill|w|i|sho|abd\nKneeling Cable Crunch With Alternating Oblique Twists|c|i|abd|\nKneeling Cable Triceps Extension|c|i|tri|\nKneeling High Pulley Row|c|c|lat|bic,mid\nKneeling Jump Squat|b|c|glu|cal,ham,qua\nKneeling Single-Arm High Pulley Row|c|c|lat|bic,mid\nKneeling Squat|b|c|glu|abd,ham,low\nLandmine 180\'s|b|c|abd|glu,low,sho\nLandmine Linear Jammer|b|c|sho|abd,cal,che,ham,qua,tri\nLateral Bound|w|c|add|abu,cal,glu,ham,qua\nLateral Box Jump|w|c|add|abu,cal,glu,ham,qua\nLateral Cone Hops|w|c|add|abu,cal,glu,ham,qua\nLateral Raise - With Bands|n|i|sho|\nLeg Extensions|m|i|qua|\nLeg Lift|w|i|glu|ham\nLeg Press|m|c|qua|cal,glu,ham\nLeg Pull-In|w|c|abd|\nLeg-Over Floor Press|k|c|che|sho,tri\nLeverage Chest Press|m|c|che|sho,tri\nLeverage Deadlift|m|c|qua|glu,ham\nLeverage Decline Chest Press|m|c|che|sho,tri\nLeverage High Row|m|c|mid|lat\nLeverage Incline Chest Press|m|c|che|sho,tri\nLeverage Iso Row|m|c|lat|bic,mid\nLeverage Shoulder Press|m|c|sho|tri\nLeverage Shrug|m|i|tra|for\nLinear 3-Part Start Technique|w|c|ham|cal,qua\nLinear Acceleration Wall Drill|w|c|ham|cal,glu,qua\nLinear Depth Jump|w|c|qua|cal,glu,ham\nLog Lift|o|c|sho|abd,che,glu,ham,low,mid,qua,tra,tri\nLondon Bridges|w|c|lat|bic,for,mid\nLow Cable Crossover|c|i|che|sho\nLow Cable Triceps Extension|c|i|tri|\nLow Pulley Row To Neck|c|c|sho|bic,mid,tra\nLunge Pass Through|k|c|ham|cal,glu,qua\nLunge Sprint|m|c|qua|cal,glu,ham\nLying Cable Curl|c|i|bic|\nLying Cambered Barbell Row|b|i|mid|bic,lat,tra\nLying Close-Grip Bar Curl On High Pulley|c|i|bic|\nLying Close-Grip Barbell Triceps Extension Behind The Head|b|i|tri|\nLying Close-Grip Barbell Triceps Press To Chin|b|i|tri|\nLying Dumbbell Tricep Extension|d|i|tri|che,sho\nLying Face Down Plate Neck Resistance|p|i|nec|\nLying Face Up Plate Neck Resistance|p|i|nec|\nLying High Bench Barbell Curl|b|i|bic|\nLying Leg Curls|m|i|ham|\nLying Machine Squat|m|c|qua|cal,glu,ham\nLying One-Arm Lateral Raise|d|i|sho|\nLying Rear Delt Raise|d|i|sho|\nLying Supine Dumbbell Curl|d|i|bic|\nLying T-Bar Row|m|c|mid|bic,lat\nLying Triceps Press|e|i|tri|\nMachine Bench Press|m|c|che|sho,tri\nMachine Bicep Curl|m|i|bic|\nMachine Preacher Curls|m|i|bic|\nMachine Shoulder (Military) Press|m|c|sho|tri\nMachine Triceps Extension|m|i|tri|\nMedicine Ball Chest Pass|a|c|che|sho,tri\nMedicine Ball Full Twist|a|c|abd|sho\nMedicine Ball Scoop Throw|a|c|sho|abd,ham,qua\nMiddle Back Shrug|d|i|mid|\nMixed Grip Chin|w|c|mid|bic,lat\nMonster Walk|n|c|abu|\nMountain Climbers|w|c|qua|che,ham,sho\nMoving Claw Series|w|c|ham|cal,qua\nMuscle Snatch|b|c|ham|glu,low,qua,sho,tri\nMuscle Up|w|c|lat|abd,bic,for,mid,sho,tra,tri\nNarrow Stance Hack Squats|m|c|qua|cal,glu,ham\nNarrow Stance Leg Press|m|c|qua|cal,glu,ham\nNarrow Stance Squats|b|c|qua|cal,glu,ham,low\nNatural Glute Ham Raise|w|c|ham|cal,glu,low\nNeck Press|b|c|che|sho,tri\nOblique Crunches|w|i|abd|\nOblique Crunches - On The Floor|w|i|abd|\nOlympic Squat|b|c|qua|cal,glu,ham\nOne Arm Chin-Up|w|c|mid|bic,for,lat\nOne Arm Dumbbell Bench Press|d|c|che|sho,tri\nOne Arm Dumbbell Preacher Curl|d|i|bic|\nOne Arm Floor Press|b|c|tri|che,sho\nOne Arm Lat Pulldown|c|c|lat|bic,mid\nOne Arm Pronated Dumbbell Triceps Extension|d|i|tri|\nOne Arm Supinated Dumbbell Triceps Extension|d|i|tri|\nOne Leg Barbell Squat|b|c|qua|cal,glu,ham\nOne-Arm Dumbbell Row|d|c|mid|bic,lat,sho\nOne-Arm Flat Bench Dumbbell Flye|d|i|che|\nOne-Arm High-Pulley Cable Side Bends|c|i|abd|\nOne-Arm Incline Lateral Raise|d|i|sho|\nOne-Arm Kettlebell Clean|k|c|ham|glu,low,sho,tra\nOne-Arm Kettlebell Clean and Jerk|k|c|sho|\nOne-Arm Kettlebell Floor Press|k|c|che|tri\nOne-Arm Kettlebell Jerk|k|c|sho|cal,qua,tri\nOne-Arm Kettlebell Military Press To The Side|k|c|sho|tri\nOne-Arm Kettlebell Para Press|k|c|sho|tri\nOne-Arm Kettlebell Push Press|k|c|sho|cal,qua,tri\nOne-Arm Kettlebell Row|k|c|mid|bic,lat\nOne-Arm Kettlebell Snatch|k|c|sho|cal,glu,ham,low,tra,tri\nOne-Arm Kettlebell Split Jerk|k|c|sho|glu,ham,qua,tri\nOne-Arm Kettlebell Split Snatch|k|c|sho|ham,qua\nOne-Arm Kettlebell Swings|k|c|ham|cal,glu,low,sho\nOne-Arm Long Bar Row|b|c|mid|bic,lat\nOne-Arm Medicine Ball Slam|a|c|abd|lat,sho\nOne-Arm Open Palm Kettlebell Clean|k|c|ham|for,glu,low,qua,sho\nOne-Arm Overhead Kettlebell Squats|k|c|qua|cal,glu,ham,sho\nOne-Arm Side Deadlift|b|c|qua|abd,cal,glu,ham,low,tra\nOne-Arm Side Laterals|d|i|sho|\nOne-Legged Cable Kickback|c|i|glu|ham\nOpen Palm Kettlebell Clean|k|c|ham|glu,low,qua,sho\nOtis-Up|p|c|abd|che,sho,tri\nOverhead Cable Curl|c|i|bic|\nOverhead Slam|a|c|lat|\nOverhead Squat|b|c|qua|abd,cal,glu,ham,low,sho,tri\nPallof Press|c|i|abd|che,sho,tri\nPallof Press With Rotation|c|c|abd|che,sho,tri\nPalms-Down Dumbbell Wrist Curl Over A Bench|d|i|for|\nPalms-Down Wrist Curl Over A Bench|b|i|for|\nPalms-Up Barbell Wrist Curl Over A Bench|b|i|for|\nPalms-Up Dumbbell Wrist Curl Over A Bench|d|i|for|\nParallel Bar Dip|o|c|tri|che,sho\nPhysioball Hip Bridge|x|c|glu|ham\nPin Presses|b|c|tri|che,for,lat,mid,sho\nPlank|w|i|abd|\nPlate Pinch|p|i|for|\nPlate Twist|p|c|abd|\nPlatform Hamstring Slides|w|i|ham|glu\nPlie Dumbbell Squat|d|c|qua|abd,cal,glu,ham\nPlyo Kettlebell Pushups|k|c|che|sho,tri\nPlyo Push-up|w|c|che|sho,tri\nPower Clean|b|c|ham|cal,for,glu,low,mid,qua,sho,tra,tri\nPower Clean from Blocks|b|c|ham|qua\nPower Jerk|b|c|qua|abd,cal,glu,ham,sho,tri\nPower Partials|d|i|sho|\nPower Snatch|b|c|ham|cal,glu,low,qua,sho,tra,tri\nPower Snatch from Blocks|b|c|qua|cal,for,glu,ham,low,sho,tra,tri\nPower Stairs|o|c|ham|add,cal,glu,low,qua,sho,tra\nPreacher Curl|b|i|bic|\nPreacher Hammer Dumbbell Curl|d|i|bic|for\nPress Sit-Up|b|c|abd|che,sho,tri\nProne Manual Hamstring|w|i|ham|\nPull Through|c|c|glu|ham,low\nPullups|w|c|lat|bic,mid\nPush Press|b|c|sho|qua,tri\nPush Press - Behind the Neck|b|c|sho|cal,qua,tri\nPush Up to Side Plank|w|c|che|abd,sho,tri\nPush-Up Wide|w|c|che|abd,sho,tri\nPush-Ups - Close Triceps Position|w|c|tri|che,sho\nPush-Ups With Feet Elevated|w|c|che|sho,tri\nPush-Ups With Feet On An Exercise Ball|x|c|che|sho,tri\nPushups|w|c|che|sho,tri\nPushups (Close and Wide Hand Positions)|w|c|che|sho,tri\nQuick Leap|w|c|qua|cal,ham\nRack Delivery|b|c|sho|for,tra\nRack Pull with Bands|b|c|low|for,glu,ham,qua,tra\nRack Pulls|b|c|low|for,glu,ham,tra\nReturn Push from Stance|a|c|sho|che,tri\nReverse Band Bench Press|b|c|tri|che,for,lat,mid,sho\nReverse Band Box Squat|b|c|qua|abu,add,cal,for,glu,ham,low\nReverse Band Deadlift|b|c|low|abu,add,cal,glu,ham,qua\nReverse Band Power Squat|b|c|qua|add,cal,glu,ham,low\nReverse Band Sumo Deadlift|b|c|ham|abu,add,cal,for,glu,low,qua,tra\nReverse Barbell Curl|b|i|bic|for\nReverse Barbell Preacher Curls|b|i|bic|for\nReverse Cable Curl|c|i|bic|for\nReverse Crunch|w|i|abd|\nReverse Flyes|d|i|sho|\nReverse Flyes With External Rotation|d|i|sho|\nReverse Grip Bent-Over Rows|b|c|mid|bic,lat,sho\nReverse Grip Triceps Pushdown|c|i|tri|\nReverse Hyperextension|m|i|ham|cal,glu\nReverse Machine Flyes|m|i|sho|\nReverse Plate Curls|p|i|bic|for\nReverse Triceps Bench Press|b|c|tri|che,sho\nRickshaw Carry|o|c|for|abd,cal,glu,ham,low,qua,tra\nRickshaw Deadlift|o|c|qua|for,glu,ham,low,tra\nRing Dips|w|c|tri|che,sho\nRocket Jump|w|c|qua|cal,ham\nRocking Standing Calf Raise|b|i|cal|\nRocky Pull-Ups/Pulldowns|w|c|lat|bic,mid,sho\nRomanian Deadlift|b|c|ham|cal,glu,low\nRomanian Deadlift from Deficit|b|c|ham|for,glu,low,tra\nRope Climb|w|c|lat|bic,for,mid,sho\nRope Crunch|c|i|abd|\nRope Straight-Arm Pulldown|c|i|lat|\nRussian Twist|w|c|abd|low\nSandbag Load|o|c|qua|abd,bic,cal,for,glu,ham,low,mid,sho,tra\nScapular Pull-Up|w|i|tra|lat,mid\nScissors Jump|w|c|qua|glu,ham\nSeated Band Hamstring Curl|n|i|ham|\nSeated Barbell Military Press|b|c|sho|tri\nSeated Barbell Twist|b|i|abd|\nSeated Bent-Over One-Arm Dumbbell Triceps Extension|d|i|tri|\nSeated Bent-Over Rear Delt Raise|d|i|sho|\nSeated Bent-Over Two-Arm Dumbbell Triceps Extension|d|i|tri|\nSeated Cable Rows|c|c|mid|bic,lat,sho\nSeated Cable Shoulder Press|c|c|sho|tri\nSeated Calf Raise|m|i|cal|\nSeated Close-Grip Concentration Barbell Curl|b|i|bic|\nSeated Dumbbell Curl|d|i|bic|\nSeated Dumbbell Inner Biceps Curl|d|i|bic|\nSeated Dumbbell Palms-Down Wrist Curl|d|i|for|\nSeated Dumbbell Palms-Up Wrist Curl|d|i|for|\nSeated Dumbbell Press|d|c|sho|tri\nSeated Flat Bench Leg Pull-In|w|c|abd|\nSeated Good Mornings|b|c|low|glu\nSeated Head Harness Neck Resistance|o|i|nec|\nSeated Leg Curl|m|i|ham|\nSeated Leg Tucks|w|i|abd|\nSeated One-arm Cable Pulley Rows|c|c|mid|bic,lat,tra\nSeated One-Arm Dumbbell Palms-Down Wrist Curl|d|i|for|\nSeated One-Arm Dumbbell Palms-Up Wrist Curl|d|i|for|\nSeated Palm-Up Barbell Wrist Curl|b|i|for|\nSeated Palms-Down Barbell Wrist Curl|b|i|for|\nSeated Side Lateral Raise|d|i|sho|\nSeated Triceps Press|d|i|tri|\nSeated Two-Arm Palms-Up Low-Pulley Wrist Curl|c|i|for|\nSee-Saw Press (Alternating Side Press)|d|c|sho|abd,tri\nShotgun Row|c|c|lat|bic,mid\nShoulder Press - With Bands|n|c|sho|tri\nSide Bridge|w|i|abd|sho\nSide Hop-Sprint|w|c|qua|abu,add,cal,ham\nSide Jackknife|w|c|abd|\nSide Lateral Raise|d|i|sho|\nSide Laterals to Front Raise|d|i|sho|tra\nSide Standing Long Jump|w|c|qua|cal,glu,ham\nSide to Side Box Shuffle|w|c|qua|abu,add,cal,ham\nSide To Side Chins|w|c|lat|bic,for,mid,sho\nSingle Dumbbell Raise|d|i|sho|for,tra\nSingle Leg Butt Kick|w|c|qua|cal,ham\nSingle Leg Glute Bridge|w|i|glu|ham\nSingle Leg Push-off|w|c|qua|cal,ham\nSingle-Arm Cable Crossover|c|i|che|\nSingle-Arm Linear Jammer|b|c|sho|che,tri\nSingle-Arm Push-Up|w|c|che|sho,tri\nSingle-Cone Sprint Drill|w|c|qua|cal,glu,ham\nSingle-Leg High Box Squat|w|c|qua|glu,ham\nSingle-Leg Hop Progression|w|c|qua|abu,add,cal,ham\nSingle-Leg Lateral Hop|w|c|qua|abu,add,cal,ham\nSingle-Leg Leg Extension|m|i|qua|\nSingle-Leg Stride Jump|w|c|qua|abu,add,cal,ham\nSit-Up|w|i|abd|\nSled Drag - Harness|o|c|qua|cal,glu,ham\nSled Overhead Backward Walk|o|c|sho|cal,mid,qua\nSled Overhead Triceps Extension|o|i|tri|\nSled Push|o|c|qua|cal,che,glu,ham,tri\nSled Reverse Flye|o|i|sho|\nSled Row|o|c|mid|bic,lat\nSledgehammer Swings|o|c|abd|cal,for,lat,mid,sho\nSmith Incline Shoulder Raise|m|i|sho|che\nSmith Machine Behind the Back Shrug|m|i|tra|sho\nSmith Machine Bench Press|m|c|che|sho,tri\nSmith Machine Bent Over Row|m|c|mid|bic,lat,sho\nSmith Machine Calf Raise|m|i|cal|\nSmith Machine Close-Grip Bench Press|m|c|tri|che,sho\nSmith Machine Decline Press|m|c|che|sho,tri\nSmith Machine Hang Power Clean|m|c|ham|glu,low,qua,sho,tra\nSmith Machine Hip Raise|m|i|abd|\nSmith Machine Incline Bench Press|m|c|che|sho,tri\nSmith Machine Leg Press|m|c|qua|cal,glu,ham\nSmith Machine One-Arm Upright Row|m|c|sho|bic,tra\nSmith Machine Overhead Shoulder Press|m|c|sho|tri\nSmith Machine Pistol Squat|m|c|qua|cal,glu,ham\nSmith Machine Reverse Calf Raises|m|i|cal|\nSmith Machine Squat|m|c|qua|cal,glu,ham,low\nSmith Machine Stiff-Legged Deadlift|m|c|ham|glu,low\nSmith Machine Upright Row|m|c|tra|bic,mid,sho\nSmith Single-Leg Split Squat|m|c|qua|cal,glu,ham\nSnatch|b|c|qua|bic,glu,ham,low,sho,tra,tri\nSnatch Balance|b|c|qua|cal,glu,ham,sho,tri\nSnatch Deadlift|b|c|ham|for,glu,low,qua,tra\nSnatch from Blocks|b|c|qua|cal,for,glu,ham,low,sho,tra,tri\nSnatch Pull|b|c|ham|cal,glu,low,qua,tra\nSnatch Shrug|b|c|tra|for,sho\nSpeed Band Overhead Triceps|n|i|tri|\nSpeed Box Squat|b|c|qua|cal,glu,ham\nSpeed Squats|b|c|qua|cal,glu,ham,low\nSpell Caster|d|c|abd|glu,sho\nSpider Crawl|w|c|abd|che,sho,tri\nSpider Curl|e|i|bic|\nSplit Clean|b|c|qua|cal,for,glu,ham,low,sho,tra\nSplit Jerk|b|c|qua|glu,ham,sho,tri\nSplit Jump|w|c|qua|cal,glu,ham\nSplit Snatch|b|c|ham|cal,for,glu,low,qua,sho,tra,tri\nSplit Squat with Dumbbells|d|c|qua|glu,ham\nSquat Jerk|b|c|qua|cal,glu,ham,sho,tri\nSquat with Bands|b|c|qua|add,cal,glu,ham,low\nSquat with Chains|b|c|qua|add,cal,glu,ham,low\nSquat with Plate Movers|b|c|qua|abu,add,cal,glu,ham\nSquats - With Bands|n|c|qua|cal,glu,ham,low\nStanding Alternating Dumbbell Press|d|c|sho|tri\nStanding Barbell Calf Raise|b|i|cal|\nStanding Barbell Press Behind Neck|b|c|sho|tri\nStanding Bent-Over One-Arm Dumbbell Triceps Extension|d|i|tri|sho\nStanding Bent-Over Two-Arm Dumbbell Triceps Extension|d|i|tri|\nStanding Biceps Cable Curl|c|i|bic|\nStanding Bradford Press|b|c|sho|tri\nStanding Cable Chest Press|c|c|che|sho,tri\nStanding Cable Lift|c|c|abd|sho\nStanding Cable Wood Chop|c|c|abd|sho\nStanding Calf Raises|m|i|cal|\nStanding Concentration Curl|d|i|bic|for\nStanding Dumbbell Calf Raise|d|i|cal|\nStanding Dumbbell Press|d|c|sho|tri\nStanding Dumbbell Reverse Curl|d|i|bic|for\nStanding Dumbbell Straight-Arm Front Delt Raise Above Head|d|i|sho|\nStanding Dumbbell Triceps Extension|d|i|tri|\nStanding Dumbbell Upright Row|d|c|tra|bic,sho\nStanding Front Barbell Raise Over Head|b|i|sho|\nStanding Inner-Biceps Curl|d|i|bic|\nStanding Leg Curl|m|i|ham|\nStanding Long Jump|w|c|qua|cal,glu,ham\nStanding Low-Pulley Deltoid Raise|c|i|sho|for\nStanding Low-Pulley One-Arm Triceps Extension|c|i|tri|che,sho\nStanding Military Press|b|c|sho|tri\nStanding Olympic Plate Hand Squeeze|p|i|for|bic\nStanding One-Arm Cable Curl|c|i|bic|\nStanding One-Arm Dumbbell Curl Over Incline Bench|d|i|bic|\nStanding One-Arm Dumbbell Triceps Extension|d|i|tri|che,sho\nStanding Overhead Barbell Triceps Extension|b|i|tri|sho\nStanding Palm-In One-Arm Dumbbell Press|d|c|sho|tri\nStanding Palms-In Dumbbell Press|d|c|sho|tri\nStanding Palms-Up Barbell Behind The Back Wrist Curl|b|i|for|\nStanding Rope Crunch|c|i|abd|\nStanding Towel Triceps Extension|w|i|tri|\nStanding Two-Arm Overhead Throw|a|c|sho|che,lat\nStar Jump|w|c|qua|cal,glu,ham,sho\nStep-up with Knee Raise|w|c|glu|ham,qua\nStiff Leg Barbell Good Morning|b|c|low|glu,ham\nStiff-Legged Barbell Deadlift|b|c|ham|glu,low\nStiff-Legged Dumbbell Deadlift|d|c|ham|glu,low\nStraight Bar Bench Mid Rows|b|c|mid|bic,lat\nStraight Raises on Incline Bench|b|i|sho|tra\nStraight-Arm Dumbbell Pullover|d|c|che|lat,sho,tri\nStraight-Arm Pulldown|c|i|lat|\nStride Jump Crossover|w|c|qua|abu,add,cal,ham\nSumo Deadlift|b|c|ham|add,for,glu,low,mid,qua,tra\nSumo Deadlift with Bands|b|c|ham|add,for,glu,low,mid,qua,tra\nSumo Deadlift with Chains|b|c|ham|abu,add,for,glu,low,mid,qua,tra\nSupine Chest Throw|a|c|tri|che,sho\nSupine One-Arm Overhead Throw|a|c|abd|che,lat,sho\nSupine Two-Arm Overhead Throw|a|c|abd|che,lat,sho\nSuspended Fallout|w|i|abd|che,low,sho\nSuspended Push-Up|w|c|che|sho,tri\nSuspended Reverse Crunch|w|i|abd|\nSuspended Row|w|c|mid|bic,lat\nSuspended Split Squat|w|c|qua|abu,add,cal,glu,ham\nSvend Press|p|c|che|for,sho,tri\nT-Bar Row with Handle|b|c|mid|bic,lat\nTate Press|d|i|tri|che,sho\nThigh Abductor|m|i|abu|glu\nThigh Adductor|m|i|add|glu,ham\nTire Flip|o|c|qua|cal,che,for,glu,ham,low,sho,tra,tri\nTrap Bar Deadlift|b|c|qua|glu,ham\nTricep Dumbbell Kickback|d|i|tri|\nTriceps Overhead Extension with Rope|c|i|tri|\nTriceps Pushdown|c|i|tri|\nTriceps Pushdown - Rope Attachment|c|i|tri|\nTriceps Pushdown - V-Bar Attachment|c|i|tri|\nTuck Crunch|w|i|abd|\nTwo-Arm Dumbbell Preacher Curl|d|i|bic|\nTwo-Arm Kettlebell Clean|k|c|sho|cal,glu,ham,low,tra\nTwo-Arm Kettlebell Jerk|k|c|sho|cal,qua,tri\nTwo-Arm Kettlebell Military Press|k|c|sho|tri\nTwo-Arm Kettlebell Row|k|c|mid|bic,lat\nUnderhand Cable Pulldowns|c|c|lat|bic,mid,sho\nUpright Barbell Row|b|c|sho|tra\nUpright Cable Row|c|c|tra|sho\nUpright Row - With Bands|n|c|tra|sho\nV-Bar Pulldown|c|c|lat|bic,mid,sho\nV-Bar Pullup|w|c|lat|bic,mid,sho\nVertical Swing|d|c|ham|glu,qua,sho\nWeighted Ball Hyperextension|x|c|low|glu,ham,mid\nWeighted Ball Side Bend|x|i|abd|\nWeighted Bench Dip|w|c|tri|che,sho\nWeighted Crunches|p|i|abd|\nWeighted Jump Squat|b|c|qua|cal,glu,ham,low\nWeighted Pull Ups|w|c|lat|bic,mid\nWeighted Sissy Squat|p|c|qua|cal,glu,ham\nWeighted Sit-Ups - With Bands|n|i|abd|\nWeighted Squat|p|c|qua|cal,glu,ham\nWide Stance Barbell Squat|b|c|qua|cal,glu,ham,low\nWide Stance Stiff Legs|b|c|ham|add,glu,low\nWide-Grip Barbell Bench Press|b|c|che|sho,tri\nWide-Grip Decline Barbell Bench Press|b|c|che|sho,tri\nWide-Grip Decline Barbell Pullover|b|c|che|sho,tri\nWide-Grip Lat Pulldown|c|c|lat|bic,mid,sho\nWide-Grip Pulldown Behind The Neck|c|c|lat|bic,mid,sho\nWide-Grip Rear Pull-Up|w|c|lat|bic,mid,sho\nWide-Grip Standing Barbell Curl|b|i|bic|\nWrist Roller|o|i|for|sho\nWrist Rotations with Straight Bar|b|i|for|\nYoke Walk|o|c|qua|abd,abu,add,cal,glu,ham,low\nZercher Squats|b|c|qua|cal,glu,ham\nZottman Curl|d|i|bic|for\nZottman Preacher Curl|d|i|bic|for';
 
 // ═══════════════════════════════════════════════════
 // CATALOGUS (v1.21, v1.42) — krachtoefeningen uit free-exercise-db (publiek domein) bij de juiste spiergroep
@@ -13377,7 +13469,7 @@ var CG_RAW = '3/4 Sit-Up|w|c|abd|\nAb Crunch Machine|m|i|abd|\nAb Roller|o|c|abd
 // Sinds v1.42 is er geen apart catalogusscherm meer: deze oefeningen staan gewoon tussen de andere, in "Oefeningen bekijken" en bij het kiezen van een oefening (cgList).
 // De spieren van een oefening uit de lijst komen uit de lijst zelf (xaMus in exlink.js); er wordt niets meer als "eigen keuze" bij je gegevens gezet.
 // Rekken en cardio zitten er bewust niet in: een "set" rekken zou het spiervolume vervuilen.
-var CG_EQ = {b: 'Barbell', d: 'Dumbbell', c: 'Cable', m: 'Machine', w: 'Lichaamsgewicht', k: 'Kettlebell', e: 'EZ-bar', n: 'Overig', a: 'Overig', x: 'Overig', o: 'Overig'};
+var CG_EQ = {b: 'Barbell', d: 'Dumbbell', c: 'Cable', m: 'Machine', w: 'Lichaamsgewicht', k: 'Kettlebell', e: 'EZ-bar', n: 'Weerstandsband', a: 'Bal', x: 'Bal', p: 'Halterschijf', o: 'Overig'};
 // hoofdspier in de bron → [groep, vaste subspier]; een lege subspier wordt op naam bepaald (borst, schouders en buik hebben meer dan één subspier waar de bron niets over zegt)
 var CG_PRI = {
   che: ['Borst', ''], lat: ['Rug', 'lats'], mid: ['Rug', 'lats'], low: ['Rug', 'onder'],
@@ -13418,13 +13510,110 @@ function cgSecSub(code, g, N){
   return CG_SEC[code] || '';
 }
 function cgRank(m){ var i = CG_PRIO.indexOf(m); return i < 0 ? 99 : i; }
+// ── nagelopen op anatomie en spiermetingen (v1.45.3) ──
+// De bron zit er bij een deel van de oefeningen naast (adductoren stonden bij de billen, sprongen bij de hamstrings, een nekoefening bij de traps). Hier staat wat de naamregels niet kunnen weten:
+// namen|groep|hoofdspier|meehelpers|tekst|telt mee bij. Een * = meehelpers volgens de naamregels. Heeft een spier geen eigen plek op de Spierkaart, dan staat de tekst erbij en telt hij mee bij de dichtstbijzijnde spier.
+var CG_OV = [
+  // Rug
+  'MIDDLE BACK SHRUG|Schouders|trap|',
+  'SCAPULAR PULL-UP|Schouders|trap|lats',
+  'STIFF LEG BARBELL GOOD MORNING|Benen|ham|*',
+  'CATCH AND OVERHEAD THROW,OVERHEAD SLAM,STANDING TWO-ARM OVERHEAD THROW|Rug|lats|abs+tri',
+  'CABLE INCLINE PUSHDOWN|Rug|lats|tri+dach',
+  'ROPE CLIMB,LONDON BRIDGES|Rug|lats|bic+onda+dach',
+  'ATLAS STONES,ATLAS STONE TRAINER,KEG LOAD|Rug|onder|bil+ham+quad',
+  // Schouders
+  'EXTERNAL ROTATION,EXTERNAL ROTATION WITH BAND,EXTERNAL ROTATION WITH CABLE|Schouders|||Rotatorenmanchet (draaien naar buiten)|dach',
+  'CABLE INTERNAL ROTATION,INTERNAL ROTATION WITH BAND|Schouders|||Rotatorenmanchet (draaien naar binnen)|dvoor',
+  'ISOMETRIC NECK EXERCISE - FRONT AND BACK,ISOMETRIC NECK EXERCISE - SIDES,LYING FACE DOWN PLATE NECK RESISTANCE,LYING FACE UP PLATE NECK RESISTANCE,SEATED HEAD HARNESS NECK RESISTANCE|Schouders|||Nekspieren|trap',
+  'BARBELL INCLINE SHOULDER RAISE,DUMBBELL INCLINE SHOULDER RAISE,SMITH INCLINE SHOULDER RAISE|Schouders|||Serratus (zaagspier op je ribben)|dvoor',
+  'CRUCIFIX|Schouders|dzij|dvoor+trap',
+  'POWER PARTIALS,SIDE LATERALS TO FRONT RAISE|Schouders|dzij|dvoor+dach',
+  'DUMBBELL SCAPTION|Schouders|dzij|dvoor',
+  'DUMBBELL RAISE,UPRIGHT CABLE ROW,UPRIGHT ROW - WITH BANDS,SMITH MACHINE UPRIGHT ROW,STANDING DUMBBELL UPRIGHT ROW|Schouders|dzij|trap+dvoor',
+  'LYING ONE-ARM LATERAL RAISE,REVERSE FLYES WITH EXTERNAL ROTATION|Schouders|dach|trap',
+  'ALTERNATING DELTOID RAISE|Schouders|dvoor|dzij+bovb',
+  'ANTI-GRAVITY PRESS|Schouders|dvoor|trap+tri',
+  'STRAIGHT RAISES ON INCLINE BENCH,RACK DELIVERY|Schouders|dvoor|trap',
+  'CAR DRIVERS|Schouders|dvoor|onda',
+  'BATTLING ROPES|Schouders|dvoor|obl+onder',
+  'CUBAN PRESS,KETTLEBELL HALO,KETTLEBELL HALO WITH OVERHEAD EXTENSION|Schouders|dvoor|dzij+trap+tri',
+  'CIRCUS BELL,CLEAN AND PRESS,LOG LIFT,KETTLEBELL THRUSTER,LANDMINE LINEAR JAMMER|Schouders|dvoor|quad+bil+tri',
+  'IRON CROSS|Schouders|dvoor|dzij+quad+bil',
+  'KETTLEBELL TURKISH GET-UP (LUNGE STYLE),KETTLEBELL TURKISH GET-UP (SQUAT STYLE)|Schouders|dvoor|obl+quad+bil',
+  'KETTLEBELL PIRATE SHIPS|Schouders|dvoor|obl+dzij',
+  'SLED OVERHEAD BACKWARD WALK|Schouders|dvoor|trap+quad+kuit',
+  'KETTLEBELL SUMO HIGH PULL|Schouders|trap|dzij+bil+quad',
+  'CLEAN SHRUG,SNATCH SHRUG|Schouders|trap|',
+  'RETURN PUSH FROM STANCE,SUPINE CHEST THROW|Borst|borst|dvoor+tri',
+  // Triceps: over de volle lengte drukken blijft een borstoefening, ook met kettingen of vanaf de vloer
+  'BENCH PRESS - POWERLIFTING,BENCH PRESS WITH CHAINS,REVERSE BAND BENCH PRESS,FLOOR PRESS,FLOOR PRESS WITH CHAINS,ONE ARM FLOOR PRESS,DUMBBELL FLOOR PRESS|Borst|borst|dvoor+tri',
+  'DECLINE CLOSE-GRIP BENCH TO SKULL CRUSHER|Triceps|tri|borst+dvoor',
+  'BOTTOMS-UP CLEAN FROM THE HANG POSITION|Biceps|onda|bic+dvoor',
+  // Benen
+  'BAND HIP ADDUCTIONS,CABLE HIP ADDUCTION|Benen|||Binnenkant bovenbeen (adductoren)|bil',
+  'HIP FLEXION WITH BAND|Benen|||Heupbuigers|quad',
+  'BALANCE BOARD|Benen|kuit|',
+  'SMITH MACHINE REVERSE CALF RAISES|Benen|||Scheenbeen (voorste onderbeenspier)|kuit',
+  'ALTERNATING SPLIT SQUAT JUMPS,BOX JUMP (MULTIPLE RESPONSE),BOX SKIP,FRONT BOX JUMP,HURDLE HOPS,KNEE TUCK JUMP|Benen|quad|*',
+  'CLEAN,DUMBBELL CLEAN,HANG SNATCH,HANG SNATCH - BELOW KNEES,MUSCLE SNATCH,POWER CLEAN,POWER CLEAN FROM BLOCKS,POWER SNATCH,SMITH MACHINE HANG POWER CLEAN,SNATCH PULL,SPLIT SNATCH|Benen|quad|*',
+  'CLEAN AND JERK,ONE-ARM KETTLEBELL CLEAN AND JERK,DOUBLE KETTLEBELL JERK,ONE-ARM KETTLEBELL JERK,TWO-ARM KETTLEBELL JERK,ONE-ARM KETTLEBELL SPLIT JERK,JERK BALANCE|Benen|quad|bil+dvoor+tri',
+  'DOUBLE KETTLEBELL SNATCH,ONE-ARM KETTLEBELL SNATCH,ONE-ARM KETTLEBELL SPLIT SNATCH|Benen|ham|bil+onder+dvoor',
+  'TWO-ARM KETTLEBELL CLEAN|Benen|ham|*',
+  'LUNGE PASS THROUGH,STEP-UP WITH KNEE RAISE|Benen|quad|bil+ham',
+  'LINEAR 3-PART START TECHNIQUE,LINEAR ACCELERATION WALL DRILL|Benen|ham|bil+quad+kuit',
+  'MOVING CLAW SERIES|Benen|ham|bil+kuit',
+  'POWER STAIRS|Benen|ham|bil+quad+onder',
+  'BALL LEG CURL,PLATFORM HAMSTRING SLIDES|Benen|ham|kuit+bil',
+  'PRONE MANUAL HAMSTRING|Benen|ham|kuit',
+  'BAND GOOD MORNING (PULL THROUGH),KNEELING SQUAT,DOWNWARD FACING BALANCE|Benen|bil|ham+onder',
+  'CARIOCA QUICK STEP,LATERAL BOUND,LATERAL BOX JUMP,LATERAL CONE HOPS|Benen|bil|quad+kuit',
+  'KNEELING JUMP SQUAT|Benen|bil|quad+ham',
+  'MEDICINE BALL SCOOP THROW,BACKWARD MEDICINE BALL THROW|Benen|bil|quad+dvoor+kuit',
+  'BACKWARD DRAG|Benen|quad|kuit',
+  'BEAR CRAWL SLED DRAGS,SLED DRAG - HARNESS|Benen|quad|bil+kuit+ham',
+  'SLED PUSH,BENCH SPRINT,SINGLE-CONE SPRINT DRILL,SIDE HOP-SPRINT,SIDE TO SIDE BOX SHUFFLE,JERK DIP SQUAT|Benen|quad|bil+kuit',
+  'CONAN\'S WHEEL|Benen|quad|bil+bic+kuit',
+  'SANDBAG LOAD,TIRE FLIP|Benen|quad|bil+ham+onder',
+  'YOKE WALK|Benen|quad|bil+kuit+onder',
+  'HEAVING SNATCH BALANCE,SNATCH BALANCE|Benen|quad|bil+dvoor',
+  // Core
+  'MOUNTAIN CLIMBERS|Core|abs|obl+dvoor',
+  'ELBOW TO KNEE|Core|abs|obl',
+  'PRESS SIT-UP,OTIS-UP|Core|abs|dvoor+tri+obl',
+  'SPIDER CRAWL|Core|abs|obl+borst+tri',
+  'SUPINE ONE-ARM OVERHEAD THROW,SUPINE TWO-ARM OVERHEAD THROW|Core|abs|lats+tri',
+  'ONE-ARM MEDICINE BALL SLAM|Core|abs|lats+obl',
+  'SLEDGEHAMMER SWINGS|Core|abs|lats+obl+onda',
+  'GORILLA CHIN/CRUNCH|Core|abs|lats+bic+obl',
+  'BENT PRESS|Core|obl|dvoor+tri+bil',
+  'KETTLEBELL FIGURE 8,KETTLEBELL PASS BETWEEN THE LEGS|Core|obl|onder+ham+bil',
+  'STANDING CABLE LIFT,SPELL CASTER,LANDMINE 180\'S|Core|obl|abs+dvoor',
+  'CABLE JUDO FLIP,SIDE JACKKNIFE,BOSU BALL CABLE CRUNCH WITH SIDE BENDS|Core|obl|abs',
+  'ADVANCED KETTLEBELL WINDMILL,KETTLEBELL WINDMILL,DOUBLE KETTLEBELL WINDMILL|Core|obl|bil+ham',
+  // Borst: wat hier de naam niet verraadt
+  'PUSH UP TO SIDE PLANK,HEAVY BAG THRUST|Borst|borst|dvoor+tri+obl',
+  'FORWARD DRAG WITH PRESS|Borst|borst|dvoor+tri+quad',
+  'ISOMETRIC WIPERS|Borst|borst|dvoor+tri'
+];
+var CG_OVM = null;
+function cgOv(N){
+  if(!CG_OVM){ CG_OVM = {}; CG_OV.forEach(function(r){ var f = r.split('|'); f[0].split(',').forEach(function(n){ CG_OVM[n] = f; }); }); }
+  return Object.prototype.hasOwnProperty.call(CG_OVM, N) ? CG_OVM[N] : null;
+}
 // {g, p, s}: groep, subspier van de hoofdspier, meespelende subspieren (0 tot 3) van één catalogus-oefening
 function cgMap(e){
-  var N = e.N, pri = CG_PRI[e.pc] || ['Core', 'abs'], g = pri[0], p = pri[1], s = [], i, m, o = '';
+  var N = e.N, f = cgOv(N), pri = CG_PRI[e.pc] || ['Core', 'abs'], g = pri[0], p = pri[1], s = [], i, m, o = '';
+  if(f) return {g: f[1], p: f[2], s: f[3] === '*' ? bmSecAuto(N, f[2]).slice() : f[3] ? f[3].split('+') : [], mt: f[4] || '', cp: f[5] || ''};
+  // pullover met stang: de bron zet hem bij de rug, maar de borst werkt harder dan de lats (Marchetti en Uchida 2011). Zo staan alle pullovers bij elkaar.
+  if(e.pc === 'lat' && /PULLOVER/.test(N)){ g = 'Borst'; p = ''; }
   // deadlift: onderrug, zoals de naamregels van de Spierkaart (RDL en stiff-leg blijven hamstrings). De hoofdspier uit de bron (quadriceps, hamstrings, billen) speelt dan mee.
   if(CG_DL.test(N) && !CG_DLX.test(N)){ if(p !== 'onder') o = p; g = 'Rug'; p = 'onder'; }
   if(!p) p = g === 'Schouders' ? cgDelt(N) : g === 'Core' ? (CG_OBL.test(N) ? 'obl' : 'abs') : bmMuscleSrc(N, g, true).id;
-  if(e.c !== 'i'){   // isolatie: geen meespelende spieren, zoals bij de naamregels
+  // de naamregels zijn nagelopen op anatomie en spiermetingen en gaan voor; past er geen, dan blijft staan wat de bron zegt
+  i = bmSecHit(N, p);
+  if(i >= 0) s = BM_SEC[i][2].slice();
+  else if(e.c !== 'i'){
     if(o) s.push(o);
     for(i = 0; i < e.sc.length; i++){
       m = cgSecSub(e.sc[i], g, N);
@@ -13449,8 +13638,8 @@ function cgLoad(){
   for(i = 0; i < raw.length; i++){
     f = raw[i].split('|'); if(f.length < 5) continue;
     e = {n: cgNice(f[0]), N: f[0].toUpperCase(), q: CG_EQ[f[1]] || 'Overig', c: f[2], pc: f[3], sc: f[4] ? f[4].split(',') : []};
-    m = cgMap(e); e.g = m.g; e.p = m.p; e.s = m.s; e.k = cgKey(f[0]);
-    e.hay = e.N + ' ' + e.g.toUpperCase() + ' ' + bmUName(e.p, 'm').toUpperCase() + ' ' + e.q.toUpperCase();
+    m = cgMap(e); e.g = m.g; e.p = m.p; e.s = m.s; e.mt = m.mt || ''; e.cp = m.cp || ''; e.k = cgKey(f[0]);
+    e.hay = e.N + ' ' + e.g.toUpperCase() + ' ' + (e.mt || bmUName(e.p, 'm')).toUpperCase() + ' ' + e.q.toUpperCase();
     out.push(e);
   }
   out.sort(function(a, b){ return a.N < b.N ? -1 : a.N > b.N ? 1 : 0; });
@@ -13511,7 +13700,7 @@ var XL_BASE = [
   ['BICEP CURL', 'Biceps curl', 'Biceps', 'Dumbbell', 'bicep armbuigen'], ['HAMMER CURL', 'Hammer curl', 'Biceps', 'Dumbbell', ''], ['PREACHER CURL', 'Preacher curl', 'Biceps', 'EZ-bar', 'scott bank'],
   ['CONCENTRATION CURL', 'Concentration curl', 'Biceps', 'Dumbbell', ''],
   ['PLANK', 'Plank', 'Core', 'Lichaamsgewicht', ''], ['CRUNCHES', 'Crunches', 'Core', 'Lichaamsgewicht', 'abdominal buik'], ['LEG RAISES', 'Leg raises', 'Core', 'Lichaamsgewicht', 'benen heffen'],
-  ['RUSSIAN TWIST', 'Russian twist', 'Core', 'Lichaamsgewicht', ''], ['AB WHEEL', 'Ab wheel', 'Core', 'Overig', 'buikwiel roller'], ['ROTARY TORSO', 'Rotary torso', 'Core', 'Machine', 'draaien']
+  ['RUSSIAN TWIST', 'Russian twist', 'Core', 'Lichaamsgewicht', ''], ['AB WHEEL', 'Ab wheel', 'Core', 'Lichaamsgewicht', 'buikwiel roller'], ['ROTARY TORSO', 'Rotary torso', 'Core', 'Machine', 'draaien']
 ];
 // oefeningen die alleen hier uitleg hebben: k = naam waarop de Spierkaart de spieren bepaalt; p/s = eigen keuze van hoofdspier en meehelpers
 var XL_EXTRA = [
@@ -13519,7 +13708,7 @@ var XL_EXTRA = [
   {k: 'DECLINE BENCH PRESS', n: 'Decline bench press', g: 'Borst', q: 'Barbell', z: 'aflopend bankdrukken', desc: 'Bankdrukken met je hoofd lager dan je heupen. De nadruk ligt op de onderkant van de borst.', tips: ['Haak je voeten goed vast', 'Laat de stang naar je onderborst zakken', 'Train met iemand die helpt bij het uittillen'], mistakes: ['Zonder hulp of veiligheidssteunen zwaar trainen', 'De stang laten stuiteren', 'Lang achter elkaar met je hoofd omlaag blijven liggen'], focus: 'Duw de stang in een rechte lijn omhoog vanaf je onderborst. Je schouderbladen blijven samengeknepen op de bank.'},
   {k: 'DUMBBELL BENCH PRESS', n: 'Dumbbell bench press', g: 'Borst', q: 'Dumbbell', z: 'bankdrukken', desc: 'Bankdrukken met dumbbells. Je armen werken los van elkaar en je kunt dieper zakken dan met een stang.', tips: ['Breng de dumbbells met je knieën omhoog', 'Ellebogen schuin naast je lichaam, niet recht opzij', 'Zak tot je een lichte rek in je borst voelt', 'Druk omhoog en iets naar elkaar toe'], mistakes: ['Dumbbells tegen elkaar slaan', 'Polsen naar achteren laten knikken', 'Halve herhalingen omdat het te zwaar is'], focus: 'Denk aan je bovenarmen die naar elkaar toe gaan, niet aan je handen. Zo doet je borst het werk.'},
   {k: 'ONE ARM DUMBBELL ROW', n: 'One-arm dumbbell row', g: 'Rug', q: 'Dumbbell', z: 'roeien een arm eenarmig', desc: 'Roeien met één arm, steunend op een bank. Zo train je links en rechts apart.', tips: ['Steun met hand en knie op de bank', 'Houd je rug vlak', 'Trek je elleboog richting je heup', 'Laat de dumbbell helemaal zakken'], mistakes: ['Met je bovenlichaam meedraaien', 'Alleen met je biceps trekken', 'Schouder naar je oor trekken']},
-  {k: 'STRAIGHT ARM PULLDOWN', n: 'Straight-arm pulldown', g: 'Rug', q: 'Cable', z: 'kabel gestrekte armen', p: 'lats', s: [], desc: 'Je trekt de kabel met bijna gestrekte armen naar je bovenbenen. Zo werken je lats met weinig hulp van je biceps.', tips: ['Buig licht voorover vanuit je heupen', 'Houd je ellebogen in dezelfde lichte buiging', 'Trek de stang in een boog naar je bovenbenen', 'Ga rustig terug tot je rek in je lats voelt'], mistakes: ['Ellebogen buigen, dan wordt het een pushdown', 'Met je bovenlichaam zwaaien', 'Te veel gewicht']},
+  {k: 'STRAIGHT ARM PULLDOWN', n: 'Straight-arm pulldown', g: 'Rug', q: 'Cable', z: 'kabel gestrekte armen', p: 'lats', s: ['tri', 'dach'], desc: 'Je trekt de kabel met bijna gestrekte armen naar je bovenbenen. Zo werken je lats met weinig hulp van je biceps.', tips: ['Buig licht voorover vanuit je heupen', 'Houd je ellebogen in dezelfde lichte buiging', 'Trek de stang in een boog naar je bovenbenen', 'Ga rustig terug tot je rek in je lats voelt'], mistakes: ['Ellebogen buigen, dan wordt het een pushdown', 'Met je bovenlichaam zwaaien', 'Te veel gewicht']},
   {k: 'LAT PULLDOWN WIDE', n: 'Lat pulldown wijde greep', g: 'Rug', q: 'Cable', z: 'wijd breed brede wide grip kabel', desc: 'Lat pulldown met je handen ruim buiten je schouders. Je ellebogen gaan verder opzij en je pakt meestal iets minder gewicht dan met een smallere greep.', tips: ['Pak de schuine uiteinden van de stang, ruim buiten je schouders', 'Borst omhoog, licht achterover', 'Trek je ellebogen naar beneden en naar je zij', 'Ga rustig terug tot je armen bijna gestrekt zijn'], mistakes: ['De stang achter je nek trekken', 'Schommelen met je bovenlichaam', 'Te zwaar, dan worden het halve herhalingen'], focus: 'Denk aan je ellebogen die naar je broekzakken gaan, niet aan je handen.', youtube: 'https://youtube.com/shorts/pbfjcArPnHs'},
   {k: 'LAT PULLDOWN CLOSE', n: 'Lat pulldown smalle greep', g: 'Rug', q: 'Cable', z: 'smal small close narrow grip kabel v-bar v-greep dubbele greep handpalmen naar elkaar', desc: 'Lat pulldown met een smalle dubbele greep: handpalmen naar elkaar en je handen vlak naast elkaar. Je ellebogen blijven voor je lichaam en je maakt een lange beweging.', tips: ['Pak de dubbele greep met je handpalmen naar elkaar', 'Borst omhoog, licht achterover', 'Trek de greep naar je bovenborst', 'Laat bovenin je schouders iets meekomen, zodat je rek voelt'], mistakes: ['Achterover hangen om het gewicht te halen', 'Polsen omknikken', 'Halve herhalingen'], focus: 'Houd je ellebogen onder je handen en trek ze langs je ribben naar beneden.', youtube: 'https://youtube.com/shorts/pbfjcArPnHs'},
   {k: 'LAT PULLDOWN NEUTRAL', n: 'Lat pulldown neutrale greep', g: 'Rug', q: 'Cable', z: 'multigrip parallelgreep handpalmen naar elkaar kabel', desc: 'Lat pulldown met een multigrip-stang: je pakt de handvatten aan de uiteinden, met je handpalmen naar elkaar. Voor veel mensen prettig voor schouders en polsen.', tips: ['Pak de handvatten aan de uiteinden, handpalmen naar elkaar', 'Borst omhoog, licht achterover', 'Trek je ellebogen langs je zij naar beneden', 'Ga rustig terug tot je armen bijna gestrekt zijn'], mistakes: ['Schommelen met je bovenlichaam', 'Onderin je schouders optrekken', 'Halve herhalingen'], focus: 'Knijp onderin je schouderbladen even naar elkaar.', youtube: 'https://youtube.com/shorts/pbfjcArPnHs'},
@@ -13533,16 +13722,16 @@ var XL_EXTRA = [
   {k: 'HIP THRUST', n: 'Hip thrust', g: 'Benen', q: 'Barbell', z: 'billen heup glute', p: 'bil', s: ['ham'], desc: 'Je duwt je heupen omhoog met je bovenrug op een bank. Een van de meest gerichte oefeningen voor de billen.', tips: ['Schouderbladen op de rand van de bank', 'Gebruik een kussen om de stang', 'Schenen bovenin recht omhoog', 'Knijp je billen bovenin even aan', 'Kin licht naar je borst'], mistakes: ['Je onderrug hol trekken om hoger te komen', 'Voeten te ver weg of te dichtbij', 'Te snel laten zakken']},
   {k: 'SEATED CALF RAISE', n: 'Seated calf raise', g: 'Benen', q: 'Machine', z: 'kuiten zittend', desc: 'Kuiten trainen met gebogen knieën. De nadruk ligt op de diepe kuitspier (soleus).', tips: ['Bal van je voet op de rand', 'Laat je hiel diep zakken', 'Wacht onderin een tel', 'Kom zo hoog mogelijk'], mistakes: ['Veren in plaats van heffen', 'Halve beweging met veel gewicht', 'Op de buitenkant van je voet drukken']},
   {k: 'LEG PRESS CALF', n: 'Kuiten op de leg press', g: 'Benen', q: 'Machine', z: 'leg press calf raise calves kuit beenpers', p: 'kuit', s: [], desc: 'Kuiten trainen op de leg press. Alleen je enkels bewegen, je knieën blijven bijna gestrekt.', tips: ['Zet de bal van je voeten op de onderrand van het platform', 'Knieën licht gebogen en stil', 'Laat je tenen naar je toe komen tot je rek voelt', 'Duw door tot je op je tenen staat'], mistakes: ['Meeveren met je knieën', 'Zo ver op de rand dat je kunt wegglijden', 'Korte, snelle herhalingen'], focus: 'Houd de hoogste stand een tel vast en ga langzaam terug.', youtube: 'https://youtube.com/shorts/hdWdMTAC0yU'},
-  {k: 'SEATED LEG CURL', n: 'Seated leg curl', g: 'Benen', q: 'Machine', z: 'zittend hamstrings beenbuigen toestel', p: 'ham', s: [], desc: 'Je buigt je knieën zittend tegen de weerstand in. Doordat je zit, staan je hamstrings op lengte.', tips: ['Rug en billen tegen de leuning', 'Zet het bovenste kussen strak op je bovenbenen', 'Trek je hielen naar beneden en naar achteren', 'Ga rustig terug tot bijna gestrekt'], mistakes: ['Met je heupen van de zitting komen', 'Het gewicht terug laten schieten', 'Halve beweging'], focus: 'Houd de gebogen stand een tel vast.'},
+  {k: 'SEATED LEG CURL', n: 'Seated leg curl', g: 'Benen', q: 'Machine', z: 'zittend hamstrings beenbuigen toestel', p: 'ham', s: ['kuit'], desc: 'Je buigt je knieën zittend tegen de weerstand in. Doordat je zit, staan je hamstrings op lengte.', tips: ['Rug en billen tegen de leuning', 'Zet het bovenste kussen strak op je bovenbenen', 'Trek je hielen naar beneden en naar achteren', 'Ga rustig terug tot bijna gestrekt'], mistakes: ['Met je heupen van de zitting komen', 'Het gewicht terug laten schieten', 'Halve beweging'], focus: 'Houd de gebogen stand een tel vast.'},
   {k: 'HIP ABDUCTION', n: 'Hip abduction', g: 'Benen', q: 'Machine', z: 'benen naar buiten billen toestel', p: 'bil', s: [], desc: 'Je duwt je benen naar buiten op het toestel. Traint de zijkant van je billen.', tips: ['Rug tegen de leuning', 'Duw vanuit je knieën naar buiten', 'Houd de buitenste stand een tel vast', 'Ga langzaam terug'], mistakes: ['Het gewicht terug laten klappen', 'Heen en weer wiegen', 'Korte, snelle herhalingen']},
   {k: 'HIP ADDUCTION', cp: 'bil', n: 'Hip adduction', g: 'Benen', q: 'Machine', z: 'benen naar binnen binnenkant bovenbeen adductoren toestel', p: null, s: [], mt: 'Binnenkant bovenbeen (adductoren)', desc: 'Je duwt je benen naar elkaar toe op het toestel. Traint de binnenkant van je bovenbenen.', tips: ['Begin in een stand zonder pijn in je lies', 'Duw rustig naar elkaar toe', 'Knijp een tel aan', 'Laat beheerst openen'], mistakes: ['Te wijd beginnen', 'Gewicht laten vallen', 'Meteen zwaar starten']},
   {k: 'STEP UPS', n: 'Step-ups', g: 'Benen', q: 'Dumbbell', z: 'opstappen bank', desc: 'Opstappen op een bank of kist, met of zonder dumbbells.', tips: ['Zet je hele voet op de bank', 'Duw vanuit je bovenste been', 'Stap langzaam terug', 'Kies een hoogte waarbij je heupen recht blijven'], mistakes: ['Afzetten met je onderste been', 'Voorover hangen', 'Naar beneden vallen in plaats van zakken']},
   {k: 'ARNOLD PRESS', n: 'Arnold press', g: 'Schouders', q: 'Dumbbell', z: 'draaien', desc: 'Dumbbell shoulder press waarbij je je handpalmen tijdens het drukken naar voren draait.', tips: ['Begin met je handpalmen naar je toe', 'Draai rustig mee tijdens het drukken', 'Houd je ribben laag', 'Neem minder gewicht dan bij een gewone press'], mistakes: ['Draaien en drukken los van elkaar doen', 'Onderrug hol trekken', 'Te snel laten zakken']},
   {k: 'CABLE LATERAL RAISE', n: 'Cable lateral raise', g: 'Schouders', q: 'Cable', z: 'cable side lateral raises kabel zijwaarts heffen', desc: 'Zijwaarts heffen aan de kabel. Er staat ook onderin spanning op je schouder.', tips: ['Zet de kabel laag en ga er zijwaarts naast staan', 'Laat de kabel voor of achter je langs lopen', 'Til vanuit je elleboog', 'Stop op schouderhoogte'], mistakes: ['Schouder optrekken naar je oor', 'Met je lichaam meeleunen', 'Te zwaar, waardoor je arm buigt'], focus: 'Duw je elleboog van je lichaam weg in plaats van je hand op te tillen. Doe eerst één kant af en wissel dan van arm.'},
-  {k: 'REVERSE PEC DECK', n: 'Reverse pec deck', g: 'Schouders', q: 'Machine', z: 'rear delt achterste schouder reverse butterfly toestel', p: 'dach', s: [], desc: 'De butterfly achterstevoren. Traint de achterkant van je schouders met steun voor je borst.', tips: ['Borst tegen het kussen', 'Handgrepen op schouderhoogte', 'Beweeg je armen in een wijde boog naar achteren', 'Stop als je armen in lijn met je schouders zijn'], mistakes: ['Schouderbladen hard samenknijpen en er een row van maken', 'Schouders optrekken', 'Het gewicht terug laten schieten'], focus: 'Duw de handvatten opzij weg in plaats van ze naar achteren te trekken. Dan werkt de achterkant van je schouder en niet je rug.'},
+  {k: 'REVERSE PEC DECK', n: 'Reverse pec deck', g: 'Schouders', q: 'Machine', z: 'rear delt achterste schouder reverse butterfly toestel', p: 'dach', s: ['trap'], desc: 'De butterfly achterstevoren. Traint de achterkant van je schouders met steun voor je borst.', tips: ['Borst tegen het kussen', 'Handgrepen op schouderhoogte', 'Beweeg je armen in een wijde boog naar achteren', 'Stop als je armen in lijn met je schouders zijn'], mistakes: ['Schouderbladen hard samenknijpen en er een row van maken', 'Schouders optrekken', 'Het gewicht terug laten schieten'], focus: 'Duw de handvatten opzij weg in plaats van ze naar achteren te trekken. Dan werkt de achterkant van je schouder en niet je rug.'},
   {k: 'UPRIGHT ROW', n: 'Upright row', g: 'Schouders', q: 'Barbell', z: 'verticaal roeien', desc: 'Je trekt de stang langs je lichaam omhoog. Traint zijkant schouders en traps.', tips: ['Pak de stang iets breder dan je schouders', 'Leid met je ellebogen', 'Stop als je ellebogen op schouderhoogte zijn'], mistakes: ['Heel smalle greep, dat is vaak vervelend voor je schouders', 'Stang tot je kin trekken', 'Doorgaan als je schouder pijn doet']},
   {k: 'TRICEP KICKBACK', n: 'Triceps kickback', g: 'Triceps', q: 'Dumbbell', z: 'tricep', desc: 'Je strekt één arm naar achteren terwijl je voorover leunt, met je andere hand en knie op een bank. Lichte oefening om af te ronden.', tips: ['Steun met je andere hand en knie op een bank', 'Bovenarm evenwijdig aan je lichaam', 'Alleen je onderarm beweegt', 'Strek helemaal en houd een tel vast'], mistakes: ['Zwaaien met je bovenarm', 'Te zwaar gewicht', 'Rug bol maken'], focus: 'Houd je elleboog hoog en stil. Denk aan strekken, niet aan optillen.'},
-  {k: 'BENCH DIPS', n: 'Bench dips', g: 'Triceps', q: 'Lichaamsgewicht', z: 'bank dips tricep', p: 'tri', s: ['dvoor', 'borst'], desc: 'Dips met je handen op een bank achter je. Kan overal zonder toestel.', tips: ['Blijf met je rug dicht langs de bank', 'Ellebogen naar achteren, niet naar buiten', 'Zak tot je bovenarmen bijna horizontaal zijn', 'Buig je knieën om het lichter te maken'], mistakes: ['Te diep zakken', 'Schouders naar je oren', 'Ver van de bank af zakken']},
+  {k: 'BENCH DIPS', n: 'Bench dips', g: 'Triceps', q: 'Lichaamsgewicht', z: 'bank dips tricep', p: 'tri', s: ['onb', 'dvoor'], desc: 'Dips met je handen op een bank achter je. Kan overal zonder toestel.', tips: ['Blijf met je rug dicht langs de bank', 'Ellebogen naar achteren, niet naar buiten', 'Zak tot je bovenarmen bijna horizontaal zijn', 'Buig je knieën om het lichter te maken'], mistakes: ['Te diep zakken', 'Schouders naar je oren', 'Ver van de bank af zakken']},
   {k: 'BARBELL CURL', n: 'Barbell curl', g: 'Biceps', q: 'Barbell', z: 'dumbell met bar rechte stang korte stang bicep armbuigen', desc: 'Curl met een rechte stang en je handpalmen naar boven. Je traint beide armen tegelijk.', tips: ['Pak de stang op schouderbreedte', 'Ellebogen stil naast je lichaam', 'Strek onderin bijna helemaal', 'Laat in ongeveer twee tellen zakken'], mistakes: ['Zwaaien vanuit je heupen', 'Ellebogen naar voren duwen', 'Polsen naar achteren laten knikken'], focus: 'Sta stevig en houd je romp stil. Lukt dat niet zonder te zwaaien, dan is de stang te zwaar.'},
   {k: 'CABLE CURL', n: 'Cable curl', g: 'Biceps', q: 'Cable', z: 'cable curl bar kabel stang bicep', desc: 'Biceps curl aan de lage kabel. De spanning blijft de hele beweging op je biceps.', tips: ['Ga vlak voor de kabel staan', 'Ellebogen stil naast je lichaam', 'Curl helemaal omhoog', 'Laat in ongeveer twee tellen zakken'], mistakes: ['Achterover leunen', 'Ellebogen naar voren duwen', 'Onderin de schijven laten rusten'], focus: 'De stang beweegt in een boog om je elleboog. Alles daarboven staat stil en je polsen blijven recht.', youtube: 'https://youtube.com/shorts/XbMjFPHAHek'},
   {k: 'EZ BAR CURL', n: 'EZ-bar curl', g: 'Biceps', q: 'EZ-bar', z: 'ez curl bicep', desc: 'Curl met een gebogen stang. Voor veel mensen prettiger voor de polsen dan een rechte stang.', tips: ['Pak de schuine delen van de stang', 'Ellebogen naast je lichaam', 'Strek onderin bijna helemaal', 'Rustig laten zakken'], mistakes: ['Zwaaien vanuit je heupen', 'Halve herhalingen', 'Polsen omknikken'], focus: 'Door de schuine greep staan je polsen iets gedraaid. Houd ze recht, dan doet je biceps het werk en niet je onderarm.', youtube: 'https://youtube.com/shorts/XbMjFPHAHek'},
@@ -13552,12 +13741,12 @@ var XL_EXTRA = [
   {k: 'CABLE WRIST PUSHDOWN', n: 'Wrist curl palmen omlaag', g: 'Biceps', q: 'Cable', z: 'onderarmen down aan de kabel stang pols naar beneden drukken', p: 'onda', s: [], muscle: 'Onderarmen (binnenkant)', desc: 'Je staat met je gezicht naar de kabelpaal, katrol hoog, handpalmen op de stang. Je drukt de stang naar beneden met alleen je polsen. Traint de binnenkant van je onderarmen, net als de versie met palmen omhoog.', tips: ['Zet de katrol hoog en ga vlak voor de paal staan', 'Handpalmen naar beneden, onderarmen ongeveer vlak', 'Laat je handen eerst rustig omhoog komen', 'Druk de stang omlaag door je polsen te buigen'], mistakes: ['Vanuit je ellebogen drukken, dan wordt het een triceps pushdown', 'Met je schouders of lichaam meeduwen', 'De stang omhoog laten schieten'], focus: 'Voel het in de binnenkant van je onderarm (palmzijde). Je ellebogen en onderarmen staan stil, alleen je handen gaan op en neer.', youtube: 'https://youtube.com/shorts/4dzPwW9Mf-Q'},
   {k: 'WRIST CURL', n: 'Wrist curl op een bank', g: 'Biceps', q: 'Dumbbell', z: 'onderarmen up pols palmen omhoog', p: 'onda', s: [], desc: 'Wrist curl met je onderarmen op een bank. Bouwt de binnenkant van je onderarmen.', tips: ['Onderarmen op de bank, polsen over de rand', 'Palmen omhoog', 'Laat het gewicht naar je vingers rollen', 'Krul je polsen omhoog', 'Hoge reps (15-25)'], mistakes: ['Onderarm meebewegen', 'Te zwaar gewicht', 'Halve herhalingen'], focus: 'Voel het in de binnenkant van je onderarm (palmzijde). Laat het gewicht helemaal naar je vingers rollen voor je curlt.', youtube: 'https://youtube.com/shorts/4dzPwW9Mf-Q'},
   {k: 'REVERSE WRIST CURL', n: 'Reverse wrist curl', g: 'Biceps', q: 'Dumbbell', z: 'onderarmen pols bank palmen omlaag handruggen omhoog', p: 'onda', s: [], desc: 'Je onderarmen liggen op een bank met je palmen omlaag en je tilt je handruggen op. Bouwt de bovenkant van je onderarmen.', tips: ['Onderarmen op de bank, palmen omlaag', 'Laat je handen rustig zakken', 'Til je handruggen zo ver mogelijk op', 'Neem minder gewicht dan bij palmen omhoog'], mistakes: ['Te zwaar, dat is vervelend voor je polsen', 'Onderarm meebewegen', 'Halve herhalingen'], focus: 'Voel het in de bovenkant van je onderarm. Die spieren zijn zwakker, dus ga licht en langzaam.', youtube: 'https://youtube.com/shorts/4dzPwW9Mf-Q'},
-  {k: 'REVERSE CURL', n: 'Reverse curl', g: 'Biceps', q: 'EZ-bar', z: 'bovenhands onderarmen', p: 'onda', s: ['bic'], desc: 'Curl met je handpalmen naar beneden. Traint vooral de bovenkant van je onderarmen.', tips: ['Bovenhandse greep op schouderbreedte', 'Polsen recht houden', 'Ellebogen naast je lichaam', 'Licht beginnen'], mistakes: ['Polsen laten hangen', 'Te zwaar', 'Zwaaien']},
-  {k: 'AB CRUNCH MACHINE', n: 'Crunch op het toestel', g: 'Core', q: 'Machine', z: 'abdominal crunch machine buik buikspieren', p: 'abs', s: [], desc: 'Crunch zittend op het toestel, met gewicht. Je rolt je borst richting je bekken.', tips: ['Stel de zitting zo in dat het draaipunt bij je middel zit', 'Rol je borst naar je bekken', 'Adem uit terwijl je aanspant', 'Kom rustig terug tot je buik weer op lengte is'], mistakes: ['Trekken met je armen', 'Vanuit je heupen buigen', 'Het gewicht laten klappen'], focus: 'Maak je ribben en je bekken korter naar elkaar toe. Je armen houden alleen vast.'},
+  {k: 'REVERSE CURL', n: 'Reverse curl', g: 'Biceps', q: 'EZ-bar', z: 'bovenhands onderarmen', p: 'bic', s: ['onda'], desc: 'Curl met je handpalmen naar beneden. Traint vooral de bovenkant van je onderarmen.', tips: ['Bovenhandse greep op schouderbreedte', 'Polsen recht houden', 'Ellebogen naast je lichaam', 'Licht beginnen'], mistakes: ['Polsen laten hangen', 'Te zwaar', 'Zwaaien']},
+  {k: 'AB CRUNCH MACHINE', n: 'Crunch op het toestel', g: 'Core', q: 'Machine', z: 'abdominal crunch machine buik buikspieren', p: 'abs', s: ['obl'], desc: 'Crunch zittend op het toestel, met gewicht. Je rolt je borst richting je bekken.', tips: ['Stel de zitting zo in dat het draaipunt bij je middel zit', 'Rol je borst naar je bekken', 'Adem uit terwijl je aanspant', 'Kom rustig terug tot je buik weer op lengte is'], mistakes: ['Trekken met je armen', 'Vanuit je heupen buigen', 'Het gewicht laten klappen'], focus: 'Maak je ribben en je bekken korter naar elkaar toe. Je armen houden alleen vast.'},
   {k: 'CABLE CRUNCH', n: 'Cable crunch', g: 'Core', q: 'Cable', z: 'buik kabel knielend touw', desc: 'Crunch op je knieën aan de hoge kabel. Je kunt het gewicht stap voor stap verhogen.', tips: ['Houd het touw naast je hoofd', 'Heupen blijven stil', 'Rol je borst richting je bekken', 'Adem uit als je aanspant'], mistakes: ['Trekken met je armen', 'Vanuit je heupen buigen', 'Te veel gewicht']},
-  {k: 'SIDE PLANK', n: 'Side plank', g: 'Core', q: 'Lichaamsgewicht', z: 'zijwaartse plank', p: 'obl', s: ['abs'], desc: 'Plank op je zij. Traint de zijkant van je buik.', tips: ['Elleboog recht onder je schouder', 'Heupen hoog', 'Lichaam in één rechte lijn', 'Maak het lichter met je onderste knie op de grond'], mistakes: ['Heupen laten zakken', 'Naar voren draaien', 'Adem inhouden']},
+  {k: 'SIDE PLANK', n: 'Side plank', g: 'Core', q: 'Lichaamsgewicht', z: 'zijwaartse plank', p: 'obl', s: ['bil', 'abs'], desc: 'Plank op je zij. Traint de zijkant van je buik.', tips: ['Elleboog recht onder je schouder', 'Heupen hoog', 'Lichaam in één rechte lijn', 'Maak het lichter met je onderste knie op de grond'], mistakes: ['Heupen laten zakken', 'Naar voren draaien', 'Adem inhouden']},
   {k: 'HANGING LEG RAISE', n: 'Hanging leg raise', g: 'Core', q: 'Lichaamsgewicht', z: 'hangend benen heffen knee raise', desc: 'Hangend aan een stang til je je benen op. Zwaarder dan leg raises op de grond.', tips: ['Hang stil voordat je begint', 'Kantel je bekken bovenin', 'Begin met gebogen knieën als het te zwaar is', 'Laat langzaam zakken'], mistakes: ['Zwaaien', 'Alleen je bovenbenen optillen zonder je bekken te kantelen', 'Benen laten vallen']},
-  {k: 'DEAD BUG', n: 'Dead bug', g: 'Core', q: 'Lichaamsgewicht', z: 'rug liggend', p: 'abs', s: [], desc: 'Liggend op je rug beweeg je tegenovergestelde arm en been. Leert je je romp stil te houden.', tips: ['Druk je onderrug licht in de vloer', 'Strek arm en been langzaam', 'Adem uit bij het strekken', 'Ga niet verder dan je rug vlak blijft'], mistakes: ['Onderrug hol laten worden', 'Te snel wisselen', 'Adem inhouden']}
+  {k: 'DEAD BUG', n: 'Dead bug', g: 'Core', q: 'Lichaamsgewicht', z: 'rug liggend', p: 'abs', s: ['obl'], desc: 'Liggend op je rug beweeg je tegenovergestelde arm en been. Leert je je romp stil te houden.', tips: ['Druk je onderrug licht in de vloer', 'Strek arm en been langzaam', 'Adem uit bij het strekken', 'Ga niet verder dan je rug vlak blijft'], mistakes: ['Onderrug hol laten worden', 'Te snel wisselen', 'Adem inhouden']}
 ];
 
 // ═══════════════════════════════════════════════════
@@ -13567,7 +13756,7 @@ var XL_EXTRA = [
 // Dezelfde rijen staan in "Oefeningen bekijken" (dit bestand), bij het kiezen in een training en in de template-bouwer (lists.js). Volgorde: wat je vaak doet, dan met uitleg, dan de rest.
 var XL = {L: null, R: null, A: [], q: '', g: 'ALL', left: 0, lim: 80, cur: null, top: 0, from: null};
 function xlUp(t){ return String(t).toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
-var XL_NL = {Cable: 'kabel', Dumbbell: 'dumbell halter', Barbell: 'stang', Machine: 'toestel', Lichaamsgewicht: 'bodyweight'};   // zoeken in het Nederlands werkt dan voor elke oefening
+var XL_NL = {Cable: 'kabel', Dumbbell: 'dumbell halter', Barbell: 'stang', 'EZ-bar': 'ez stang', Machine: 'toestel', Lichaamsgewicht: 'bodyweight', Weerstandsband: 'band elastiek', Halterschijf: 'plate', Bal: 'medicijnbal fitnessbal'};   // zoeken in het Nederlands werkt dan voor elke oefening
 function xlMk(e){
   var a = [e.n, e.k || '', e.g, e.q, XL_NL[e.q] || '', /\bROPE\b/i.test(e.n + ' ' + (e.k || '')) ? 'touw' : '', e.z || '', e.mt || ''].concat(e.al || [], [e.p].concat(e.s).filter(Boolean).map(function(m){ return bmUName(m, 'm'); }));
   e.hay = xlUp(a.join(' ')); e.hay += ' ' + e.hay.replace(/[^A-Z0-9 ]/g, ''); return e;
@@ -13622,7 +13811,7 @@ function xlWords(q){ return xlUp(q || '').trim().split(/\s+/).filter(Boolean); }
 function xlHit(e, w){ return w.every(function(x){ return e.hay.indexOf(x) >= 0; }); }
 function xlTop(e){ return !!(e.c || e.i || !e.e); }   // gedaan, met uitleg of zelf toegevoegd: staat bovenaan
 function xlRow(e, i){
-  return '<button type="button" class="gc pk-row xl-row" data-a="xlshow" data-i="' + i + '"><span class="pt"><span class="pn">' + esc(e.n) + '</span><span class="ps"><b>' + esc(e.e && e.e.mt ? e.e.mt : e.p ? bmUName(e.p, 'm') : e.g) + '</b>' + (e.q ? ' · ' + esc(e.q) : '') + (e.i ? (exaFor(e.K) ? ' · met beweging' : ' · met uitleg') : '') + '</span></span>'
+  return '<button type="button" class="gc pk-row xl-row" data-a="xlshow" data-i="' + i + '"><span class="pt"><span class="pn">' + esc(e.n) + '</span><span class="ps">' + eqLb(e.q) + '<b>' + esc(e.e && e.e.mt ? e.e.mt : e.p ? bmUName(e.p, 'm') : e.g) + '</b>' + (e.i ? ' <span class="xl-nw">· ' + (exaFor(e.K) ? 'met beweging' : 'met uitleg') + '</span>' : '') + '</span></span>'
     + (e.c ? '<span class="xl-c">' + e.c + '×<span class="sr-only"> gedaan</span></span>' : '') + ic('chev', 18, 2.4) + '</button>';
 }
 function xlRender(){
@@ -13671,22 +13860,34 @@ function xlQ(){ XL.q = byId('xl-q').value; XL.lim = 80; xlRender(); byId('xl-scr
 function xlList(t, a, cls){ return a && a.length ? '<div class="xd-h">' + t + '</div><ul class="xl-ul ' + cls + '">' + a.map(function(x){ return '<li>' + ic(cls === 'ok' ? 'check' : 'close', 16, 2.8) + '<span>' + esc(x) + '</span></li>'; }).join('') + '</ul>' : ''; }
 function xlFig(e){
   if(!e.p) return '';
-  var R = xlRol(e), row = function(st, t, l){ return l.length ? '<div class="dn-mr"><i class="bm-dot bm-' + st + '"></i><span><b>' + t + '</b> ' + esc(l.map(xlSpier).join(', ')) + '</span></div>' : ''; };
+  var R = xlRol(e), row = function(st, t, l, x){ return l.length ? '<div class="dn-mr"><i class="bm-dot bm-' + st + '"></i><span><b>' + t + '</b> ' + esc(x || l.map(xlSpier).join(', ')) + '</span></div>' : ''; };
   return '<div class="gc dn-map"><div class="bm-fig">' + bmPic(bmSesFig({main: R.m, help: R.h, stab: R.s})) + '</div>'
-    + '<div class="bm-lab" aria-hidden="true"><span>Voor</span><span>Achter</span></div>' + row('v4', R.m.length > 1 ? 'Hoofdspieren:' : 'Hoofdspier:', R.m) + row('v2', 'Helpt mee:', R.h) + row('vs', 'Houdt je stabiel:', R.s) + '</div>';
+    + '<div class="bm-lab" aria-hidden="true"><span>Voor</span><span>Achter</span></div>' + row('v4', R.m.length > 1 && !R.t ? 'Hoofdspieren:' : 'Hoofdspier:', R.m, R.t) + row('v2', 'Helpt mee:', R.h) + row('vs', 'Houdt je stabiel:', R.s) + '</div>';
 }
 // ── wat doet elke spier? (v1.43.1) ──
 // De Spierkaart telt per oefening één hoofdspier (hele set) en meehelpers (halve set). De uitleg is preciezer: een squat en een deadlift hebben meer hoofdspieren, en spieren die je alleen overeind houden.
 // {m: hoofdspieren, h: helpt mee, s: houdt je stabiel}. 'add' = adductoren (binnenkant dij); die staan niet apart op de Spierkaart. Koos je zelf andere spieren, dan gaat jouw keuze voor.
 var XL_ROL = [
-  [/SQUAT|KNIEBUIG/, /HACK|SISSY|MACHINE|TOESTEL|SMITH|LYING|CHAIR|JUMP|JERK|KNEELING|OVERHEAD|TURKISH|THRUST/, {m: ['quad', 'bil'], h: ['ham', 'add'], s: ['onder', 'abs', 'obl', 'kuit']}],
+  // op één been moeten de hamstrings echt meewerken; op twee benen houden ze je knie en heup stabiel (ze groeien niet van squatten: Kubo 2019)
+  [/SPLIT SQUAT|BULGAR|PISTOL|(ONE|SINGLE).?LEG.*SQUAT/, /SMITH|JUMP|SUSPENDED/, {m: ['quad', 'bil'], h: ['ham', 'add'], s: ['onder', 'abs', 'obl', 'kuit']}],
+  [/SQUAT|KNIEBUIG/, /HACK|SISSY|MACHINE|TOESTEL|SMITH|LYING|CHAIR|JUMP|JERK|KNEELING|OVERHEAD|TURKISH|THRUST|SPLIT|BULGAR|PISTOL|ONE.?LEG|SINGLE.?LEG/, {m: ['quad', 'bil'], h: ['add'], s: ['ham', 'onder', 'abs', 'obl', 'kuit']}],
   [/SUMO.*DEAD.?LIFT/, /HIGH PULL/, {m: ['bil', 'ham', 'onder'], h: ['quad', 'add'], s: ['trap', 'lats', 'abs', 'obl', 'onda']}],
-  [/DEAD.?LIFT/, /ROMANIAN|RDL|STIFF|ONE|SINGLE|EEN|HIGH PULL/, {m: ['bil', 'ham', 'onder'], h: ['quad'], s: ['trap', 'lats', 'abs', 'obl', 'onda']}]
+  [/DEAD.?LIFT/, /ROMANIAN|RDL|STIFF|ONE|SINGLE|EEN|HIGH PULL/, {m: ['bil', 'ham', 'onder'], h: ['quad'], s: ['trap', 'lats', 'abs', 'obl', 'onda']}],
+  // roeien: de traps trekken je schouderbladen naar elkaar en werken daarbij net zo hard als de lats
+  [/\bROWS?\b|ROEI|BENCH PULL/, /UPRIGHT|REAR|NECK/, {m: ['lats', 'trap'], h: ['dach', 'bic'], s: []}]
 ];
 function xlRol(e){   // e = rij van exRows of een oefening uit de lijst: p en s zijn de spieren volgens de Spierkaart
   var N = xaN(e.e ? e.e.n : e.n), i, own = e.K && (bmMuscleSrc(e.K, e.g).src === 'own' || bmSecSrc(e.K, e.g).src === 'own');
   if(!own) for(i = 0; i < XL_ROL.length; i++) if(XL_ROL[i][0].test(N) && !XL_ROL[i][1].test(N) && XL_ROL[i][2].m.indexOf(e.p) >= 0) return XL_ROL[i][2];
+  if(!own && BM_PAR[e.p] === 'Borst') return xlBorst(e, N);
   return {m: [e.p], h: e.s || [], s: []};
+}
+// borst (v1.45.2): de hele borst werkt altijd mee, één deel krijgt de nadruk. Vlak drukken en flyes: alle drie de delen, vooral het midden. Schuin omhoog: het onderste deel doet duidelijk minder.
+// Schuin omlaag drukken en dips: de bovenborst helpt nog mee. Zo staat het ook in de bewegende uitleg (ex3d.js).
+function xlBorst(e, N){
+  var s = e.s || [];
+  if(e.p === 'borst') return {m: ['bovb', 'borst', 'onb'], h: s, s: [], t: bmMuscleSrc(e.K || N, e.g).src === 'dflt' ? 'Borst' : 'Borst, met de nadruk op het midden'};
+  return {m: [e.p], h: (e.p === 'onb' && /PRESS|BENCH|BANKDRUK|\bDIPS?\b|PUSH.?UP/.test(N) ? ['borst', 'bovb'] : ['borst']).concat(s), s: []};
 }
 function xlSpier(m){ return m === 'add' ? 'Adductoren (binnenkant dij)' : bmUName(m, 'm'); }
 // uitleg die van een verwante oefening komt ("LAT PULLDOWN VAN MIJ" → Lat pulldown): zeg dat erbij
@@ -13714,7 +13915,7 @@ function xlShow(e){
   XL.cur = e; XL.top = byId('xl-scroll').scrollTop;
   byId('info-body').innerHTML = '';   // hetzelfde animatievenster kan maar op één plek staan
   byId('xl-name').textContent = e.n;
-  byId('xl-meta').textContent = e.g + (e.q ? ' · ' + e.q : '');
+  byId('xl-meta').innerHTML = eqLb(e.q) + esc(e.g);
   byId('xl-pen').setAttribute('aria-label', 'Naam van ' + e.n + ' wijzigen');
   byId('xl-deel').style.display = x ? '' : 'none'; byId('xl-deel').setAttribute('aria-label', e.n + ' delen');   // een eigen oefening die niet in de lijst staat, kent een ander niet
   byId('xl-body').innerHTML = xlMeHtml(e) + xlVia(e, i) + xlEigen(e) + (i ? '<p class="xl-desc">' + esc(i.desc) + '</p>' : '<p class="xl-desc">Voor deze oefening is nog geen uitleg geschreven.' + (e.p ? ' Je ziet wel welke spieren werken.' : '') + '</p>')
@@ -13899,7 +14100,7 @@ function xaBuild(){
   raw.forEach(function(r){
     var k = ix.k['=' + r.k], e;
     if(ix.x['=' + r.N] || later['=' + r.N] || (k && k.i)) return;
-    e = {id: r.N, n: r.n, g: r.g, q: r.q, p: r.p, s: r.s, z: ''};
+    e = {id: r.N, n: r.n, g: r.g, q: r.q, p: r.p, s: r.s, z: '', mt: r.mt || undefined, cp: r.cp || undefined};
     XL.R.push(e); ix.id['=' + e.id] = e; put(e.n, e, !!k);
   });
   XA_SAME.forEach(function(g){ var e = ix.id['=' + xaN(g[0])]; if(!e || e.al) return; e.al = g[1].split('|'); e.al.forEach(function(a){ put(a, e); }); });
@@ -13943,15 +14144,29 @@ function xaInfo(e){
   var x = e && e.i, h, r; if(!x) return e ? getExInfoBy(xaN(e.n)) : null;
   if(x.youtube && x.cat) return x;
   r = e.p ? xlRol(e) : {m: [], h: [], s: []}; h = function(t, l){ return l.length ? '. ' + t + l.map(xlSpier).join(', ').toLowerCase() : ''; };
-  return {cat: e.g, muscle: x.muscle || (r.m.length ? r.m.map(function(m, i){ return i ? xlSpier(m).toLowerCase() : xlSpier(m); }).join(', ') : e.mt || e.g) + h('Helpt mee: ', r.h) + h('Houdt je stabiel: ', r.s), desc: x.desc, tips: x.tips, focus: x.focus, mistakes: x.mistakes,
+  return {cat: e.g, muscle: x.muscle || r.t || (r.m.length ? r.m.map(function(m, i){ return i ? xlSpier(m).toLowerCase() : xlSpier(m); }).join(', ') : e.mt || e.g) + h('Helpt mee: ', r.h) + h('Houdt je stabiel: ', r.s), desc: x.desc, tips: x.tips, focus: x.focus, mistakes: x.mistakes,
     youtube: x.youtube || 'https://www.youtube.com/results?search_query=' + encodeURIComponent(e.k.toLowerCase() + ' tutorial')};
 }
-// materiaal op naam, als er geen koppeling is
+// ── materiaal: waarmee doe je de oefening? (v1.45) ──
+// Oefeningen uit de lijst hebben een vast materiaal (exlib_data.js, catalog_data.js). Bij een eigen oefening zonder koppeling wordt het op de naam geraden; de eerste regel die past telt.
+// Een toestel gaat voor "pulldown": een diverging of converging pulldown heeft losse hendels en hangt niet aan een kabelpaal. Touwtjespringen en klimmen zijn geen kabel.
+var XA_GEAR = [
+  [/JUMP ?ROPE|SKIPPING|TOUWTJE|ROPE ?CLIMB|TOUWKLIM|BATTL/, ''],
+  [/CABLE|KABEL|PULLEY|KATROL/, 'Cable'],
+  [/MACHINE|TOESTEL|SMITH|LEVERAGE|HAMMER ?STRENGTH|PLATE.?LOADED|VERGING|PEC.?DECK|BUTTERFLY|LEG ?PRESS|BEENPERS|LEG ?EXTENSION|LEG ?CURL|HACK ?SQUAT|(AB|AD)DUCTION|(AB|AD)DUCTOR/, 'Machine'],
+  [/PULL.?DOWN|PUSH.?DOWN/, 'Cable'], [/DUM+B?B?EL|\bDB\b|HALTERS/, 'Dumbbell'], [/\bE\W?Z\b/, 'EZ-bar'], [/KETTLE|\bKB\b/, 'Kettlebell'],
+  [/BARBELL|\bBB\b|STANG|(TRAP|HEX).?BAR/, 'Barbell'], [/\bBANDS?\b|WEERSTANDSBAND|ELASTIEK/, 'Weerstandsband'], [/\bPLATE\b|SCHIJF/, 'Halterschijf'], [/\bROPE\b|TOUW/, 'Cable']
+];
 function xaGear(N){
-  var R = [[/CABLE|KABEL|ROPE|TOUW|PULL ?DOWN|PUSH ?DOWN/, 'Cable'], [/DUM+B?B?EL|\bDB\b|HALTERS/, 'Dumbbell'], [/\bE\W?Z\b/, 'EZ-bar'], [/KETTLE|\bKB\b/, 'Kettlebell'], [/BARBELL|\bBB\b|STANG/, 'Barbell'], [/MACHINE|TOESTEL|SMITH/, 'Machine']], i;
-  for(i = 0; i < R.length; i++) if(R[i][0].test(N)) return R[i][1];
+  for(var i = 0; i < XA_GEAR.length; i++) if(XA_GEAR[i][0].test(N)) return XA_GEAR[i][1];
   return nameMatchesAny(N, BW_STRICT) ? 'Lichaamsgewicht' : '';
 }
+function xaGearOf(N){ var l = exLink(N); return l.e && l.lv > 1 ? l.e.q : xaGear(N); }
+// label met een eigen kleur per materiaal. De naam staat er altijd in, dus je hoeft de kleuren niet te kennen of te kunnen zien.
+var XA_EQ = {Cable: 'ca', Machine: 'ma', Barbell: 'bb', 'EZ-bar': 'ez', Dumbbell: 'db', Kettlebell: 'kb', Lichaamsgewicht: 'bw', Weerstandsband: 'wb'};   // de rest (Bal, Halterschijf, Overig) is grijs
+function eqLb(q){ return q ? '<span class="eq eq-' + (XA_EQ[q] || 'ov') + '">' + esc(q) + '</span> ' : ''; }
+// Stel je altijd een gewicht in, dan vraagt een training ook om kg, hoe de naam ook klinkt: "Cable crunch" en "Dip machine" zijn geen lichaamsgewicht-oefeningen (isBodyweight)
+function xaKg(N){ return /^(Cable|Machine|Barbell|Dumbbell|EZ-bar|Kettlebell|Halterschijf)$/.test(xaGearOf(N)); }
 // eerdere namen van een oefening (na samenvoegen of hernoemen), zodat zoeken op je oude naam blijft werken
 function xaWas(N){ var w = user.exWas; return w && typeof w === 'object' && Array.isArray(w[N]) ? w[N] : []; }
 function xaWasAdd(to, from){
@@ -14065,9 +14280,9 @@ function openExPick(name, back){
   showSheetHtml(h); xaFill('');
   var box = byId('as'); if(box) box.scrollTop = 0;
 }
-function xaSub(e){ return e.g + ' · ' + e.q + (e.i ? (xaExa(e) ? ' · met beweging' : ' · met uitleg') : ''); }
+function xaSub(e){ return eqLb(e.q) + esc(e.g) + (e.i ? (xaExa(e) ? ' · met beweging' : ' · met uitleg') : ''); }   // html
 function xaPick(e, on){
-  return '<button type="button" class="xm-r' + (on ? ' on' : '') + '" data-a="xapick" data-id="' + esc(e.id) + '"' + (on ? ' aria-pressed="true"' : '') + '><span class="xm-n">' + esc(e.n) + '<small>' + esc(xaSub(e)) + '</small></span><span class="ins-c">' + (on ? ic('check', 18, 2.8) : ic('chev', 16, 2.4)) + '</span></button>';
+  return '<button type="button" class="xm-r' + (on ? ' on' : '') + '" data-a="xapick" data-id="' + esc(e.id) + '"' + (on ? ' aria-pressed="true"' : '') + '><span class="xm-n">' + esc(e.n) + '<small>' + xaSub(e) + '</small></span><span class="ins-c">' + (on ? ic('check', 18, 2.8) : ic('chev', 16, 2.4)) + '</span></button>';
 }
 function xaHits(q){ var w = xlUp(q || '').trim().split(/\s+/).filter(Boolean); xlLoad(); return w.length ? XL.L.concat(XL.R).filter(function(e){ return w.every(function(x){ return e.hay.indexOf(x) >= 0; }); }) : []; }
 function xaFill(q){
@@ -14125,7 +14340,7 @@ function xaAsk(N, near){
   XA.name = N; XA.near = near;
   showSheetHtml(xmHead('Bedoel je een van deze?')
     + '<p class="xm-txt">Je typte <b>' + esc(niceEx(N)) + '</b>. Kies een bestaande oefening, dan blijft alles bij elkaar.</p><div class="xm-list">'
-    + near.map(function(x, i){ return '<button type="button" class="xm-r" data-a="xause" data-i="' + i + '"><span class="xm-n">' + esc(x.own ? x.own.n : x.e.n) + '<small>' + esc(x.own ? x.own.g + (x.own.c ? ' · ' + xmPl(x.own.c, 'training', 'trainingen') : '') : xaSub(x.e)) + '</small></span><span class="ins-c">' + ic('chev', 16, 2.4) + '</span></button>'; }).join('')
+    + near.map(function(x, i){ return '<button type="button" class="xm-r" data-a="xause" data-i="' + i + '"><span class="xm-n">' + esc(x.own ? x.own.n : x.e.n) + '<small>' + (x.own ? eqLb(xaGearOf(xaN(x.own.n))) + esc(x.own.g + (x.own.c ? ' · ' + xmPl(x.own.c, 'training', 'trainingen') : '')) : xaSub(x.e)) + '</small></span><span class="ins-c">' + ic('chev', 16, 2.4) + '</span></button>'; }).join('')
     + '</div><button type="button" class="kb g xd-ok" data-a="xamake">Nee, maak ' + esc(niceEx(N)) + ' aan</button>');
   var box = byId('as'); if(box) box.scrollTop = 0;
 }
@@ -15558,13 +15773,13 @@ var E3 = (function(){
     return PZ.fk({u: u, d: d, f: V.perp([0, -.10 * c, 1], d), h: [.2, 0, -1], g: [1, 9 * c * c]});
   }
   SC.zij = {
-    main: ['dzij'], help: [], vloer: VL, bak: ['sta', 'zij'], leg: STA, cam: cam(-38, 33, 2, 21.2, 4, 4),
+    main: ['dzij'], help: ['dvoor', 'dach'], vloer: VL, bak: ['sta', 'zij'], leg: STA, cam: cam(-38, 33, 2, 21.2, 4, 4),
     arm: function(c){ return zijwaarts(c, 11, 88); },
     dik: function(c){ return {dzij: 2 * c, dvoor: .8 * c, dach: .6 * c}; }
   };
   // voorwaarts heffen met dumbbells: van voor de dijen tot schouderhoogte, handruggen boven
   SC.front = {
-    main: ['dvoor'], help: [], vloer: VL, bak: ['sta', 'front'], leg: STA, cam: cam(-34, 35, 58, 18.8, 8, 44),
+    main: ['dvoor'], help: ['bovb'], vloer: VL, bak: ['sta', 'front'], leg: STA, cam: cam(-34, 35, 58, 18.8, 8, 44),
     arm: function(c){
       var a = (15 + 74 * c) * RAD, x = .13 - .17 * c, u = nrm([x, -Math.cos(a), Math.sin(a)]), d = knik(u, 13, [-.2, Math.sin(a), Math.cos(a)]);
       return PZ.fk({u: u, d: d, f: V.perp([-1, 0, 0], d), h: [1, 0, -.4], g: [4 * c, 7 * c * c]});
@@ -15579,7 +15794,7 @@ var E3 = (function(){
   };
   // kabel zijwaarts, één arm: van voor het andere been tot schouderhoogte; de andere hand houdt de paal vast
   SC.kzij = {
-    main: ['dzij'], help: [], vloer: VL, bak: ['sta', 'zij'], open2: .4, leg: STA, cam: cam(42, 28, -2, 20.8, -16, 48), fz: 20,
+    main: ['dzij'], help: ['dvoor', 'dach'], vloer: VL, bak: ['sta', 'zij'], open2: .4, leg: STA, cam: cam(42, 28, -2, 20.8, -16, 48), fz: 20,
     paal: [-150, 60],
     arm: function(c){
       var a = (-5 + 91 * c) * RAD, v = 15 * RAD, k = Math.cos(a), u = nrm([Math.sin(a) * Math.cos(v), -k, Math.sin(a) * Math.sin(v) + .24 * k * k]), d = knik(u, 17);
@@ -15598,7 +15813,7 @@ var E3 = (function(){
   };
   // rear delt op het butterfly-toestel, met je borst tegen het kussen: de handvatten gaan van voor naar opzij
   SC.rear = {
-    main: ['dach'], help: [], vloer: -140,
+    main: ['dach'], help: ['trap'], vloer: -140,
     cam: cam(149, 20, 66, 21.6, 0, 30), fz: 10, leg: zit(50, 92, -140, 16),
     hoek: function(c){ return (87 - 95 * c) * RAD; }, as: 1,   // as = hoe ver de draai-as van de hendels naar voren staat
     arm: function(c){ var a = this.hoek(c), R = 168; return {H: [48 + R * Math.cos(a), 131, 1 + R * Math.sin(a)], f: [0, 1, 0], h: [Math.sin(a), -.34, -Math.cos(a)], g: [8 - 15 * c, 3]}; },
@@ -15612,7 +15827,7 @@ var E3 = (function(){
   }
   function curlDik(c){ return {bic: .4 + 2.6 * c, onda: .9 * c, dvoor: .5 * c}; }
   SC.kcurl = {
-    main: ['bic'], help: [], vloer: VL, bak: ['sta', 'curl'], leg: STA, cam: cam(-60, 9, 4, 22.6, 0, 60), fz: 50, paal: [0, 150],
+    main: ['bic'], help: ['onda'], vloer: VL, bak: ['sta', 'curl'], leg: STA, cam: cam(-60, 9, 4, 22.6, 0, 60), fz: 50, paal: [0, 150],
     arm: function(c){ return curl(c, {x: 58, van: 23, tot: 137}); }, dik: curlDik
   };
   SC.touw = {
@@ -15620,11 +15835,11 @@ var E3 = (function(){
     arm: function(c){ return curl(c, {x: 36, van: 30, tot: 134, neu: true}); }, dik: curlDik
   };
   SC.curl = {
-    main: ['bic'], help: [], vloer: VL, bak: ['sta', 'curl'], leg: STA, cam: cam(-27, 11, 62, 18.4, 0, 20),
+    main: ['bic'], help: ['onda'], vloer: VL, bak: ['sta', 'curl'], leg: STA, cam: cam(-27, 11, 62, 18.4, 0, 20),
     arm: function(c){ return curl(c, {x: 60, van: 23, tot: 137}); }, dik: curlDik
   };
   SC.ez = {
-    main: ['bic'], help: [], vloer: VL, bak: ['sta', 'curl'], leg: STA, cam: cam(-27, 11, 62, 18.4, 0, 20),
+    main: ['bic'], help: ['onda'], vloer: VL, bak: ['sta', 'curl'], leg: STA, cam: cam(-27, 11, 62, 18.4, 0, 20),
     arm: function(c){ return curl(c, {x: 48, van: 25, tot: 137, al: 26.6 * RAD}); }, dik: curlDik
   };
   // onderarmen: met de rug naar de paal, stang achter het lichaam, palmen naar achteren; alleen de polsen krullen op
@@ -15650,12 +15865,12 @@ var E3 = (function(){
   function perpk(a, n){ return V.perp(a, n); }
   function flyDik(c){ return {bovb: 2.2 * c, borst: 2.6 * c, onb: 2.4 * c, dvoor: 1.2 * c}; }
   SC.flyh = {
-    main: ['onb'], help: ['borst', 'bovb'], vloer: -231, bak: ['sta', 'flyh', 'zij'], twee: true, paal: [230, -72], hoog: 446, fz: -20, cam: cam(-16, 21, 14, 24.4, -4, -20),
+    main: ['onb'], help: ['borst'], vloer: -231, bak: ['sta', 'flyh', 'zij'], twee: true, paal: [230, -72], hoog: 446, fz: -20, cam: cam(-16, 21, 14, 24.4, -4, -20),
     wereld: function(){ return leun(10); },
     arm: function(c){ return fly(c, [.93, .20, .02], [-.16, -.68, .71], 26, [-6, 3], [7, -4]); }, dik: flyDik
   };
   SC.flyl = {
-    main: ['bovb'], help: ['borst', 'onb'], vloer: -231, bak: ['sta', 'front'], twee: true, paal: [230, -72], fz: -20, cam: cam(-12, 27, 14, 24.4, -4, -20),
+    main: ['bovb'], help: ['borst', 'dvoor'], vloer: -231, bak: ['sta', 'front'], twee: true, paal: [230, -72], fz: -20, cam: cam(-12, 27, 14, 24.4, -4, -20),
     wereld: function(){ return leun(-4); },
     arm: function(c){ return fly(c, [.62, -.76, -.14], [-.17, .06, .98], 26, [-6, -3], [8, 3]); }, dik: flyDik
   };
@@ -15744,7 +15959,7 @@ var E3 = (function(){
   function staand(s, c, x, uit, knie){ var w = s.wereld(c), M = WB(s, c), a = uit * RAD, k = knie * RAD; return {A: punt(M, [x, 22, 0]), t: ri(w, [Math.sin(a), 0, Math.cos(a)]), n: w.u, h: ri(w, [Math.sin(k), 0, Math.cos(k)])}; }   // voeten plat, uit = tenen naar buiten, knie = kant van de knieën
   // squat met de stang op de rug: c = 0 staan, c = 1 onderin met de bovenbenen ongeveer evenwijdig aan de vloer. De stang blijft boven het midden van de voet
   SC.squat = {
-    main: ['quad', 'bil'], help: ['ham', 'add'], stab: ['onder', 'abs', 'obl', 'kuit'], vloer: 0, fz: -6, cam: cam(-46, 9, 226, 23, 0, 0), stang: [161, -31],
+    main: ['quad', 'bil'], help: ['add'], stab: ['ham', 'onder', 'abs', 'obl', 'kuit'], vloer: 0, fz: -6, cam: cam(-46, 9, 226, 23, 0, 0), stang: [161, -31],
     // de kniebuiging loopt gelijkmatig op; de heup komt zo ver naar achteren dat de stang boven de voet blijft
     wereld: function(c){
       var g = 6 + 27 * c, a = g * RAD, B = this.stang, z = -3 + 17 * c - ((B[0] + 6) * Math.sin(a) + (B[1] + 2) * Math.cos(a)), L = PZ.LEG, D = L.L1 * L.L1 + L.L2 * L.L2 + 2 * L.L1 * L.L2 * Math.cos((10 + 107 * c) * RAD);
@@ -16293,27 +16508,27 @@ var EXA = [{
   id: 'row', re: /SEATED.?ROW|ROW.?MACHINE|MACHINE.?ROW|(MACHINE|TOESTEL).*\bROW\b|ZITTEND ROEIEN|ROEIEN.*(MACHINE|TOESTEL)/, no: /CABLE|KABEL|PULLEY|UPRIGHT|SMITH|ONE.?ARM|SINGLE|BARBELL|DUMBBELL|\bDB\b|HALTER|BAND|BENT|T.?BAR|REAR|HIGH|CARDIO|\bERG\b|CONCEPT/,
   info: 'SEATED ROW',
   t: [[1.12, 'Trek je ellebogen naar achteren'], [.5, 'Knijp je schouderbladen samen'], [2, 'Langzaam terug'], [.3, 'Armen lang, borst tegen de steun']],
-  s0: 0, still: 1.12, main: 'Rug', help: 'Achterste schouder en biceps helpen mee', alt: 'Seated row op het toestel, schuin van achteren. De ellebogen gaan naar achteren, de schouderbladen naar elkaar en de rug kleurt roder.'
+  s0: 0, still: 1.12, main: 'Lats en traps', help: 'Achterste schouder en biceps helpen mee', alt: 'Seated row op het toestel, schuin van achteren. De ellebogen gaan naar achteren, de schouderbladen naar elkaar en de rug kleurt roder.'
 }, {
   id: 'rear', re: /^REAR.?DELTS?$|REVERSE.?(PEC|BUTTERFLY)|(REAR|REVERSE|ACHTERSTE).*(MACHINE|TOESTEL|PEC.?DECK|BUTTERFLY)|(MACHINE|TOESTEL|PEC.?DECK|BUTTERFLY).*(REAR|REVERSE|ACHTER)/, no: /CABLE|KABEL|DUM|HALTER|\bDB\b|BAND|\bROW\b|CURL|GRIP|SQUAT|HYPER|CRUNCH|PRESS|EXTENSION|PULL|HACK|LUNGE|CALF/,
   info: 'REVERSE PEC DECK',
   t: [[1.12, 'Armen wijd naar achteren'], [.45, 'Voel je achterste schouder'], [2, 'Langzaam terug naar voren'], [.3, 'Borst blijft tegen het kussen']],
-  s0: 0, still: 1.12, main: 'Achterste schouder', help: '', alt: 'Rear delt op het butterfly-toestel, schuin van achteren. De armen gaan in een wijde boog naar achteren en de achterkant van de schouders kleurt roder.'
+  s0: 0, still: 1.12, main: 'Achterste schouder', help: 'Traps helpen mee', alt: 'Rear delt op het butterfly-toestel, schuin van achteren. De armen gaan in een wijde boog naar achteren en de achterkant van de schouders kleurt roder.'
 }, {
   id: 'kzij', re: /(CABLE|KABEL).*(LATERAL|SIDE.?RAISE|SIDE.?DELT|ZIJWAARTS|ZIJDELT)|(LATERAL|SIDE.?RAISE|ZIJWAARTS|ZIJDELT).*(CABLE|KABEL)/, no: /REAR|ACHTERSTE|FRONT|TRICEP|PULL|LUNGE|\bROW\b|CRUNCH|BEND|TWIST|SEATED|ZITTEND|LYING|LIGGEND|\bLEG\b|CURL|PRESS|CROSS|BENT/,
   info: 'CABLE LATERAL RAISE',
   t: [[1.12, 'Til je arm opzij'], [.4, 'Stop op schouderhoogte'], [2, 'Laat langzaam zakken'], [.3, 'Houd spanning op de kabel']],
-  s0: 0, still: 1.12, main: 'Zijdelt', help: '', alt: 'Zijwaarts heffen aan de lage kabel met één arm, van voren. De arm gaat opzij tot schouderhoogte en de zijkant van die schouder kleurt roder.'
+  s0: 0, still: 1.12, main: 'Zijdelt', help: 'Voorste en achterste schouder helpen mee', alt: 'Zijwaarts heffen aan de lage kabel met één arm, van voren. De arm gaat opzij tot schouderhoogte en de zijkant van die schouder kleurt roder.'
 }, {
   id: 'zij', re: /LATERAL.?RAISE|SIDE.?LATERAL|SIDE.?RAISE|\bLATERALS\b|(DUM\S*|\bDB\b).*(LATERAL|ZIJDELT)|ZIJWAARTS.*HEF|ZIJHEF/, no: /CABLE|KABEL|MACHINE|TOESTEL|BAND|FRONT|REAR|ACHTERSTE|SEATED|ZITTEND|LYING|LIGGEND|INCLINE|PLATE|KETTLE|\bKB\b|BARBELL|\bLEG\b|SMITH|ONE.?ARM|SINGLE|LUNGE|BENT|CURL|PRESS|\bROW\b|POWER|PLANK|IRON/,
   info: 'LATERAL RAISE',
   t: [[1.12, 'Til je armen opzij'], [.4, 'Stop op schouderhoogte'], [2, 'Laat langzaam zakken'], [.3, 'Houd je schouders laag']],
-  s0: 0, still: 1.12, main: 'Zijdelt', help: '', alt: 'Zijwaarts heffen met dumbbells, schuin van voren. De armen gaan opzij tot schouderhoogte en de zijkant van de schouders kleurt roder.'
+  s0: 0, still: 1.12, main: 'Zijdelt', help: 'Voorste en achterste schouder helpen mee', alt: 'Zijwaarts heffen met dumbbells, schuin van voren. De armen gaan opzij tot schouderhoogte en de zijkant van de schouders kleurt roder.'
 }, {
   id: 'front', re: /FRONT.?(DELT|RAISE)|FRONT.*\bRAISE|FRONT.?SHOULDER|SHOULDERS?.?FRONT|VOORWAARTS.*HEF|VOORHEF/, no: /CABLE|KABEL|BAND|PLATE|SCHIJF|BARBELL|STANG|\bBAR\b|\bEZ\b|MACHINE|TOESTEL|SMITH|SQUAT|LATERAL|INCLINE|DECLINE|SEATED|ZITTEND|LYING|LIGGEND|KETTLE|\bKB\b|PRESS|\bLEG\b|ONE.?ARM|SINGLE|PULLOVER|PRONE|\bROW\b|ABOVE|OVERHEAD|BOVEN/,
   info: 'DUMBELL FRONT SHOULDER',
   t: [[1.12, 'Til je armen naar voren'], [.4, 'Stop op schouderhoogte'], [2, 'Laat langzaam zakken'], [.3, 'Blijf stil staan, niet zwaaien']],
-  s0: 0, still: 1.12, main: 'Voorste schouder', help: '', alt: 'Voorwaarts heffen met dumbbells, van opzij. De armen gaan naar voren tot schouderhoogte en de voorkant van de schouders kleurt roder.'
+  s0: 0, still: 1.12, main: 'Voorste schouder', help: 'Bovenborst helpt mee', alt: 'Voorwaarts heffen met dumbbells, van opzij. De armen gaan naar voren tot schouderhoogte en de voorkant van de schouders kleurt roder.'
 }, {
   id: 'trap', re: /^SHRUGS?$|(DUM\S*|\bDB\b).*(TRAP|SHRUG)|(TRAPEZ\S*|TRAPS?|SHRUGS?)\b.*(DUM|\bDB\b)/, no: /CABLE|KABEL|BARBELL|STANG|\bBAR\b|SMITH|MACHINE|TOESTEL|INCLINE|SEATED|ZITTEND|LYING|KETTLE|BAND|DEADLIFT|\bROW\b|SQUAT/,
   info: 'DUMBELL TRAPEZ',
@@ -16333,17 +16548,17 @@ var EXA = [{
   id: 'kcurl', re: /(CABLE|KABEL).*\bCURL|\bCURL.*(CABLE|KABEL)|BICEP\S*.*(CABLE|KABEL)|(CABLE|KABEL).*BICEP|^(CABLE|KABEL) MET (BAR|STANG)$/, no: /HAMMER|ROPE|TOUW|\bLEG\b|HAMSTRING|OVERHEAD|PREACHER|SCOTT|REVERSE|ONE.?ARM|SINGLE|EEN.?ARM|LYING|LIGGEND|SEATED|ZITTEND|INCLINE|SQUAT|WRIST|POLS|CONCENTRATION|HIGH|HOGE|HOOG|DRAG|TRICEP|NORDIC|CRUNCH|BEHIND/,
   info: 'CABLE CURL',
   t: [[1.12, 'Buig je armen, ellebogen stil'], [.45, 'Knijp je biceps aan'], [2, 'Laat rustig zakken'], [.3, 'Houd spanning op de kabel']],
-  s0: 0, still: 1.12, main: 'Biceps', help: '', alt: 'Curl met rechte stang aan de lage kabel, van opzij. De onderarmen gaan omhoog terwijl de ellebogen stil blijven en de biceps kleurt roder.'
+  s0: 0, still: 1.12, main: 'Biceps', help: 'Onderarmen helpen mee', alt: 'Curl met rechte stang aan de lage kabel, van opzij. De onderarmen gaan omhoog terwijl de ellebogen stil blijven en de biceps kleurt roder.'
 }, {
   id: 'ez', re: /\bE\W?Z\b.*(CURL|BICEP)|(CURL|BICEP).*\bE\W?Z\b/, no: /PREACHER|SCOTT|REVERSE|INCLINE|DECLINE|SEATED|ZITTEND|LYING|LIGGEND|TRICEP|SKULL|SPIDER|CABLE|KABEL|CONCENTRATION|DRAG|CLOSE|SMAL|WIDE|BREED|WRIST|POLS|BAND/,
   info: 'EZ BAR CURL',
   t: [[1.12, 'Buig je armen, ellebogen stil'], [.45, 'Knijp je biceps aan'], [2, 'Laat rustig zakken'], [.3, 'Blijf rechtop staan']],
-  s0: 0, still: 1.12, main: 'Biceps', help: '', alt: 'Curl met de EZ-stang, schuin van voren. De handen houden de schuine delen vast, de onderarmen gaan omhoog en de biceps kleurt roder.'
+  s0: 0, still: 1.12, main: 'Biceps', help: 'Onderarmen helpen mee', alt: 'Curl met de EZ-stang, schuin van voren. De handen houden de schuine delen vast, de onderarmen gaan omhoog en de biceps kleurt roder.'
 }, {
   id: 'curl', re: /(BARBELL|STANG|\bBAR\b|\bBB\b).*(\bCURL|BICEP)|(\bCURL|BICEP).*(BARBELL|STANG|\bBAR\b|\bBB\b)|^DUM\S* MET (BAR|STANG)$/, no: /CABLE|KABEL|\bE\W?Z\b|PREACHER|SCOTT|REVERSE|WRIST|POLS|\bLEG\b|INCLINE|DECLINE|LYING|LIGGEND|SEATED|ZITTEND|HAMMER|DRAG|SPIDER|CONCENTRATION|OVERHEAD|TRICEP|CLOSE|SMAL|WIDE|BREED|SQUAT|SMITH|PULL|CHIN|BAND|SIDE|FINGER/,
   info: 'BARBELL CURL',
   t: [[1.12, 'Buig je armen, ellebogen stil'], [.45, 'Knijp je biceps aan'], [2, 'Laat rustig zakken'], [.3, 'Blijf rechtop staan']],
-  s0: 0, still: 1.12, main: 'Biceps', help: '', alt: 'Curl met een korte rechte stang, schuin van voren. De onderarmen gaan omhoog terwijl de ellebogen stil blijven en de biceps kleurt roder.'
+  s0: 0, still: 1.12, main: 'Biceps', help: 'Onderarmen helpen mee', alt: 'Curl met een korte rechte stang, schuin van voren. De onderarmen gaan omhoog terwijl de ellebogen stil blijven en de biceps kleurt roder.'
 }, {
   id: 'pols', re: /^ONDERARM(EN)?( ?UP)?$|WRIST.?CURL.*OMHOOG|(CABLE|KABEL).*(WRIST|POLS|ONDERARM)|(WRIST|POLS|ONDERARM).*(CABLE|KABEL)/, no: /DOWN|REVERSE|EXTENS|OMLAAG|SEATED|ZITTEND|DUM|HALTER|BARBELL|\bDB\b|ROTATION|ROLLER|HAMMER|TRICEP|PALMS.?DOWN/,
   info: 'CABLE WRIST CURL',
@@ -16358,12 +16573,12 @@ var EXA = [{
   id: 'flyh', re: /^(?=.*(CABLE|KABEL|CROSS.?OVER))(?=.*(FLY|FLIE|CROSS.?OVER))(?=.*(HIGH|HOOG))/, no: /LOW.?TO.?HIGH|LAAG NAAR HOOG|REVERSE|REAR|ACHTERSTE|BENCH|\bBANK\b|INCLINE|DECLINE|SEATED|ZITTEND|LYING|LIGGEND|ONE.?ARM|SINGLE|EEN.?ARM/,
   info: 'CABLE FLY HIGH',
   t: [[1.2, 'Trek schuin naar beneden'], [.5, 'Knijp je onderborst aan'], [2, 'Langzaam terug omhoog'], [.3, 'Ellebogen licht gebogen']],
-  s0: 0, still: 1.2, main: 'Onderborst', help: 'Rest van de borst helpt mee', alt: 'Cable fly van hoog naar laag tussen twee kabelpalen, van voren. De armen gaan in een boog naar beneden en naar elkaar toe en de onderborst kleurt roder.'
+  s0: 0, still: 1.2, main: 'Onderborst', help: 'Middenborst helpt mee', alt: 'Cable fly van hoog naar laag tussen twee kabelpalen, van voren. De armen gaan in een boog naar beneden en naar elkaar toe en de onderborst kleurt roder.'
 }, {
   id: 'flyl', re: /^(?=.*(CABLE|KABEL|CROSS.?OVER))(?=.*(FLY|FLIE|CROSS.?OVER))(?=.*(LOW|LAAG))/, no: /HIGH.?TO.?LOW|HOOG NAAR LAAG|REVERSE|REAR|ACHTERSTE|BENCH|\bBANK\b|INCLINE|DECLINE|SEATED|ZITTEND|LYING|LIGGEND|ONE.?ARM|SINGLE|EEN.?ARM/,
   info: 'CABLE FLY LOW',
   t: [[1.2, 'Trek schuin omhoog'], [.5, 'Knijp je bovenborst aan'], [2, 'Langzaam terug omlaag'], [.3, 'Ellebogen licht gebogen']],
-  s0: 0, still: 1.2, main: 'Bovenborst', help: 'Rest van de borst helpt mee', alt: 'Cable fly van laag naar hoog tussen twee kabelpalen, van voren. De armen gaan in een boog omhoog en naar elkaar toe en de bovenborst kleurt roder.'
+  s0: 0, still: 1.2, main: 'Bovenborst', help: 'Middenborst en voorste schouder helpen mee', alt: 'Cable fly van laag naar hoog tussen twee kabelpalen, van voren. De armen gaan in een boog omhoog en naar elkaar toe en de bovenborst kleurt roder.'
 }, {
   id: 'cpress', re: /CONVERGING.*(CHEST|PRESS)|(MACHINE|TOESTEL|MATRIX).*(CHEST|BORST|BENCH).?(PRESS|DRUK)|(CHEST|BORST|BENCH).?(PRESS|DRUK).*(MACHINE|TOESTEL|MATRIX)|^CHEST.?PRESS$/, no: /INCLINE|DECLINE|SCHUIN|DUM|HALTER|\bDB\b|BARBELL|STANG|SMITH|CABLE|KABEL|BAND|KETTLE|ONE.?ARM|SINGLE|SHOULDER|SCHOUDER|CLOSE|SMAL|TRICEP|LEG\b/,
   info: 'CONVERGING CHESTPRESS',
@@ -16418,7 +16633,7 @@ var EXA = [{
   id: 'squat', re: /^((BARBELL|BACK|BARBELL BACK|BARBELL FULL|FULL|HIGH.?BAR) )?SQUATS?( \(?(BARBELL|STANG)\)?)?$|^KNIEBUIGING(EN)?$/, no: /^$/,
   info: 'SQUAT',
   t: [[1.8, 'Zak met knieën naar buiten'], [.3, 'Tot je bovenbenen vlak zijn'], [1.1, 'Duw de vloer weg'], [.6, 'Sta rechtop en adem in']],
-  s0: 0, still: 1.8, main: 'Quadriceps en billen', help: 'Hamstrings en adductoren helpen mee', stab: 'Onderrug, buik en kuiten houden je stabiel', alt: 'Squat met de stang op de rug, schuin van voren. De knieën en heupen buigen tot de bovenbenen vlak zijn en strekken weer. Quadriceps en billen kleuren onderin het roodst.'
+  s0: 0, still: 1.8, main: 'Quadriceps en billen', help: 'Adductoren helpen mee', stab: 'Hamstrings, onderrug, buik en kuiten houden je stabiel', alt: 'Squat met de stang op de rug, schuin van voren. De knieën en heupen buigen tot de bovenbenen vlak zijn en strekken weer. Quadriceps en billen kleuren onderin het roodst.'
 }, {
   id: 'kshrug', re: /(CABLE|KABEL).*(SHRUG|TRAPEZ|\bTRAPS?\b)|(SHRUG|TRAPEZ|\bTRAPS?\b).*(CABLE|KABEL)/, no: /\bROWS?\b|FACE|REAR|ONE.?ARM|SINGLE|EEN.?ARM|DEADLIFT|SEATED|ZITTEND/,
   info: 'TRAPEZ CABLE (BAR)',
