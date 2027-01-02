@@ -2760,6 +2760,16 @@ body.lt .eq{box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
 .pk-row .ps{margin-top:4px}
 #xl-meta{margin-top:4px}
 .xm-n small .eq,#tmpl-modal .tmpl-pick-card small .eq{margin-top:2px}
+/* een oefening delen als video */
+.xv-b{width:min(210px,54vw,24vh);aspect-ratio:3/4;margin:2px auto 12px;border-radius:14px;overflow:hidden;background:#1c1a33}
+.xv-b canvas,.xv-b video{display:block;width:100%;height:100%;object-fit:cover}
+.xv-k{display:flex;flex-direction:column;gap:8px}
+.xv-k .kb{width:100%}
+.xv-k .kb[disabled]{opacity:.55}
+.xv-p{height:6px;border-radius:9px;overflow:hidden;background:rgba(140,135,200,.28)}
+.xv-p i{display:block;height:100%;border-radius:9px;background:#5558e8}
+.xv-n{margin:2px 0 0;font-size:13px;line-height:1.4;text-align:center;color:var(--sub)}
+@media (max-height:620px){.xv-b{width:18vh}}
 
 </style>
 </head>
@@ -4088,8 +4098,8 @@ var LIB_DEFAULT = {
   'Core':      ['PLANK','CRUNCHES','LEG RAISES','RUSSIAN TWIST','AB WHEEL']
 };
 
-var APP_VERSION = '1.48.0';
-var APP_BUILD = '2027.01.02a';
+var APP_VERSION = '1.49.0';
+var APP_BUILD = '2027.01.02b';
 
 var sessions  = [];
 var library   = {};
@@ -13971,12 +13981,13 @@ function xlCopy(u){
   };
   if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(ok, old); else old();
 }
-ACT.xlshare = function(){
-  var e = XL.cur && XL.cur.e, u; if(!e || XL.sh) return; u = xlLink(e);
+ACT.xlshare = function(){ var e = XL.cur && XL.cur.e; if(!e || XL.sh) return; if(xvKan(e)) xvOpen(e); else xlDeelLink(e); };   // met beweging: eerst kiezen tussen video en link (exvideo.js)
+function xlDeelLink(e){
+  var u; if(!e || XL.sh) return; u = xlLink(e);
   if(!navigator.share){ xlCopy(u); return; }
   XL.sh = true;   // het deelmenu kan maar één keer tegelijk open
   navigator.share({title: e.n, text: 'Bekijk ' + e.n + ' in GymLog' + (exaFor(xaN(e.n)) ? ', met bewegende uitleg' : ''), url: u}).then(function(){ XL.sh = false; }, function(x){ XL.sh = false; if(!x || x.name !== 'AbortError') xlCopy(u); });
-};
+}
 ACT.xlopen = function(){ xlOpen(); };
 ACT.xlclose = function(){ xlClose(); };
 ACT.xlback = function(){ xlBack(); };
@@ -17185,7 +17196,7 @@ function exaPose(a, s){
   return {i: i, c: i === 0 ? e(s / T[0][0]) : i === 1 ? 1 : i === 2 ? 1 - e(Math.min(1, s / T[2][0])) : 0};
 }
 function exaDraw(){
-  var a = EXP.a, p; if(!a || !byId('exa-cv') || !E3.size(EXP.q)) return;
+  var a = EXP.a, p; if(!a || XV.st === 'busy' || !byId('exa-cv') || !E3.size(EXP.q)) return;
   p = exaPose(a, EXP.s); if(!E3.draw(a.id, p.c, EXP.turn)) return;
   if(p.i !== EXP.step){ EXP.step = p.i; byId('exa-t').textContent = a.t[p.i][1]; }
 }
@@ -17198,7 +17209,7 @@ function exaTick(now){
   EXP.s = (EXP.s + Math.min(.1, dt)) % d; EXP.last = now; exaDraw();
   EXP.raf = requestAnimationFrame(exaTick);
 }
-function exaPlay(){ if(EXP.on || !EXP.a) return; EXP.on = true; EXP.last = performance.now(); EXP.raf = requestAnimationFrame(exaTick); exaBtn(); }
+function exaPlay(){ if(EXP.on || !EXP.a || XV.st === 'busy') return; EXP.on = true; EXP.last = performance.now(); EXP.raf = requestAnimationFrame(exaTick); exaBtn(); }
 function exaStop(){ EXP.on = false; if(EXP.raf) cancelAnimationFrame(EXP.raf); EXP.raf = 0; clearTimeout(EXP.wait); exaBtn(); }
 function exaMount(name, host){   // vanuit openExInfo en de bibliotheek, nadat de tekst er staat
   exaStop(); var a = exaFor(name), body = host || byId('info-body'), calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, cv; EXP.a = null; if(!a) return;
@@ -17216,6 +17227,109 @@ function exaMount(name, host){   // vanuit openExInfo en de bibliotheek, nadat d
 }
 ACT.exaplay = function(){ if(EXP.on) exaStop(); else exaPlay(); };
 ACT.xdinfo = function(){ openExInfo(XD.name); };
+
+// ═══════════════════════════════════════════════════
+// v1.49 — een oefening delen als video
+// De bewegende uitleg wordt één keer afgespeeld (zo'n 4 seconden, hij sluit op zichzelf aan) en intussen opgenomen, met naam, stappen, spieren en het adres van de app in beeld.
+// Mp4 en geen gif-bestand: een gif van dezelfde scherpte is vele malen groter en telt maar 256 kleuren. WhatsApp maakt van elke video korter dan 6 seconden zelf een gif als je daar op GIF tikt.
+// Opnemen duurt langer dan een tik geldig blijft, en het deelmenu eist een tik. Daarom eerst dit blad, met de link er meteen bij voor wie niet wil wachten.
+// ═══════════════════════════════════════════════════
+var XV = {st: 'idle', a: null, e: null, raf: 0, rec: null, pct: 0, blob: null, url: '', name: '', mime: '', key: '', was: false, run: 0};
+var XV_W = 720, XV_H = 960;
+function xvKan(e){ return !!(e && E3.cv && !E3.fail && EXP.a && byId('exa-cv') && bmShMime()); }
+function xvFile(){ return new File([XV.blob], XV.name, {type: XV.blob.type}); }
+function xvDeelt(){ try{ return !!(navigator.share && navigator.canShare && navigator.canShare({files: [xvFile()]})); }catch(x){ return false; } }
+// tekst die nooit buiten beeld loopt: letter kleiner tot hij past
+function xvTekst(x, t, X, Y, w, stijl, px, fam){ do{ x.font = stijl + ' ' + px + 'px ' + fam; if(x.measureText(t).width <= w) break; px -= 1; }while(px > 14); x.fillText(t, X, Y); return Math.min(w, x.measureText(t).width); }
+function xvTeken(x, a, naam, s){
+  var p = exaPose(a, s), g, y = 838, ff = '"DM Sans",sans-serif', rij = function(kl, t){
+    if(!t) return; x.font = '600 25px ' + ff; var w = Math.min(600, x.measureText(t).width), X = (XV_W - w - 30) / 2; x.fillStyle = kl; x.beginPath(); x.arc(X + 9, y - 9, 9, 0, 6.2832); x.fill(); x.textAlign = 'left'; x.fillStyle = '#cfcbf5'; xvTekst(x, t, X + 30, y, 600, '600', 25, ff); y += 34; };
+  g = x.createRadialGradient(XV_W / 2, 400, 40, XV_W / 2, 400, 640); g.addColorStop(0, '#2c2955'); g.addColorStop(1, '#1c1a33'); x.fillStyle = g; x.fillRect(0, 0, XV_W, XV_H);
+  if(!E3.draw(a.id, p.c, EXP.turn)) return false;
+  x.drawImage(E3.cv, (XV_W - 650) / 2, 96, 650, 650);
+  x.textBaseline = 'alphabetic'; x.textAlign = 'center'; x.fillStyle = '#ffffff'; xvTekst(x, naam.toUpperCase(), XV_W / 2, 78, XV_W - 72, 'italic 900', 56, '"Barlow Condensed",sans-serif');
+  x.fillStyle = '#ffffff'; xvTekst(x, a.t[p.i][1], XV_W / 2, 792, XV_W - 72, '800', 32, ff);
+  rij('#e3202f', a.main); rij('#ffa388', a.help); rij('#d8c083', a.stab);
+  x.textAlign = 'center'; x.fillStyle = '#9d98d0'; xvTekst(x, 'GymLog \u00b7 ' + XL_URL.replace(/^https:\/\/|\/$/g, ''), XV_W / 2, 944, XV_W - 72, '600', 21, ff);
+  return true;
+}
+function xvHtml(){
+  var b = function(a, t, cls, ico, uit){ return '<button type="button" class="kb ' + cls + '" data-a="' + a + '"' + (uit ? ' disabled' : '') + '>' + (ico ? ic(ico, 18, 2.2) + ' ' : '') + t + '</button>'; }, st = XV.st, deelt = st === 'done' && xvDeelt();
+  return (st === 'busy' ? '<div class="xv-p" role="progressbar" aria-label="Video maken" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + XV.pct + '"><i style="width:' + XV.pct + '%"></i></div>' : '')
+    + (st === 'err' ? '<p class="xv-n" role="status">De video maken lukte niet op dit toestel. De link delen kan wel.</p>' + b('xvweer', 'Opnieuw proberen', 'g')
+      : st === 'busy' ? b('xvdeel', 'Video maken\u2026', '', '', true)
+      : (deelt ? b('xvdeel', 'Video delen', '') : '') + b('xvsave', 'Video opslaan', deelt ? 'g' : ''))
+    + b('xvlink', navigator.share ? 'Alleen de link delen' : 'Link kopi\u00ebren', 'g')
+    + (st === 'err' ? '' : '<p class="xv-n">' + (XV.mime.indexOf('mp4') >= 0 ? 'Als gif versturen? Tik in WhatsApp op GIF voordat je hem verstuurt.' : 'Dit toestel maakt een webm-video. WhatsApp speelt die niet altijd af.') + '</p>');
+}
+function xvSync(){ var e = byId('xv-k'), f = document.activeElement, had = !!(e && f && e.contains(f)); if(!e) return; if(XV.st === 'busy' && e.querySelector('.xv-p')){ e.querySelector('.xv-p i').style.width = XV.pct + '%'; e.querySelector('.xv-p').setAttribute('aria-valuenow', XV.pct); return; } e.innerHTML = xvHtml(); if(had){ had = e.querySelector('button:not([disabled])'); if(had) had.focus({preventScroll: true}); } }
+function xvKlaar(){   // video in plaats van het tekenvel, in een lus
+  var h = byId('xv-b'); if(!h) return;
+  h.innerHTML = '<video id="xv-v" src="' + XV.url + '" muted loop autoplay playsinline aria-label="Voorbeeld van de video"></video>'; h.firstChild.muted = true; try{ var p = h.firstChild.play(); if(p && p.catch) p.catch(function(){}); }catch(x){}
+}
+function xvOpen(e){
+  var a = EXP.a, key = a.id + '|' + e.n + '|' + Math.round(EXP.turn);
+  if(XV.st === 'busy') return;
+  XV.was = EXP.on; XV.a = a; XV.e = e; exaStop();
+  showSheetHtml('<div class="as-t" id="xv-t">' + esc(e.n) + ' delen</div><div class="xv-b" id="xv-b"></div><div class="xv-k" id="xv-k"></div><button type="button" class="kb g ro-ok" data-a="asclose">Annuleren</button>');
+  if(XV.blob && XV.key === key){ XV.st = 'done'; xvSync(); xvKlaar(); xvWacht(); return; }
+  XV.key = key; xvMaak(); xvWacht();
+}
+// blad dicht: opname afbreken en de uitleg op de pagina weer laten lopen
+function xvWacht(){
+  if(byId('xv-b') && !byId('as').classList.contains('hidden')){ setTimeout(xvWacht, 200); return; }
+  var h = byId('xv-b'); if(h) byId('as').innerHTML = '';   // anders speelt de video onzichtbaar door
+  if(XV.st === 'busy') xvStop('idle');
+  if(EXP.a === XV.a && byId('exa-cv')){ exaDraw(); if(XV.was) exaPlay(); }
+}
+function xvStop(st){ var r = XV.rec; cancelAnimationFrame(XV.raf); XV.raf = 0; XV.run++; XV.rec = null; XV.st = st; if(st !== 'done') XV.key = ''; if(r && r.state !== 'inactive') try{ r.stop(); }catch(x){} xvSync(); }
+function xvMaak(){
+  var mime = XV.mime = bmShMime(), a = XV.a, naam = XV.e.n, duur = a.t.reduce(function(n, q){ return n + q[0]; }, 0), h = byId('xv-b'), cv = document.createElement('canvas'), x, stroom, rec, stuk = [], t0 = 0, slot = 0, mijn = ++XV.run, klaar = false;
+  cv.width = XV_W; cv.height = XV_H; cv.setAttribute('aria-hidden', 'true'); h.innerHTML = ''; h.appendChild(cv); x = cv.getContext('2d');
+  if(XV.url){ URL.revokeObjectURL(XV.url); XV.url = ''; } XV.blob = null; XV.st = 'busy'; XV.pct = 0; byId('xv-k').innerHTML = ''; xvSync();
+  var beeld = function(s){ if(E3.cv.width !== 720) E3.cv.width = E3.cv.height = 720; return xvTeken(x, a, naam, s); };
+  var fout = function(){ if(mijn === XV.run) xvStop('err'); };
+  var stap = function(nu){
+    if(mijn !== XV.run) return;
+    if(!byId('xv-b')){ xvStop('idle'); return; }
+    if(!t0) t0 = nu;
+    var s = (nu - t0) / 1000, eind = s >= duur;
+    try{ if(!beeld(eind ? 0 : s)){ fout(); return; } }catch(q){ fout(); return; }
+    XV.pct = Math.min(99, Math.round(s / duur * 100)); xvSync();
+    if(eind && ++slot > 2 && s > duur + 0.12){ klaar = true; try{ rec.stop(); }catch(q){ fout(); } return; }   // de beginhouding nog een paar beelden vasthouden, anders valt het laatste beeld weg en hapert de lus
+    XV.raf = requestAnimationFrame(stap);
+  };
+  var start = function(){
+    if(mijn !== XV.run) return;
+    try{
+      if(!beeld(0)){ fout(); return; }
+      stroom = cv.captureStream(30); rec = XV.rec = new MediaRecorder(stroom, {mimeType: mime, videoBitsPerSecond: 4000000});
+    }catch(q){ fout(); return; }
+    rec.ondataavailable = function(ev){ if(ev.data && ev.data.size) stuk.push(ev.data); };
+    rec.onerror = fout;
+    rec.onstop = function(){
+      try{ stroom.getTracks().forEach(function(t){ t.stop(); }); }catch(q){}
+      if(mijn !== XV.run) return;
+      var b = new Blob(stuk, {type: mime.split(';')[0]}); if(!klaar || b.size < 2000){ fout(); return; }   // onderbroken (telefoon op slot, te weinig geheugen): geen halve video delen
+      XV.rec = null; XV.blob = b; XV.url = URL.createObjectURL(b); XV.name = 'GymLog ' + (naam.replace(/[^\w\u00c0-\u024f -]+/g, ' ').replace(/\s+/g, ' ').trim() || 'oefening') + (mime.indexOf('mp4') >= 0 ? '.mp4' : '.webm');
+      XV.st = 'done'; xvSync(); xvKlaar();
+    };
+    rec.start(500); XV.raf = requestAnimationFrame(stap);
+  };
+  // lettertypen afwachten, maar nooit lang (offline)
+  var ging = false, een = function(){ if(!ging){ ging = true; start(); } };
+  try{ Promise.all(['italic 900 56px "Barlow Condensed"', '800 32px "DM Sans"', '600 25px "DM Sans"'].map(function(f){ return document.fonts.load(f); })).then(een, een); setTimeout(een, 700); }catch(q){ een(); }
+}
+document.addEventListener('visibilitychange', function(){ if(document.hidden && XV.st === 'busy') xvStop('err'); });   // app even weg: er zou een gat in de video zitten
+ACT.xvweer = function(){ xvMaak(); };
+ACT.xvlink = function(){ var e = XV.e; if(XV.st === 'busy') xvStop('idle'); asClose(); xlDeelLink(e); };
+ACT.xvsave = function(){ if(XV.blob){ downloadBlob(XV.blob, XV.name); toast('Video opgeslagen'); } };
+ACT.xvdeel = function(){
+  if(!XV.blob || XV.sh) return; var d = {files: [xvFile()]};
+  // iPhone en iPad laten het bestand weg zodra er tekst bij zit (WebKit-fout 251500). Elders komt de link als bijschrift mee.
+  if(!/iP(hone|ad|od)/.test(navigator.userAgent) && !(/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) d.text = XV.e.n + ' in GymLog: ' + xlLink(XV.e);
+  XV.sh = true; navigator.share(d).then(function(){ XV.sh = false; asClose(); }, function(x){ XV.sh = false; if(!x || x.name !== 'AbortError') toast('Delen lukte niet. Kies Video opslaan en stuur hem daarna.'); });
+};
 
 // ═══════════════════════════════════════════════════
 // PLAN, WEEKDOELEN, BACK-UP (kleine vervangers van oude functies)
