@@ -2770,6 +2770,12 @@ body.lt .eq{box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
 .xv-p i{display:block;height:100%;border-radius:9px;background:#5558e8}
 .xv-n{margin:2px 0 0;font-size:13px;line-height:1.4;text-align:center;color:var(--sub)}
 @media (max-height:620px){.xv-b{width:18vh}}
+/* v1.50 filter op materiaal */
+.chips.eq-rij{margin:0;flex-shrink:0;padding:0 16px 10px;gap:7px}
+#tm-eq.chips{padding:0 18px 10px}
+.eq-rij .chip{padding:0 13px;font-size:13px;gap:6px}
+.eq-st{width:10px;height:10px;border-radius:50%;flex:0 0 auto;box-shadow:0 0 0 1px rgba(0,0,0,.18)}
+.eq-ov.eq-st{background:#8a8aa3}
 
 </style>
 </head>
@@ -2831,6 +2837,7 @@ body.lt .eq{box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
   </div>
   <div class="pk-search"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg><input id="pk-q" type="search" placeholder="Zoek oefening" oninput="pkQ()" autocomplete="off" aria-label="Zoek oefening"></div>
   <div class="chips" id="cat-row" role="group" aria-label="Spiergroep"></div>
+  <div class="chips eq-rij" id="pk-eq" role="group" aria-label="Materiaal"></div>
   <div id="pk-scroll" style="flex:1;overflow-y:auto;padding:4px 16px 28px;-webkit-overflow-scrolling:touch"><div id="ex-grid"></div></div>
 </div>
 
@@ -2840,6 +2847,7 @@ body.lt .eq{box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
     <div class="pk-hd"><div class="vt"><div class="kt">OEFENINGEN</div><div class="ksub" id="xl-for"></div></div><button type="button" class="kback" data-a="xlclose" aria-label="Sluiten"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="pk-search"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg><input id="xl-q" type="search" placeholder="Zoek op naam, spier of toestel" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Zoek een oefening"></div>
     <div class="chips" id="xl-grp" role="group" aria-label="Spiergroep"></div>
+    <div class="chips eq-rij" id="xl-eq" role="group" aria-label="Materiaal"></div>
     <div id="xl-scroll"><div id="xl-grid"></div></div>
   </div>
   <div id="xl-page">
@@ -3158,6 +3166,7 @@ body.lt .eq{box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
       <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--mu);padding:0 18px 8px">Oefening toevoegen</div>
       <div class="pk-search tm-q"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg><input id="tmpl-q" type="search" placeholder="Zoek oefening" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Zoek oefening"></div>
       <div id="tmpl-cat-row" role="group" aria-label="Spiergroep" style="display:flex;gap:7px;overflow-x:auto;padding:0 18px 10px;scrollbar-width:none"></div>
+      <div class="chips eq-rij" id="tm-eq" role="group" aria-label="Materiaal"></div>
       <!-- Sets selectie -->
       <div style="display:flex;align-items:center;gap:8px;padding:0 18px 10px">
         <span style="font-size:11px;color:var(--mu);font-weight:600">Sets:</span>
@@ -4098,8 +4107,8 @@ var LIB_DEFAULT = {
   'Core':      ['PLANK','CRUNCHES','LEG RAISES','RUSSIAN TWIST','AB WHEEL']
 };
 
-var APP_VERSION = '1.49.0';
-var APP_BUILD = '2027.01.02b';
+var APP_VERSION = '1.50.0';
+var APP_BUILD = '2027.01.02c';
 
 var sessions  = [];
 var library   = {};
@@ -9238,19 +9247,20 @@ function exUsage(){
   return u;
 }
 function openExModal(sId){
-  targetSess = sId; PK.q = ''; PK.lim = 60; PK.open = {}; PK.A = exRows(true);
+  targetSess = sId; PK.q = ''; PK.eq = ''; PK.lim = 60; PK.open = {}; PK.A = exRows(true);
   if(!curCat || (curCat !== 'ALL' && !PK.A.some(function(e){ return e.g === curCat; }))) curCat = 'ALL';
   var s = getSess(sId), q = byId('pk-q'); if(q) q.value = '';
   byId('pk-for').textContent = (swapExId ? 'Wissel oefening in ' : 'Toevoegen aan ') + (s ? s.name : 'training');
   byId('ex-modal').classList.add('on');
   renderCatTabs(); renderExGrid();
-  byId('pk-scroll').scrollTop = 0;
+  byId('pk-scroll').scrollTop = 0; byId('pk-eq').scrollLeft = 0;
 }
 function closeExModal(){ byId('ex-modal').classList.remove('on'); swapExId = null; RO_BACK = null; }
 function pkCats(A){ return CAT_ORDER.concat('Overig').filter(function(g){ return A.some(function(e){ return e.g === g; }); }); }
 function renderCatTabs(){
-  var A = PK.A, w = xlWords(byId('pk-q').value), l = w.length ? A.filter(function(e){ return xlHit(e, w); }) : A;
+  var A = PK.A, w = xlWords(byId('pk-q').value), alle = w.length ? A.filter(function(e){ return xlHit(e, w); }) : A, l = alle.filter(function(e){ return eqIs(e, PK.eq); });
   byId('cat-row').innerHTML = cgChip('pkcat', 'ALL', 'Alles', l.length, curCat === 'ALL') + pkCats(A).map(function(g){ return cgChip('pkcat', g, g, l.filter(function(e){ return e.g === g; }).length, curCat === g); }).join('');
+  eqRij('pk', alle.filter(function(e){ return curCat === 'ALL' || e.g === curCat; }), PK.eq);
   byId('pk-q').placeholder = 'Zoek in ' + A.length + ' oefeningen';
 }
 // één rij van het keuzescherm; co = meespelend: {p: naam van de hoofdspier}
@@ -9263,14 +9273,15 @@ function pkRowHtml(e, inSess, co){
 // Per subspier zie je eerst wat je doet en wat uitleg heeft; de rest staat achter een knop.
 function pkHead(t, n, first){ return '<div class="pk-sh"><span>' + esc(t) + '</span>' + (n === '' ? '' : '<small>' + n + '</small>') + (first ? '<button type="button" class="pk-nw" data-a="pknew">+ Nieuw</button>' : '') + '</div>'; }
 function pkSections(g, inSess){
-  var h = '', split = bmSplit(g), A = PK.A;
+  var h = '', split = bmSplit(g), A = PK.A.filter(function(e){ return eqIs(e, PK.eq); });
   bmKids(g).forEach(function(k, i){
     var P = A.filter(function(e){ return e.g === g && (e.p || BM_FALL[g]) === k[0]; }), C = A.filter(function(e){ return e.c && e.s.indexOf(k[0]) >= 0 && !(e.g === g && e.p === k[0]); }), rest = P.filter(function(e){ return !xlTop(e); });
-    if(split || !i) h += pkHead(split ? k[1] : g, P.length, !i);
+    if(PK.eq && !P.length && !C.length) return;   // gefilterd op materiaal: geen lege kopjes
+    if(split || !h) h += pkHead(split ? k[1] : g, P.length, !h);
     P.filter(xlTop).forEach(function(e){ h += pkRowHtml(e, inSess); });
     if(!split && C.length) h += pkHead('Meespelend', C.length);
     C.forEach(function(e){ h += pkRowHtml(e, inSess, bmUName(e.p, 'm')); });
-    if(rest.length && !PK.open[k[0]]) h += '<button type="button" class="pk-new xl-all" data-a="pkall" data-k="' + k[0] + '">Nog ' + xmPl(rest.length, 'oefening', 'oefeningen') + ' voor ' + esc((split ? k[1] : g).toLowerCase()) + '</button>';
+    if(rest.length && !PK.open[k[0]] && !PK.eq) h += '<button type="button" class="pk-new xl-all" data-a="pkall" data-k="' + k[0] + '">Nog ' + xmPl(rest.length, 'oefening', 'oefeningen') + ' voor ' + esc((split ? k[1] : g).toLowerCase()) + '</button>';
     else if(rest.length){ if(!split && C.length) h += pkHead('Meer oefeningen', rest.length); rest.forEach(function(e){ h += pkRowHtml(e, inSess); }); }
   });
   return h;
@@ -9278,7 +9289,7 @@ function pkSections(g, inSess){
 // een platte lijst in stukken: bij het scrollen komt de rest vanzelf (ACT.pkmore). Zonder zoekwoord met tussenkoppen
 function pkPart(e){ return e.c ? 'Vaakst gedaan' : xlTop(e) ? 'Nog niet gedaan' : 'Meer oefeningen'; }
 function renderExGrid(){
-  var w = xlWords(byId('pk-q').value), s = getSess(targetSess), l = PK.A.filter(function(e){ return (curCat === 'ALL' || e.g === curCat) && xlHit(e, w); }), h = '', was = '', n = {};
+  var w = xlWords(byId('pk-q').value), s = getSess(targetSess), l = PK.A.filter(function(e){ return (curCat === 'ALL' || e.g === curCat) && eqIs(e, PK.eq) && xlHit(e, w); }), h = '', was = '', n = {};
   var inSess = s ? s.exercises.map(function(e){ return e.name.toUpperCase(); }) : [];
   PK.left = 0;
   if(!w.length && curCat !== 'ALL' && bmMixOn() && BM_FALL[curCat]) h = pkSections(curCat, inSess);
@@ -9292,7 +9303,7 @@ function renderExGrid(){
     PK.left = Math.max(0, l.length - PK.lim);
     if(PK.left) h += '<button type="button" class="pk-new" data-a="pkmore">Toon meer · nog ' + PK.left + '</button>';
   }
-  if(!l.length) h += '<div class="empty"><div class="kt2">Geen oefening gevonden</div><div class="ksub">Probeer een ander woord, of maak hem zelf aan.</div></div><button type="button" class="pk-new" data-a="pknew">+ Nieuwe oefening maken</button>';
+  if(!l.length && !(PK.eq && h.indexOf('pk-row') >= 0)) h += '<div class="empty"><div class="kt2">Geen oefening gevonden</div><div class="ksub">Probeer een ander woord, of maak hem zelf aan.</div></div>' + eqLeeg('pk', PK.eq) + '<button type="button" class="pk-new" data-a="pknew">+ Nieuwe oefening maken</button>';
   byId('ex-grid').innerHTML = h;
 }
 ACT.noop = function(){};
@@ -9345,20 +9356,21 @@ function addCustomEx(cat, name){
 }
 
 // ── template-bouwer: dezelfde lijst, op spiergroep of zoekwoord ──
-var TM = {A: [], lim: 24, q: ''};
-function tmRows(){ var w = xlWords(TM.q); return TM.A.filter(function(e){ return (w.length || e.g === tmplCurCat) && xlHit(e, w); }); }
+var TM = {A: [], lim: 24, q: '', eq: ''};
+function tmRows(q){ var w = xlWords(TM.q); return TM.A.filter(function(e){ return (w.length || e.g === tmplCurCat) && eqIs(e, q) && xlHit(e, w); }); }
 function renderTmplCatTabs(){
   var row = byId('tmpl-cat-row'), q = byId('tmpl-q'); if(!row) return;
-  if(!tmplCurCat){ TM.A = exRows(true); TM.lim = 24; TM.q = ''; if(q){ q.value = ''; q.placeholder = 'Zoek in ' + TM.A.length + ' oefeningen'; } tmplCurCat = pkCats(TM.A)[0]; }
+  if(!tmplCurCat){ TM.A = exRows(true); TM.lim = 24; TM.q = ''; TM.eq = ''; if(q){ q.value = ''; q.placeholder = 'Zoek in ' + TM.A.length + ' oefeningen'; } tmplCurCat = pkCats(TM.A)[0]; }
   row.innerHTML = pkCats(TM.A).map(function(c){ return '<button type="button" class="cp' + (c === tmplCurCat && !TM.q ? ' on' : '') + '" data-a="tmcat" data-c="' + esc(c) + '" aria-pressed="' + (c === tmplCurCat && !TM.q ? 'true' : 'false') + '">' + esc(c) + '</button>'; }).join('');
 }
 function renderTmplExGrid(){
-  var grid = byId('tmpl-ex-grid'), l = tmRows(), h; if(!grid) return;
+  var grid = byId('tmpl-ex-grid'), l = tmRows(TM.eq), h; if(!grid) return;
+  eqRij('tm', tmRows(''), TM.eq);
   h = l.slice(0, TM.lim).map(function(e){
     var on = tmplExList.some(function(x){ return x.name === e.K || (e.e && exLink(x.name).e === e.e && exLink(x.name).lv > 1 && !e.c); });
     return '<button type="button" class="tmpl-pick-card' + (on ? ' added' : '') + '" data-a="tmpick" data-i="' + TM.A.indexOf(e) + '" aria-pressed="' + (on ? 'true' : 'false') + '"><b>' + esc(e.n) + '</b><small>' + (on ? '✓ Toegevoegd' : eqLb(e.q) + (e.c ? e.c + '× gedaan' : e.q ? '' : esc(e.g))) + '</small></button>';
   }).join('');
-  if(!l.length) h = '<div class="ksub" style="grid-column:1/-1;padding:8px 0">Geen oefening gevonden.</div>';
+  if(!l.length) h = '<div class="ksub" style="grid-column:1/-1;padding:8px 0">Geen oefening gevonden.</div>' + eqLeeg('tm', TM.eq).replace('class="pk-new"', 'class="pk-new" style="grid-column:1/-1"');
   if(l.length > TM.lim) h += '<button type="button" class="pk-new" style="grid-column:1/-1" data-a="tmmore">Toon meer · nog ' + (l.length - TM.lim) + '</button>';
   grid.innerHTML = h;
 }
@@ -13689,6 +13701,27 @@ function cgPut(N, e){
 function cgChip(a, k, label, n, on){
   return '<button class="chip' + (on ? ' on' : '') + '" data-a="' + a + '" data-c="' + esc(k) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(label) + (n == null ? '' : ' <small>' + n + '</small>') + '</button>';
 }
+// v1.50: filter op materiaal, hetzelfde rijtje bij Oefeningen (xl), bij het kiezen in een training (pk) en in de template-bouwer (tm)
+// De aantallen kloppen met wat je verder koos. Materiaal dat daar niet in voorkomt valt weg, behalve wat je zelf aan hebt staan.
+var EQ_ORDER = ['Dumbbell', 'Barbell', 'EZ-bar', 'Cable', 'Machine', 'Kettlebell', 'Lichaamsgewicht', 'Weerstandsband', 'Halterschijf', 'Bal', 'Overig'];
+function eqIs(e, q){ return !q || e.q === q; }
+function eqRij(v, l, aan){   // l = de rijen zonder dit filter
+  var host = byId(v + '-eq'), n = {}, f = document.activeElement, had = host && f && host.contains(f) ? f.getAttribute('data-q') : null, k = host ? host.children.length : 0, b; if(!host) return;
+  l.forEach(function(e){ n[e.q] = (n[e.q] || 0) + 1; });
+  b = function(q, t, c, stip){ return '<button type="button" class="chip' + (q === aan ? ' on' : '') + '" data-a="eqf" data-v="' + v + '" data-q="' + esc(q) + '" aria-pressed="' + (q === aan ? 'true' : 'false') + '">' + (stip ? '<i class="eq-st eq-' + (XA_EQ[q] || 'ov') + '" aria-hidden="true"></i>' : '') + esc(t) + ' <small>' + c + '</small></button>'; };
+  host.innerHTML = b('', 'Al het materiaal', l.length) + EQ_ORDER.filter(function(q){ return n[q] || q === aan; }).map(function(q){ return b(q, q, n[q] || 0, true); }).join('');
+  if(had !== null){ b = host.querySelector('[data-q="' + had + '"]'); if(b) b.focus({preventScroll: true}); }
+  if(aan && host.children.length !== k) eqZien(host);   // andere spiergroep, ander rijtje: je keuze blijft in beeld
+}
+function eqZien(h){ var c = h.querySelector('.chip.on'); if(c) h.scrollLeft = c.getAttribute('data-q') ? c.offsetLeft - h.offsetLeft - 16 : 0; }
+function eqLeeg(v, q){ return q ? '<button type="button" class="pk-new" data-a="eqf" data-v="' + v + '" data-q="">Toon al het materiaal</button>' : ''; }
+ACT.eqf = function(el){
+  var v = el.getAttribute('data-v'), q = el.getAttribute('data-q');
+  if(v === 'xl'){ XL.eq = XL.eq === q ? '' : q; XL.lim = 80; xlRender(); byId('xl-scroll').scrollTop = 0; }
+  else if(v === 'pk'){ PK.eq = PK.eq === q ? '' : q; PK.lim = 60; PK.open = {}; renderCatTabs(); renderExGrid(); byId('pk-scroll').scrollTop = 0; }
+  else { TM.eq = TM.eq === q ? '' : q; TM.lim = 24; renderTmplCatTabs(); renderTmplExGrid(); }
+  eqZien(byId(v + '-eq'));
+};
 
 // ═══════════════════════════════════════════════════
 // BIBLIOTHEEK-DATA (v1.34) — welke oefeningen met uitleg er in de bibliotheek staan
@@ -13775,7 +13808,7 @@ var XL_EXTRA = [
 // ═══════════════════════════════════════════════════
 // Er is één lijst: XL.L (met uitleg, exlib_data.js) en XL.R (de rest, met spieren en apparatuur). exRows maakt daar de rijen van die je ziet, met erbij hoe vaak je een oefening hebt gedaan.
 // Dezelfde rijen staan in "Oefeningen bekijken" (dit bestand), bij het kiezen in een training en in de template-bouwer (lists.js). Volgorde: wat je vaak doet, dan met uitleg, dan de rest.
-var XL = {L: null, R: null, A: [], q: '', g: 'ALL', left: 0, lim: 80, cur: null, top: 0, from: null};
+var XL = {L: null, R: null, A: [], q: '', g: 'ALL', eq: '', left: 0, lim: 80, cur: null, top: 0, from: null};
 function xlUp(t){ return String(t).toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
 var XL_NL = {Cable: 'kabel', Dumbbell: 'dumbell halter', Barbell: 'stang', 'EZ-bar': 'ez stang', Machine: 'toestel', Lichaamsgewicht: 'bodyweight', Weerstandsband: 'band elastiek', Halterschijf: 'plate', Bal: 'medicijnbal fitnessbal'};   // zoeken in het Nederlands werkt dan voor elke oefening
 function xlMk(e){
@@ -13836,11 +13869,12 @@ function xlRow(e, i){
     + (e.c ? '<span class="xl-c">' + e.c + '×<span class="sr-only"> gedaan</span></span>' : '') + ic('chev', 18, 2.4) + '</button>';
 }
 function xlRender(){
-  var A = XL.A, w = xlWords(XL.q), base = A.filter(function(e){ return xlHit(e, w); }), kort = XL.g === 'ALL' && !w.length, cnt = {}, done = 0, any = false, h = '', n = 0, tot = 0;
+  var A = XL.A, w = xlWords(XL.q), alle = A.filter(function(e){ return xlHit(e, w); }), base = alle.filter(function(e){ return eqIs(e, XL.eq); }), kort = XL.g === 'ALL' && !w.length && !XL.eq, cnt = {}, done = 0, any = false, h = '', n = 0, tot = 0;
   A.forEach(function(e){ if(e.c) any = true; });
   base.forEach(function(e){ cnt[e.g] = (cnt[e.g] || 0) + 1; if(e.c) done++; });
   byId('xl-grp').innerHTML = cgChip('xlgrp', 'ALL', 'Alles', base.length, XL.g === 'ALL') + (any ? cgChip('xlgrp', 'DONE', 'Gedaan', done, XL.g === 'DONE') : '')
     + CAT_ORDER.filter(function(g){ return BM_FALL[g]; }).map(function(g){ return cgChip('xlgrp', g, g, cnt[g] || 0, XL.g === g); }).join('');
+  eqRij('xl', alle.filter(function(e){ return XL.g === 'ALL' || e.g === XL.g || (XL.g === 'DONE' && e.c); }), XL.eq);
   byId('xl-for').textContent = A.length + ' oefeningen';
   CAT_ORDER.concat('Overig').forEach(function(g){
     var l = base.filter(function(e){ return e.g === g && (XL.g === 'ALL' || XL.g === g || (XL.g === 'DONE' && e.c)); }), top = l.filter(xlTop), zien = kort ? top : l, k = XL.lim - n;
@@ -13854,11 +13888,11 @@ function xlRender(){
     n += Math.min(k, zien.length);
     if(kort && k >= top.length && top.length < l.length) h += '<button type="button" class="pk-new xl-all" data-a="xlgrp" data-c="' + esc(g) + '" data-m="1">Alle ' + l.length + ' oefeningen voor ' + esc(g.toLowerCase()) + '</button>';
   });
-  if(!tot) h = '<div class="empty"><div class="kt2">Geen oefening gevonden</div><div class="ksub">Probeer een ander woord of een andere spiergroep.</div></div>';
+  if(!tot) h = '<div class="empty"><div class="kt2">Geen oefening gevonden</div><div class="ksub">Probeer een ander woord, een andere spiergroep of ander materiaal.</div></div>' + eqLeeg('xl', XL.eq);
   XL.left = Math.max(0, tot - n);
   if(XL.left) h += '<button type="button" class="pk-new" data-a="xlmore">Toon meer · nog ' + XL.left + '</button>';
   else if(tot) h += '<p class="xl-note xl-src">Namen en spieren van een deel van de lijst komen uit free-exercise-db (publiek domein).</p>';
-  byId('xl-grid').innerHTML = (w.length ? '' : dxBanHtml('xl-dub')) + h;
+  byId('xl-grid').innerHTML = (w.length || XL.eq ? '' : dxBanHtml('xl-dub')) + h;
 }
 // na een wijziging (koppeling, samenvoegen, hernoemen, ongedaan maken) terwijl de bibliotheek open staat: zelfde plek, nieuwe inhoud
 function xlSync(){
@@ -13869,9 +13903,9 @@ function xlSync(){
   xlRender(); if(!XL.cur) s.scrollTop = t;
 }
 function xlOpen(){
-  XL.A = exRows(); XL.q = ''; XL.g = 'ALL'; XL.lim = 80; XL.cur = null; XL.from = document.activeElement;
+  XL.A = exRows(); XL.q = ''; XL.g = 'ALL'; XL.eq = ''; XL.lim = 80; XL.cur = null; XL.from = document.activeElement;
   byId('xl-q').value = ''; byId('xl-modal').classList.remove('pg'); byId('xl-modal').classList.add('on'); document.body.classList.add('xl-on');
-  xlRender(); byId('xl-scroll').scrollTop = 0;
+  xlRender(); byId('xl-scroll').scrollTop = 0; byId('xl-eq').scrollLeft = 0;
 }
 function xlClose(){
   exaStop(); byId('xl-body').innerHTML = ''; byId('xl-modal').classList.remove('on', 'pg'); document.body.classList.remove('xl-on'); xlUnhash(); if(XL.from && XL.from.focus) XL.from.focus({preventScroll: true});
